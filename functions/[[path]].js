@@ -110,6 +110,13 @@ export async function onRequest(context) {
     redirectNeeded = true;
   }
 
+  // 4b. Direct .html extension normalization to clean canonical URL (e.g. /colleges.html -> /colleges)
+  if (url.pathname.endsWith('.html') && url.pathname !== '/404.html') {
+    url.pathname = url.pathname.replace(/\.html$/, '');
+    if (url.pathname === '/index') url.pathname = '/';
+    redirectNeeded = true;
+  }
+
   // 5. Handle legacy query-string redirects (?page=... and /section?id=...)
   if (url.searchParams.has('page')) {
     const page = (url.searchParams.get('page') || '').toLowerCase().trim();
@@ -295,6 +302,17 @@ export async function onRequest(context) {
     newHeaders.set('X-Robots-Tag', 'noindex, nofollow');
     return new Response(response.body, {
       status: 404,
+      statusText: response.statusText,
+      headers: newHeaders
+    });
+  }
+
+  // 9. Enforce X-Robots-Tag: noindex, follow on private utility pages like /ai-chat
+  if (url.pathname === '/ai-chat') {
+    const newHeaders = new Headers(response.headers);
+    newHeaders.set('X-Robots-Tag', 'noindex, follow');
+    return new Response(response.body, {
+      status: response.status,
       statusText: response.statusText,
       headers: newHeaders
     });

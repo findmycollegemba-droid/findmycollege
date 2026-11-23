@@ -78,6 +78,52 @@ const cityDescs = {
   'indore': 'Verified AIU approved MBA & PGDM colleges in Indore. Compare IIM Indore, Jaipuria Indore, cutoffs, and placement packages on FindMyBSchool.'
 };
 
+const CITY_GEO_MAPPING = {
+  'delhi-ncr': { region: 'IN-DL', placename: 'New Delhi, India', position: '28.6139;77.2090' },
+  'new delhi': { region: 'IN-DL', placename: 'New Delhi, India', position: '28.6139;77.2090' },
+  'delhi': { region: 'IN-DL', placename: 'New Delhi, India', position: '28.6139;77.2090' },
+  'noida': { region: 'IN-UP', placename: 'Noida, Uttar Pradesh, India', position: '28.5355;77.3910' },
+  'greater noida': { region: 'IN-UP', placename: 'Greater Noida, Uttar Pradesh, India', position: '28.4744;77.5040' },
+  'gurgaon': { region: 'IN-HR', placename: 'Gurugram, Haryana, India', position: '28.4595;77.0266' },
+  'gurugram': { region: 'IN-HR', placename: 'Gurugram, Haryana, India', position: '28.4595;77.0266' },
+  'ghaziabad': { region: 'IN-UP', placename: 'Ghaziabad, Uttar Pradesh, India', position: '28.6692;77.4538' },
+  'faridabad': { region: 'IN-HR', placename: 'Faridabad, Haryana, India', position: '28.4089;77.3178' },
+  'mumbai': { region: 'IN-MH', placename: 'Mumbai, Maharashtra, India', position: '19.0760;72.8777' },
+  'navi mumbai': { region: 'IN-MH', placename: 'Navi Mumbai, Maharashtra, India', position: '19.0330;73.0297' },
+  'pune': { region: 'IN-MH', placename: 'Pune, Maharashtra, India', position: '18.5204;73.8567' },
+  'bangalore': { region: 'IN-KA', placename: 'Bangalore, Karnataka, India', position: '12.9716;77.5946' },
+  'bengaluru': { region: 'IN-KA', placename: 'Bangalore, Karnataka, India', position: '12.9716;77.5946' },
+  'ahmedabad': { region: 'IN-GJ', placename: 'Ahmedabad, Gujarat, India', position: '23.0225;72.5714' },
+  'kolkata': { region: 'IN-WB', placename: 'Kolkata, West Bengal, India', position: '22.5726;88.3639' },
+  'jaipur': { region: 'IN-RJ', placename: 'Jaipur, Rajasthan, India', position: '26.9124;75.7873' },
+  'lucknow': { region: 'IN-UP', placename: 'Lucknow, Uttar Pradesh, India', position: '26.8467;80.9462' },
+  'indore': { region: 'IN-MP', placename: 'Indore, Madhya Pradesh, India', position: '22.7196;75.8577' },
+  'dehradun': { region: 'IN-UT', placename: 'Dehradun, Uttarakhand, India', position: '30.3165;78.0322' },
+  'hyderabad': { region: 'IN-TG', placename: 'Hyderabad, Telangana, India', position: '17.3850;78.4867' },
+  'chennai': { region: 'IN-TN', placename: 'Chennai, Tamil Nadu, India', position: '13.0827;80.2707' },
+  'chandigarh': { region: 'IN-CH', placename: 'Chandigarh, India', position: '30.7333;76.7794' },
+  'bhubaneswar': { region: 'IN-OR', placename: 'Bhubaneswar, Odisha, India', position: '20.2961;85.8245' },
+  'jamshedpur': { region: 'IN-JH', placename: 'Jamshedpur, Jharkhand, India', position: '22.8046;86.2029' },
+  'ranchi': { region: 'IN-JH', placename: 'Ranchi, Jharkhand, India', position: '23.3441;85.3096' },
+  'raipur': { region: 'IN-CT', placename: 'Raipur, Chhattisgarh, India', position: '21.2514;81.6296' },
+  'nagpur': { region: 'IN-MH', placename: 'Nagpur, Maharashtra, India', position: '21.1458;79.0882' },
+  'coimbatore': { region: 'IN-TN', placename: 'Coimbatore, Tamil Nadu, India', position: '11.0168;76.9558' },
+  'trichy': { region: 'IN-TN', placename: 'Tiruchirappalli, Tamil Nadu, India', position: '10.7905;78.7047' },
+  'tiruchirappalli': { region: 'IN-TN', placename: 'Tiruchirappalli, Tamil Nadu, India', position: '10.7905;78.7047' },
+  'kozhikode': { region: 'IN-KL', placename: 'Kozhikode, Kerala, India', position: '11.2588;75.7804' },
+  'cochin': { region: 'IN-KL', placename: 'Kochi, Kerala, India', position: '9.9312;76.2673' },
+  'kochi': { region: 'IN-KL', placename: 'Kochi, Kerala, India', position: '9.9312;76.2673' },
+  'shillong': { region: 'IN-ML', placename: 'Shillong, Meghalaya, India', position: '25.5788;91.8933' },
+  'guwahati': { region: 'IN-AS', placename: 'Guwahati, Assam, India', position: '26.1445;91.7362' },
+  'udaipur': { region: 'IN-RJ', placename: 'Udaipur, Rajasthan, India', position: '24.5854;73.7125' },
+  'bhopal': { region: 'IN-MP', placename: 'Bhopal, Madhya Pradesh, India', position: '23.2599;77.4126' },
+  'gwalior': { region: 'IN-MP', placename: 'Gwalior, Madhya Pradesh, India', position: '26.2183;78.1828' },
+  'varanasi': { region: 'IN-UP', placename: 'Varanasi, Uttar Pradesh, India', position: '25.3176;82.9739' },
+  'kanpur': { region: 'IN-UP', placename: 'Kanpur, Uttar Pradesh, India', position: '26.4499;80.3319' },
+  'patna': { region: 'IN-BR', placename: 'Patna, Bihar, India', position: '25.5941;85.1376' },
+  'goa': { region: 'IN-GA', placename: 'Goa, India', position: '15.2993;74.1240' }
+};
+
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -202,6 +248,15 @@ function generatePageHtml(meta, bodyHtml) {
 
   // Replace Canonical Link (self-referencing canonical to eliminate Search Console errors)
   html = html.replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${meta.canonical}" />`);
+
+  // Handle GEO meta tags (avoid false New Delhi tags on colleges/cities outside Delhi)
+  const geoBlockRegex = /\s*<!-- GEO \/ Local Search Optimization Tags -->[\s\S]*?<meta name="ICBM" content=".*?" \/>/i;
+  if (meta.geo) {
+    const geoReplacement = `\n    <!-- GEO / Local Search Optimization Tags -->\n    <meta name="geo.region" content="${escapeHtml(meta.geo.region)}" />\n    <meta name="geo.placename" content="${escapeHtml(meta.geo.placename)}" />\n    <meta name="geo.position" content="${escapeHtml(meta.geo.position)}" />\n    <meta name="ICBM" content="${escapeHtml(meta.geo.position.replace(';', ', '))}" />`;
+    html = html.replace(geoBlockRegex, geoReplacement);
+  } else if (meta.canonical && !meta.canonical.endsWith('/contact') && meta.canonical !== `${BASE_URL}/` && !meta.canonical.includes('delhi')) {
+    html = html.replace(geoBlockRegex, '');
+  }
 
   // Robots directive (noindex for utility / private tools, index, follow for public pages)
   if (meta.noindex) {
@@ -1728,11 +1783,21 @@ function generateCatCalculatorBodyHtml() {
 }
 
 for (const cr of coreRoutes) {
+  let routeGeo = null;
+  if (cr.path === '/' || cr.path === '/contact') {
+    routeGeo = CITY_GEO_MAPPING['delhi-ncr'];
+  } else if (cr.path.startsWith('/aiu-approved-campuses/')) {
+    const aiuCity = cr.path.replace('/aiu-approved-campuses/', '').trim().toLowerCase();
+    routeGeo = CITY_GEO_MAPPING[aiuCity] || null;
+  }
+
   const meta = {
     title: cr.title,
     description: cr.description,
     keywords: cr.keywords,
     canonical: `${BASE_URL}${cr.path}`,
+    noindex: cr.noindex || false,
+    geo: routeGeo,
     schema: cr.schema || {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1902,7 +1967,8 @@ for (const city of allCities) {
     title: cityTitle,
     description: cityDesc,
     canonical: canonicalUrl,
-    schema: citySchema
+    schema: citySchema,
+    geo: CITY_GEO_MAPPING[normCity] || null
   };
 
   const bodyHtml = `
@@ -2002,7 +2068,7 @@ for (const city of allCities) {
 
       <!-- Interactive Search CTA -->
       <div style="margin-top: 28px;">
-        <a href="/colleges?city=${encodeURIComponent(normCity)}" style="display: inline-block; padding: 12px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px;">Explore All ${escapeHtml(city)} Colleges with Live Filters</a>
+        <a href="/colleges" style="display: inline-block; padding: 12px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px;">Explore All 600+ Colleges with Live Filters</a>
         <a href="/tools/cat-college-predictor" style="display: inline-block; margin-left: 12px; padding: 12px 24px; background: #F1F5F9; color: #1E293B; font-weight: 600; text-decoration: none; border-radius: 8px;">Check CAT College Predictor</a>
       </div>
     </main>
@@ -2700,11 +2766,13 @@ for (const col of COLLEGES_DATA) {
     collegeSchema['@graph'][3].sameAs = [col.officialWebsite];
   }
 
+  const colCityKey = (col.city || '').toLowerCase().trim();
   const meta = {
     title,
     description,
     canonical: canonicalUrl,
-    schema: collegeSchema
+    schema: collegeSchema,
+    geo: CITY_GEO_MAPPING[colCityKey] || null
   };
 
   const bodyHtml = `

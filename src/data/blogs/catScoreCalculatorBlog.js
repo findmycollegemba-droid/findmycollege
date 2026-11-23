@@ -298,7 +298,7 @@ Calculate your score now with the **[FindMyBSchool CAT Score Calculator & Colleg
 - [CAT College Predictor & Response Sheet Scanner](/tools/cat-college-predictor)
 - [Top MBA Colleges for 80 Percentile in CAT 2026](/blog/colleges-for-80-percentile-in-cat-2026)
 - [Top MBA Colleges for 70 Percentile in CAT 2026](/blog/colleges-for-70-percentile-in-cat-2026)
-- [FMS Delhi MBA Admission 2027-29: Cutoffs, Fees & ROI](/blog/fms-delhi-mba-admission-2027-29-cutoffs-fees-roi)
+- [FMS Delhi MBA Admission 2027-29: Cutoffs, Fees & ROI](/blog/fms-delhi-mba-2027-fees-placements-cat-cutoff)
 - [All-India Free CBT Mock Tests](/mock-test)
 `
   }

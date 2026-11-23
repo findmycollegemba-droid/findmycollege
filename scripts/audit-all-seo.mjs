@@ -44,12 +44,16 @@ function getAllHtmlFiles(dir) {
 const htmlFiles = getAllHtmlFiles(distDir);
 results.totalPages = htmlFiles.length;
 
+function getRouteFromRelPath(rel) {
+  if (rel === 'index.html') return '/';
+  return '/' + rel.replace(/\.html$/, '').replace(/\/index$/, '');
+}
+
 // Collect all existing routes for link checking
 const existingRoutes = new Set();
 for (const file of htmlFiles) {
-  let rel = path.relative(distDir, file).replace(/index\.html$/, '').replace(/\/$/, '');
-  let route = '/' + rel;
-  if (route === '/.') route = '/';
+  let rel = path.relative(distDir, file);
+  let route = getRouteFromRelPath(rel);
   existingRoutes.add(route);
   existingRoutes.add(encodeURI(route));
   existingRoutes.add(route.toLowerCase());
@@ -63,8 +67,7 @@ for (const file of htmlFiles) {
   const content = fs.readFileSync(file, 'utf-8');
 
   // Route URL
-  let pageRoute = '/' + relPath.replace(/index\.html$/, '').replace(/\/$/, '');
-  if (pageRoute === '/.') pageRoute = '/';
+  let pageRoute = getRouteFromRelPath(relPath);
 
   // 1. Title
   const titleMatch = content.match(/<title>([^<]*)<\/title>/i);
@@ -126,7 +129,7 @@ for (const file of htmlFiles) {
     results.warnings.push(`[${relPath}] Missing meta robots tag`);
   } else if (is404 && !robotsMatch[1].includes('noindex')) {
     results.errors.push(`[${relPath}] 404 page should have noindex in robots tag`);
-  } else if (!is404 && robotsMatch[1].includes('noindex')) {
+  } else if (!is404 && relPath !== 'ai-chat.html' && robotsMatch[1].includes('noindex')) {
     results.errors.push(`[${relPath}] Production page has noindex in robots tag`);
   }
 
