@@ -327,7 +327,13 @@ const staleFiles = [
   'colleges/upes-dehradun.html',
   'colleges/noida-institute-of-engineering-technology.html',
   'colleges/lovely-professional-phagwara.html',
-  'colleges/maharishi-markandeshwar-ambala.html'
+  'colleges/maharishi-markandeshwar-ambala.html',
+  'colleges/city/bangalore.html',
+  'colleges/city/cooch%20behar.html',
+  'colleges/city/fatehgarh%20sahib.html',
+  'colleges/city/mandi%20gobindgarh.html',
+  'colleges/city/sri%20ganganagar.html',
+  'colleges/city/srinagar%20garhwal.html'
 ];
 for (const sf of staleFiles) {
   const p = path.resolve(distDir, sf);
@@ -341,19 +347,21 @@ const addedCities = new Set();
 const allCities = [];
 
 CITY_INFOGRAPHICS_DATA.forEach(c => {
-  const cName = c.cityName.toLowerCase();
+  const raw = c.cityName.toLowerCase().trim();
+  const cName = raw === 'bangalore' ? 'bengaluru' : raw;
   if (!addedCities.has(cName)) {
     addedCities.add(cName);
-    allCities.push(c.cityName);
+    allCities.push(cName === 'bengaluru' ? 'Bengaluru' : c.cityName);
   }
 });
 
 COLLEGES_DATA.forEach(col => {
   if (col.city) {
-    const cName = col.city.toLowerCase().trim();
+    const raw = col.city.toLowerCase().trim();
+    const cName = raw === 'bangalore' ? 'bengaluru' : raw;
     if (!addedCities.has(cName)) {
       addedCities.add(cName);
-      allCities.push(col.city.trim());
+      allCities.push(cName === 'bengaluru' ? 'Bengaluru' : col.city.trim());
     }
   }
 });
@@ -1888,17 +1896,23 @@ for (const cr of coreRoutes) {
 // ==========================================
 // 2. City Hubs with Static College Listings (GEO & SEO Hubs)
 // ==========================================
+const infoCityNames = new Set(CITY_INFOGRAPHICS_DATA.map(c => c.cityName.toLowerCase().trim()));
+const aiuCitySet = new Set(['delhi-ncr', 'pune', 'mumbai', 'bengaluru', 'jaipur', 'kolkata', 'dehradun', 'lucknow', 'indore']);
+
 for (const city of allCities) {
-  const normCity = city.toLowerCase().trim();
-  const canonicalUrl = `${BASE_URL}/colleges/city/${encodeURIComponent(normCity)}`;
+  const rawCity = city.toLowerCase().trim();
+  const normCity = rawCity === 'bangalore' ? 'bengaluru' : rawCity;
+  const citySlug = normCity.replace(/\s+/g, '-');
+  const canonicalUrl = `${BASE_URL}/colleges/city/${citySlug}`;
   
   // Find colleges located in this city
   const cityColleges = COLLEGES_DATA.filter(c => 
-    (c.city && c.city.toLowerCase().trim() === normCity) ||
+    (c.city && (c.city.toLowerCase().trim() === normCity || (normCity === 'bengaluru' && c.city.toLowerCase().trim() === 'bangalore'))) ||
     (c.location && c.location.toLowerCase().includes(normCity))
   ).sort((a, b) => (a.nirfRank || 999) - (b.nirfRank || 999));
 
   const totalCityColleges = cityColleges.length;
+  const isHighValueHub = totalCityColleges >= 3 || infoCityNames.has(normCity) || aiuCitySet.has(normCity);
   const topCollegesSlice = cityColleges.slice(0, 15);
 
   const citySchema = {
@@ -1968,7 +1982,8 @@ for (const city of allCities) {
     description: cityDesc,
     canonical: canonicalUrl,
     schema: citySchema,
-    geo: CITY_GEO_MAPPING[normCity] || null
+    geo: CITY_GEO_MAPPING[normCity] || CITY_GEO_MAPPING[citySlug] || null,
+    noindex: !isHighValueHub // Thin micro-cities (< 3 colleges) rendered as noindex, follow to conserve crawl budget
   };
 
   const bodyHtml = `
@@ -2075,7 +2090,7 @@ for (const city of allCities) {
     ${COMMON_FOOTER}
   `;
 
-  writeStaticRoute(`/colleges/city/${encodeURIComponent(normCity)}`, generatePageHtml(meta, bodyHtml));
+  writeStaticRoute(`/colleges/city/${citySlug}`, generatePageHtml(meta, bodyHtml));
   count++;
 }
 
@@ -2672,7 +2687,7 @@ for (const col of COLLEGES_DATA) {
         'itemListElement': [
           { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
           { '@type': 'ListItem', 'position': 2, 'name': 'Colleges Directory', 'item': `${BASE_URL}/colleges` },
-          { '@type': 'ListItem', 'position': 3, 'name': col.city || 'Colleges', 'item': `${BASE_URL}/colleges/city/${encodeURIComponent((col.city || '').toLowerCase().trim())}` },
+          { '@type': 'ListItem', 'position': 3, 'name': col.city || 'Colleges', 'item': `${BASE_URL}/colleges/city/${((col.city || '').toLowerCase().trim() === 'bangalore' ? 'bengaluru' : (col.city || '').toLowerCase().trim()).replace(/\s+/g, '-')}` },
           { '@type': 'ListItem', 'position': 4, 'name': col.shortName || col.name, 'item': canonicalUrl }
         ]
       },
@@ -2786,7 +2801,7 @@ for (const col of COLLEGES_DATA) {
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
         <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
         <a href="/colleges" style="color: #6B2CF5; text-decoration: none;">Colleges</a> &gt; 
-        <a href="/colleges/city/${encodeURIComponent((col.city || '').toLowerCase().trim())}" style="color: #6B2CF5; text-decoration: none;">${escapeHtml(col.city || 'MBA Colleges')}</a> &gt; 
+        <a href="/colleges/city/${((col.city || '').toLowerCase().trim() === 'bangalore' ? 'bengaluru' : (col.city || '').toLowerCase().trim()).replace(/\s+/g, '-')}" style="color: #6B2CF5; text-decoration: none;">${escapeHtml(col.city || 'MBA Colleges')}</a> &gt; 
         <span>${escapeHtml(col.shortName || col.name)}</span>
       </nav>
 

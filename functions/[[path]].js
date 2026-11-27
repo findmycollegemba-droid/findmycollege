@@ -40,7 +40,9 @@ const EXACT_REDIRECTS = {
   '/colleges/imi-delhi': '/colleges/imi-new-delhi',
   '/colleges/sjmsom-iit-bombay': '/colleges/iit-bombay-sjmsom',
   '/colleges/k-j-somaiya-mumbai': '/colleges/kj-somaiya-mumbai',
+  '/colleges/city': '/colleges',
   '/colleges/city/delhi': '/colleges/city/delhi-ncr',
+  '/colleges/city/bangalore': '/colleges/city/bengaluru',
   '/colleges/indus-business-academy-bangalore': '/colleges/iba-bangalore',
   '/colleges/upes-dehradun': '/colleges/upes-school-of-business-dehradun',
   '/colleges/noida-institute-of-engineering-technology': '/colleges/niet-greater-noida',
@@ -63,6 +65,8 @@ const EXACT_REDIRECTS = {
   // Core aliases & legacy paths
   '/scholarship': '/scholarships',
   '/free-mock-test': '/mock-test',
+  '/free-mock-test/mat': '/mock-test/dec-mat-mock-test-free',
+  '/free-mock-test/mat-2026': '/mock-test/dec-mat-mock-test-free',
   '/mock-test/mat': '/mock-test/dec-mat-mock-test-free',
   '/mock-test/mat-2026': '/mock-test/dec-mat-mock-test-free',
   '/dec-mat-mock-test-free': '/mock-test/dec-mat-mock-test-free',
@@ -70,6 +74,10 @@ const EXACT_REDIRECTS = {
   '/privacy-policy': '/privacy',
   '/aiu-approved-colleges': '/aiu-approved-campuses',
   '/aiu-approved-campus': '/aiu-approved-campuses',
+  '/aiu-approved-colleges/delhi': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-campuses/delhi': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-campuses/bengaluru': '/aiu-approved-campuses/bangalore',
+  '/aiu-approved-colleges/bangalore': '/aiu-approved-campuses/bangalore',
   '/search': '/colleges'
 };
 
@@ -114,6 +122,12 @@ export async function onRequest(context) {
   if (url.pathname.endsWith('.html') && url.pathname !== '/404.html') {
     url.pathname = url.pathname.replace(/\.html$/, '');
     if (url.pathname === '/index') url.pathname = '/';
+    redirectNeeded = true;
+  }
+
+  // 4c. Direct space & percent-encoded normalization to clean kebab-case (e.g. /colleges/city/cooch%20behar -> /colleges/city/cooch-behar)
+  if (url.pathname.includes('%20') || url.pathname.includes(' ')) {
+    url.pathname = url.pathname.replace(/%20/g, '-').replace(/\s+/g, '-');
     redirectNeeded = true;
   }
 
@@ -251,25 +265,35 @@ export async function onRequest(context) {
     }
   }
 
-  // 6. Exact & prefix path redirects
-  if (EXACT_REDIRECTS[url.pathname]) {
-    url.pathname = EXACT_REDIRECTS[url.pathname];
-    redirectNeeded = true;
-  } else if (url.pathname.startsWith('/free-mock-test/')) {
-    url.pathname = url.pathname.replace('/free-mock-test/', '/mock-test/');
-    redirectNeeded = true;
-  } else if (url.pathname.startsWith('/aiu-approved-colleges/')) {
-    url.pathname = url.pathname.replace('/aiu-approved-colleges/', '/aiu-approved-campuses/');
-    redirectNeeded = true;
-  } else if (url.pathname.startsWith('/terms-and-conditions/')) {
-    url.pathname = '/terms';
-    redirectNeeded = true;
-  } else if (url.pathname.startsWith('/privacy-policy/')) {
-    url.pathname = '/privacy';
-    redirectNeeded = true;
-  } else if (url.pathname.startsWith('/search/')) {
-    url.pathname = '/colleges';
-    redirectNeeded = true;
+  // 6. Multi-hop chain collapsing & path redirects (resolves all chains in a single hop)
+  for (let hop = 0; hop < 3; hop++) {
+    let changed = false;
+    if (EXACT_REDIRECTS[url.pathname]) {
+      url.pathname = EXACT_REDIRECTS[url.pathname];
+      redirectNeeded = true;
+      changed = true;
+    } else if (url.pathname.startsWith('/free-mock-test/')) {
+      url.pathname = url.pathname.replace('/free-mock-test/', '/mock-test/');
+      redirectNeeded = true;
+      changed = true;
+    } else if (url.pathname.startsWith('/aiu-approved-colleges/')) {
+      url.pathname = url.pathname.replace('/aiu-approved-colleges/', '/aiu-approved-campuses/');
+      redirectNeeded = true;
+      changed = true;
+    } else if (url.pathname.startsWith('/terms-and-conditions/')) {
+      url.pathname = '/terms';
+      redirectNeeded = true;
+      changed = true;
+    } else if (url.pathname.startsWith('/privacy-policy/')) {
+      url.pathname = '/privacy';
+      redirectNeeded = true;
+      changed = true;
+    } else if (url.pathname.startsWith('/search/')) {
+      url.pathname = '/colleges';
+      redirectNeeded = true;
+      changed = true;
+    }
+    if (!changed) break;
   }
 
   // Perform single consolidated 301 Permanent Redirect if any normalization was needed

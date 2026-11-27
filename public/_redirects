@@ -2,22 +2,36 @@
 /admin   https://crm-admin.findmycollege-mba.workers.dev/admin   302
 /admin/* https://crm-admin.findmycollege-mba.workers.dev/admin/:splat 302
 
-# Canonical 301 Permanent Redirects for Legacy URLs
-/tools                   /tools/cat-college-predictor           301
-/scholarship             /scholarships                          301
+# Direct Single-Hop 301 Redirects for Mock Tests (Collapsing Chains)
+/free-mock-test/mat      /mock-test/dec-mat-mock-test-free      301
+/free-mock-test/mat-2026 /mock-test/dec-mat-mock-test-free      301
+/mock-test/mat           /mock-test/dec-mat-mock-test-free      301
+/mock-test/mat-2026      /mock-test/dec-mat-mock-test-free      301
+/dec-mat-mock-test-free  /mock-test/dec-mat-mock-test-free      301
 /free-mock-test          /mock-test                             301
 /free-mock-test/*        /mock-test/:splat                      301
+
+# Core Aliases & Legacy Paths
+/tools                   /tools/cat-college-predictor           301
+/scholarship             /scholarships                          301
 /terms-and-conditions    /terms                                 301
 /terms-and-conditions/*  /terms                                 301
 /privacy-policy          /privacy                               301
 /privacy-policy/*        /privacy                               301
-/aiu-approved-colleges   /aiu-approved-campuses                 301
-/aiu-approved-colleges/* /aiu-approved-campuses/:splat          301
-/aiu-approved-campus     /aiu-approved-campuses                 301
 
-# College Slug Normalization
+# AIU Approved Campuses Redirects (Fixing 404s & Chains)
+/aiu-approved-colleges/delhi     /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-campuses/delhi     /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-campuses/bengaluru /aiu-approved-campuses/bangalore 301
+/aiu-approved-colleges/bangalore /aiu-approved-campuses/bangalore 301
+/aiu-approved-colleges           /aiu-approved-campuses           301
+/aiu-approved-colleges/*         /aiu-approved-campuses/:splat    301
+/aiu-approved-campus             /aiu-approved-campuses           301
+
+# College Slug & City Hub Normalization
 /colleges/city           /colleges                              301
 /colleges/city/delhi     /colleges/city/delhi-ncr               301
+/colleges/city/bangalore /colleges/city/bengaluru               301
 /colleges/sjmsom-iit-bombay /colleges/iit-bombay-sjmsom         301
 /colleges/imi-delhi      /colleges/imi-new-delhi                301
 /colleges/k-j-somaiya-mumbai /colleges/kj-somaiya-mumbai        301
@@ -26,6 +40,13 @@
 /colleges/noida-institute-of-engineering-technology /colleges/niet-greater-noida 301
 /colleges/lovely-professional-phagwara /colleges/lpu-mittal-school-of-business 301
 /colleges/maharishi-markandeshwar-ambala /colleges/maharishi-markandeshwar-university-ambala 301
+
+# Legacy Percent-Encoded City URLs -> Kebab-Case Slugs
+/colleges/city/cooch%20behar       /colleges/city/cooch-behar       301
+/colleges/city/fatehgarh%20sahib   /colleges/city/fatehgarh-sahib   301
+/colleges/city/mandi%20gobindgarh  /colleges/city/mandi-gobindgarh  301
+/colleges/city/sri%20ganganagar    /colleges/city/sri-ganganagar    301
+/colleges/city/srinagar%20garhwal  /colleges/city/srinagar-garhwal  301
 
 # Calculator Legacy URL Normalization
 /cat-score-calculator              /tools/cat-college-predictor           301

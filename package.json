@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "audit:duplicates": "node scripts/audit-duplicate-content.mjs",
-    "audit:seo": "node scripts/audit-all-seo.mjs"
+    "audit:seo": "node scripts/audit-all-seo.mjs",
+    "guard:seo": "node scripts/seo-ci-guard.mjs",
+    "export:seo": "node scripts/export-seo-issues.mjs"
   },
   "devDependencies": {
     "vite": "^8.3.0"

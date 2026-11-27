@@ -44,7 +44,7 @@ export const COMMON_FOOTER = `
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px;">
           <li><a href="/colleges/city/delhi-ncr" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Delhi NCR</a></li>
           <li><a href="/colleges/city/mumbai" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Mumbai</a></li>
-          <li><a href="/colleges/city/bangalore" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Bangalore</a></li>
+          <li><a href="/colleges/city/bengaluru" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Bengaluru</a></li>
           <li><a href="/colleges/city/pune" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Pune</a></li>
           <li><a href="/colleges/city/hyderabad" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Hyderabad</a></li>
           <li><a href="/colleges/city/kolkata" style="color: #CBD5E1; text-decoration: none;">MBA Colleges in Kolkata</a></li>
@@ -1367,7 +1367,7 @@ export function generateCollegesDirectoryBodyHtml(colleges = [], allCities = [])
                     <div style="font-size: 0.8rem; color: #64748B;">${escapeHtml(col.shortName || '')} • ${escapeHtml(col.ownership || '')}</div>
                   </td>
                   <td style="padding: 12px 16px; color: #475569;">
-                    <a href="/colleges/city/${encodeURIComponent((col.city || '').toLowerCase().trim())}" style="color: #64748B; text-decoration: none;">
+                    <a href="/colleges/city/${((col.city || '').toLowerCase().trim() === 'bangalore' ? 'bengaluru' : (col.city || '').toLowerCase().trim()).replace(/\s+/g, '-')}" style="color: #64748B; text-decoration: none;">
                       ${escapeHtml(col.city || 'India')}
                     </a>
                   </td>
@@ -1398,10 +1398,12 @@ export function generateCollegesDirectoryBodyHtml(colleges = [], allCities = [])
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           ${allCities.map(city => {
-            const normCity = city.toLowerCase().trim();
+            const rawCity = city.toLowerCase().trim();
+            const normCity = rawCity === 'bangalore' ? 'bengaluru' : rawCity;
+            const citySlug = normCity.replace(/\s+/g, '-');
             const count = colleges.filter(c => (c.city && c.city.toLowerCase().trim() === normCity) || (c.location && c.location.toLowerCase().includes(normCity))).length;
             return `
-              <a href="/colleges/city/${encodeURIComponent(normCity)}" style="padding: 6px 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #1E293B; text-decoration: none; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+              <a href="/colleges/city/${citySlug}" style="padding: 6px 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #1E293B; text-decoration: none; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
                 <span>${escapeHtml(city)}</span>
                 <span style="background: #EEF2FF; color: #4338CA; font-size: 0.75rem; padding: 2px 6px; border-radius: 10px;">${count}</span>
               </a>
@@ -2286,9 +2288,10 @@ export function generateHomepageBodyHtml(colleges = [], allCities = []) {
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
           ${featuredCities.map(city => {
-            const norm = city.toLowerCase().replace(/\s+/g, '-');
+            const raw = city.toLowerCase().trim();
+            const norm = (raw === 'bangalore' ? 'bengaluru' : raw).replace(/\s+/g, '-');
             return `
-              <a href="/colleges/city/${encodeURIComponent(norm)}" style="padding: 8px 16px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #1E293B; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
+              <a href="/colleges/city/${norm}" style="padding: 8px 16px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #1E293B; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
                 📍 MBA Colleges in ${escapeHtml(city)}
               </a>
             `;

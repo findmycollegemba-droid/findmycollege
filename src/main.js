@@ -226,7 +226,17 @@ async function handleRouteChange() {
   } else if (pathname.startsWith('/colleges/city/')) {
     page = 'colleges';
     sub = null;
-    const city = decodeURIComponent(pathname.replace('/colleges/city/', '').trim());
+    let rawCity = decodeURIComponent(pathname.replace('/colleges/city/', '').trim().toLowerCase());
+    if (rawCity === 'bangalore') {
+      window.history.replaceState(null, '', '/colleges/city/bengaluru');
+      pathname = '/colleges/city/bengaluru';
+      rawCity = 'bengaluru';
+    } else if (rawCity === 'delhi') {
+      window.history.replaceState(null, '', '/colleges/city/delhi-ncr');
+      pathname = '/colleges/city/delhi-ncr';
+      rawCity = 'delhi-ncr';
+    }
+    const city = rawCity.replace(/-/g, ' ');
     params.set('city', city);
   } else if (pathname === '/colleges/mba') {
     page = 'colleges';
@@ -280,7 +290,7 @@ async function handleRouteChange() {
     sub = null;
   } else if (pathname === '/contact') {
     page = 'contact';
-  } else if (pathname === '/mock-test/mat' || pathname === '/mock-test/mat-2026') {
+  } else if (pathname === '/mock-test/mat' || pathname === '/mock-test/mat-2026' || pathname === '/free-mock-test/mat' || pathname === '/free-mock-test/mat-2026') {
     window.history.replaceState(null, '', '/mock-test/dec-mat-mock-test-free');
     pathname = '/mock-test/dec-mat-mock-test-free';
     page = 'mock-test';

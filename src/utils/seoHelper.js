@@ -69,10 +69,12 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
         meta.canonical = `${BASE_URL}/colleges/${encodeURIComponent(specificCollege.id)}`;
         meta.ogType = 'article';
         meta.collegeData = specificCollege;
+        const rawColCity = (specificCollege.city || '').toLowerCase().trim();
+        const colCitySlug = (rawColCity === 'bangalore' ? 'bengaluru' : rawColCity).replace(/\s+/g, '-');
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
           { name: 'Colleges', url: `${BASE_URL}/colleges` },
-          { name: specificCollege.city || 'MBA Colleges', url: `${BASE_URL}/colleges/city/${encodeURIComponent((specificCollege.city || '').toLowerCase())}` },
+          { name: specificCollege.city || 'MBA Colleges', url: `${BASE_URL}/colleges/city/${colCitySlug}` },
           { name: specificCollege.shortName || specificCollege.name, url: meta.canonical }
         ];
       } else if (searchQuery) {
@@ -90,7 +92,9 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
         let cityDesc = `Explore top MBA & PGDM colleges in ${cityParam} for 2027-29. Compare audited fees, average CTC, and entrance cutoffs on FindMyBSchool.`;
         if (cityDesc.length > 158) cityDesc = cityDesc.slice(0, 155).trim() + '...';
         meta.description = cityDesc;
-        meta.canonical = `${BASE_URL}/colleges/city/${encodeURIComponent(cityParam.toLowerCase())}`;
+        const rawCityParam = (cityParam || '').toLowerCase().trim();
+        const normCityParam = (rawCityParam === 'bangalore' ? 'bengaluru' : rawCityParam).replace(/\s+/g, '-');
+        meta.canonical = `${BASE_URL}/colleges/city/${normCityParam}`;
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
           { name: 'Colleges', url: `${BASE_URL}/colleges` },

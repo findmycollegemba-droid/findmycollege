@@ -141,9 +141,26 @@ aiuCities.forEach(city => {
   }
 });
 
+// Count colleges per city to filter out thin micro-cities (< 3 colleges) from sitemap
+const cityCounts = {};
+COLLEGES_DATA.forEach(c => {
+  if (c.city) {
+    const raw = c.city.toLowerCase().trim();
+    const norm = raw === 'bangalore' ? 'bengaluru' : raw;
+    cityCounts[norm] = (cityCounts[norm] || 0) + 1;
+  }
+});
+
+const featuredCitySet = new Set(CITY_INFOGRAPHICS_DATA.map(c => {
+  const raw = c.cityName.toLowerCase().trim();
+  return raw === 'bangalore' ? 'bengaluru' : raw;
+}));
+
 CITY_INFOGRAPHICS_DATA.forEach(city => {
-  const cName = city.cityName.toLowerCase().trim();
-  const loc = `${BASE_URL}/colleges/city/${encodeURIComponent(cName)}`;
+  const raw = city.cityName.toLowerCase().trim();
+  const cName = raw === 'bangalore' ? 'bengaluru' : raw;
+  const slug = cName.replace(/\s+/g, '-');
+  const loc = `${BASE_URL}/colleges/city/${slug}`;
   if (!seenCities.has(loc)) {
     seenCities.add(loc);
     cityUrls.push({ loc, changefreq: 'weekly', priority: '0.85', lastmod: TODAY, image: { loc: DEFAULT_IMAGE, title: `Top MBA & PGDM Colleges in ${city.cityName}` } });
@@ -152,11 +169,17 @@ CITY_INFOGRAPHICS_DATA.forEach(city => {
 
 COLLEGES_DATA.forEach(col => {
   if (col.city) {
-    const cName = col.city.toLowerCase().trim();
-    const loc = `${BASE_URL}/colleges/city/${encodeURIComponent(cName)}`;
-    if (!seenCities.has(loc)) {
-      seenCities.add(loc);
-      cityUrls.push({ loc, changefreq: 'weekly', priority: '0.75', lastmod: TODAY, image: { loc: DEFAULT_IMAGE, title: `Top MBA & PGDM Colleges in ${col.city}` } });
+    const raw = col.city.toLowerCase().trim();
+    const cName = raw === 'bangalore' ? 'bengaluru' : raw;
+    const count = cityCounts[cName] || 0;
+    // Only include substantial hubs (3+ colleges or featured) in sitemap; thin cities (<3) are noindexed
+    if (count >= 3 || featuredCitySet.has(cName)) {
+      const slug = cName.replace(/\s+/g, '-');
+      const loc = `${BASE_URL}/colleges/city/${slug}`;
+      if (!seenCities.has(loc)) {
+        seenCities.add(loc);
+        cityUrls.push({ loc, changefreq: 'weekly', priority: '0.75', lastmod: TODAY, image: { loc: DEFAULT_IMAGE, title: `Top MBA & PGDM Colleges in ${col.city}` } });
+      }
     }
   }
 });
