@@ -10,6 +10,7 @@ export const GA_MEASUREMENT_ID =
 
 // Google Ads / Google Tag ID
 export const GOOGLE_ADS_ID = 'AW-630226159';
+export const GOOGLE_TAG_ID = 'GTM-WQQ8PTC2';
 
 /**
  * Initialize Google Analytics (gtag.js) script dynamically if not present in HTML.
@@ -46,10 +47,11 @@ export function initGA(customId = null) {
     cookie_flags: 'SameSite=None;Secure',
   });
   window.gtag('config', GOOGLE_ADS_ID);
+  window.gtag('config', GOOGLE_TAG_ID);
 
-  // 3. Inject Google Tag Manager script non-blockingly on idle or interaction
+  // 3. Inject Google Tag Manager script non-blockingly on idle or interaction if not already loaded in HTML
   const scriptId = 'google-analytics-script';
-  if (!document.getElementById(scriptId) && !window.__gaLoaded) {
+  if (!document.getElementById('google-tag-manager') && !document.getElementById(scriptId) && !window.__gaLoaded) {
     const loadGTag = () => {
       if (window.__gaLoaded) return;
       window.__gaLoaded = true;
