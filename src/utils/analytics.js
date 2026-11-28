@@ -9,8 +9,10 @@ export const GA_MEASUREMENT_ID =
   'G-J7B8H8M9FE';
 
 // Google Ads / Google Tag ID
-export const GOOGLE_ADS_ID = 'AW-630226159';
+export const GOOGLE_ADS_ID = 'AW-18599616638';
+export const GOOGLE_ADS_ID_OLD = 'AW-630226159';
 export const GOOGLE_TAG_ID = 'GTM-WQQ8PTC2';
+export const GOOGLE_ADS_PAGE_VIEW_CONVERSION = 'AW-18599616638/aOPACIHugsEdEP7A_qRF';
 
 /**
  * Initialize Google Analytics (gtag.js) script dynamically if not present in HTML.
@@ -47,6 +49,7 @@ export function initGA(customId = null) {
     cookie_flags: 'SameSite=None;Secure',
   });
   window.gtag('config', GOOGLE_ADS_ID);
+  window.gtag('config', GOOGLE_ADS_ID_OLD);
   window.gtag('config', GOOGLE_TAG_ID);
 
   // 3. Inject Google Tag Manager script non-blockingly on idle or interaction if not already loaded in HTML
@@ -221,9 +224,28 @@ export function trackChatbotEngagement(action, message = '') {
   });
 }
 
+/**
+ * Track Google Ads Conversion Event
+ * @param {string} sendTo - e.g. 'AW-18599616638/aOPACIHugsEdEP7A_qRF'
+ * @param {object} eventParams - Optional additional parameters (value, currency, transaction_id)
+ */
+export function trackGoogleAdsConversion(sendTo = GOOGLE_ADS_PAGE_VIEW_CONVERSION, eventParams = {}) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+
+  try {
+    window.gtag('event', 'conversion', {
+      send_to: sendTo,
+      ...eventParams,
+    });
+  } catch (err) {
+    console.debug('[Google Ads] Conversion dispatch notice:', err);
+  }
+}
+
 // Bind to window for easy debugging or global scripts
 if (typeof window !== 'undefined') {
   window.initGA = initGA;
   window.trackPageView = trackPageView;
   window.trackEvent = trackEvent;
+  window.trackGoogleAdsConversion = trackGoogleAdsConversion;
 }
