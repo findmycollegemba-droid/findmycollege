@@ -1,3 +1,7 @@
+# Backups and lead data
+crm-leads-backup.json
+*-backup.json
+
 # Logs
 logs
 *.log
