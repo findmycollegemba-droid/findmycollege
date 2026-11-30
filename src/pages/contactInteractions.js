@@ -1,4 +1,5 @@
 import { sendLeadToCRM } from '../utils/crm.js';
+import { promptOtpVerification } from '../components/otpModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 
 export function initContactInteractions() {
@@ -61,38 +62,47 @@ export function initContactInteractions() {
       const workEx = document.getElementById('mentorWorkEx')?.value || '';
       const notes = document.getElementById('mentorNotes')?.value || '';
 
-      // Direct Ingestion to CRM with real-time sync
-      sendLeadToCRM({
-        name,
-        email,
+      promptOtpVerification({
         phone,
-        message: `1-on-1 Mentorship Booking for ${exam} (${selectedSlot}). Stream: ${stream}, WorkEx: ${workEx}. Notes: ${notes}`,
-        form_name: 'Mentorship 1-on-1 Strategy Call',
-        source: 'Contact Page Redesign',
-        custom_fields: {
-          targetExam: exam,
-          academicStream: stream,
-          workExperience: workEx,
-          bookedSlot: selectedSlot,
-          aspirantNotes: notes,
-        },
-      }).catch((err) => console.warn('[CRM Mentorship Sync Notice]', err));
+        title: 'Verify Mobile for Mentorship Call',
+        subtitle: `We sent a 6-digit OTP to <strong>+91 ${phone}</strong>. Verify your number to confirm your 1-on-1 strategy session.`,
+        onSuccess: () => {
+          // Direct Ingestion to CRM with real-time sync
+          sendLeadToCRM({
+            name,
+            email,
+            phone,
+            message: `[VERIFIED LEAD] 1-on-1 Mentorship Booking for ${exam} (${selectedSlot}). Stream: ${stream}, WorkEx: ${workEx}. Notes: ${notes}`,
+            form_name: 'Mentorship 1-on-1 Strategy Call',
+            source: 'Contact Page Redesign',
+            custom_fields: {
+              targetExam: exam,
+              academicStream: stream,
+              workExperience: workEx,
+              bookedSlot: selectedSlot,
+              aspirantNotes: notes,
+              phone_verified: true,
+              verified_at: new Date().toISOString()
+            },
+          }).catch((err) => console.warn('[CRM Mentorship Sync Notice]', err));
 
-      bookingForm.style.display = 'none';
-      if (successBox) {
-        successBox.style.display = 'block';
-        if (successMsg) {
-          successMsg.innerHTML = `
-            Dear <strong>${name}</strong>, your 1-on-1 MBA admissions strategy call for <strong>${exam}</strong> is confirmed for <strong>${selectedSlot}</strong>. We've sent the Google Meet link and preparatory checklist to your WhatsApp & Email!
-          `;
-        }
-      }
+          bookingForm.style.display = 'none';
+          if (successBox) {
+            successBox.style.display = 'block';
+            if (successMsg) {
+              successMsg.innerHTML = `
+                Dear <strong>${name}</strong>, your 1-on-1 MBA admissions strategy call for <strong>${exam}</strong> is confirmed for <strong>${selectedSlot}</strong>. We've sent the Google Meet link and preparatory checklist to your WhatsApp & Email!
+              `;
+            }
+          }
 
-      try {
-        if (typeof confetti === 'function') {
-          fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+          try {
+            if (typeof confetti === 'function') {
+              fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+            }
+          } catch (e) {}
         }
-      } catch (err) {}
+      });
     });
   }
 

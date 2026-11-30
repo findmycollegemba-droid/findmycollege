@@ -15,6 +15,7 @@
 import { MOCK_TESTS, getMockTestById, getAllQuestionsForTest, estimatePercentile } from '../data/mockTestsData.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
+import { promptOtpVerification } from '../components/otpModal.js';
 
 // State management for current exam session
 let currentExamState = {
@@ -1120,45 +1121,61 @@ function openPreTestModal(test) {
       return;
     }
 
-    // Save locally
-    const candidateData = { name, phone, email, location, targetCollege };
-    try {
-      localStorage.setItem('fmc_mock_candidate', JSON.stringify(candidateData));
-    } catch (e) {}
-
-    // Dispatch to CRM immediately as Lead: "Mock Test Started"
     const submitBtn = document.getElementById('launchExamBtn');
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>Starting Examination...</span>`;
-    }
 
-    try {
-      sendLeadToCRM({
-        name,
-        phone,
-        email,
-        form_name: `Free Mock Test Started - ${test.shortTitle}`,
-        source: 'Free Mock Test Registration',
-        page_url: typeof window !== 'undefined' && window.location.origin ? `${window.location.origin}/mock-test/${test.id}` : '/mock-test',
-        message: `Student registered and started ${test.title}. Location: ${location}. Target: ${targetCollege}.`,
-        custom_fields: {
-          isMockTest: true,
-          stage: 'test_started',
-          exam: test.title,
-          examId: test.id,
-          location,
-          targetCollege,
-          mode
+    promptOtpVerification({
+      phone,
+      title: `Verify Mobile to Start ${test.shortTitle}`,
+      subtitle: `We sent a 6-digit OTP via SMS to <strong>+91 ${phone}</strong>. Verify your number to launch your CBT exam session.`,
+      onSuccess: () => {
+        // Save locally
+        const candidateData = { name, phone, email, location, targetCollege, phoneVerified: true };
+        try {
+          localStorage.setItem('fmc_mock_candidate', JSON.stringify(candidateData));
+        } catch (e) {}
+
+        // Dispatch to CRM immediately as Lead: "Mock Test Started"
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<span>Starting Examination...</span>`;
         }
-      });
-    } catch (crmErr) {
-      console.warn('CRM send lead notice:', crmErr);
-    }
 
-    // Close modal & launch CBT Exam Engine
-    overlay.style.display = 'none';
-    startExamSession(test, candidateData, mode);
+        try {
+          sendLeadToCRM({
+            name,
+            phone,
+            email,
+            form_name: `Free Mock Test Started - ${test.shortTitle}`,
+            source: 'Free Mock Test Registration',
+            page_url: typeof window !== 'undefined' && window.location.origin ? `${window.location.origin}/mock-test/${test.id}` : '/mock-test',
+            message: `[VERIFIED LEAD] Student registered and started ${test.title}. Location: ${location}. Target: ${targetCollege}.`,
+            custom_fields: {
+              isMockTest: true,
+              stage: 'test_started',
+              exam: test.title,
+              examId: test.id,
+              location,
+              targetCollege,
+              mode,
+              phone_verified: true,
+              verified_at: new Date().toISOString()
+            }
+          });
+        } catch (crmErr) {
+          console.warn('CRM send lead notice:', crmErr);
+        }
+
+        // Close modal & launch CBT Exam Engine
+        overlay.style.display = 'none';
+        startExamSession(test, candidateData, mode);
+      },
+      onCancel: () => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Start CBT Examination</span><span class="btn-arrow">→</span>`;
+        }
+      }
+    });
   });
 }
 
@@ -2092,64 +2109,81 @@ function openPostTestModal(scoreData) {
       return;
     }
 
-    // Update candidate state
-    currentExamState.candidate.name = name;
-    currentExamState.candidate.phone = phone;
-    currentExamState.candidate.email = email;
-    currentExamState.candidate.location = location;
-
     const btn = document.getElementById('btnRevealScore');
-    if (btn) {
-      btn.disabled = true;
-      btn.innerHTML = `<span>Unlocking Scorecard...</span>`;
-    }
 
-    // Send complete lead & score to CRM!
-    try {
-      sendLeadToCRM({
-        name,
-        phone,
-        email,
-        form_name: `Free Mock Test Score - ${scoreData.test.shortTitle}`,
-        source: 'Free Mock Test Completed',
-        page_url: typeof window !== 'undefined' && window.location.origin ? `${window.location.origin}/mock-test/${scoreData.test.id}` : '/mock-test',
-        message: `Candidate completed ${scoreData.test.title}. Achieved Score: ${scoreData.rawScore} / ${scoreData.maxScore}. Accuracy: ${scoreData.accuracy}%. Projected Percentile: ${scoreData.percentile}%ile. Location: ${location}.`,
-        custom_fields: {
-          isMockTest: true,
-          stage: 'test_completed',
-          exam: scoreData.test.title,
-          examId: scoreData.test.id,
-          score: scoreData.rawScore,
-          totalScore: scoreData.rawScore,
-          total_score: scoreData.rawScore,
-          maxScore: scoreData.maxScore,
-          percentile: scoreData.percentile,
-          accuracy: scoreData.accuracy + '%',
-          correctCount: scoreData.correctCount,
-          incorrectCount: scoreData.incorrectCount,
-          unattemptedCount: scoreData.unattemptedCount,
-          timeTaken: scoreData.timeTakenFormatted,
-          location,
-          sectionalScores: scoreData.sectionScores
+    promptOtpVerification({
+      phone,
+      title: 'Verify Mobile to Unlock Scorecard',
+      subtitle: `We sent a 6-digit OTP to <strong>+91 ${phone}</strong>. Enter code below to unlock your full solutions & percentile report.`,
+      onSuccess: () => {
+        // Update candidate state
+        currentExamState.candidate.name = name;
+        currentExamState.candidate.phone = phone;
+        currentExamState.candidate.email = email;
+        currentExamState.candidate.location = location;
+        currentExamState.candidate.phoneVerified = true;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `<span>Unlocking Scorecard...</span>`;
         }
-      });
-    } catch (crmErr) {
-      console.warn('CRM send score notice:', crmErr);
-    }
 
-    // Close modal, exit fullscreen CBT mode, and render Scorecard & Solutions view!
-    overlay.style.display = 'none';
-    const fullscreenEl = document.getElementById('cbtExamFullscreen');
-    if (fullscreenEl) fullscreenEl.style.display = 'none';
-    document.body.style.overflow = 'auto';
+        // Send complete lead & score to CRM!
+        try {
+          sendLeadToCRM({
+            name,
+            phone,
+            email,
+            form_name: `Free Mock Test Score - ${scoreData.test.shortTitle}`,
+            source: 'Free Mock Test Completed',
+            page_url: typeof window !== 'undefined' && window.location.origin ? `${window.location.origin}/mock-test/${scoreData.test.id}` : '/mock-test',
+            message: `[VERIFIED LEAD] Candidate completed ${scoreData.test.title}. Achieved Score: ${scoreData.rawScore} / ${scoreData.maxScore}. Accuracy: ${scoreData.accuracy}%. Projected Percentile: ${scoreData.percentile}%ile. Location: ${location}.`,
+            custom_fields: {
+              isMockTest: true,
+              stage: 'test_completed',
+              exam: scoreData.test.title,
+              examId: scoreData.test.id,
+              score: scoreData.rawScore,
+              totalScore: scoreData.rawScore,
+              total_score: scoreData.rawScore,
+              maxScore: scoreData.maxScore,
+              percentile: scoreData.percentile,
+              accuracy: scoreData.accuracy + '%',
+              correctCount: scoreData.correctCount,
+              incorrectCount: scoreData.incorrectCount,
+              unattemptedCount: scoreData.unattemptedCount,
+              timeTaken: scoreData.timeTakenFormatted,
+              location,
+              sectionalScores: scoreData.sectionScores,
+              phone_verified: true,
+              verified_at: new Date().toISOString()
+            }
+          });
+        } catch (crmErr) {
+          console.warn('CRM send score notice:', crmErr);
+        }
 
-    renderScorecardAndSolutions(scoreData);
+        // Close modal, exit fullscreen CBT mode, and render Scorecard & Solutions view!
+        overlay.style.display = 'none';
+        const fullscreenEl = document.getElementById('cbtExamFullscreen');
+        if (fullscreenEl) fullscreenEl.style.display = 'none';
+        document.body.style.overflow = 'auto';
 
-    // Confetti celebration
-    fireConfetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 }
+        renderScorecardAndSolutions(scoreData);
+
+        // Confetti celebration
+        fireConfetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      },
+      onCancel: () => {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<span>Reveal Scorecard & Solutions</span><span class="btn-arrow">→</span>`;
+        }
+      }
     });
   });
 }
