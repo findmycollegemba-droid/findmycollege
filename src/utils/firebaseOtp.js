@@ -220,7 +220,11 @@ export async function sendPhoneOtp(phone) {
     let userMessage = 'Failed to send OTP. Please try again.';
     const code = err?.code || '';
 
-    if (code === 'auth/invalid-phone-number') {
+    if (code === 'auth/configuration-not-found') {
+      userMessage = 'Phone sign-in is not enabled in your Firebase Console. Please go to Firebase Console > Authentication > Sign-in method and enable "Phone".';
+    } else if (code === 'auth/unauthorized-domain') {
+      userMessage = 'Domain not authorized in Firebase. Please add findmybschool.com under Firebase Console > Authentication > Settings > Authorized domains.';
+    } else if (code === 'auth/invalid-phone-number') {
       userMessage = 'The mobile number format is invalid. Please check and try again.';
     } else if (code === 'auth/too-many-requests') {
       userMessage = 'Too many OTP requests from this device. Please wait a few minutes before trying again.';
