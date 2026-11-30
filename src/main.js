@@ -8,7 +8,6 @@ import { updatePageSEO } from './utils/seoHelper.js';
 import { renderChatBotWidget, initChatBot, openChatBot } from './components/chatBot.js';
 import { renderInquiryModal, initInquiryModal, openInquiryModal } from './components/inquiryModal.js';
 import { renderCalculatorGateModal, initCalculatorGateModal } from './components/calculatorGateModal.js';
-import { renderOtpModal, initOtpModal, promptOtpVerification } from './components/otpModal.js';
 import { openCollegeDetail, openBrochureModal } from './components/collegeDetailModal.js';
 import { getCollegesData, preloadCollegesData } from './data/collegesLoader.js';
 import { initGA, trackSearch } from './utils/analytics.js';
@@ -49,11 +48,7 @@ function initApp() {
       <div class="portal-modal-dialog brochure-dialog" id="portalBrochureModalDialog"></div>
     </div>
     ${renderCalculatorGateModal()}
-    ${renderOtpModal()}
   `;
-
-  // Initialize OTP modal
-  initOtpModal();
 
   // Defer heavy widgets (Chatbot, Inquiry, Calculator Gate) to idle
   let widgetsMounted = false;
@@ -88,7 +83,6 @@ function initApp() {
     mountDeferredWidgets();
     openChatBot();
   };
-  window.promptOtpVerification = promptOtpVerification;
 
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
     window.addEventListener(evt, mountDeferredWidgets, { once: true, passive: true });
