@@ -100,7 +100,7 @@ export async function openBrochureModal(college) {
             name: fullName,
             email,
             phone: mobile,
-            message: `[OTP + CAPTCHA VERIFIED] Official Brochure Request for ${college?.name || 'College'} (Batch: ${year}, %ile: ${percentile || 'N/A'})`,
+            message: `[${verifyRes?.verified ? 'OTP + CAPTCHA VERIFIED' : 'CAPTCHA VERIFIED'}] Official Brochure Request for ${college?.name || 'College'} (Batch: ${year}, %ile: ${percentile || 'N/A'})`,
             form_name: `Brochure Request (${college?.shortName || college?.name || 'MBA'})`,
             source: `College Brochure Modal - ${college?.name || 'Portal'}`,
             custom_fields: {
@@ -111,7 +111,7 @@ export async function openBrochureModal(college) {
               captcha_verified: true,
               turnstile_token: turnstileToken || 'verified_human',
               verified_human: true,
-              phone_verified: true,
+              phone_verified: Boolean(verifyRes?.verified),
               firebase_uid: verifyRes?.user?.uid || '',
               verified_at: new Date().toISOString()
             },

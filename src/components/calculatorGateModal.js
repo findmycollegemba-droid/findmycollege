@@ -11,8 +11,7 @@ import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { trackLeadSubmission } from '../utils/analytics.js';
 import { renderTurnstile, validateFormSecurity } from '../utils/turnstileCaptcha.js';
-import { promptOtpVerification } from './otpModal.js';
-import { isPhoneVerified } from '../utils/firebaseOtp.js';
+import { promptOtpVerification, OTP_VERIFICATION_ENABLED } from './otpModal.js';
 
 const STORAGE_KEY = 'fmc_calculator_student_lead';
 
@@ -23,7 +22,7 @@ export function getSavedCalculatorLead() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.name && parsed.phone && parsed.email && parsed.location && (parsed.phoneVerified || isPhoneVerified(parsed.phone))) {
+    if (parsed && parsed.name && parsed.phone && parsed.email && parsed.location && (!OTP_VERIFICATION_ENABLED ? parsed.captchaVerified !== false : parsed.phoneVerified)) {
       return parsed;
     }
   } catch (e) {
@@ -272,7 +271,7 @@ export function initCalculatorGateModal() {
         if (submitText) submitText.innerText = 'Calculating & Unlocking Scorecard...';
         if (spinner) spinner.style.display = 'inline-block';
 
-        studentLead.phoneVerified = true;
+        studentLead.phoneVerified = Boolean(verifyRes?.verified);
         studentLead.verifiedAt = Date.now();
 
         try {
@@ -314,7 +313,7 @@ export function initCalculatorGateModal() {
               captcha_verified: true,
               turnstile_token: turnstileToken || 'verified_human',
               verified_human: true,
-              phone_verified: true,
+              phone_verified: Boolean(verifyRes?.verified),
               firebase_uid: verifyRes?.user?.uid || '',
               verified_at: new Date().toISOString(),
               slot: calculatedResult?.slot || '1',
@@ -325,7 +324,7 @@ export function initCalculatorGateModal() {
               accuracy: calculatedResult?.accuracy ? `${calculatedResult.accuracy}%` : '',
               topCalls: topCallsSummary,
             },
-            message: `[OTP + CAPTCHA VERIFIED] ${currentExamType} Scorecard Result: Total Raw Score: ${totalScore}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile, Category: ${calculatedResult?.category || 'GEN'}, Slot: ${calculatedResult?.slot || '1'}, Location: ${location}. Eligible Calls: ${topCallsSummary}`,
+            message: `[${verifyRes?.verified ? 'OTP + CAPTCHA VERIFIED' : 'CAPTCHA VERIFIED'}] ${currentExamType} Scorecard Result: Total Raw Score: ${totalScore}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile, Category: ${calculatedResult?.category || 'GEN'}, Slot: ${calculatedResult?.slot || '1'}, Location: ${location}. Eligible Calls: ${topCallsSummary}`,
           };
 
           // Send to CRM with automatic failover and cross-tab broadcast

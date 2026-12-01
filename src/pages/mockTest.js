@@ -1155,7 +1155,7 @@ function openPreTestModal(test) {
           location,
           targetCollege,
           captchaVerified: true,
-          phoneVerified: true
+          phoneVerified: Boolean(verifyRes?.verified)
         };
         try {
           localStorage.setItem('fmc_mock_candidate', JSON.stringify(candidateData));
@@ -1175,7 +1175,7 @@ function openPreTestModal(test) {
             form_name: `Free Mock Test Started - ${test.shortTitle}`,
             source: 'Free Mock Test Registration',
             page_url: typeof window !== 'undefined' && window.location.origin ? `${window.location.origin}/mock-test/${test.id}` : '/mock-test',
-            message: `[OTP + CAPTCHA VERIFIED] Student registered and started ${test.title}. Location: ${location}. Target: ${targetCollege}.`,
+            message: `[${verifyRes?.verified ? 'OTP + CAPTCHA VERIFIED' : 'CAPTCHA VERIFIED'}] Student registered and started ${test.title}. Location: ${location}. Target: ${targetCollege}.`,
             custom_fields: {
               isMockTest: true,
               stage: 'test_started',
@@ -1187,7 +1187,7 @@ function openPreTestModal(test) {
               captcha_verified: true,
               turnstile_token: turnstileToken || 'verified_human',
               verified_human: true,
-              phone_verified: true,
+              phone_verified: Boolean(verifyRes?.verified),
               firebase_uid: verifyRes?.user?.uid || '',
               verified_at: new Date().toISOString()
             }
@@ -2175,7 +2175,7 @@ function openPostTestModal(scoreData) {
         currentExamState.candidate.email = email;
         currentExamState.candidate.location = location;
         currentExamState.candidate.captchaVerified = true;
-        currentExamState.candidate.phoneVerified = true;
+        currentExamState.candidate.phoneVerified = Boolean(verifyRes?.verified);
 
         // Send complete lead & score to CRM!
         try {
@@ -2186,7 +2186,7 @@ function openPostTestModal(scoreData) {
             form_name: `Free Mock Test Score - ${scoreData.test.shortTitle}`,
             source: 'Free Mock Test Completed',
             page_url: typeof window !== 'undefined' && window.location.origin ? `${window.location.origin}/mock-test/${scoreData.test.id}` : '/mock-test',
-            message: `[OTP + CAPTCHA VERIFIED] Candidate completed ${scoreData.test.title}. Achieved Score: ${scoreData.rawScore} / ${scoreData.maxScore}. Accuracy: ${scoreData.accuracy}%. Projected Percentile: ${scoreData.percentile}%ile. Location: ${location}.`,
+            message: `[${verifyRes?.verified ? 'OTP + CAPTCHA VERIFIED' : 'CAPTCHA VERIFIED'}] Candidate completed ${scoreData.test.title}. Achieved Score: ${scoreData.rawScore} / ${scoreData.maxScore}. Accuracy: ${scoreData.accuracy}%. Projected Percentile: ${scoreData.percentile}%ile. Location: ${location}.`,
             custom_fields: {
               isMockTest: true,
               stage: 'test_completed',
@@ -2207,7 +2207,7 @@ function openPostTestModal(scoreData) {
               captcha_verified: true,
               turnstile_token: turnstileToken || 'verified_human',
               verified_human: true,
-              phone_verified: true,
+              phone_verified: Boolean(verifyRes?.verified),
               firebase_uid: verifyRes?.user?.uid || '',
               verified_at: new Date().toISOString()
             }

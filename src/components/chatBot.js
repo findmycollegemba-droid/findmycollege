@@ -877,9 +877,9 @@ function generateCollegeRecommendations() {
           loanPlanning: student.loanPlanning,
           botProfileCompleted: true,
           phone_verified: Boolean(student.phoneVerified),
-          verified_human: Boolean(student.phoneVerified),
+          verified_human: true,
           firebase_uid: student.firebaseUid || '',
-          verified_at: student.verifiedAt || ''
+          verified_at: student.verifiedAt || new Date().toISOString()
         },
       }).catch(() => {});
     }
@@ -1359,7 +1359,7 @@ function handleUserTextInput(text) {
       subtitle: `We sent a 6-digit OTP to <strong>+91 ${cleanedPhone}</strong>. Enter code below to unlock your curated B-School shortlist.`,
       onSuccess: (verifyRes) => {
         chatBotState.studentData.mobile = cleanedPhone;
-        chatBotState.studentData.phoneVerified = true;
+        chatBotState.studentData.phoneVerified = Boolean(verifyRes?.verified);
         chatBotState.studentData.firebaseUid = verifyRes?.user?.uid || '';
         chatBotState.studentData.verifiedAt = new Date().toISOString();
         askEmail();

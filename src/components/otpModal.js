@@ -9,12 +9,25 @@
  * - Brochure & Scholarship applications
  */
 
-import { 
-  sendPhoneOtp, 
-  verifyPhoneOtp, 
-  isPhoneVerified, 
-  normalizePhoneNumber 
-} from '../utils/firebaseOtp.js';
+// Enable Mobile OTP via VITE_ENABLE_OTP=true once SMS gateway / Firebase Blaze is active
+export const OTP_VERIFICATION_ENABLED = import.meta.env.VITE_ENABLE_OTP === 'true';
+
+let otpModulePromise = null;
+function loadOtpService() {
+  if (!otpModulePromise) {
+    otpModulePromise = import('../utils/firebaseOtp.js');
+  }
+  return otpModulePromise;
+}
+
+function formatIndianPhone(phone) {
+  if (!phone) return '';
+  const digitsOnly = String(phone).replace(/[^\d]/g, '');
+  if (digitsOnly.length === 10) return `+91${digitsOnly}`;
+  if (digitsOnly.length === 12 && digitsOnly.startsWith('91')) return `+${digitsOnly}`;
+  if (String(phone).trim().startsWith('+')) return `+${digitsOnly}`;
+  return `+91${digitsOnly.slice(-10)}`;
+}
 
 let activeSuccessCallback = null;
 let activeCancelCallback = null;
@@ -142,6 +155,7 @@ export function initOtpModal() {
     startResendCountdown();
     setSendingState(true);
 
+    const { sendPhoneOtp } = await loadOtpService();
     const res = await sendPhoneOtp(currentPhoneNumber);
     setSendingState(false);
 
@@ -216,6 +230,7 @@ export function initOtpModal() {
     }
 
     showOtpError(null);
+    const { verifyPhoneOtp } = await loadOtpService();
     const result = await verifyPhoneOtp(otp);
 
     if (submitBtn) {
@@ -319,8 +334,16 @@ export async function promptOtpVerification({
   onSuccess,
   onCancel
 }) {
-  const formatted = normalizePhoneNumber(phone);
+  const formatted = formatIndianPhone(phone);
   currentPhoneNumber = formatted;
+
+  // If SMS OTP is paused (Turnstile + strict lead quality mode), continue immediately
+  if (!OTP_VERIFICATION_ENABLED) {
+    if (onSuccess) onSuccess({ phone: formatted, verified: false, skipped: true });
+    return;
+  }
+
+  const { isPhoneVerified, sendPhoneOtp } = await loadOtpService();
 
   // 1. Session check: If already verified, bypass popup completely!
   if (isPhoneVerified(formatted)) {

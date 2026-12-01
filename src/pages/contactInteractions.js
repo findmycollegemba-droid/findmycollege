@@ -88,7 +88,7 @@ export function initContactInteractions() {
             name,
             email,
             phone,
-            message: `[OTP + CAPTCHA VERIFIED] 1-on-1 Mentorship Booking for ${exam} (${selectedSlot}). Stream: ${stream}, WorkEx: ${workEx}. Notes: ${notes}`,
+            message: `[${verifyRes?.verified ? 'OTP + CAPTCHA VERIFIED' : 'CAPTCHA VERIFIED'}] 1-on-1 Mentorship Booking for ${exam} (${selectedSlot}). Stream: ${stream}, WorkEx: ${workEx}. Notes: ${notes}`,
             form_name: 'Mentorship 1-on-1 Strategy Call',
             source: 'Contact Page Redesign',
             custom_fields: {
@@ -100,7 +100,7 @@ export function initContactInteractions() {
               captcha_verified: true,
               turnstile_token: turnstileToken || 'verified_human',
               verified_human: true,
-              phone_verified: true,
+              phone_verified: Boolean(verifyRes?.verified),
               firebase_uid: verifyRes?.user?.uid || '',
               verified_at: new Date().toISOString()
             },

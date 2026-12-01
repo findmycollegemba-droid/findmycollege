@@ -1675,7 +1675,7 @@ async function handleScholarshipFormSubmit(e, scholarship) {
         assistanceNeed: assistanceNeedSelect?.value || 'All Services',
         appliedDate,
         captchaVerified: true,
-        phoneVerified: true,
+        phoneVerified: Boolean(verifyRes?.verified),
         status: 'Under Mentor Review'
       };
 
@@ -1688,7 +1688,7 @@ async function handleScholarshipFormSubmit(e, scholarship) {
           name,
           email,
           phone,
-          message: `[OTP + CAPTCHA VERIFIED] [MBA SCHOLARSHIP APPLICATION] Reference: ${applicationId} | Scheme: ${scholarshipTitle} (${scholarshipAmount}) | Target B-School: ${targetCollege} | Grad Marks: ${gradMarks} | Exam Score: ${entranceScore} | Family Income: ${familyIncome} | Category: ${categorySelect?.value || 'General'} | Assistance: ${assistanceNeedSelect?.value || 'All Services'}`,
+          message: `[${verifyRes?.verified ? 'OTP + CAPTCHA VERIFIED' : 'CAPTCHA VERIFIED'}] [MBA SCHOLARSHIP APPLICATION] Reference: ${applicationId} | Scheme: ${scholarshipTitle} (${scholarshipAmount}) | Target B-School: ${targetCollege} | Grad Marks: ${gradMarks} | Exam Score: ${entranceScore} | Family Income: ${familyIncome} | Category: ${categorySelect?.value || 'General'} | Assistance: ${assistanceNeedSelect?.value || 'All Services'}`,
           form_name: 'MBA Scholarship Application 2027-29',
           source: 'Scholarship Portal',
           custom_fields: {
@@ -1705,7 +1705,7 @@ async function handleScholarshipFormSubmit(e, scholarship) {
             captcha_verified: true,
             turnstile_token: turnstileToken || 'verified_human',
             verified_human: true,
-            phone_verified: true,
+            phone_verified: Boolean(verifyRes?.verified),
             firebase_uid: verifyRes?.user?.uid || '',
             verified_at: new Date().toISOString()
           }

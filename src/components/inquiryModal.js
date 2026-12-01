@@ -808,7 +808,7 @@ export function initInquiryModal() {
             educationLoan: loan,
             scholarship,
             captchaVerified: true,
-            phoneVerified: true,
+            phoneVerified: Boolean(verifyRes?.verified),
             submittedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
           };
 
@@ -831,7 +831,7 @@ export function initInquiryModal() {
               captcha_verified: true,
               turnstile_token: turnstileToken || 'verified_human',
               verified_human: true,
-              phone_verified: true,
+              phone_verified: Boolean(verifyRes?.verified),
               firebase_uid: verifyRes?.user?.uid || '',
               verified_at: new Date().toISOString()
             },
