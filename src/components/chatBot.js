@@ -1,6 +1,8 @@
 import { getCollegesData } from '../data/collegesLoader.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
+import { validateLeadQuality } from '../utils/turnstileCaptcha.js';
+import { promptOtpVerification } from './otpModal.js';
 
 // State for ChatBot
 export const chatBotState = {
@@ -874,6 +876,10 @@ function generateCollegeRecommendations() {
           budget: student.budgetLabel,
           loanPlanning: student.loanPlanning,
           botProfileCompleted: true,
+          phone_verified: Boolean(student.phoneVerified),
+          verified_human: Boolean(student.phoneVerified),
+          firebase_uid: student.firebaseUid || '',
+          verified_at: student.verifiedAt || ''
         },
       }).catch(() => {});
     }
@@ -1310,11 +1316,16 @@ function handleUserTextInput(text) {
 
   if (step === 0) {
     // Step 0: Name input
-    if (text.length < 2) {
+    const nameCheck = validateLeadQuality({
+      name: text,
+      phone: '9123400001',
+      email: 'student.check@gmail.com'
+    });
+    if (!nameCheck.isValid) {
       appendMessage('user', text);
       showTypingIndicator(() => {
-        appendMessage('bot', 'Please enter your full name so we can address you properly:');
-        configureInputDock('Enter your full name...', 'text', false);
+        appendMessage('bot', `⚠️ ${nameCheck.error}`);
+        configureInputDock('Enter your real full name...', 'text', false);
       }, 300);
       return;
     }
@@ -1322,41 +1333,68 @@ function handleUserTextInput(text) {
     appendMessage('user', `My name is <strong>${text}</strong>`);
     askMobileNumber();
   } else if (step === 1) {
-    // Step 1: Mobile number validation
+    // Step 1: Mobile number validation + Firebase OTP Verification
     appendMessage('user', text);
     const cleanedPhone = text.replace(/[\s\-\+]/g, '').slice(-10);
-    const phoneValid = /^[6-9]\d{9}$/.test(cleanedPhone);
+    const phoneCheck = validateLeadQuality({
+      name: chatBotState.studentData.name || 'Student Aspirant',
+      phone: cleanedPhone,
+      email: 'student.check@gmail.com'
+    });
 
-    if (!phoneValid) {
+    if (!phoneCheck.isValid) {
       showTypingIndicator(() => {
         appendMessage(
-          'bot', 
-          `⚠️ <strong>${text}</strong> doesn't look like a valid 10-digit Indian mobile number. Please enter a valid number (e.g. 9876543210):`
+          'bot',
+          `⚠️ ${phoneCheck.error}`
         );
         configureInputDock('Enter 10-digit mobile number...', 'tel', false);
       }, 350);
       return;
     }
 
-    chatBotState.studentData.mobile = cleanedPhone;
-    askEmail();
+    promptOtpVerification({
+      phone: cleanedPhone,
+      title: 'Verify Mobile for AI Counselor',
+      subtitle: `We sent a 6-digit OTP to <strong>+91 ${cleanedPhone}</strong>. Enter code below to unlock your curated B-School shortlist.`,
+      onSuccess: (verifyRes) => {
+        chatBotState.studentData.mobile = cleanedPhone;
+        chatBotState.studentData.phoneVerified = true;
+        chatBotState.studentData.firebaseUid = verifyRes?.user?.uid || '';
+        chatBotState.studentData.verifiedAt = new Date().toISOString();
+        askEmail();
+      },
+      onCancel: () => {
+        showTypingIndicator(() => {
+          appendMessage(
+            'bot',
+            `🔒 Mobile verification is required to receive verified college shortlists. Please enter your active 10-digit mobile number to verify via OTP:`
+          );
+          configureInputDock('Enter 10-digit mobile number...', 'tel', false);
+        }, 250);
+      }
+    });
   } else if (step === 2) {
     // Step 2: Email validation
     appendMessage('user', text);
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+    const emailCheck = validateLeadQuality({
+      name: chatBotState.studentData.name || 'Student Aspirant',
+      phone: chatBotState.studentData.mobile || '9123400001',
+      email: text
+    });
 
-    if (!emailValid) {
+    if (!emailCheck.isValid) {
       showTypingIndicator(() => {
         appendMessage(
           'bot',
-          `⚠️ Please enter a valid email address so we can send the official brochure (e.g. yourname@gmail.com):`
+          `⚠️ ${emailCheck.error}`
         );
         configureInputDock('Enter valid email...', 'email', false);
       }, 350);
       return;
     }
 
-    chatBotState.studentData.email = text;
+    chatBotState.studentData.email = text.trim().toLowerCase();
     askCurrentLocation();
   } else if (step === 3) {
     // Step 3: Current location

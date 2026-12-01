@@ -10,7 +10,9 @@
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { trackLeadSubmission } from '../utils/analytics.js';
-import { renderTurnstile, getTurnstileToken, validateLeadQuality } from '../utils/turnstileCaptcha.js';
+import { renderTurnstile, validateFormSecurity } from '../utils/turnstileCaptcha.js';
+import { promptOtpVerification } from './otpModal.js';
+import { isPhoneVerified } from '../utils/firebaseOtp.js';
 
 const STORAGE_KEY = 'fmc_calculator_student_lead';
 
@@ -21,7 +23,7 @@ export function getSavedCalculatorLead() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.name && parsed.phone && parsed.email && parsed.location) {
+    if (parsed && parsed.name && parsed.phone && parsed.email && parsed.location && (parsed.phoneVerified || isPhoneVerified(parsed.phone))) {
       return parsed;
     }
   } catch (e) {
@@ -235,116 +237,140 @@ export function initCalculatorGateModal() {
     const email = document.getElementById('cgInputEmail')?.value.trim().toLowerCase();
     const location = document.getElementById('cgInputLocation')?.value.trim();
 
-    // Strict Lead Quality Validation
-    const quality = validateLeadQuality({ name, phone, email, location });
-    if (!quality.isValid) {
+    // Combined Security Validation: Lead Quality + Cloudflare Turnstile CAPTCHA
+    const security = validateFormSecurity({
+      container: '#cgTurnstileWrap',
+      name,
+      phone,
+      email,
+      location
+    });
+    if (!security.isValid) {
       const errBanner = document.getElementById('calcGateErrorBanner');
       const errText = document.getElementById('calcGateErrorText');
       if (errBanner && errText) {
         errBanner.style.display = 'flex';
-        errText.innerText = quality.error;
+        errText.innerText = security.error;
       }
       return;
     }
 
-    const turnstileToken = getTurnstileToken('#cgTurnstileWrap');
+    const turnstileToken = security.turnstileToken;
     const studentLead = { name, phone, email, location, captchaVerified: true };
 
     const submitBtn = document.getElementById('cgSubmitBtn');
     const submitText = document.getElementById('cgSubmitBtnText');
     const spinner = document.getElementById('cgBtnSpinner');
 
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitText) submitText.innerText = 'Calculating & Unlocking Scorecard...';
-    if (spinner) spinner.style.display = 'inline-block';
+    // Choice 1 + Choice 3: Enforce Firebase Mobile OTP Verification after Turnstile CAPTCHA
+    promptOtpVerification({
+      phone,
+      title: `Verify Mobile for ${currentExamType} Scorecard`,
+      subtitle: `We sent a 6-digit OTP via SMS to <strong>+91 ${phone}</strong>. Enter code below to unlock your verified score & calls.`,
+      onSuccess: async (verifyRes) => {
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitText) submitText.innerText = 'Calculating & Unlocking Scorecard...';
+        if (spinner) spinner.style.display = 'inline-block';
 
-    try {
-      // 1. Calculate active score using current pending calculation
-      let calculatedResult = null;
-      if (typeof currentPendingResult === 'function') {
-        calculatedResult = currentPendingResult();
-      } else if (currentPendingResult) {
-        calculatedResult = currentPendingResult;
+        studentLead.phoneVerified = true;
+        studentLead.verifiedAt = Date.now();
+
+        try {
+          // 1. Calculate active score using current pending calculation
+          let calculatedResult = null;
+          if (typeof currentPendingResult === 'function') {
+            calculatedResult = currentPendingResult();
+          } else if (currentPendingResult) {
+            calculatedResult = currentPendingResult;
+          }
+
+          // 2. Prepare Top Calls Summary
+          let topCallsSummary = 'Top IIMs & Premier PGDM';
+          if (calculatedResult?.collegeCalls?.length) {
+            topCallsSummary = calculatedResult.collegeCalls.map(c => c.name || c).slice(0, 5).join(', ');
+          }
+
+          const totalScore = calculatedResult?.totalRaw ?? calculatedResult?.score ?? 0;
+          const scaledScore = calculatedResult?.scaledScore ?? totalScore;
+          const percentile = calculatedResult?.effectivePercentile ?? calculatedResult?.estimatedPercentile ?? 0;
+
+          // 3. Dispatch to Admissions CRM
+          const crmPayload = {
+            name,
+            phone,
+            email,
+            location,
+            form_name: `${currentExamType} College Predictor - Scorecard Lead`,
+            source: `${currentExamType} College Predictor Tool`,
+            custom_fields: {
+              location,
+              city: location,
+              exam: currentExamType,
+              totalScore,
+              score: totalScore,
+              total_score: totalScore,
+              scaledScore,
+              percentile,
+              captcha_verified: true,
+              turnstile_token: turnstileToken || 'verified_human',
+              verified_human: true,
+              phone_verified: true,
+              firebase_uid: verifyRes?.user?.uid || '',
+              verified_at: new Date().toISOString(),
+              slot: calculatedResult?.slot || '1',
+              category: calculatedResult?.category || 'GEN',
+              varcScore: calculatedResult?.varcScore ?? '',
+              dilrScore: calculatedResult?.dilrScore ?? '',
+              qaScore: calculatedResult?.qaScore ?? '',
+              accuracy: calculatedResult?.accuracy ? `${calculatedResult.accuracy}%` : '',
+              topCalls: topCallsSummary,
+            },
+            message: `[OTP + CAPTCHA VERIFIED] ${currentExamType} Scorecard Result: Total Raw Score: ${totalScore}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile, Category: ${calculatedResult?.category || 'GEN'}, Slot: ${calculatedResult?.slot || '1'}, Location: ${location}. Eligible Calls: ${topCallsSummary}`,
+          };
+
+          // Send to CRM with automatic failover and cross-tab broadcast
+          await sendLeadToCRM(crmPayload);
+
+          // Report Lead to Google Analytics 4
+          trackLeadSubmission({
+            formName: `${currentExamType} Calculator Gate`,
+            source: 'Percentile Predictor Gate',
+            collegeName: topCallsSummary ? topCallsSummary.split(',')[0] : '',
+            leadCategory: 'calculator_gate',
+          });
+
+          // 4. Save to LocalStorage
+          saveCalculatorLead(studentLead);
+
+          // 5. Close Gate Modal
+          closeCalculatorGate();
+
+          // 6. Confetti Burst
+          fireConfetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+
+          // 7. Trigger caller callback with fresh lead and result
+          if (activePromptCallback) {
+            activePromptCallback(studentLead, calculatedResult);
+          }
+        } catch (err) {
+          console.error('[Calculator Gate Error]', err);
+          saveCalculatorLead(studentLead);
+          closeCalculatorGate();
+          if (activePromptCallback) {
+            activePromptCallback(studentLead, null);
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitText) submitText.innerText = 'Unlock My Scorecard & Eligible Calls 🚀';
+          if (spinner) spinner.style.display = 'none';
+        }
+      },
+      onCancel: () => {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.innerText = 'Unlock My Scorecard & Eligible Calls 🚀';
+        if (spinner) spinner.style.display = 'none';
       }
-
-      // 2. Prepare Top Calls Summary
-      let topCallsSummary = 'Top IIMs & Premier PGDM';
-      if (calculatedResult?.collegeCalls?.length) {
-        topCallsSummary = calculatedResult.collegeCalls.map(c => c.name || c).slice(0, 5).join(', ');
-      }
-
-      const totalScore = calculatedResult?.totalRaw ?? calculatedResult?.score ?? 0;
-      const scaledScore = calculatedResult?.scaledScore ?? totalScore;
-      const percentile = calculatedResult?.effectivePercentile ?? calculatedResult?.estimatedPercentile ?? 0;
-
-      // 3. Dispatch to Admissions CRM
-      const crmPayload = {
-        name,
-        phone,
-        email,
-        location,
-        form_name: `${currentExamType} College Predictor - Scorecard Lead`,
-        source: `${currentExamType} College Predictor Tool`,
-        custom_fields: {
-          location,
-          city: location,
-          exam: currentExamType,
-          totalScore,
-          score: totalScore,
-          total_score: totalScore,
-          scaledScore,
-          percentile,
-          captcha_verified: true,
-          turnstile_token: turnstileToken || 'verified_human',
-          verified_human: true,
-          verified_at: new Date().toISOString(),
-          slot: calculatedResult?.slot || '1',
-          category: calculatedResult?.category || 'GEN',
-          varcScore: calculatedResult?.varcScore ?? '',
-          dilrScore: calculatedResult?.dilrScore ?? '',
-          qaScore: calculatedResult?.qaScore ?? '',
-          accuracy: calculatedResult?.accuracy ? `${calculatedResult.accuracy}%` : '',
-          topCalls: topCallsSummary,
-        },
-        message: `[CAPTCHA VERIFIED] ${currentExamType} Scorecard Result: Total Raw Score: ${totalScore}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile, Category: ${calculatedResult?.category || 'GEN'}, Slot: ${calculatedResult?.slot || '1'}, Location: ${location}. Eligible Calls: ${topCallsSummary}`,
-      };
-
-      // Send to CRM with automatic failover and cross-tab broadcast
-      await sendLeadToCRM(crmPayload);
-
-      // Report Lead to Google Analytics 4
-      trackLeadSubmission({
-        formName: `${currentExamType} Calculator Gate`,
-        source: 'Percentile Predictor Gate',
-        collegeName: topCallsSummary ? topCallsSummary.split(',')[0] : '',
-        leadCategory: 'calculator_gate',
-      });
-
-      // 4. Save to LocalStorage
-      saveCalculatorLead(studentLead);
-
-      // 5. Close Gate Modal
-      closeCalculatorGate();
-
-      // 6. Confetti Burst
-      fireConfetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-
-      // 7. Trigger caller callback with fresh lead and result
-      if (activePromptCallback) {
-        activePromptCallback(studentLead, calculatedResult);
-      }
-    } catch (err) {
-      console.error('[Calculator Gate Error]', err);
-      saveCalculatorLead(studentLead);
-      closeCalculatorGate();
-      if (activePromptCallback) {
-        activePromptCallback(studentLead, null);
-      }
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitText) submitText.innerText = 'Unlock My Scorecard & Eligible Calls 🚀';
-      if (spinner) spinner.style.display = 'none';
-    }
+    });
   });
 }
 

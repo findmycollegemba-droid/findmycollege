@@ -1,9 +1,7 @@
 import { COLLEGES_DATA } from '../data/collegesData.js';
-import { renderCollegesCards, renderCollegeDetailModalContent, renderComparisonModalContent, renderBrochureModalContent } from './colleges.js';
-import { openCollegeDetail, openBrochureModal } from '../components/collegeDetailModal.js';
+import { renderCollegesCards, renderCollegeDetailModalContent, renderComparisonModalContent } from './colleges.js';
+import { openCollegeDetail, openBrochureModal, closeBrochureModal } from '../components/collegeDetailModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
-import { sendLeadToCRM } from '../utils/crm.js';
-import { trackBrochureDownload } from '../utils/analytics.js';
 import { openInquiryModal } from '../components/inquiryModal.js';
 import { navigateTo } from '../main.js';
 
@@ -744,67 +742,7 @@ export function initCollegesInteractions(subId, params) {
     document.body.style.overflow = '';
   }
 
-  // Brochure Modal
-  function openBrochureModal(college) {
-    const brochureOverlay = document.getElementById('portalBrochureModalOverlay');
-    const brochureDialog = document.getElementById('portalBrochureModalDialog');
-    if (!brochureOverlay || !brochureDialog) return;
-
-    brochureDialog.innerHTML = renderBrochureModalContent(college);
-    brochureOverlay.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-
-    const closeBtn = document.getElementById('closeBrochureModalBtn');
-    if (closeBtn) closeBtn.addEventListener('click', closeBrochureModal);
-
-    const form = document.getElementById('brochureEnquiryForm');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const fullName = document.getElementById('brochureFullName')?.value || '';
-        const mobile = document.getElementById('brochureMobile')?.value || '';
-        const email = document.getElementById('brochureEmail')?.value || '';
-        const percentile = document.getElementById('brochurePercentile')?.value || '';
-        const year = document.getElementById('brochureYear')?.value || '2027-29';
-
-        // Stream inquiry to CRM
-        sendLeadToCRM({
-          name: fullName,
-          email,
-          phone: mobile,
-          message: `Brochure Request for ${college?.name || 'College'} (Batch: ${year}, %ile: ${percentile || 'Not given'})`,
-          form_name: `Brochure Download (${college?.shortName || college?.name || 'College'})`,
-          source: `College Directory Brochure - ${college?.name || 'Card'}`,
-          custom_fields: {
-            collegeId: college?.id,
-            collegeName: college?.name,
-            targetBatch: year,
-            expectedPercentile: percentile,
-          },
-        }).catch(() => {});
-
-        const successMsg = document.getElementById('brochureSuccessMessage');
-        if (successMsg) successMsg.style.display = 'flex';
-        form.querySelector('.brochure-submit-btn').style.display = 'none';
-
-        fireConfetti({
-          particleCount: 50,
-          spread: 60,
-          origin: { y: 0.6 }
-        });
-
-        setTimeout(() => {
-          closeBrochureModal();
-        }, 2200);
-      });
-    }
-  }
-
-  function closeBrochureModal() {
-    const brochureOverlay = document.getElementById('portalBrochureModalOverlay');
-    if (brochureOverlay) brochureOverlay.style.display = 'none';
-    document.body.style.overflow = '';
-  }
+  // Brochure Modal delegated to unified verified openBrochureModal / closeBrochureModal from collegeDetailModal.js
 
   // Delegate click for view-college and brochure buttons
   document.addEventListener('click', (e) => {

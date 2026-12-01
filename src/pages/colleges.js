@@ -1246,6 +1246,9 @@ export function renderBrochureModalContent(college) {
           </div>
         </div>
 
+        <!-- Cloudflare Turnstile Human Verification -->
+        <div class="brochure-turnstile-wrap" id="brochureTurnstileWrap" style="margin: 10px 0 4px; display: flex; justify-content: center; min-height: 65px;"></div>
+
         <button type="submit" class="btn-gradient-pill brochure-submit-btn">
           <span>Get Free Brochure & Cutoffs</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>

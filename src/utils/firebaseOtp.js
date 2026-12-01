@@ -4,7 +4,7 @@
  * 
  * Provides:
  * - Lazy Firebase initialization (doesn't hurt initial page load)
- * - Invisible reCAPTCHA verifier management
+ * - Fresh unique invisible reCAPTCHA container per attempt (prevents "reCAPTCHA has already been rendered in this element")
  * - Sending OTP via SMS to Indian (+91) & International numbers
  * - Verifying 6-digit OTP code with session caching
  */
@@ -32,8 +32,10 @@ const VERIFIED_STORAGE_KEY = 'fmc_verified_phone_session';
 let app = null;
 let auth = null;
 let recaptchaVerifier = null;
+let currentRecaptchaContainerId = null;
 let confirmationResult = null;
 let currentPendingPhone = null;
+let isSendingOtp = false;
 
 /**
  * Initializes Firebase App & Auth lazily
@@ -107,58 +109,58 @@ export function clearPhoneVerification() {
 }
 
 /**
- * Ensures the invisible reCAPTCHA container element exists in DOM
- */
-function ensureRecaptchaContainer() {
-  let container = document.getElementById('recaptcha-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.id = 'recaptcha-container';
-    container.style.position = 'fixed';
-    container.style.bottom = '0';
-    container.style.right = '0';
-    container.style.zIndex = '999999';
-    document.body.appendChild(container);
-  }
-  return container;
-}
-
-/**
- * Resets reCAPTCHA verifier to avoid stale widget errors
+ * Destroys any existing reCAPTCHA widget and removes all stale DOM containers
  */
 function resetRecaptchaVerifier() {
   try {
     if (recaptchaVerifier) {
       recaptchaVerifier.clear();
-      recaptchaVerifier = null;
     }
   } catch (e) {
-    recaptchaVerifier = null;
+    // Ignore clear errors if widget was already torn down
   }
-  const container = document.getElementById('recaptcha-container');
-  if (container) {
-    container.innerHTML = '';
+  recaptchaVerifier = null;
+
+  if (currentRecaptchaContainerId) {
+    const prev = document.getElementById(currentRecaptchaContainerId);
+    if (prev) prev.remove();
+    currentRecaptchaContainerId = null;
   }
+
+  // Clean up any leftover recaptcha container nodes
+  document.querySelectorAll('[id^="fmc-firebase-recaptcha"]').forEach((el) => {
+    el.remove();
+  });
 }
 
 /**
- * Initializes or returns existing RecaptchaVerifier
+ * Creates a brand-new DOM container with a unique ID and initializes RecaptchaVerifier
+ * Avoids "reCAPTCHA has already been rendered in this element" on retries/resends.
  */
-function getRecaptchaVerifier() {
+function createFreshRecaptchaVerifier() {
   const firebaseAuth = getFirebaseAuth();
-  ensureRecaptchaContainer();
+  resetRecaptchaVerifier();
 
-  if (!recaptchaVerifier) {
-    recaptchaVerifier = new RecaptchaVerifier(firebaseAuth, 'recaptcha-container', {
-      size: 'invisible',
-      callback: () => {
-        // reCAPTCHA solved - will proceed with submit
-      },
-      'expired-callback': () => {
-        resetRecaptchaVerifier();
-      }
-    });
-  }
+  const uniqueId = `fmc-firebase-recaptcha-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const container = document.createElement('div');
+  container.id = uniqueId;
+  container.style.position = 'fixed';
+  container.style.bottom = '0';
+  container.style.right = '0';
+  container.style.zIndex = '999998';
+  document.body.appendChild(container);
+  currentRecaptchaContainerId = uniqueId;
+
+  recaptchaVerifier = new RecaptchaVerifier(firebaseAuth, uniqueId, {
+    size: 'invisible',
+    callback: () => {
+      // reCAPTCHA solved - signInWithPhoneNumber will proceed
+    },
+    'expired-callback': () => {
+      resetRecaptchaVerifier();
+    }
+  });
+
   return recaptchaVerifier;
 }
 
@@ -181,7 +183,6 @@ export async function sendPhoneOtp(phone) {
 
   // Known dummy / test sequence prevention
   const dummyNumbers = ['9999999999', '8888888888', '7777777777', '6666666666', '9876543210'];
-  // Allow 9876543210 only in local testing
   const isLocal = typeof window !== 'undefined' && 
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   
@@ -201,9 +202,17 @@ export async function sendPhoneOtp(phone) {
     };
   }
 
+  if (isSendingOtp) {
+    return {
+      success: false,
+      error: 'OTP request is already in progress. Please wait a moment.'
+    };
+  }
+
+  isSendingOtp = true;
   try {
     const firebaseAuth = getFirebaseAuth();
-    const verifier = getRecaptchaVerifier();
+    const verifier = createFreshRecaptchaVerifier();
 
     currentPendingPhone = formattedPhone;
     confirmationResult = await signInWithPhoneNumber(firebaseAuth, formattedPhone, verifier);
@@ -221,9 +230,13 @@ export async function sendPhoneOtp(phone) {
     const code = err?.code || '';
 
     if (code === 'auth/configuration-not-found') {
-      userMessage = 'Phone sign-in is not enabled in your Firebase Console. Please go to Firebase Console > Authentication > Sign-in method and enable "Phone".';
+      userMessage = 'Phone sign-in is not enabled in Firebase Console. Go to Authentication > Sign-in method and enable "Phone".';
+    } else if (code === 'auth/billing-not-enabled') {
+      userMessage = 'SMS OTP requires Firebase Blaze plan (first 10,000 SMS/month are free). Please enable billing in Firebase Console.';
+    } else if (code === 'auth/operation-not-allowed') {
+      userMessage = 'SMS for this region (+91 India) is not enabled in Firebase Console > Authentication > Settings > SMS region policy.';
     } else if (code === 'auth/unauthorized-domain') {
-      userMessage = 'Domain not authorized in Firebase. Please add findmybschool.com under Firebase Console > Authentication > Settings > Authorized domains.';
+      userMessage = 'Domain not authorized in Firebase. Add findmybschool.com under Authentication > Settings > Authorized domains.';
     } else if (code === 'auth/invalid-phone-number') {
       userMessage = 'The mobile number format is invalid. Please check and try again.';
     } else if (code === 'auth/too-many-requests') {
@@ -243,6 +256,8 @@ export async function sendPhoneOtp(phone) {
       error: userMessage,
       code
     };
+  } finally {
+    isSendingOtp = false;
   }
 }
 
@@ -276,6 +291,8 @@ export async function verifyPhoneOtp(otpCode) {
     if (currentPendingPhone) {
       markPhoneAsVerified(currentPendingPhone);
     }
+
+    resetRecaptchaVerifier();
 
     return {
       success: true,

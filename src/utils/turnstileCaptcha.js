@@ -5,6 +5,7 @@
  * Provides:
  * 1. 100% Free Cloudflare Turnstile human verification (no credit card or SMS billing required)
  * 2. Strict anti-spam, disposable email, and dummy phone number filters
+ * 3. Unified security validator combining Lead Quality + Turnstile check
  */
 
 const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -12,8 +13,6 @@ const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api
 // Sitekey from environment or Cloudflare's standard managed sitekey
 export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 
-let isScriptLoading = false;
-let isScriptLoaded = false;
 let scriptLoadPromise = null;
 
 /**
@@ -25,14 +24,12 @@ export function loadTurnstileScript() {
 
   if (scriptLoadPromise) return scriptLoadPromise;
 
-  scriptLoadPromise = new Promise((resolve, reject) => {
-    // Check if script tag is already in document
+  scriptLoadPromise = new Promise((resolve) => {
     const existing = document.querySelector(`script[src*="turnstile"]`);
     if (existing) {
       const checkInterval = setInterval(() => {
         if (window.turnstile) {
           clearInterval(checkInterval);
-          isScriptLoaded = true;
           resolve(window.turnstile);
         }
       }, 50);
@@ -47,13 +44,10 @@ export function loadTurnstileScript() {
     script.src = TURNSTILE_SCRIPT_URL;
     script.async = true;
     script.defer = true;
-    script.onload = () => {
-      isScriptLoaded = true;
-      resolve(window.turnstile);
-    };
+    script.onload = () => resolve(window.turnstile);
     script.onerror = (err) => {
       console.warn('[Cloudflare Turnstile] Script load warning:', err);
-      resolve(null); // Non-blocking failover
+      resolve(null);
     };
     document.head.appendChild(script);
   });
@@ -75,8 +69,18 @@ export async function renderTurnstile(container, options = {}) {
     const turnstile = await loadTurnstileScript();
     if (!turnstile) return null;
 
-    // Clear any previous widget inside this container
+    // Safely remove existing widget if re-rendering
+    const oldWidgetId = el.getAttribute('data-widget-id');
+    if (oldWidgetId && typeof turnstile.remove === 'function') {
+      try {
+        turnstile.remove(oldWidgetId);
+      } catch (e) {}
+    }
+
     el.innerHTML = '';
+    el.removeAttribute('data-turnstile-token');
+    el.removeAttribute('data-turnstile-error');
+    el.removeAttribute('data-widget-id');
 
     const widgetId = turnstile.render(el, {
       sitekey: TURNSTILE_SITE_KEY,
@@ -84,10 +88,12 @@ export async function renderTurnstile(container, options = {}) {
       size: options.size || 'flexible',
       callback: (token) => {
         el.setAttribute('data-turnstile-token', token);
+        el.removeAttribute('data-turnstile-error');
         if (options.onSuccess) options.onSuccess(token);
       },
       'error-callback': () => {
         el.removeAttribute('data-turnstile-token');
+        el.setAttribute('data-turnstile-error', '1');
         if (options.onError) options.onError();
       },
       'expired-callback': () => {
@@ -129,15 +135,40 @@ export function resetTurnstile(container) {
 }
 
 /**
+ * Checks whether Turnstile rendered and needs completion before proceeding
+ */
+export function checkTurnstileReady(container) {
+  if (!container) return { isValid: true, token: null };
+  const el = typeof container === 'string' ? document.querySelector(container) : container;
+  if (!el) return { isValid: true, token: null };
+
+  const token = el.getAttribute('data-turnstile-token');
+  if (token) return { isValid: true, token };
+
+  const widgetRendered = el.hasAttribute('data-widget-id');
+  const hadError = el.getAttribute('data-turnstile-error') === '1';
+
+  // If Turnstile widget rendered cleanly without error, require human verification token
+  if (widgetRendered && !hadError) {
+    return {
+      isValid: false,
+      error: 'Please complete the human verification check (Cloudflare security box) before continuing.'
+    };
+  }
+
+  return { isValid: true, token: null };
+}
+
+/**
  * Strict Lead Quality & Anti-Dummy Validation
  * Ensures only genuine student details are accepted.
  * 
  * @param {Object} params - { name, phone, email, location }
  * @returns {{ isValid: boolean, error?: string, field?: string }}
  */
-export function validateLeadQuality({ name, phone, email, location }) {
+export function validateLeadQuality({ name, phone, email }) {
   const cleanName = String(name || '').trim();
-  const cleanPhone = String(phone || '').replace(/[^\d]/g, '');
+  const cleanPhone = String(phone || '').replace(/[^\d]/g, '').slice(-10);
   const cleanEmail = String(email || '').trim().toLowerCase();
 
   // 1. Full Name Validation
@@ -195,11 +226,15 @@ export function validateLeadQuality({ name, phone, email, location }) {
     };
   }
 
-  // Disallow common sequential / fake phone numbers
+  // Disallow common sequential / fake phone numbers (allow 9876543210 on localhost for Firebase test phone)
+  const isLocal = typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   const dummyNumbers = [
-    '9876543210', '1234567890', '9898989898', '9123456789', 
+    '1234567890', '9898989898', '9123456789',
     '9000000000', '9811111111', '9822222222', '9988776655'
   ];
+  if (!isLocal) dummyNumbers.push('9876543210');
+
   if (dummyNumbers.includes(cleanPhone)) {
     return {
       isValid: false,
@@ -244,4 +279,28 @@ export function validateLeadQuality({ name, phone, email, location }) {
   }
 
   return { isValid: true };
+}
+
+/**
+ * Combined Security Validator: runs Lead Quality + Turnstile check
+ */
+export function validateFormSecurity({ container, name, phone, email, location }) {
+  const quality = validateLeadQuality({ name, phone, email, location });
+  if (!quality.isValid) {
+    return quality;
+  }
+
+  const turnstile = checkTurnstileReady(container);
+  if (!turnstile.isValid) {
+    return {
+      isValid: false,
+      field: 'captcha',
+      error: turnstile.error
+    };
+  }
+
+  return {
+    isValid: true,
+    turnstileToken: turnstile.token
+  };
 }

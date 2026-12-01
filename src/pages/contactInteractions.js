@@ -1,5 +1,6 @@
 import { sendLeadToCRM } from '../utils/crm.js';
-import { validateLeadQuality } from '../utils/turnstileCaptcha.js';
+import { renderTurnstile, validateFormSecurity } from '../utils/turnstileCaptcha.js';
+import { promptOtpVerification } from '../components/otpModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 
 export function initContactInteractions() {
@@ -52,6 +53,8 @@ export function initContactInteractions() {
   const successMsg = document.getElementById('bookingSuccessMsg');
 
   if (bookingForm) {
+    renderTurnstile('#contactTurnstileWrap');
+
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('mentorName')?.value || 'Aspirant';
@@ -62,47 +65,64 @@ export function initContactInteractions() {
       const workEx = document.getElementById('mentorWorkEx')?.value || '';
       const notes = document.getElementById('mentorNotes')?.value || '';
 
-      const quality = validateLeadQuality({ name, phone, email });
-      if (!quality.isValid) {
-        alert(quality.error);
+      const security = validateFormSecurity({
+        container: '#contactTurnstileWrap',
+        name,
+        phone,
+        email
+      });
+      if (!security.isValid) {
+        alert(security.error);
         return;
       }
 
-      // Direct Ingestion to CRM with real-time sync
-      sendLeadToCRM({
-        name,
-        email,
+      const turnstileToken = security.turnstileToken;
+
+      promptOtpVerification({
         phone,
-        message: `[CAPTCHA VERIFIED] 1-on-1 Mentorship Booking for ${exam} (${selectedSlot}). Stream: ${stream}, WorkEx: ${workEx}. Notes: ${notes}`,
-        form_name: 'Mentorship 1-on-1 Strategy Call',
-        source: 'Contact Page Redesign',
-        custom_fields: {
-          targetExam: exam,
-          academicStream: stream,
-          workExperience: workEx,
-          bookedSlot: selectedSlot,
-          aspirantNotes: notes,
-          captcha_verified: true,
-          verified_human: true,
-          verified_at: new Date().toISOString()
-        },
-      }).catch((err) => console.warn('[CRM Mentorship Sync Notice]', err));
+        title: 'Verify Mobile for Mentorship Call',
+        subtitle: `We sent a 6-digit OTP to <strong>+91 ${phone}</strong>. Verify your number to confirm your 1-on-1 strategy session.`,
+        onSuccess: (verifyRes) => {
+          // Direct Ingestion to CRM with real-time sync
+          sendLeadToCRM({
+            name,
+            email,
+            phone,
+            message: `[OTP + CAPTCHA VERIFIED] 1-on-1 Mentorship Booking for ${exam} (${selectedSlot}). Stream: ${stream}, WorkEx: ${workEx}. Notes: ${notes}`,
+            form_name: 'Mentorship 1-on-1 Strategy Call',
+            source: 'Contact Page Redesign',
+            custom_fields: {
+              targetExam: exam,
+              academicStream: stream,
+              workExperience: workEx,
+              bookedSlot: selectedSlot,
+              aspirantNotes: notes,
+              captcha_verified: true,
+              turnstile_token: turnstileToken || 'verified_human',
+              verified_human: true,
+              phone_verified: true,
+              firebase_uid: verifyRes?.user?.uid || '',
+              verified_at: new Date().toISOString()
+            },
+          }).catch((err) => console.warn('[CRM Mentorship Sync Notice]', err));
 
-      bookingForm.style.display = 'none';
-      if (successBox) {
-        successBox.style.display = 'block';
-        if (successMsg) {
-          successMsg.innerHTML = `
-            Dear <strong>${name}</strong>, your 1-on-1 MBA admissions strategy call for <strong>${exam}</strong> is confirmed for <strong>${selectedSlot}</strong>. We've sent the Google Meet link and preparatory checklist to your WhatsApp & Email!
-          `;
-        }
-      }
+          bookingForm.style.display = 'none';
+          if (successBox) {
+            successBox.style.display = 'block';
+            if (successMsg) {
+              successMsg.innerHTML = `
+                Dear <strong>${name}</strong>, your 1-on-1 MBA admissions strategy call for <strong>${exam}</strong> is confirmed for <strong>${selectedSlot}</strong>. We've sent the Google Meet link and preparatory checklist to your WhatsApp & Email!
+              `;
+            }
+          }
 
-      try {
-        if (typeof confetti === 'function') {
-          fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+          try {
+            if (typeof confetti === 'function') {
+              fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+            }
+          } catch (e) {}
         }
-      } catch (e) {}
+      });
     });
   }
 

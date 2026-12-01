@@ -1,7 +1,7 @@
 import { FEATURED_COLLEGES } from '../data/featuredCollegesData.js';
 import { getCollegesData } from '../data/collegesLoader.js';
 import { renderFeaturedCollegesCards, renderCityInfographicModalContent } from './home.js';
-import { openCollegeDetail, openBrochureModal } from '../components/collegeDetailModal.js';
+import { openCollegeDetail, openBrochureModal, closeBrochureModal } from '../components/collegeDetailModal.js';
 import { promptCalculatorGate, getSavedCalculatorLead } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { navigateTo } from '../main.js';
@@ -294,71 +294,8 @@ export function initHomeInteractions() {
     });
   }
 
-  // Brochure Modal Functions
+  // Brochure Modal delegated to unified verified openBrochureModal / closeBrochureModal from collegeDetailModal.js
   const brochureOverlay = document.getElementById('portalBrochureModalOverlay');
-  const brochureDialog = document.getElementById('portalBrochureModalDialog');
-
-  function openBrochureModal(college) {
-    if (!brochureOverlay || !brochureDialog) return;
-
-    brochureDialog.innerHTML = renderBrochureModalContent(college);
-    brochureOverlay.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-
-    const closeBtn = document.getElementById('closeBrochureModalBtn');
-    if (closeBtn) closeBtn.addEventListener('click', closeBrochureModal);
-
-    const form = document.getElementById('brochureEnquiryForm') || document.getElementById('brochureForm');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const fullName = document.getElementById('brochureFullName')?.value || '';
-        const mobile = document.getElementById('brochureMobile')?.value || '';
-        const email = document.getElementById('brochureEmail')?.value || '';
-        const percentile = document.getElementById('brochurePercentile')?.value || '';
-        const year = document.getElementById('brochureYear')?.value || '2027-29';
-
-        // Send to CRM in real time
-        sendLeadToCRM({
-          name: fullName,
-          email,
-          phone: mobile,
-          message: `Featured Brochure Request for ${college?.name || 'College'} (Batch: ${year}, %ile: ${percentile || 'N/A'})`,
-          form_name: `Featured College Brochure (${college?.shortName || college?.name || 'MBA'})`,
-          source: `Homepage Featured Brochure - ${college?.name || 'Card'}`,
-          custom_fields: {
-            collegeId: college?.id,
-            collegeName: college?.name,
-            targetBatch: year,
-            expectedPercentile: percentile,
-          },
-        }).catch(() => {});
-
-        fireConfetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-        const container = document.getElementById('brochureFormContainer');
-        if (container) {
-          container.innerHTML = `
-            <div class="brochure-success-state">
-              <div class="success-icon">🎉</div>
-              <h3>Official 2027-29 Brochure Dispatched!</h3>
-              <p>We've sent the complete fee breakdown, syllabus, and placement audited report of <strong>${college.shortName || college.name}</strong> to your email.</p>
-              <button class="btn-primary-pill" id="closeSuccessBrochureBtn">Done</button>
-            </div>
-          `;
-          document.getElementById('closeSuccessBrochureBtn')?.addEventListener('click', closeBrochureModal);
-        }
-      });
-    }
-  }
-
-  function closeBrochureModal() {
-    if (brochureOverlay) brochureOverlay.style.display = 'none';
-    document.body.style.overflow = '';
-  }
 
   if (brochureOverlay) {
     brochureOverlay.addEventListener('click', (e) => {

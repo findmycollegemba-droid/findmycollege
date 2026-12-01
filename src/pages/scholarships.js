@@ -12,6 +12,8 @@
 import { SCHOLARSHIPS_DATA, getScholarshipById } from '../data/scholarshipsData.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
+import { renderTurnstile, validateFormSecurity } from '../utils/turnstileCaptcha.js';
+import { promptOtpVerification } from '../components/otpModal.js';
 import '../scholarships.css';
 
 // Local storage key for applied scholarships
@@ -901,6 +903,9 @@ export function renderApplyModalContent(scholarship) {
             </label>
           </div>
 
+          <!-- Cloudflare Turnstile Human Verification -->
+          <div class="scholarship-turnstile-wrap" id="scholarshipTurnstileWrap" style="margin: 12px 0; display: flex; justify-content: center; min-height: 65px;"></div>
+
           <button type="submit" class="btn-submit-scholarship-app" id="btnSubmitScholarship">
             <span class="btn-txt">Submit Scholarship Application Now 🚀</span>
             <span class="btn-spinner" style="display: none;">⏳ Verifying...</span>
@@ -1505,6 +1510,8 @@ export function openScholarshipApplyModal(scholarship) {
   overlay.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 
+  renderTurnstile('#scholarshipTurnstileWrap');
+
   const closeBtn = document.getElementById('closeApplyModalBtn');
   const closeHandler = () => {
     overlay.style.display = 'none';
@@ -1611,107 +1618,144 @@ async function handleScholarshipFormSubmit(e, scholarship) {
     return;
   }
 
-  // Submit button loading animation
+  // Combined Security Validation: Lead Quality + Cloudflare Turnstile CAPTCHA
+  const security = validateFormSecurity({
+    container: '#scholarshipTurnstileWrap',
+    name,
+    phone,
+    email,
+    location: city
+  });
+  if (!security.isValid) {
+    if (errorBanner && errorText) {
+      errorText.textContent = security.error;
+      errorBanner.style.display = 'flex';
+    }
+    return;
+  }
+
+  const turnstileToken = security.turnstileToken;
   const submitBtn = document.getElementById('btnSubmitScholarship');
   const btnTxt = submitBtn?.querySelector('.btn-txt');
   const btnSpinner = submitBtn?.querySelector('.btn-spinner');
 
-  if (submitBtn) submitBtn.disabled = true;
-  if (btnTxt) btnTxt.style.display = 'none';
-  if (btnSpinner) btnSpinner.style.display = 'inline-block';
-
-  // Generate Reference ID: e.g. FMC-SCH-84920
-  const randomSuffix = Math.floor(10000 + Math.random() * 90000);
-  const applicationId = `FMC-SCH-${randomSuffix}`;
-  const appliedDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-
-  const scholarshipTitle = scholarship ? scholarship.title : 'General MBA Financial Aid';
-  const scholarshipAmount = scholarship ? scholarship.amount : 'Up to ₹25,00,000';
-  const scholarshipId = scholarship ? scholarship.id : 'general-application';
-
-  const submissionRecord = {
-    applicationId,
-    scholarshipId,
-    scholarshipTitle,
-    scholarshipAmount,
-    candidateName: name,
+  // Choice 1 + Choice 3: Enforce Firebase Mobile OTP Verification
+  promptOtpVerification({
     phone,
-    email,
-    city,
-    targetCollege,
-    gradMarks,
-    entranceScore,
-    familyIncome,
-    category: categorySelect?.value || 'General',
-    assistanceNeed: assistanceNeedSelect?.value || 'All Services',
-    appliedDate,
-    status: 'Under Mentor Review'
-  };
+    title: 'Verify Mobile for Scholarship Grant',
+    subtitle: `We sent a 6-digit OTP to <strong>+91 ${phone}</strong>. Enter code below to submit your scholarship application.`,
+    onSuccess: async (verifyRes) => {
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnTxt) btnTxt.style.display = 'none';
+      if (btnSpinner) btnSpinner.style.display = 'inline-block';
 
-  // 1. Save locally
-  saveAppliedScholarship(submissionRecord);
+      // Generate Reference ID: e.g. FMC-SCH-84920
+      const randomSuffix = Math.floor(10000 + Math.random() * 90000);
+      const applicationId = `FMC-SCH-${randomSuffix}`;
+      const appliedDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-  // 2. Dispatch to CRM asynchronously
-  try {
-    await sendLeadToCRM({
-      name,
-      email,
-      phone,
-      message: `[MBA SCHOLARSHIP APPLICATION] Reference: ${applicationId} | Scheme: ${scholarshipTitle} (${scholarshipAmount}) | Target B-School: ${targetCollege} | Grad Marks: ${gradMarks} | Exam Score: ${entranceScore} | Family Income: ${familyIncome} | Category: ${categorySelect?.value || 'General'} | Assistance: ${assistanceNeedSelect?.value || 'All Services'}`,
-      form_name: 'MBA Scholarship Application 2027-29',
-      source: 'Scholarship Portal',
-      custom_fields: {
-        application_id: applicationId,
-        scholarship_id: scholarshipId,
-        scholarship_title: scholarshipTitle,
-        scholarship_amount: scholarshipAmount,
-        target_bschool: targetCollege,
-        grad_marks: gradMarks,
-        entrance_score: entranceScore,
-        family_income: familyIncome,
+      const scholarshipTitle = scholarship ? scholarship.title : 'General MBA Financial Aid';
+      const scholarshipAmount = scholarship ? scholarship.amount : 'Up to ₹25,00,000';
+      const scholarshipId = scholarship ? scholarship.id : 'general-application';
+
+      const submissionRecord = {
+        applicationId,
+        scholarshipId,
+        scholarshipTitle,
+        scholarshipAmount,
+        candidateName: name,
+        phone,
+        email,
+        city,
+        targetCollege,
+        gradMarks,
+        entranceScore,
+        familyIncome,
         category: categorySelect?.value || 'General',
-        assistance_service: assistanceNeedSelect?.value || 'All Services'
-      }
-    });
-  } catch (err) {
-    console.warn('CRM dispatch error (proceeding with local confirmation):', err);
-  }
-
-  // 3. Trigger Confetti Celebration!
-  fireConfetti({
-    particleCount: 100,
-    spread: 70,
-    origin: { y: 0.6 }
-  });
-
-  // 4. Update Badge Counter in Hero
-  const counterBadge = document.getElementById('appliedCounterBadge');
-  if (counterBadge) {
-    counterBadge.textContent = getAppliedScholarships().length;
-  }
-
-  // 5. Hide Form & Display Success View
-  const formEl = document.getElementById('schApplyForm');
-  const successView = document.getElementById('applySuccessView');
-
-  if (formEl) formEl.style.display = 'none';
-  if (successView) {
-    successView.innerHTML = renderApplySuccessContent(submissionRecord);
-    successView.style.display = 'block';
-
-    const closeSuccessBtn = document.getElementById('btnCloseSuccessModal');
-    if (closeSuccessBtn) {
-      closeSuccessBtn.onclick = () => {
-        const overlay = document.getElementById('schApplyModalOverlay');
-        if (overlay) overlay.style.display = 'none';
-        document.body.style.overflow = '';
-        openMyApplicationsModal();
+        assistanceNeed: assistanceNeedSelect?.value || 'All Services',
+        appliedDate,
+        captchaVerified: true,
+        phoneVerified: true,
+        status: 'Under Mentor Review'
       };
-    }
-  }
 
-  // Update card state in grid
-  updateScholarshipsGrid();
+      // 1. Save locally
+      saveAppliedScholarship(submissionRecord);
+
+      // 2. Dispatch to CRM asynchronously
+      try {
+        await sendLeadToCRM({
+          name,
+          email,
+          phone,
+          message: `[OTP + CAPTCHA VERIFIED] [MBA SCHOLARSHIP APPLICATION] Reference: ${applicationId} | Scheme: ${scholarshipTitle} (${scholarshipAmount}) | Target B-School: ${targetCollege} | Grad Marks: ${gradMarks} | Exam Score: ${entranceScore} | Family Income: ${familyIncome} | Category: ${categorySelect?.value || 'General'} | Assistance: ${assistanceNeedSelect?.value || 'All Services'}`,
+          form_name: 'MBA Scholarship Application 2027-29',
+          source: 'Scholarship Portal',
+          custom_fields: {
+            application_id: applicationId,
+            scholarship_id: scholarshipId,
+            scholarship_title: scholarshipTitle,
+            scholarship_amount: scholarshipAmount,
+            target_bschool: targetCollege,
+            grad_marks: gradMarks,
+            entrance_score: entranceScore,
+            family_income: familyIncome,
+            category: categorySelect?.value || 'General',
+            assistance_service: assistanceNeedSelect?.value || 'All Services',
+            captcha_verified: true,
+            turnstile_token: turnstileToken || 'verified_human',
+            verified_human: true,
+            phone_verified: true,
+            firebase_uid: verifyRes?.user?.uid || '',
+            verified_at: new Date().toISOString()
+          }
+        });
+      } catch (err) {
+        console.warn('CRM dispatch error (proceeding with local confirmation):', err);
+      }
+
+      // 3. Trigger Confetti Celebration!
+      fireConfetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      // 4. Update Badge Counter in Hero
+      const counterBadge = document.getElementById('appliedCounterBadge');
+      if (counterBadge) {
+        counterBadge.textContent = getAppliedScholarships().length;
+      }
+
+      // 5. Hide Form & Display Success View
+      const formEl = document.getElementById('schApplyForm');
+      const successView = document.getElementById('applySuccessView');
+
+      if (formEl) formEl.style.display = 'none';
+      if (successView) {
+        successView.innerHTML = renderApplySuccessContent(submissionRecord);
+        successView.style.display = 'block';
+
+        const closeSuccessBtn = document.getElementById('btnCloseSuccessModal');
+        if (closeSuccessBtn) {
+          closeSuccessBtn.onclick = () => {
+            const overlay = document.getElementById('schApplyModalOverlay');
+            if (overlay) overlay.style.display = 'none';
+            document.body.style.overflow = '';
+            openMyApplicationsModal();
+          };
+        }
+      }
+
+      // Update card state in grid
+      updateScholarshipsGrid();
+    },
+    onCancel: () => {
+      if (submitBtn) submitBtn.disabled = false;
+      if (btnTxt) btnTxt.style.display = 'inline';
+      if (btnSpinner) btnSpinner.style.display = 'none';
+    }
+  });
 }
 
 /**

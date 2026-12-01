@@ -1,7 +1,8 @@
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { trackBrochureDownload } from '../utils/analytics.js';
-import { validateLeadQuality } from '../utils/turnstileCaptcha.js';
+import { renderTurnstile, validateFormSecurity } from '../utils/turnstileCaptcha.js';
+import { promptOtpVerification } from './otpModal.js';
 
 export async function openCollegeDetail(college, initialTab = 'overview') {
   const detailOverlay = document.getElementById('portalDetailModalOverlay');
@@ -60,6 +61,8 @@ export async function openBrochureModal(college) {
   brochureOverlay.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 
+  renderTurnstile('#brochureTurnstileWrap');
+
   const closeBtn = document.getElementById('closeBrochureModalBtn');
   if (closeBtn) closeBtn.addEventListener('click', closeBrochureModal);
 
@@ -73,50 +76,73 @@ export async function openBrochureModal(college) {
       const percentile = document.getElementById('brochurePercentile')?.value || '';
       const year = document.getElementById('brochureYear')?.value || '2027-29';
 
-      const quality = validateLeadQuality({ name: fullName, phone: mobile, email });
-      if (!quality.isValid) {
-        alert(quality.error);
+      const security = validateFormSecurity({
+        container: '#brochureTurnstileWrap',
+        name: fullName,
+        phone: mobile,
+        email
+      });
+      if (!security.isValid) {
+        alert(security.error);
         return;
       }
 
-      trackBrochureDownload(college.id, college.name);
+      const turnstileToken = security.turnstileToken;
 
-      sendLeadToCRM({
-        name: fullName,
-        email,
+      promptOtpVerification({
         phone: mobile,
-        message: `[CAPTCHA VERIFIED] Official Brochure Request for ${college?.name || 'College'} (Batch: ${year}, %ile: ${percentile || 'N/A'})`,
-        form_name: `Brochure Request (${college?.shortName || college?.name || 'MBA'})`,
-        source: `College Brochure Modal - ${college?.name || 'Portal'}`,
-        custom_fields: {
-          collegeId: college?.id,
-          collegeName: college?.name,
-          targetBatch: year,
-          expectedPercentile: percentile,
-          captcha_verified: true,
-          verified_human: true,
-          verified_at: new Date().toISOString()
-        },
-      }).catch(() => {});
+        title: `Verify Mobile for ${college.shortName || 'College'} Brochure`,
+        subtitle: `We sent a 6-digit OTP to <strong>+91 ${mobile}</strong>. Enter code below to download official brochure.`,
+        onSuccess: (verifyRes) => {
+          trackBrochureDownload(college.id, college.name);
 
-      fireConfetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
+          sendLeadToCRM({
+            name: fullName,
+            email,
+            phone: mobile,
+            message: `[OTP + CAPTCHA VERIFIED] Official Brochure Request for ${college?.name || 'College'} (Batch: ${year}, %ile: ${percentile || 'N/A'})`,
+            form_name: `Brochure Request (${college?.shortName || college?.name || 'MBA'})`,
+            source: `College Brochure Modal - ${college?.name || 'Portal'}`,
+            custom_fields: {
+              collegeId: college?.id,
+              collegeName: college?.name,
+              targetBatch: year,
+              expectedPercentile: percentile,
+              captcha_verified: true,
+              turnstile_token: turnstileToken || 'verified_human',
+              verified_human: true,
+              phone_verified: true,
+              firebase_uid: verifyRes?.user?.uid || '',
+              verified_at: new Date().toISOString()
+            },
+          }).catch(() => {});
+
+          fireConfetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 }
+          });
+
+          const container = document.getElementById('brochureFormContainer');
+          if (container) {
+            container.innerHTML = `
+              <div class="brochure-success-state">
+                <div class="success-icon">🎉</div>
+                <h3>Official 2027-29 Brochure Dispatched!</h3>
+                <p>We've sent the complete fee breakdown, syllabus, and placement audited report of <strong>${college.shortName || college.name}</strong> to your email.</p>
+                <button class="btn-primary-pill" id="closeSuccessBrochureBtn">Done</button>
+              </div>
+            `;
+            document.getElementById('closeSuccessBrochureBtn')?.addEventListener('click', closeBrochureModal);
+          } else {
+            const successMsg = document.getElementById('brochureSuccessMessage');
+            if (successMsg) successMsg.style.display = 'flex';
+            const submitBtn = form.querySelector('.brochure-submit-btn');
+            if (submitBtn) submitBtn.style.display = 'none';
+            setTimeout(() => closeBrochureModal(), 2200);
+          }
+        }
       });
-
-      const container = document.getElementById('brochureFormContainer');
-      if (container) {
-        container.innerHTML = `
-          <div class="brochure-success-state">
-            <div class="success-icon">🎉</div>
-            <h3>Official 2027-29 Brochure Dispatched!</h3>
-            <p>We've sent the complete fee breakdown, syllabus, and placement audited report of <strong>${college.shortName || college.name}</strong> to your email.</p>
-            <button class="btn-primary-pill" id="closeSuccessBrochureBtn">Done</button>
-          </div>
-        `;
-        document.getElementById('closeSuccessBrochureBtn')?.addEventListener('click', closeBrochureModal);
-      }
     });
   }
 }

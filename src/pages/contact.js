@@ -308,6 +308,9 @@ export function renderContactPage() {
                 <textarea id="mentorNotes" rows="3" placeholder="e.g. Evaluating my chances for SPJIMR & MDI Gurgaon with 8/8/7 profile and non-engineer background..." class="form-textarea"></textarea>
               </div>
 
+              <!-- Cloudflare Turnstile Human Verification -->
+              <div class="contact-turnstile-wrap" id="contactTurnstileWrap" style="margin: 10px 0 14px; display: flex; justify-content: center; min-height: 65px;"></div>
+
               <!-- Submit Button -->
               <button type="submit" class="booking-submit-btn" id="submitBookingBtn">
                 <span>Confirm 1-on-1 Mentorship Call</span>
