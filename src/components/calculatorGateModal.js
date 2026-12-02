@@ -227,8 +227,10 @@ export function initCalculatorGateModal() {
   });
 
   // Handle Form Submission
+  let isSubmitting = false;
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (!validateGateForm()) return;
 
     const name = document.getElementById('cgInputName')?.value.trim();
@@ -254,12 +256,16 @@ export function initCalculatorGateModal() {
       return;
     }
 
+    isSubmitting = true;
     const turnstileToken = security.turnstileToken;
     const studentLead = { name, phone, email, location, captchaVerified: true };
 
     const submitBtn = document.getElementById('cgSubmitBtn');
     const submitText = document.getElementById('cgSubmitBtnText');
     const spinner = document.getElementById('cgBtnSpinner');
+    if (submitBtn) submitBtn.disabled = true;
+
+    let otpHandled = false;
 
     // Choice 1 + Choice 3: Enforce Firebase Mobile OTP Verification after Turnstile CAPTCHA
     promptOtpVerification({
@@ -267,6 +273,9 @@ export function initCalculatorGateModal() {
       title: `Verify Mobile for ${currentExamType} Scorecard`,
       subtitle: `We sent a 6-digit OTP via SMS to <strong>+91 ${phone}</strong>. Enter code below to unlock your verified score & calls.`,
       onSuccess: async (verifyRes) => {
+        if (otpHandled) return;
+        otpHandled = true;
+
         if (submitBtn) submitBtn.disabled = true;
         if (submitText) submitText.innerText = 'Calculating & Unlocking Scorecard...';
         if (spinner) spinner.style.display = 'inline-block';
@@ -338,6 +347,15 @@ export function initCalculatorGateModal() {
             leadCategory: 'calculator_gate',
           });
 
+          // Report CAT Score Calculator Lead Conversion to Google Ads (once per valid submission)
+          if (currentExamType === 'CAT' && typeof window !== 'undefined' && typeof window.gtag === 'function') {
+            window.gtag('event', 'conversion', {
+              'send_to': 'AW-18599616638/a9L5COWBysMdEP7A_qRF',
+              'value': 1.0,
+              'currency': 'INR'
+            });
+          }
+
           // 4. Save to LocalStorage
           saveCalculatorLead(studentLead);
 
@@ -359,12 +377,14 @@ export function initCalculatorGateModal() {
             activePromptCallback(studentLead, null);
           }
         } finally {
+          isSubmitting = false;
           if (submitBtn) submitBtn.disabled = false;
           if (submitText) submitText.innerText = 'Unlock My Scorecard & Eligible Calls 🚀';
           if (spinner) spinner.style.display = 'none';
         }
       },
       onCancel: () => {
+        isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
         if (submitText) submitText.innerText = 'Unlock My Scorecard & Eligible Calls 🚀';
         if (spinner) spinner.style.display = 'none';
