@@ -1147,7 +1147,7 @@ function openPreTestModal(test) {
       phone,
       title: `Verify Mobile to Start ${test.shortTitle}`,
       subtitle: `We sent a 6-digit OTP via SMS to <strong>+91 ${phone}</strong>. Verify your number to launch your CBT exam session.`,
-      onSuccess: (verifyRes) => {
+      onSuccess: async (verifyRes) => {
         const candidateData = {
           name,
           phone,
@@ -1167,8 +1167,9 @@ function openPreTestModal(test) {
           submitBtn.innerHTML = `<span>Starting Examination...</span>`;
         }
 
+        let leadSaved = false;
         try {
-          sendLeadToCRM({
+          const crmRes = await sendLeadToCRM({
             name,
             phone,
             email,
@@ -1192,8 +1193,17 @@ function openPreTestModal(test) {
               verified_at: new Date().toISOString()
             }
           });
+          leadSaved = Boolean(crmRes && crmRes.success !== false);
         } catch (crmErr) {
           console.warn('CRM send lead notice:', crmErr);
+        }
+
+        if (leadSaved && test.id === 'dec-mat-mock-test-free' && typeof window.gtag === 'function') {
+          window.gtag('event', 'conversion', {
+            'send_to': 'AW-18599616638/a9L5COWBysMdEP7A_qRF',
+            'value': 1.0,
+            'currency': 'INR'
+          });
         }
 
         // Close modal & launch CBT Exam Engine
