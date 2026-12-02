@@ -83,6 +83,12 @@ const EXACT_REDIRECTS = {
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+
+  // Never redirect or rewrite API routes (301 redirects convert POST into GET -> 405)
+  if (url.pathname.toLowerCase().startsWith('/api/')) {
+    return context.next();
+  }
+
   let redirectNeeded = false;
 
   // 1. Force HTTPS (inspect cf-visitor, x-forwarded-proto, and url.protocol)

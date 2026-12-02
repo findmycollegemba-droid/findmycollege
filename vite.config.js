@@ -1,15 +1,49 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { onRequestPost as scanCatPost, onRequestOptions as scanCatOptions } from './functions/api/scan-cat-response.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+function createApiMiddleware() {
+  return async (req, res, next) => {
+    const rawUrl = req.url || '';
+    const [pathname] = rawUrl.split('?');
+    if (pathname === '/api/scan-cat-response' || pathname === '/api/scan-cat-response/') {
+      if (req.method === 'OPTIONS') {
+        const response = await scanCatOptions();
+        res.statusCode = response.status;
+        response.headers.forEach((v, k) => res.setHeader(k, v));
+        res.end();
+        return;
+      }
+      if (req.method === 'POST') {
+        const chunks = [];
+        for await (const chunk of req) chunks.push(chunk);
+        const bodyText = Buffer.concat(chunks).toString('utf8');
+        const webReq = new Request(`http://${req.headers.host || 'localhost'}${rawUrl}`, {
+          method: 'POST',
+          headers: req.headers,
+          body: bodyText
+        });
+        const response = await scanCatPost({ request: webReq });
+        res.statusCode = response.status;
+        response.headers.forEach((v, k) => res.setHeader(k, v));
+        res.end(await response.text());
+        return;
+      }
+    }
+    next();
+  };
+}
 
 export default defineConfig({
   plugins: [
     {
       name: 'html-clean-urls',
       configureServer(server) {
+        server.middlewares.use(createApiMiddleware());
         server.middlewares.use((req, res, next) => {
           const rawUrl = req.url || '';
           const [pathname, search] = rawUrl.split('?');
@@ -18,6 +52,9 @@ export default defineConfig({
           }
           next();
         });
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use(createApiMiddleware());
       }
     }
   ],

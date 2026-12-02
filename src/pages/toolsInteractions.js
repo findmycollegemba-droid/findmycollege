@@ -429,10 +429,14 @@ export function initToolsInteractions() {
     }
 
     const inputUrl = catUrlInput?.value.trim() || '';
+    const isSamplePlaceholderUrl =
+      inputUrl.includes('/CAT2026/CandidateResponseSheet.html') ||
+      inputUrl.includes('/CAT2026_Slot1/CandidateResponseSheet.html') ||
+      inputUrl.includes('/CAT2026_Slot2/CandidateResponseSheet.html');
     let parsedData = null;
 
     // Check if live response sheet URL from Digialm or IIM CAT is provided
-    if (inputUrl && (inputUrl.includes('digialm.com') || inputUrl.includes('iimcat.ac.in'))) {
+    if (inputUrl && !isSamplePlaceholderUrl && (inputUrl.includes('digialm.com') || inputUrl.includes('iimcat.ac.in'))) {
       try {
         const resp = await fetch('/api/scan-cat-response', {
           method: 'POST',

@@ -121,6 +121,9 @@ export async function onRequestPost(context) {
       else if (/Section\s*:\s*DILR|Data Interpretation/i.test(block)) currentSection = 'dilr';
       else if (/Section\s*:\s*QA|Quantitative Aptitude/i.test(block)) currentSection = 'qa';
 
+      const hasQuestionMarker = /class="question-pnl"|Question ID|Question Type\s*:|Chosen Option\s*:|Status\s*:/i.test(block);
+      if (!hasQuestionMarker) continue;
+
       const isSa = /Question Type\s*:\s*(?:SA|TITA|Non-MCQ)/i.test(block);
 
       const statusMatch = block.match(/Status\s*:\s*([^<\n]+)/i);
