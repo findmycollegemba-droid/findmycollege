@@ -1050,7 +1050,7 @@ function generateCatCalculatorBodyHtml() {
             <input 
               type="url" 
               id="prerenderedUrlInput" 
-              placeholder="https://cdn.digialm.com/.../CandidateResponseSheet.html" 
+              placeholder="Paste your official Digialm response sheet link (e.g. https://cdn.digialm.com/...)" 
               style="flex: 1; min-width: 280px; padding: 13px 16px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-size: 0.95rem; outline: none; background: #FFFFFF;"
             />
             <a href="/tools/cat-college-predictor" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(107, 44, 245, 0.3);">
@@ -1060,10 +1060,7 @@ function generateCatCalculatorBodyHtml() {
           </div>
 
           <div style="display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; font-size: 0.85rem; color: #64748B;">
-            <span style="font-weight: 600;">⚡ Instant Demos:</span>
-            <a href="/tools/cat-college-predictor" style="color: #6B2CF5; text-decoration: none; font-weight: 600;">Try Sample Slot 1 Sheet</a> •
-            <a href="/tools/cat-college-predictor" style="color: #6B2CF5; text-decoration: none; font-weight: 600;">Try Sample Slot 2 Sheet</a> •
-            <a href="https://iimcat.ac.in" target="_blank" rel="noopener noreferrer" style="color: #0369A1; text-decoration: none; font-weight: 600;">Log in to iimcat.ac.in for Response Sheet ↗</a>
+            <a href="https://iimcat.ac.in" target="_blank" rel="noopener noreferrer" style="color: #0369A1; text-decoration: none; font-weight: 600;">Log in to iimcat.ac.in to get your Response Sheet link ↗</a>
           </div>
 
           <div style="margin-top: 12px; padding: 10px 14px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; font-size: 0.85rem; color: #1E40AF; line-height: 1.5;">

@@ -1,4 +1,4 @@
-import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, parseResponseSheetHTML, getSampleResponseSheet } from '../utils/calculators.js';
+import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, parseResponseSheetHTML } from '../utils/calculators.js';
 import { promptCalculatorGate, getSavedCalculatorLead, openCalculatorGate } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
@@ -70,9 +70,151 @@ export function initToolsInteractions() {
     });
   });
 
-  // Current active tier filter for predicted college calls
+  // Current active tier filter for predicted college calls & question audit
   let activeTierFilter = 'all';
+  let activeQuestionFilter = 'all';
   let lastCatResult = null;
+  let lastParsedQuestions = [];
+
+  const escapeHtmlStr = (val = '') => String(val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const renderSectionBreakdownTable = (res) => {
+    const tbody = document.getElementById('catSectionBreakdownTableBody');
+    const cutoffStrip = document.getElementById('catSectionalCutoffStrip');
+    const metaSub = document.getElementById('catDashboardMetaSub');
+    if (!tbody || !res?.sectionsBreakdown) return;
+
+    if (metaSub) {
+      metaSub.innerText = `Slot ${res.slot} Normalization Applied • Category: ${res.category} • Official +3 / −1 / 0 Marking`;
+    }
+
+    if (cutoffStrip && res.sectionalCutoffs) {
+      const c = res.sectionalCutoffs;
+      cutoffStrip.innerHTML = `
+        <span class="cutoff-pill ${c.clears85All ? 'pass' : 'warn'}">${c.clears85All ? '✓' : '✕'} 85%ile Sectional (Old IIMs)</span>
+        <span class="cutoff-pill ${c.clears80All ? 'pass' : 'warn'}">${c.clears80All ? '✓' : '✕'} 80%ile Sectional (CAP/New IIMs)</span>
+        <span class="cutoff-pill ${c.clears75All ? 'pass' : 'warn'}">${c.clears75All ? '✓' : '✕'} 75%ile Sectional</span>
+      `;
+    }
+
+    const rowsHtml = res.sectionsBreakdown.map(sec => `
+      <tr>
+        <td><strong>${sec.label}</strong></td>
+        <td>${sec.totalQuestions}</td>
+        <td>${sec.attempted}</td>
+        <td><strong>${sec.correct}</strong> <span class="tbl-sub-note">(${sec.correctMcq} MCQ + ${sec.correctTita} TITA)</span></td>
+        <td>${sec.incorrect} <span class="tbl-sub-note">(${sec.wrongMcq} MCQ / ${sec.wrongTita} TITA)</span></td>
+        <td class="text-green">+${sec.positiveMarks}</td>
+        <td class="text-coral">${sec.negativeMarks > 0 ? '-' + sec.negativeMarks : '0'}</td>
+        <td><strong>${sec.netRawScore}</strong> <span class="tbl-sub-note">(Scaled: ${sec.scaledScore})</span></td>
+        <td>
+          <strong>${sec.expectedPercentile}%ile</strong>
+          <div class="tbl-cutoff-tag ${sec.clears85 ? 'pass-high' : (sec.clears75 ? 'pass-mid' : 'fail')}">${sec.cutoffStatus}</div>
+        </td>
+      </tr>
+    `).join('');
+
+    const totalRowHtml = `
+      <tr class="breakdown-total-row">
+        <td><strong>Overall</strong></td>
+        <td><strong>${res.totalQuestions}</strong></td>
+        <td><strong>${res.totalAttempted}</strong></td>
+        <td><strong>${res.totalCorrect}</strong> <span class="tbl-sub-note">(${res.correctMcqCount} MCQ + ${res.correctTitaCount} TITA)</span></td>
+        <td><strong>${res.totalWrong}</strong> <span class="tbl-sub-note">(${res.wrongMcqCount} MCQ / ${res.wrongTitaCount} TITA)</span></td>
+        <td class="text-green"><strong>+${res.positiveMarksTotal ?? (res.totalCorrect * 3)}</strong></td>
+        <td class="text-coral"><strong>${res.negativePenalty > 0 ? '-' + res.negativePenalty : '0'}</strong></td>
+        <td><strong>${res.totalRaw}</strong> <span class="tbl-sub-note">(Scaled: ${res.scaledScore})</span></td>
+        <td><strong style="color:#2563EB;">${res.estimatedPercentile}%ile</strong></td>
+      </tr>
+    `;
+
+    tbody.innerHTML = rowsHtml + totalRowHtml;
+  };
+
+  const renderQuestionAuditAccordion = (questions = [], filter = 'all') => {
+    const listEl = document.getElementById('catQuestionAuditList');
+    const filterWrap = document.getElementById('catQuestionAuditFilters');
+    if (!listEl) return;
+
+    const counts = {
+      all: questions.length,
+      correct: questions.filter(q => q.outcome === 'correct').length,
+      incorrect: questions.filter(q => q.outcome === 'incorrect').length,
+      unattempted: questions.filter(q => q.outcome === 'unattempted').length
+    };
+
+    if (filterWrap) {
+      const btnLabels = {
+        all: `All (${counts.all})`,
+        correct: `✓ Correct (${counts.correct})`,
+        incorrect: `✕ Incorrect (${counts.incorrect})`,
+        unattempted: `⚪ Unattempted (${counts.unattempted})`
+      };
+      filterWrap.querySelectorAll('.q-filter-btn').forEach(btn => {
+        const key = btn.getAttribute('data-q-filter');
+        if (btnLabels[key]) btn.innerText = btnLabels[key];
+      });
+    }
+
+    if (!questions.length) {
+      listEl.innerHTML = `
+        <div class="q-audit-empty">
+          Upload a saved Digialm <code>.html</code> file or scan your official response sheet link above to unlock question-by-question audit details (Question ID, Chosen Option vs Official Key, Status, and Marks).
+        </div>
+      `;
+      return;
+    }
+
+    const filtered = filter === 'all' ? questions : questions.filter(q => q.outcome === filter);
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="q-audit-empty">No questions match the "${escapeHtmlStr(filter)}" filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(q => {
+      const outcomeClass = q.outcome === 'correct' ? 'is-correct' : (q.outcome === 'incorrect' ? 'is-incorrect' : 'is-unattempted');
+      const marksLabel = q.marks > 0 ? `+${q.marks}` : `${q.marks}`;
+      const ruleNote = q.outcome === 'correct'
+        ? '+3 marks awarded for correct answer.'
+        : (q.outcome === 'unattempted'
+          ? '0 marks (unattempted question).'
+          : (q.questionType === 'TITA'
+            ? '0 marks (TITA / Non-MCQ carries zero negative marking).'
+            : '−1 mark deducted for incorrect MCQ.'));
+
+      return `
+        <details class="q-audit-item ${outcomeClass}">
+          <summary class="q-audit-summary">
+            <div class="q-sum-left">
+              <span class="q-num-pill">Q${q.index}</span>
+              <span class="q-sec-pill">${escapeHtmlStr(q.section)}</span>
+              <span class="q-type-pill">${escapeHtmlStr(q.questionType)}</span>
+              <span class="q-id-text">ID: ${escapeHtmlStr(q.questionId)}</span>
+            </div>
+            <div class="q-sum-right">
+              <span class="q-ans-mini">Your: <strong>${escapeHtmlStr(q.userAnswer)}</strong></span>
+              <span class="q-ans-mini">Key: <strong>${escapeHtmlStr(q.correctAnswer)}</strong></span>
+              <span class="q-marks-pill ${outcomeClass}">${marksLabel}</span>
+            </div>
+          </summary>
+          <div class="q-audit-body">
+            ${q.questionSnippet ? `<p class="q-snippet-text">${escapeHtmlStr(q.questionSnippet)}</p>` : ''}
+            <div class="q-detail-meta-grid">
+              <div><span>Question Status:</span> <strong>${escapeHtmlStr(q.status)}</strong></div>
+              <div><span>Your Response:</span> <strong>${escapeHtmlStr(q.userAnswer)}</strong></div>
+              <div><span>Official Key:</span> <strong>${escapeHtmlStr(q.correctAnswer)}</strong></div>
+              <div><span>Scoring Rule:</span> <strong>${ruleNote}</strong></div>
+            </div>
+          </div>
+        </details>
+      `;
+    }).join('');
+  };
 
   // Function to render predicted B-School calls
   const renderCalls = (tierCalls, filter = 'all') => {
@@ -145,9 +287,13 @@ export function initToolsInteractions() {
     const barDilr = document.getElementById('catBarDilr');
     const barQa = document.getElementById('catBarQa');
 
+    const percMiniEl = document.getElementById('catResOverallPercMini');
+    const scaledLblEl = document.getElementById('catResScaledLbl');
     if (percEl) percEl.innerText = `${res.estimatedPercentile} %ile`;
-    if (rawEl) rawEl.innerText = `${res.totalRaw}`;
+    if (percMiniEl) percMiniEl.innerText = `${res.estimatedPercentile} %ile`;
+    if (rawEl) rawEl.innerText = `${res.totalRaw} / ${res.totalQuestions * 3}`;
     if (scaleEl) scaleEl.innerText = `${res.scaledScore}`;
+    if (scaledLblEl) scaledLblEl.innerText = `Expected Scaled (Slot ${res.slot})`;
     if (accEl) accEl.innerText = `${res.accuracy}%`;
     if (attEl) attEl.innerText = `${res.totalAttempted} / ${res.totalQuestions || 68}`;
 
@@ -194,8 +340,15 @@ export function initToolsInteractions() {
       if (aspirantLoc) aspirantLoc.innerText = `📍 ${savedStudent.location}`;
     }
 
-    // Render Calls
+    // Render Calls, Breakdown Table & Question Audit Accordion
     renderCalls(res.tierCalls, activeTierFilter);
+    renderSectionBreakdownTable(res);
+    if (Array.isArray(candidateInfo?.questions)) {
+      lastParsedQuestions = candidateInfo.questions;
+    } else if (Array.isArray(res.questions)) {
+      lastParsedQuestions = res.questions;
+    }
+    renderQuestionAuditAccordion(lastParsedQuestions, activeQuestionFilter);
 
     // Confetti celebration if high percentile
     if (parseFloat(res.estimatedPercentile) >= 95) {
@@ -321,6 +474,16 @@ export function initToolsInteractions() {
     });
   });
 
+  // Question Audit Filter Tabs
+  document.querySelectorAll('.q-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.q-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeQuestionFilter = btn.getAttribute('data-q-filter') || 'all';
+      renderQuestionAuditAccordion(lastParsedQuestions, activeQuestionFilter);
+    });
+  });
+
   // Call Tier Tabs
   document.querySelectorAll('.tier-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -340,6 +503,7 @@ export function initToolsInteractions() {
     const student = lead || getSavedCalculatorLead();
     const teaser = document.getElementById('catLockedTeaser');
     const unlocked = document.getElementById('catUnlockedResults');
+    const detailedDashboard = document.getElementById('catDetailedDashboard');
     const aspirantBar = document.getElementById('catAspirantBar');
     const aspirantName = document.getElementById('catAspirantName');
     const aspirantLoc = document.getElementById('catAspirantLocation');
@@ -347,6 +511,7 @@ export function initToolsInteractions() {
     if (student) {
       if (teaser) teaser.style.display = 'none';
       if (unlocked) unlocked.style.display = 'block';
+      if (detailedDashboard) detailedDashboard.style.display = 'block';
       if (aspirantBar) aspirantBar.style.display = 'flex';
       if (aspirantName) aspirantName.innerText = student.name;
       if (aspirantLoc) aspirantLoc.innerText = `📍 ${student.location}`;
@@ -354,6 +519,7 @@ export function initToolsInteractions() {
     } else {
       if (teaser) teaser.style.display = 'block';
       if (unlocked) unlocked.style.display = 'none';
+      if (detailedDashboard) detailedDashboard.style.display = 'none';
       if (aspirantBar) aspirantBar.style.display = 'none';
       return false;
     }
@@ -452,42 +618,46 @@ export function initToolsInteractions() {
     }
   };
 
-  const executeUrlScan = async (slotNum = '1', studentLead = null, isSample = false) => {
+  const fetchAndParseUrl = async (inputUrl) => {
+    if (!inputUrl || !isValidDigialmUrl(inputUrl)) {
+      return { error: 'Please paste a valid official response sheet link from cdn.digialm.com or iimcat.ac.in.' };
+    }
+    try {
+      const resp = await fetch('/api/scan-cat-response', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: inputUrl })
+      });
+      const json = await resp.json().catch(() => null);
+      if (resp.ok && json?.success) {
+        return { data: json };
+      }
+      return {
+        error: json?.error || `Could not fetch or parse this response sheet (HTTP ${resp.status}). Try copying the page source (Ctrl+U / Cmd+U) into the HTML Source tab or using the 1-Click Bookmarklet.`
+      };
+    } catch (err) {
+      console.warn('Backend response sheet scan proxy offline or unreachable:', err);
+      return {
+        error: 'Live response sheet scanner is unavailable offline. Please copy the page source (Ctrl+U / Cmd+U) and paste it into the HTML Source tab.'
+      };
+    }
+  };
+
+  btnScanUrl?.addEventListener('click', async () => {
     clearScanError();
-    const student = studentLead || getSavedCalculatorLead();
-    const candidateName = student ? student.name : 'Rahul Sharma';
     const inputUrl = catUrlInput?.value.trim() || '';
+    if (!inputUrl || !isValidDigialmUrl(inputUrl)) {
+      showScanError('Please paste your official cdn.digialm.com / iimcat.ac.in response sheet URL above.');
+      catUrlInput?.focus();
+      return;
+    }
 
     if (btnScanUrl) {
       btnScanUrl.innerHTML = `<span>⚡ Analyzing 68 Questions...</span>`;
       btnScanUrl.disabled = true;
     }
 
-    let parsedData = null;
-    let scanError = '';
-
-    if (isSample) {
-      parsedData = getSampleResponseSheet(slotNum, candidateName);
-    } else if (!inputUrl || !isValidDigialmUrl(inputUrl)) {
-      scanError = 'Please enter a valid official response sheet link from cdn.digialm.com or iimcat.ac.in (or click a Sample Demo button below).';
-    } else {
-      try {
-        const resp = await fetch('/api/scan-cat-response', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: inputUrl })
-        });
-        const json = await resp.json().catch(() => null);
-        if (resp.ok && json?.success) {
-          parsedData = json;
-        } else {
-          scanError = json?.error || `Could not fetch or parse this response sheet (HTTP ${resp.status}). Try using the HTML Source tab (Ctrl+U / Cmd+U) or the 1-Click Bookmarklet.`;
-        }
-      } catch (err) {
-        console.warn('Backend response sheet scan proxy offline or unreachable:', err);
-        scanError = 'Live response sheet scanner is unavailable offline. Please copy the page source (Ctrl+U / Cmd+U) and paste it into the HTML Source tab.';
-      }
-    }
+    const { data: parsedData, error: scanError } = await fetchAndParseUrl(inputUrl);
 
     if (btnScanUrl) {
       btnScanUrl.innerHTML = `<span>Scan Response Sheet</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
@@ -499,88 +669,59 @@ export function initToolsInteractions() {
       return;
     }
 
-    const res = calculateCATScore({
-      slot: parsedData.slot || slotNum,
+    const computeScannedResult = () => calculateCATScore({
+      slot: parsedData.slot || '1',
       category: document.getElementById('catCategorySelect')?.value || 'GEN',
       varc: parsedData.varc,
       dilr: parsedData.dilr,
       qa: parsedData.qa,
+      questions: parsedData.questions,
       profile: getProfileData()
     });
 
-    if (parsedData.unknownTitaCount > 0) {
-      showScanError(`Note: ${parsedData.unknownTitaCount} TITA question(s) did not contain an answer key in the HTML and were evaluated with 0 marks.`);
-    }
-
-    updateCatLockState(student);
-    applyAndDisplayCatResults(res, parsedData);
-    syncInputsFromObject(parsedData.varc, parsedData.dilr, parsedData.qa);
-  };
-
-  const getCatUrlScanResult = (slotNum = '1') => {
-    const student = getSavedCalculatorLead();
-    const sampleData = getSampleResponseSheet(slotNum, student?.name || 'Rahul Sharma');
-    return calculateCATScore({
-      slot: sampleData.slot,
-      category: document.getElementById('catCategorySelect')?.value || 'GEN',
-      varc: sampleData.varc,
-      dilr: sampleData.dilr,
-      qa: sampleData.qa,
-      profile: getProfileData()
-    });
-  };
-
-  btnScanUrl?.addEventListener('click', () => {
-    clearScanError();
-    const val = catUrlInput?.value.trim() || '';
-    if (!val || !isValidDigialmUrl(val)) {
-      showScanError('Please paste your official cdn.digialm.com / iimcat.ac.in response sheet URL, or click one of the Sample Demo buttons below.');
-      catUrlInput?.focus();
-      return;
-    }
     promptCalculatorGate({
       exam: 'CAT',
-      getResult: () => getCatUrlScanResult('1'),
-      onUnlocked: (lead) => {
+      getResult: computeScannedResult,
+      onUnlocked: (lead, gateRes) => {
         updateCatLockState(lead);
-        executeUrlScan('1', lead, false);
+        const res = gateRes || computeScannedResult();
+        if (parsedData.unknownTitaCount > 0) {
+          showScanError(`Note: ${parsedData.unknownTitaCount} TITA question(s) did not contain an answer key in the HTML and were evaluated with 0 marks.`);
+        }
+        applyAndDisplayCatResults(res, parsedData);
+        syncInputsFromObject(parsedData.varc, parsedData.dilr, parsedData.qa);
       }
     });
   });
 
-  document.getElementById('btnLoadSampleUrl')?.addEventListener('click', () => {
-    clearScanError();
-    if (catUrlInput) {
-      catUrlInput.value = 'https://cdn.digialm.com//per/g01/pub/756/touchstone/AssessmentQPHTMLMode1//CAT2026_Slot1/CandidateResponseSheet.html';
-    }
-    promptCalculatorGate({
-      exam: 'CAT',
-      getResult: () => getCatUrlScanResult('1'),
-      onUnlocked: (lead) => {
-        updateCatLockState(lead);
-        executeUrlScan('1', lead, true);
-      }
-    });
-  });
-
-  document.getElementById('btnLoadSampleSlot2')?.addEventListener('click', () => {
-    clearScanError();
-    if (catUrlInput) {
-      catUrlInput.value = 'https://cdn.digialm.com//per/g01/pub/756/touchstone/AssessmentQPHTMLMode1//CAT2026_Slot2/CandidateResponseSheet.html';
-    }
-    promptCalculatorGate({
-      exam: 'CAT',
-      getResult: () => getCatUrlScanResult('2'),
-      onUnlocked: (lead) => {
-        updateCatLockState(lead);
-        executeUrlScan('2', lead, true);
-      }
-    });
-  });
-
-  // HTML Source Parse Handler
+  // HTML Source & File Upload Handlers
   const btnParseSource = document.getElementById('btnParseSource');
   const catSourceInput = document.getElementById('catSourceInput');
+  const catHtmlFileInput = document.getElementById('catHtmlFileInput');
+  const btnUploadHtmlFile = document.getElementById('btnUploadHtmlFile');
+  const catUploadedFileName = document.getElementById('catUploadedFileName');
+
+  btnUploadHtmlFile?.addEventListener('click', () => {
+    catHtmlFileInput?.click();
+  });
+
+  catHtmlFileInput?.addEventListener('change', async (e) => {
+    clearScanError();
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (catUploadedFileName) {
+      catUploadedFileName.innerText = `Selected: ${file.name}`;
+    }
+    try {
+      const htmlText = await file.text();
+      if (catSourceInput) {
+        catSourceInput.value = htmlText;
+      }
+      btnParseSource?.click();
+    } catch (err) {
+      showScanError(`Could not read uploaded HTML file: ${err.message}`);
+    }
+  });
 
   const getCatSourceResult = () => {
     const source = catSourceInput?.value || '';
@@ -591,6 +732,7 @@ export function initToolsInteractions() {
       varc: parsed.varc,
       dilr: parsed.dilr,
       qa: parsed.qa,
+      questions: parsed.questions,
       profile: getProfileData()
     });
   };
@@ -626,6 +768,7 @@ export function initToolsInteractions() {
       varc: parsed.varc,
       dilr: parsed.dilr,
       qa: parsed.qa,
+      questions: parsed.questions,
       profile: getProfileData()
     });
 
@@ -642,7 +785,7 @@ export function initToolsInteractions() {
     clearScanError();
     const source = catSourceInput?.value.trim() || '';
     if (!source) {
-      showScanError('Please paste the complete HTML source of your Digialm response sheet, or click "Load Demo HTML Source".');
+      showScanError('Please paste the complete HTML source of your Digialm response sheet.');
       catSourceInput?.focus();
       return;
     }
@@ -662,61 +805,6 @@ export function initToolsInteractions() {
       return;
     }
 
-    promptCalculatorGate({
-      exam: 'CAT',
-      getResult: () => getCatSourceResult(),
-      onUnlocked: (lead) => {
-        updateCatLockState(lead);
-        executeSourceParse(lead);
-      }
-    });
-  });
-
-  document.getElementById('btnLoadSampleSource')?.addEventListener('click', () => {
-    clearScanError();
-    if (catSourceInput) {
-      catSourceInput.value = `<!DOCTYPE html><html><body>
-<table class="menu-tbl">
-  <tr><td>Candidate Name</td><td>Pooja Verma</td></tr>
-  <tr><td>Roll Number</td><td>CAT26029841</td></tr>
-  <tr><td>Test Date</td><td>29/11/2026</td></tr>
-  <tr><td>Test Time</td><td>12:30 PM - 2:30 PM</td></tr>
-</table>
-<div class="section-cntnr">
-  <div class="section-lbl"><span>Section : VARC</span></div>
-  <div class="question-pnl">
-    <table class="questionRowTbl"><tr><td class="rightAns">2. Correct Option 2</td></tr></table>
-    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>101</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Chosen Option :</td><td>2</td></tr></table>
-  </div>
-  <div class="question-pnl">
-    <table class="questionRowTbl"><tr><td class="rightAns">1. Correct Option 1</td></tr></table>
-    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>102</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Chosen Option :</td><td>3</td></tr></table>
-  </div>
-  <div class="question-pnl">
-    <table class="questionRowTbl"><tr><td>Possible Answer :</td><td>3412</td></tr></table>
-    <table class="menu-tbl"><tr><td>Question Type :</td><td>SA</td></tr><tr><td>Question ID :</td><td>103</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Given Answer :</td><td>3412</td></tr></table>
-  </div>
-</div>
-<div class="section-cntnr">
-  <div class="section-lbl"><span>Section : DILR</span></div>
-  <div class="question-pnl">
-    <table class="questionRowTbl"><tr><td class="rightAns">4. Correct Option 4</td></tr></table>
-    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>201</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Chosen Option :</td><td>4</td></tr></table>
-  </div>
-  <div class="question-pnl">
-    <table class="questionRowTbl"><tr><td class="rightAns">2. Correct Option 2</td></tr></table>
-    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>202</td></tr><tr><td>Status :</td><td>Not Answered</td></tr><tr><td>Chosen Option :</td><td>--</td></tr></table>
-  </div>
-</div>
-<div class="section-cntnr">
-  <div class="section-lbl"><span>Section : QA</span></div>
-  <div class="question-pnl">
-    <table class="questionRowTbl"><tr><td>Possible Answer :</td><td>42</td></tr></table>
-    <table class="menu-tbl"><tr><td>Question Type :</td><td>SA</td></tr><tr><td>Question ID :</td><td>301</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Given Answer :</td><td>42</td></tr></table>
-  </div>
-</div>
-</body></html>`;
-    }
     promptCalculatorGate({
       exam: 'CAT',
       getResult: () => getCatSourceResult(),
@@ -808,7 +896,10 @@ export function initToolsInteractions() {
     'catDilrCorrectMcq', 'catDilrWrongMcq', 'catDilrCorrectTita', 'catDilrWrongTita',
     'catQaCorrectMcq', 'catQaWrongMcq', 'catQaCorrectTita', 'catQaWrongTita'
   ].forEach(id => {
-    document.getElementById(id)?.addEventListener('input', updateManualLiveScores);
+    document.getElementById(id)?.addEventListener('input', () => {
+      lastParsedQuestions = [];
+      updateManualLiveScores();
+    });
   });
 
   const getCatCalculatedResult = () => {
@@ -833,7 +924,15 @@ export function initToolsInteractions() {
       wrongTita: document.getElementById('catQaWrongTita')?.value
     };
 
-    return calculateCATScore({ slot, category, varc, dilr, qa, profile: getProfileData() });
+    return calculateCATScore({
+      slot,
+      category,
+      varc,
+      dilr,
+      qa,
+      questions: lastParsedQuestions.length ? lastParsedQuestions : null,
+      profile: getProfileData()
+    });
   };
 
   const runCatCalc = () => {
@@ -929,6 +1028,7 @@ export function initToolsInteractions() {
   };
 
   const triggerPreset = (vC, vW, vTc, dC, dW, dTc, qC, qW, qTc) => {
+    lastParsedQuestions = [];
     setCatInputs(vC, vW, vTc, dC, dW, dTc, qC, qW, qTc, 0, 0, 0);
     promptCalculatorGate({
       exam: 'CAT',
@@ -950,8 +1050,13 @@ export function initToolsInteractions() {
     if (getSavedCalculatorLead()) runCatCalc();
   });
 
-  // Print Scorecard
+  // Print / Download Scorecard PDF
   document.getElementById('printScorecardBtn')?.addEventListener('click', () => window.print());
+  document.getElementById('btnDownloadScorecardBottom')?.addEventListener('click', () => window.print());
+  document.getElementById('btnScrollToPredictorCalls')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('catCallsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // ============================================================
   // XAT CALCULATOR

@@ -20746,3 +20746,358 @@ html, body {
     font-size: 1.35rem;
   }
 }
+
+/* ============================================================
+   CAT SCORE CALCULATOR: HTML UPLOAD & DETAILED AUDIT DASHBOARD
+   ============================================================ */
+.html-upload-dropbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+.btn-upload-html {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-upload-html:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.cat-detailed-dashboard {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboard-card-light {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.dashboard-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.dashboard-card-sub {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.cutoff-clearance-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cutoff-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.cutoff-pill.pass {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.cutoff-pill.warn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.cat-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cat-breakdown-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  padding: 11px 12px;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.cat-breakdown-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.cat-breakdown-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.breakdown-total-row {
+  background: #f1f5f9 !important;
+  border-top: 2px solid #cbd5e1;
+}
+
+.tbl-sub-note {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.tbl-cutoff-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.tbl-cutoff-tag.pass-high {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.tbl-cutoff-tag.pass-mid {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.tbl-cutoff-tag.fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.q-audit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.q-filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.q-filter-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.q-filter-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.q-audit-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.q-audit-empty {
+  padding: 20px;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.q-audit-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.q-audit-item.is-correct {
+  border-left: 4px solid #16a34a;
+}
+
+.q-audit-item.is-incorrect {
+  border-left: 4px solid #dc2626;
+}
+
+.q-audit-item.is-unattempted {
+  border-left: 4px solid #94a3b8;
+}
+
+.q-audit-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.84rem;
+}
+
+.q-audit-summary::-webkit-details-marker {
+  display: none;
+}
+
+.q-sum-left, .q-sum-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.q-num-pill {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.q-sec-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.q-type-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.q-id-text {
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.q-ans-mini {
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.q-marks-pill {
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.q-marks-pill.is-correct {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.q-marks-pill.is-incorrect {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.q-marks-pill.is-unattempted {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.q-audit-body {
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.82rem;
+}
+
+.q-snippet-text {
+  margin: 0 0 10px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.q-detail-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  color: #475569;
+}
+
+.dashboard-bottom-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+@media print {
+  header, nav, footer, .cat-mode-selector-card, .cat-profile-evaluator-card,
+  .cat-educational-hub, .cat-seo-content-wrap, .result-actions-row,
+  .dashboard-bottom-cta-bar, .q-audit-filters, #fmcChatbotMount {
+    display: none !important;
+  }
+  .q-audit-accordion-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

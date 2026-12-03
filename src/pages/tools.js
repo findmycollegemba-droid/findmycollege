@@ -86,7 +86,7 @@ export function renderToolsPage(activeSub = 'cat') {
                   <span>⚡ Digialm URL</span>
                 </button>
                 <button type="button" class="mode-pill-btn" id="btnModeSource">
-                  <span>📄 HTML Source</span>
+                  <span>📄 Upload / Paste HTML</span>
                 </button>
                 <button type="button" class="mode-pill-btn" id="btnModeManual">
                   <span>✏️ Manual Marks</span>
@@ -108,7 +108,7 @@ export function renderToolsPage(activeSub = 'cat') {
                   <input 
                     type="url" 
                     id="catUrlInput" 
-                    placeholder="https://cdn.digialm.com/.../CandidateResponseSheet.html" 
+                    placeholder="Paste your official Digialm response sheet link (e.g. https://cdn.digialm.com/...)" 
                     class="scanner-text-input" 
                   />
                   <button type="button" id="btnScanUrl" class="btn-gradient-pill scanner-action-btn">
@@ -118,13 +118,10 @@ export function renderToolsPage(activeSub = 'cat') {
                 </div>
 
                 <div class="scanner-quick-helpers">
-                  <button type="button" class="quick-sample-btn" id="btnLoadSampleUrl">
-                    <span>⚡ Try Sample Slot 1 Response Sheet (Live Demo)</span>
-                  </button>
-                  <button type="button" class="quick-sample-btn" id="btnLoadSampleSlot2">
-                    <span>⚡ Try Sample Slot 2 Response Sheet</span>
-                  </button>
-                  <span class="helper-hint">Instant 68-question analysis with zero upload delay</span>
+                  <a href="https://iimcat.ac.in" target="_blank" rel="noopener noreferrer" class="quick-sample-btn" style="text-decoration: none;">
+                    <span>🔗 Open Official iimcat.ac.in Login ↗</span>
+                  </a>
+                  <span class="helper-hint">Instant 68-question analysis directly from your official response sheet</span>
                 </div>
 
                 <!-- URL Guide Callout -->
@@ -154,11 +151,18 @@ export function renderToolsPage(activeSub = 'cat') {
             <!-- Inline Scanner Error Banner (shown if URL/HTML fails validation or lacks answer key) -->
             <div id="catScanErrorBanner" style="display: none; margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 0.9rem; font-weight: 500;"></div>
 
-            <!-- MODE 2 CONTAINER: HTML SOURCE SCANNER -->
+            <!-- MODE 2 CONTAINER: HTML FILE UPLOAD / SOURCE SCANNER -->
             <div class="cat-mode-content" id="modeContainerSource" style="display:none;">
               <div class="scanner-input-wrap">
+                <div class="html-upload-dropbar">
+                  <input type="file" id="catHtmlFileInput" accept=".html,.htm,text/html" hidden />
+                  <button type="button" id="btnUploadHtmlFile" class="btn-upload-html">
+                    <span>📁 Upload Saved Response Sheet (.html)</span>
+                  </button>
+                  <span class="helper-hint" id="catUploadedFileName">Or paste the raw HTML source code below (Ctrl+U / Cmd+U)</span>
+                </div>
                 <label for="catSourceInput" class="scanner-input-label">
-                  Paste Complete Response Sheet HTML Source (Press <kbd>Ctrl+U</kbd> or <kbd>Cmd+U</kbd> on your Response Sheet page, select all, copy & paste)
+                  Paste Complete Response Sheet HTML Source (Press <kbd>Ctrl+U</kbd> or <kbd>Cmd+U</kbd> on your Response Sheet page, select all, copy &amp; paste)
                 </label>
                 <textarea 
                   id="catSourceInput" 
@@ -169,11 +173,9 @@ export function renderToolsPage(activeSub = 'cat') {
 
                 <div class="scanner-quick-helpers">
                   <button type="button" id="btnParseSource" class="btn-gradient-pill scanner-action-btn">
-                    <span>Parse HTML & Calculate Score</span>
+                    <span>Parse HTML &amp; Calculate Score</span>
                   </button>
-                  <button type="button" class="quick-sample-btn" id="btnLoadSampleSource">
-                    <span>📄 Load Demo HTML Source</span>
-                  </button>
+                  <span class="helper-hint">100% private — parsed directly inside your browser</span>
                 </div>
               </div>
             </div>
@@ -534,25 +536,25 @@ export function renderToolsPage(activeSub = 'cat') {
 
                 <div class="score-summary-grid">
                   <div class="summary-metric">
-                    <div class="s-val text-blue" id="catResTotalRaw">94</div>
-                    <div class="s-lbl">Raw Score / 204</div>
+                    <div class="s-val text-blue" id="catResTotalRaw">94 / 204</div>
+                    <div class="s-lbl">Overall Raw Score</div>
                   </div>
                   <div class="summary-metric">
-                    <div class="s-val text-green" id="catResScaled">90.79</div>
-                    <div class="s-lbl">Scaled Score</div>
+                    <div class="s-val text-green" id="catResScaled">90.31</div>
+                    <div class="s-lbl" id="catResScaledLbl">Expected Scaled Score</div>
                   </div>
                   <div class="summary-metric">
                     <div class="s-val text-yellow" id="catResAccuracy">82.5%</div>
-                    <div class="s-lbl">Attempt Accuracy</div>
+                    <div class="s-lbl">Accuracy % (<span id="catResAttempts">47 / 68</span>)</div>
                   </div>
                   <div class="summary-metric">
-                    <div class="s-val text-coral" id="catResAttempts">47 / 68</div>
-                    <div class="s-lbl">Total Attempts</div>
+                    <div class="s-val text-coral" id="catResOverallPercMini">99.26 %ile</div>
+                    <div class="s-lbl">Estimated Percentile</div>
                   </div>
                 </div>
 
                 <!-- Predicted Calls & Tiers -->
-                <h4 class="breakdown-title" style="margin-top: 20px;">Eligible B-School Shortlists (2027-29 Admission Session)</h4>
+                <h4 class="breakdown-title" id="catCallsSection" style="margin-top: 20px;">Eligible B-School Shortlists (2027-29 Admission Session)</h4>
                 
                 <div class="calls-tier-tabs">
                   <button type="button" class="tier-tab-btn active" data-call-filter="all">All Calls</button>
@@ -568,17 +570,83 @@ export function renderToolsPage(activeSub = 'cat') {
                 </div>
 
                 <div class="result-actions-row">
-                  <button class="btn-action-outline" id="printScorecardBtn">
+                  <button type="button" class="btn-gradient-pill" id="printScorecardBtn" style="padding: 10px 18px; font-size: 0.85rem;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
-                    <span>Print Scorecard</span>
+                    <span>Download Scorecard PDF</span>
                   </button>
                   <a href="/colleges" class="btn-action-outline">
-                    <span>Browse 600+ Colleges →</span>
+                    <span>Check Eligible IIMs &amp; Top B-Schools (College Predictor) →</span>
                   </a>
                   <a href="/contact" class="btn-action-outline ai-outline">
                     <span>Get Free Admission Counseling</span>
                   </a>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Light-Themed Breakdown Dashboard (Revealed when unlocked) -->
+          <div id="catDetailedDashboard" class="cat-detailed-dashboard" style="display: none;">
+            <!-- Section-Wise Breakdown Table -->
+            <div class="dashboard-card-light" id="catSectionBreakdownWrap">
+              <div class="dashboard-card-head">
+                <div>
+                  <h3 class="dashboard-card-title">Section-Wise Score, Normalization &amp; Cutoff Audit</h3>
+                  <p class="dashboard-card-sub" id="catDashboardMetaSub">Official +3 / −1 / 0 Marking • Configurable Slot Normalization Applied</p>
+                </div>
+                <div class="cutoff-clearance-strip" id="catSectionalCutoffStrip">
+                  <!-- Dynamically populated 75/80/85%ile clearance badges -->
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="cat-breakdown-table">
+                  <thead>
+                    <tr>
+                      <th>Section</th>
+                      <th>Total Questions</th>
+                      <th>Attempted</th>
+                      <th>Correct</th>
+                      <th>Incorrect (MCQ vs TITA)</th>
+                      <th>Positive Marks</th>
+                      <th>Negative Marks</th>
+                      <th>Net Raw Score</th>
+                      <th>Expected Percentile</th>
+                    </tr>
+                  </thead>
+                  <tbody id="catSectionBreakdownTableBody">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Question-by-Question Audit Accordion -->
+            <div class="dashboard-card-light" id="catQuestionAuditWrap">
+              <div class="dashboard-card-head">
+                <div>
+                  <h3 class="dashboard-card-title">Question-by-Question Audit Accordion</h3>
+                  <p class="dashboard-card-sub">Review your chosen options / TITA answers against official keys to spot negative-mark traps</p>
+                </div>
+                <div class="q-audit-filters" id="catQuestionAuditFilters">
+                  <button type="button" class="q-filter-btn active" data-q-filter="all">All</button>
+                  <button type="button" class="q-filter-btn" data-q-filter="correct">✓ Correct</button>
+                  <button type="button" class="q-filter-btn" data-q-filter="incorrect">✕ Incorrect</button>
+                  <button type="button" class="q-filter-btn" data-q-filter="unattempted">⚪ Unattempted</button>
+                </div>
+              </div>
+
+              <div id="catQuestionAuditList" class="q-audit-accordion-list">
+                <!-- Dynamically populated -->
+              </div>
+
+              <div class="dashboard-bottom-cta-bar">
+                <button type="button" class="btn-gradient-pill" id="btnDownloadScorecardBottom">
+                  <span>📄 Download Scorecard PDF</span>
+                </button>
+                <a href="#catCallsSection" class="btn-action-outline" id="btnScrollToPredictorCalls">
+                  <span>🏛️ Check Eligible IIMs &amp; Top B-Schools (College Predictor) →</span>
+                </a>
               </div>
             </div>
           </div>

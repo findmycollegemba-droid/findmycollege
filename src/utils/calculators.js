@@ -187,40 +187,85 @@ export const NMAT_OVERALL_ANCHORS = [
   { score: 0,   perc: 0.00 }
 ];
 
-// Section-wise Slot Normalization Parameters (Official IIM Linear Equating Formula)
-// Scaled = mu_g + ((raw - mu_slot) / sd_slot) * sd_g
-// Calibrated against CAT 2025/2026 Cracku slot difficulty trends (68 Qs / 204 Marks)
-const CAT_SLOT_NORM_PARAMS = {
-  global: {
-    varc: { mu: 14.5, sd: 10.5, min: -24, max: 72 },
-    dilr: { mu: 10.5, sd: 8.2,  min: -22, max: 66 },
-    qa:   { mu: 10.5, sd: 8.8,  min: -22, max: 66 }
+// Configurable Slot Difficulty Adjustment (Normalization Multiplier & Offset Object)
+// Easily adjust multiplier/offset per slot once official slot difficulty analytics arrive.
+// Formula per section: scaled = raw * multiplier + offset (clamped within official section bounds)
+export const CAT_SLOT_NORMALIZATION_CONFIG = {
+  slot1_offset: {
+    label: 'Slot 1 (Morning 8:30 AM)',
+    multiplier: 0.980,
+    offset: -1.5,
+    sections: {
+      varc: { multiplier: 0.980, offset: -0.5, min: -24, max: 72 },
+      dilr: { multiplier: 0.980, offset: -0.4, min: -22, max: 66 },
+      qa:   { multiplier: 0.970, offset: -0.6, min: -22, max: 66 }
+    }
   },
-  slots: {
-    '1': {
-      varc: { mu: 15.0, sd: 10.7 },
-      dilr: { mu: 11.0, sd: 8.4 },
-      qa:   { mu: 11.3, sd: 9.1 }
-    },
-    '2': {
-      varc: { mu: 13.8, sd: 10.2 },
-      dilr: { mu: 9.9,  sd: 8.0 },
-      qa:   { mu: 10.4, sd: 8.7 }
-    },
-    '3': {
-      varc: { mu: 14.6, sd: 10.5 },
-      dilr: { mu: 10.0, sd: 7.9 },
-      qa:   { mu: 9.8,  sd: 8.4 }
+  slot2_offset: {
+    label: 'Slot 2 (Afternoon 12:30 PM)',
+    multiplier: 1.020,
+    offset: 1.2,
+    sections: {
+      varc: { multiplier: 1.030, offset: 0.6, min: -24, max: 72 },
+      dilr: { multiplier: 1.020, offset: 0.4, min: -22, max: 66 },
+      qa:   { multiplier: 1.010, offset: 0.2, min: -22, max: 66 }
+    }
+  },
+  slot3_offset: {
+    label: 'Slot 3 (Evening 4:30 PM)',
+    multiplier: 1.025,
+    offset: 1.3,
+    sections: {
+      varc: { multiplier: 1.000, offset: 0.0, min: -24, max: 72 },
+      dilr: { multiplier: 1.030, offset: 0.5, min: -22, max: 66 },
+      qa:   { multiplier: 1.040, offset: 0.8, min: -22, max: 66 }
     }
   }
 };
 
+function getSlotNormalizationConfig(slot = '1') {
+  const key = `slot${['1', '2', '3'].includes(String(slot)) ? String(slot) : '1'}_offset`;
+  return CAT_SLOT_NORMALIZATION_CONFIG[key] || CAT_SLOT_NORMALIZATION_CONFIG.slot1_offset;
+}
+
 function scaleSectionScore(rawScore, attempts, sectionKey, slot) {
   if (attempts === 0 && rawScore === 0) return 0;
-  const g = CAT_SLOT_NORM_PARAMS.global[sectionKey];
-  const s = (CAT_SLOT_NORM_PARAMS.slots[slot] || CAT_SLOT_NORM_PARAMS.slots['1'])[sectionKey];
-  const scaled = g.mu + ((rawScore - s.mu) / s.sd) * g.sd;
-  return Number(Math.min(g.max, Math.max(g.min, scaled)).toFixed(2));
+  const slotCfg = getSlotNormalizationConfig(slot);
+  const secCfg = slotCfg.sections[sectionKey];
+  const scaled = (rawScore * secCfg.multiplier) + secCfg.offset;
+  return Number(Math.min(secCfg.max, Math.max(secCfg.min, scaled)).toFixed(2));
+}
+
+function getSectionCutoffStatus(percentile) {
+  if (percentile >= 85) return '85%+ Cleared (Old IIM Safe)';
+  if (percentile >= 80) return '80%+ Cleared (New/CAP IIM)';
+  if (percentile >= 75) return '75%+ Cleared (Reserved/Select)';
+  return 'Below 75%ile Cutoff';
+}
+
+function aggregateQuestionsIntoSections(questions = []) {
+  const sections = {
+    varc: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0, totalQuestions: 0 },
+    dilr: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0, totalQuestions: 0 },
+    qa:   { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0, totalQuestions: 0 }
+  };
+
+  for (const q of questions) {
+    const secKey = String(q.section || 'VARC').toLowerCase();
+    const target = sections[secKey] || sections.varc;
+    target.totalQuestions++;
+    const isTita = String(q.questionType || '').toUpperCase() === 'TITA' || String(q.questionType || '').toUpperCase() === 'SA';
+    if (q.outcome === 'unattempted') {
+      target.unattempted++;
+    } else if (q.outcome === 'correct') {
+      if (isTita) target.correctTita++;
+      else target.correctMcq++;
+    } else {
+      if (isTita) target.wrongTita++;
+      else target.wrongMcq++;
+    }
+  }
+  return sections;
 }
 
 function getCategoryCutoffKey(category = 'GEN') {
@@ -239,8 +284,16 @@ export function calculateCATScore({
   varc = {},
   dilr = {},
   qa = {},
+  questions = null,
   profile = {}
 }) {
+  if (Array.isArray(questions) && questions.length > 0) {
+    const agg = aggregateQuestionsIntoSections(questions);
+    varc = agg.varc;
+    dilr = agg.dilr;
+    qa = agg.qa;
+  }
+
   // Official CAT marking scheme: +3 Correct MCQ, -1 Wrong MCQ, +3 Correct TITA, 0 Wrong TITA
   const vCorrMcq = Math.max(0, Number(varc.correctMcq || 0));
   const vWrongMcq = Math.max(0, Number(varc.wrongMcq || 0));
@@ -268,11 +321,10 @@ export function calculateCATScore({
   const qAttempted = qCorrMcq + qWrongMcq + qCorrTita + qWrongTita;
   const totalAttempted = vAttempted + dAttempted + qAttempted;
 
-  const parsedTotalQuestions =
-    Number(varc.totalQuestions || 0) +
-    Number(dilr.totalQuestions || 0) +
-    Number(qa.totalQuestions || 0);
-  const totalQuestions = parsedTotalQuestions > 0 ? parsedTotalQuestions : Math.max(68, totalAttempted);
+  const vTotalQ = Number(varc.totalQuestions || 0) > 0 ? Number(varc.totalQuestions) : Math.max(24, vAttempted);
+  const dTotalQ = Number(dilr.totalQuestions || 0) > 0 ? Number(dilr.totalQuestions) : Math.max(22, dAttempted);
+  const qTotalQ = Number(qa.totalQuestions || 0) > 0 ? Number(qa.totalQuestions) : Math.max(22, qAttempted);
+  const totalQuestions = vTotalQ + dTotalQ + qTotalQ;
 
   const correctMcqCount = vCorrMcq + dCorrMcq + qCorrMcq;
   const wrongMcqCount = vWrongMcq + dWrongMcq + qWrongMcq;
@@ -285,7 +337,7 @@ export function calculateCATScore({
 
   const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) : '0.0';
 
-  // Section-wise Slot Normalization (Official IIM Equating Model)
+  // Section-wise Slot Normalization using configurable slot1_offset / slot2_offset / slot3_offset
   const normalizedSlot = ['1', '2', '3'].includes(String(slot)) ? String(slot) : '1';
   const varcScaled = scaleSectionScore(varcScore, vAttempted, 'varc', normalizedSlot);
   const dilrScaled = scaleSectionScore(dilrScore, dAttempted, 'dilr', normalizedSlot);
@@ -301,6 +353,81 @@ export function calculateCATScore({
   const dilrPercentile = dAttempted === 0 ? 0 : interpolatePercentile(dilrScaled, CAT_DILR_ANCHORS);
   const qaPercentile = qAttempted === 0 ? 0 : interpolatePercentile(qaScaled, CAT_QA_ANCHORS);
   const minSectionalPercentile = Math.min(varcPercentile, dilrPercentile, qaPercentile);
+
+  const buildSectionRow = ({ key, label, totalQ, cMcq, wMcq, cTita, wTita, netRaw, scaled, perc }) => {
+    const attempted = cMcq + wMcq + cTita + wTita;
+    const correct = cMcq + cTita;
+    const incorrect = wMcq + wTita;
+    const positiveMarks = (cMcq + cTita) * 3;
+    const negativeMarks = wMcq * 1;
+    return {
+      key,
+      label,
+      totalQuestions: totalQ,
+      attempted,
+      correct,
+      correctMcq: cMcq,
+      correctTita: cTita,
+      incorrect,
+      wrongMcq: wMcq,
+      wrongTita: wTita,
+      positiveMarks,
+      negativeMarks,
+      netRawScore: netRaw,
+      scaledScore: scaled,
+      expectedPercentile: Number(perc).toFixed(2),
+      clears75: perc >= 75,
+      clears80: perc >= 80,
+      clears85: perc >= 85,
+      cutoffStatus: getSectionCutoffStatus(perc)
+    };
+  };
+
+  const sectionsBreakdown = [
+    buildSectionRow({
+      key: 'varc',
+      label: 'VARC',
+      totalQ: vTotalQ,
+      cMcq: vCorrMcq,
+      wMcq: vWrongMcq,
+      cTita: vCorrTita,
+      wTita: vWrongTita,
+      netRaw: varcScore,
+      scaled: varcScaled,
+      perc: varcPercentile
+    }),
+    buildSectionRow({
+      key: 'dilr',
+      label: 'DILR',
+      totalQ: dTotalQ,
+      cMcq: dCorrMcq,
+      wMcq: dWrongMcq,
+      cTita: dCorrTita,
+      wTita: dWrongTita,
+      netRaw: dilrScore,
+      scaled: dilrScaled,
+      perc: dilrPercentile
+    }),
+    buildSectionRow({
+      key: 'qa',
+      label: 'QA',
+      totalQ: qTotalQ,
+      cMcq: qCorrMcq,
+      wMcq: qWrongMcq,
+      cTita: qCorrTita,
+      wTita: qWrongTita,
+      netRaw: qaScore,
+      scaled: qaScaled,
+      perc: qaPercentile
+    })
+  ];
+
+  const sectionalCutoffs = {
+    clears75All: minSectionalPercentile >= 75,
+    clears80All: minSectionalPercentile >= 80,
+    clears85All: minSectionalPercentile >= 85,
+    minSectionalPercentile: Number(minSectionalPercentile).toFixed(2)
+  };
 
   // Academic & Diversity Profile Evaluation (used ONLY for IIM composite call prediction, NOT percentile inflation)
   let profileBonus = 0;
@@ -604,13 +731,17 @@ export function calculateCATScore({
     wrongMcqCount,
     correctTitaCount,
     wrongTitaCount,
+    positiveMarksTotal: totalCorrect * 3,
     negativePenalty,
+    sectionsBreakdown,
+    sectionalCutoffs,
     category: catKey,
     slot: normalizedSlot,
     profileBonus,
     profileStrength,
     collegeCalls,
-    tierCalls
+    tierCalls,
+    questions: Array.isArray(questions) ? questions : null
   };
 }
 
@@ -854,6 +985,20 @@ export function parseResponseSheetHTML(htmlContent = '') {
   let totalParsedQuestions = 0;
   let answerKeysDetected = 0;
   let unknownTitaCount = 0;
+  const questions = [];
+
+  const extractSnippet = (block) => {
+    const qRowMatch = block.match(/<table[^>]*class="[^"]*questionRowTbl[^"]*"[^>]*>([\s\S]*?)<\/table>/i);
+    const source = qRowMatch ? qRowMatch[1] : block;
+    const cleaned = source
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 130 ? `${cleaned.slice(0, 127)}...` : cleaned;
+  };
 
   for (const block of rawBlocks) {
     // Check if this block introduces a new section
@@ -870,7 +1015,6 @@ export function parseResponseSheetHTML(htmlContent = '') {
     if (hasQuestionPnl) {
       const pnlMatches = block.match(/class="[^"]*question-pnl[^"]*"/gi);
       if (pnlMatches && pnlMatches.length > 1) {
-        // Only examine the header part for section labels, inner panels appear as subsequent blocks
         continue;
       }
     }
@@ -885,8 +1029,9 @@ export function parseResponseSheetHTML(htmlContent = '') {
     totalParsedQuestions++;
     sectionsData[currentSection].totalQuestions++;
 
+    const questionId = extractDigialmField(block, 'Question\\s*ID') || `Q-${totalParsedQuestions}`;
     const questionType = extractDigialmField(block, 'Question\\s*Type');
-    const status = extractDigialmField(block, 'Status');
+    const status = extractDigialmField(block, 'Status') || 'Unknown';
     const chosenOption = extractDigialmField(block, 'Chosen\\s*Option');
     const givenAnswer = extractDigialmField(block, 'Given\\s*Answer');
 
@@ -902,39 +1047,81 @@ export function parseResponseSheetHTML(htmlContent = '') {
       /^n\/?a$/i.test(candidateAns) ||
       /^not\s*(?:answered|attempted)/i.test(status);
 
-    if (isUnattempted) {
-      // Check if an answer key still exists in the HTML (for key presence detection)
-      if (!isTita && extractCorrectMcqOption(block)) answerKeysDetected++;
-      else if (isTita && extractCorrectTitaAnswer(block) && !/^n\/?a$/i.test(extractCorrectTitaAnswer(block))) answerKeysDetected++;
-      sectionsData[currentSection].unattempted++;
-      continue;
-    }
+    let outcome = 'unattempted';
+    let marks = 0;
+    let correctAnswerDisplay = '--';
+    let userAnswerDisplay = isUnattempted ? '--' : candidateAns;
 
-    if (isTita) {
+    if (isUnattempted) {
+      if (!isTita) {
+        const rightOpt = extractCorrectMcqOption(block);
+        if (rightOpt) {
+          answerKeysDetected++;
+          correctAnswerDisplay = `Option ${rightOpt}`;
+        }
+      } else {
+        const expectedTita = extractCorrectTitaAnswer(block);
+        if (expectedTita && !/^n\/?a$/i.test(expectedTita)) {
+          answerKeysDetected++;
+          correctAnswerDisplay = expectedTita;
+        }
+      }
+      sectionsData[currentSection].unattempted++;
+    } else if (isTita) {
       const expectedTita = extractCorrectTitaAnswer(block);
+      correctAnswerDisplay = expectedTita || 'Key N/A';
       const titaResult = matchesTitaAnswer(candidateAns, expectedTita);
       if (titaResult === null) {
         unknownTitaCount++;
-        // TITA carries zero negative marks; treat as unverified wrong (0 marks) so raw score is conservative
         sectionsData[currentSection].wrongTita++;
+        outcome = 'incorrect';
+        marks = 0;
       } else {
         answerKeysDetected++;
-        if (titaResult) sectionsData[currentSection].correctTita++;
-        else sectionsData[currentSection].wrongTita++;
+        if (titaResult) {
+          sectionsData[currentSection].correctTita++;
+          outcome = 'correct';
+          marks = 3;
+        } else {
+          sectionsData[currentSection].wrongTita++;
+          outcome = 'incorrect';
+          marks = 0;
+        }
       }
     } else {
       const correctOpt = extractCorrectMcqOption(block);
       const chosenOpt = normalizeMcqOption(candidateAns);
+      userAnswerDisplay = chosenOpt ? `Option ${chosenOpt}` : candidateAns;
+      correctAnswerDisplay = correctOpt ? `Option ${correctOpt}` : 'Key N/A';
       if (correctOpt) answerKeysDetected++;
 
       if (correctOpt && chosenOpt && chosenOpt === correctOpt) {
         sectionsData[currentSection].correctMcq++;
+        outcome = 'correct';
+        marks = 3;
       } else if (correctOpt && chosenOpt) {
         sectionsData[currentSection].wrongMcq++;
+        outcome = 'incorrect';
+        marks = -1;
       } else {
         sectionsData[currentSection].unattempted++;
+        outcome = 'unattempted';
+        marks = 0;
       }
     }
+
+    questions.push({
+      index: totalParsedQuestions,
+      section: currentSection.toUpperCase(),
+      questionId,
+      questionType: isTita ? 'TITA' : 'MCQ',
+      status,
+      userAnswer: userAnswerDisplay,
+      correctAnswer: correctAnswerDisplay,
+      outcome,
+      marks,
+      questionSnippet: extractSnippet(block)
+    });
   }
 
   return {
@@ -946,6 +1133,7 @@ export function parseResponseSheetHTML(htmlContent = '') {
     varc: sectionsData.varc,
     dilr: sectionsData.dilr,
     qa: sectionsData.qa,
+    questions,
     totalParsedQuestions,
     hasAnswerKey: answerKeysDetected > 0,
     unknownTitaCount
