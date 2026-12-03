@@ -148,7 +148,7 @@ export function renderCityInfographicCards(filterCity = 'all') {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
           <span>View Full Infographic</span>
         </button>
-        <a href="/colleges/city/${encodeURIComponent(city.cityName.toLowerCase())}" class="btn-city-explore" data-route="colleges" data-city-direct="${city.cityName}">
+        <a href="/colleges/city/${encodeURIComponent((city.cityName.toLowerCase().trim() === 'bangalore' ? 'bengaluru' : city.cityName.toLowerCase().trim()).replace(/\s+/g, '-'))}" class="btn-city-explore" data-route="colleges" data-city-direct="${city.cityName}">
           <span>Explore ${city.collegesCount} Colleges</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -714,6 +714,29 @@ export function renderHomePage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6b. TRENDING ADMISSIONS HUBS & COMPARISONS -->
+      <section class="section" style="padding: 40px 0 12px;">
+        <div class="section-container">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin: 0 0 4px;">MBA Admissions 2027 Guides &amp; Clusters</h2>
+              <p style="color: #64748B; margin: 0; font-size: 0.95rem;">Direct shortcuts to percentile bands, low-fee high-ROI B-schools, exam clusters, and head-to-head comparisons.</p>
+            </div>
+            <a href="/admissions-2027" style="color: #6B2CF5; font-weight: 700; text-decoration: none;">Open Admissions 2027 Hub &rarr;</a>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <a href="/cat-percentile-vs-colleges" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">🎯 CAT Percentile vs Colleges</a>
+            <a href="/colleges/low-fees-mba" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">💎 Low-Fee MBA Under ₹8.5L</a>
+            <a href="/colleges/low-percentile" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">🛡️ 50–75 Percentile B-Schools</a>
+            <a href="/compare" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">⚖️ Compare Top B-Schools</a>
+            <a href="/programs/online-executive-mba" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">💻 Online &amp; Executive MBA</a>
+            <a href="/colleges/exam/cat" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">📝 Colleges Accepting CAT</a>
+            <a href="/colleges/exam/xat" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">📝 Colleges Accepting XAT</a>
+            <a href="/colleges/exam/cmat" style="padding: 14px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: #0F172A; font-weight: 700;">📝 Colleges Accepting CMAT</a>
           </div>
         </div>
       </section>

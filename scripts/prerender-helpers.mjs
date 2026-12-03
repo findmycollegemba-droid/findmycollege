@@ -92,10 +92,13 @@ export const COMMON_FOOTER = `
           <li><a href="/colleges/pgdm" style="color: #CBD5E1; text-decoration: none;">Top Autonomous PGDM Colleges</a></li>
           <li><a href="/aiu-approved-campuses" style="color: #CBD5E1; text-decoration: none;">AIU Approved Campuses Directory</a></li>
           <li><a href="/programs/compare" style="color: #CBD5E1; text-decoration: none;">MBA vs PGDM Comparison</a></li>
+          <li><a href="/programs/online-executive-mba" style="color: #CBD5E1; text-decoration: none;">Online &amp; Executive MBA Guide</a></li>
           <li><a href="/programs/specializations" style="color: #CBD5E1; text-decoration: none;">MBA Specializations Guide</a></li>
           <li><a href="/programs/roi" style="color: #CBD5E1; text-decoration: none;">Highest ROI B-Schools in India</a></li>
+          <li><a href="/admissions-2027" style="color: #CBD5E1; text-decoration: none;">MBA Admissions 2027 Hub</a></li>
+          <li><a href="/cat-percentile-vs-colleges" style="color: #CBD5E1; text-decoration: none;">CAT Percentile vs Colleges</a></li>
+          <li><a href="/colleges/low-fees-mba" style="color: #CBD5E1; text-decoration: none;">Low Fee MBA Colleges</a></li>
           <li><a href="/contact" style="color: #CBD5E1; text-decoration: none;">1-on-1 Mentorship Counseling</a></li>
-          <li><a href="/ai-chat" style="color: #CBD5E1; text-decoration: none;">AdmitIQ Admissions Chatbot</a></li>
           <li><a href="/terms" style="color: #CBD5E1; text-decoration: none;">Terms of Service</a></li>
           <li><a href="/privacy" style="color: #CBD5E1; text-decoration: none;">Privacy Policy &amp; DPDP</a></li>
         </ul>
@@ -1730,6 +1733,31 @@ export function generateAiuCampusesDirectoryBodyHtml(aiuList = [], targetCity = 
         </div>
       </section>
 
+      <section style="margin-bottom: 32px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 10px;">Why AIU MBA Equivalence Matters${targetCity ? ` in ${escapeHtml(targetCity.toUpperCase())}` : ''}</h2>
+        <p style="color: #475569; margin: 0 0 12px;">
+          Autonomous PGDM institutes operate under AICTE approval and grant a postgraduate diploma rather than a university degree. When a campus secures official <strong>Association of Indian Universities (AIU) equivalence</strong> alongside NBA accreditation, its PGDM credential is treated on par with an MBA degree for UPSC civil services, PSU recruitments, PhD admissions, and international WES degree evaluations.
+        </p>
+        <p style="color: #475569; margin: 0 0 14px;">
+          Always verify institutional validity against the current AIU Gazette before confirming admission seats. You can also compare verified campus fees, entrance cutoffs, and placement medians across our city directories and ROI hubs.
+        </p>
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin: 0 0 8px;">Pre-Admission Verification Checklist for AIU-Approved PGDM Campuses</h3>
+          <ul style="padding-left: 18px; color: #475569; margin: 0; line-height: 1.7;">
+            <li><strong>AICTE Approval Currency:</strong> Confirm the institute holds an active Extension of Approval (EoA) for the 2027-29 batch on the official AICTE portal.</li>
+            <li><strong>NBA &amp; AIU Overlap:</strong> AIU awards MBA equivalence only after a PGDM program has completed at least five batches and holds valid NBA accreditation.</li>
+            <li><strong>Mandatory Disclosures:</strong> Cross-check audited placement medians, total hostel plus tuition outgo, and refund rules before paying seat-blocking fees.</li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/colleges/pgdm" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 700; text-decoration: none;">Top Autonomous PGDM Colleges</a>
+          <a href="/programs/compare" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 700; text-decoration: none;">MBA vs PGDM Guide</a>
+          <a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 700; text-decoration: none;">Low-Fee High-ROI Colleges</a>
+          <a href="/admissions-2027" style="padding: 8px 14px; background: #6B2CF5; border-radius: 8px; color: #FFFFFF; font-weight: 700; text-decoration: none;">MBA Admissions 2027 Hub</a>
+        </div>
+        <p style="font-size: 0.84rem; color: #64748B; margin: 14px 0 0;">Last Updated: December 3, 2026 • Source: AIU Gazette &amp; AICTE Approved Institution List</p>
+      </section>
+
     </main>
     ${COMMON_FOOTER}
   `;
@@ -1835,6 +1863,15 @@ export function generateProgramsIndexBodyHtml() {
             </tbody>
           </table>
         </div>
+        <p style="color: #475569; margin: 16px 0 14px; font-size: 0.96rem;">
+          In corporate hiring across consulting, investment banking, FMCG brand management, and product roles, recruiters evaluate institutional tier, alumni track record, and candidate aptitude rather than whether the credential is titled an MBA degree or an AICTE PGDM diploma. Use our <a href="/programs/online-executive-mba" style="color: #6B2CF5; font-weight: 600;">Online &amp; Executive MBA Guide</a> if you are comparing full-time residential formats against working-professional options.
+        </p>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; margin-bottom: 12px;">
+          <h3 style="font-size: 1.02rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Frequently Asked Questions: MBA vs PGDM Selection</h3>
+          <p style="color: #475569; margin: 0 0 8px;"><strong>Does a PGDM allow PhD admission or government PSU jobs?</strong> Yes, provided the institute has earned MBA equivalence certification from the Association of Indian Universities (AIU).</p>
+          <p style="color: #475569; margin: 0;"><strong>What is the difference between IIM diplomas and MBA degrees?</strong> Under the IIM Act 2017, all 21 Indian Institutes of Management confer statutory MBA degrees instead of diplomas.</p>
+        </div>
+        <p style="font-size: 0.84rem; color: #64748B; margin: 12px 0 0;">Last Updated: December 3, 2026 • Source: UGC, AICTE &amp; IIM Act 2017 Guidelines</p>
       </section>
 
     </main>
@@ -1931,6 +1968,12 @@ export function generateProgramsSpecializationsBodyHtml() {
 
       </section>
 
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 10px;">How to Pick Your MBA Specialization</h2>
+        <p style="color: #475569; margin: 0 0 12px;">Most premier IIMs and PGDM institutes follow a general management curriculum in Year 1 and allow major/minor electives in Year 2 after your Summer Internship. Use <a href="/colleges" style="color: #6B2CF5; font-weight: 600;">domain placement distributions</a> on individual B-school dossiers to verify which campuses dominate your target function.</p>
+        <p style="font-size: 0.84rem; color: #64748B; margin: 0;">Last Updated: December 3, 2026 • Source: Audited Campus Placement Reports</p>
+      </section>
+
     </main>
     ${COMMON_FOOTER}
   `;
@@ -2009,6 +2052,17 @@ export function generateProgramsRoiBodyHtml(colleges = []) {
         </div>
       </section>
 
+      <section style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #065F46; margin: 0 0 10px;">How to Calculate True MBA Break-Even Time</h2>
+        <p style="color: #064E3B; margin: 0 0 12px;">True MBA ROI factors in three costs: two-year tuition fees, hostel/living expenses (typically ₹2.5–4.5 Lakhs across two years), and opportunity cost (two years of foregone pre-MBA salary). Public university departments such as <a href="/colleges/fms-delhi" style="color: #047857; font-weight: 700;">FMS Delhi</a>, <a href="/colleges/jbims-mumbai" style="color: #047857; font-weight: 700;">JBIMS Mumbai</a>, and <a href="/colleges/simsree-mumbai" style="color: #047857; font-weight: 700;">SIMSREE Mumbai</a> recover direct tuition in under 4 months of post-MBA compensation.</p>
+        <p style="color: #064E3B; margin: 0 0 14px;">As a practical benchmark, divide total out-of-pocket cost (Tuition + Hostel − Scholarship Aid) by expected Year-1 in-hand compensation after income tax (~75% of fixed CTC). Top public campuses deliver payback periods below 6 months, whereas ₹20L+ private residential programs require 18–30 months assuming ₹20+ LPA fixed packages.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">All Low-Fee MBA Colleges Under ₹8.5L &rarr;</a>
+          <a href="/scholarships" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">100% Tuition Scholarships &rarr;</a>
+        </div>
+        <p style="font-size: 0.84rem; color: #065F46; margin: 12px 0 0;">Last Updated: December 3, 2026 • Source: NIRF &amp; Placement Committee Disclosures</p>
+      </section>
+
     </main>
     ${COMMON_FOOTER}
   `;
@@ -2040,26 +2094,47 @@ export function generateContactBodyHtml() {
       </header>
 
       <!-- Contact Info Grid -->
-      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px;">
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 36px;">
         <div style="background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 22px; text-align: center;">
           <div style="font-size: 2rem; margin-bottom: 8px;">📞</div>
-          <h3 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Direct Admissions Helpline</h3>
-          <p style="color: #64748B; font-size: 0.9rem; margin: 0 0 12px;">Call or WhatsApp our counseling desk</p>
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Direct Admissions Helpline</h2>
+          <p style="color: #64748B; font-size: 0.9rem; margin: 0 0 12px;">Call or WhatsApp our counseling desk (Mon–Sat, 10 AM – 7 PM IST)</p>
           <a href="tel:+918800126446" style="font-size: 1.15rem; font-weight: 800; color: #6B2CF5; text-decoration: none;">+91-8800126446</a>
         </div>
 
         <div style="background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 22px; text-align: center;">
           <div style="font-size: 2rem; margin-bottom: 8px;">✉️</div>
-          <h3 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Founder &amp; Mentor Desk</h3>
-          <p style="color: #64748B; font-size: 0.9rem; margin: 0 0 12px;">For profile review &amp; scholarship inquiries</p>
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Founder &amp; Mentor Desk</h2>
+          <p style="color: #64748B; font-size: 0.9rem; margin: 0 0 12px;">For profile review, scholarship guidance &amp; institutional audits</p>
           <a href="mailto:founder@findmybschool.com" style="font-size: 1.05rem; font-weight: 700; color: #6B2CF5; text-decoration: none;">founder@findmybschool.com</a>
         </div>
 
         <div style="background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 22px; text-align: center;">
           <div style="font-size: 2rem; margin-bottom: 8px;">📍</div>
-          <h3 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Central Headquarters</h3>
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">Central Headquarters</h2>
           <p style="color: #64748B; font-size: 0.9rem; margin: 0;">Connaught Place, New Delhi 110001, Republic of India</p>
         </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">What Our Free 1-on-1 MBA Mentorship Covers</h2>
+        <p style="color: #475569; margin: 0 0 14px;">FindMyBSchool provides zero-spam, data-backed admissions guidance for CAT 2026, XAT 2027, SNAP, NMAT, CMAT, and MAH MBA CET aspirants targeting the 2027-29 batch. Our counselors help you avoid overpriced, unaccredited campuses and focus strictly on high-ROI colleges matching your percentile and budget.</p>
+        <ul style="padding-left: 20px; color: #334155; line-height: 1.8; margin: 0 0 18px;">
+          <li><strong>Profile &amp; Composite Score Audit:</strong> Realistic shortlist evaluation across 10th/12th/Graduation academics, work experience, and category cutoffs.</li>
+          <li><strong>Form Deadline &amp; Backup Strategy:</strong> Smart college mixes across <a href="/colleges/low-fees-mba" style="color: #6B2CF5; font-weight: 600;">Low-Fee High-ROI Colleges</a>, <a href="/aiu-approved-campuses" style="color: #6B2CF5; font-weight: 600;">AIU Approved PGDM Campuses</a>, and <a href="/colleges/low-percentile" style="color: #6B2CF5; font-weight: 600;">50–75 Percentile B-Schools</a>.</li>
+          <li><strong>GD-PI-WAT &amp; Education Loan Guidance:</strong> Collateral-free loan mapping (SBI Scholar, Vidya Lakshmi) and <a href="/scholarships" style="color: #6B2CF5; font-weight: 600;">MBA Scholarships</a> up to 100% tuition waiver.</li>
+        </ul>
+        <p style="font-size: 0.85rem; color: #64748B; margin: 0;">Last Updated: December 3, 2026 • Independent Educational Advisory (Zero Paid College Rankings)</p>
+      </section>
+
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">Frequently Asked Questions About FindMyBSchool Counseling</h2>
+        <p style="margin: 0 0 10px;"><strong>Q: Is FindMyBSchool admission counseling completely free for students?</strong><br />
+        A: Yes. Profile evaluations, percentile shortlisting, mock test diagnostics, and scholarship guidance are 100% free with zero hidden consulting charges or spam telemarketing.</p>
+        <p style="margin: 0 0 10px;"><strong>Q: How do I prepare before my counseling call?</strong><br />
+        A: Run your score through our <a href="/tools/cat-college-predictor" style="color: #6B2CF5; font-weight: 600;">CAT Score &amp; Call Predictor</a> (or XAT/CMAT/SNAP/NMAT tools) and keep your 10th, 12th, graduation percentages, target city, and fee budget ready so mentors can build an exact shortlist.</p>
+        <p style="margin: 0;"><strong>Q: Do you help verify AICTE, UGC, and AIU accreditation before paying seat-lock fees?</strong><br />
+        A: Yes. Our advisors cross-check current AICTE Extension of Approval (EoA), AIU equivalence status, and audited placement reports so you avoid misleading fee commitments or unaccredited diplomas.</p>
       </section>
 
     </main>
@@ -2230,6 +2305,44 @@ export function generateHomepageBodyHtml(colleges = [], allCities = []) {
             <div style="font-weight: 700; color: #6B2CF5; font-size: 1.05rem;">🤝 Free 1-on-1 Counseling</div>
             <div style="font-size: 0.88rem; color: #64748B; margin-top: 4px;">Unbiased admissions evaluation with senior IIM/XLRI alumni counselors.</div>
           </a>
+          <a href="/admissions-2027" style="padding: 16px; background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 10px; text-decoration: none; color: inherit; display: block;">
+            <div style="font-weight: 700; color: #4338CA; font-size: 1.05rem;">📅 MBA Admissions 2027 Hub</div>
+            <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">Live exam dates, deadlines, open forms &amp; cutoff tracker.</div>
+          </a>
+          <a href="/cat-percentile-vs-colleges" style="padding: 16px; background: #FAF5FF; border: 1px solid #E9D5FF; border-radius: 10px; text-decoration: none; color: inherit; display: block;">
+            <div style="font-weight: 700; color: #6B21A8; font-size: 1.05rem;">📊 CAT Percentile vs Colleges</div>
+            <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">60 to 99.9+ percentile IIM &amp; non-IIM shortlist bands.</div>
+          </a>
+          <a href="/colleges/low-fees-mba" style="padding: 16px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 10px; text-decoration: none; color: inherit; display: block;">
+            <div style="font-weight: 700; color: #047857; font-size: 1.05rem;">💸 Low-Fee MBA Colleges</div>
+            <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">High-ROI government &amp; university MBA programs under ₹8.5L.</div>
+          </a>
+          <a href="/colleges/low-percentile" style="padding: 16px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; text-decoration: none; color: inherit; display: block;">
+            <div style="font-weight: 700; color: #B45309; font-size: 1.05rem;">🛡️ 50–75 Percentile Colleges</div>
+            <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">Verified MBA/PGDM options via CAT, CMAT &amp; MAT.</div>
+          </a>
+          <a href="/compare" style="padding: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: inherit; display: block;">
+            <div style="font-weight: 700; color: #0F172A; font-size: 1.05rem;">⚔️ Compare Top B-Schools</div>
+            <div style="font-size: 0.88rem; color: #64748B; margin-top: 4px;">IIM A vs B, FMS vs IIM C, XLRI vs SPJIMR &amp; IMT vs IMI.</div>
+          </a>
+          <a href="/programs/online-executive-mba" style="padding: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; text-decoration: none; color: inherit; display: block;">
+            <div style="font-weight: 700; color: #0F172A; font-size: 1.05rem;">💻 Online &amp; Executive MBA</div>
+            <div style="font-size: 0.88rem; color: #64748B; margin-top: 4px;">UGC-DEB online vs 1-year executive MBA ROI comparison.</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Exam-Wise MBA College Clusters -->
+      <section style="margin: 28px 0; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">MBA Colleges by Accepted Entrance Exam</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/colleges/exam/cat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting CAT</a>
+          <a href="/colleges/exam/xat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting XAT</a>
+          <a href="/colleges/exam/cmat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting CMAT</a>
+          <a href="/colleges/exam/mat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting MAT</a>
+          <a href="/colleges/exam/snap" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting SNAP</a>
+          <a href="/colleges/exam/nmat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting NMAT</a>
+          <a href="/colleges/exam/gmat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #6B2CF5; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Colleges Accepting GMAT</a>
         </div>
       </section>
 
@@ -2399,6 +2512,360 @@ export function generateBlogsDirectoryBodyHtml(blogs = []) {
         </div>
       </section>
 
+    </main>
+    ${COMMON_FOOTER}
+  `;
+}
+
+/**
+ * 21. Program Guide: University MBA Degree (/programs/mba)
+ */
+export function generateProgramsMbaBodyHtml() {
+  return `
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
+      <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
+        <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt;
+        <a href="/programs" style="color: #6B2CF5; text-decoration: none;">Programs</a> &gt;
+        <span>MBA Degree Curriculum &amp; Career Guide</span>
+      </nav>
+
+      <header style="margin-bottom: 28px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(37, 99, 235, 0.1); color: #1D4ED8; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
+          <span>🎓 UGC Statutory Master's Degree • Updated December 2026</span>
+        </div>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
+          University MBA Degree Program in India: Curriculum, Eligibility, Fees &amp; Career Scope
+        </h1>
+        <p style="color: #475569; font-size: 1.12rem; line-height: 1.65; max-width: 960px;">
+          A Master of Business Administration (MBA) is a statutory two-year postgraduate degree awarded by central, state, private, and deemed universities recognized by the University Grants Commission (UGC), as well as IIMs under the IIM Act 2017. Unlike autonomous diplomas, an MBA degree grants automatic academic recognition for global WES evaluations, doctoral fellowships, and public-sector management cadres.
+        </p>
+      </header>
+
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">4-Semester MBA Curriculum Architecture</h2>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; background: #FFFFFF; border-radius: 8px; overflow: hidden;">
+            <thead style="background: #EEF2FF; color: #1E3A8A;">
+              <tr>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #CBD5E1;">Academic Term</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #CBD5E1;">Core Subjects &amp; Modules</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #CBD5E1;">Practical Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0;">
+                <td style="padding: 12px 16px; font-weight: 700;">Semester 1 (Foundations)</td>
+                <td style="padding: 12px 16px;">Financial Accounting, Managerial Economics, Organizational Behavior, Quantitative Methods, Marketing Management</td>
+                <td style="padding: 12px 16px;">Analytical baseline for summer internship shortlists</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+                <td style="padding: 12px 16px; font-weight: 700;">Semester 2 (Functional Core)</td>
+                <td style="padding: 12px 16px;">Corporate Finance, Operations &amp; Supply Chain, Business Research, Human Resource Systems, Business Law</td>
+                <td style="padding: 12px 16px;">8–10 week mandatory Summer Internship (SIP)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;">
+                <td style="padding: 12px 16px; font-weight: 700;">Semester 3 (Major Electives)</td>
+                <td style="padding: 12px 16px;">Derivatives &amp; Valuation, Brand Strategy, Business Analytics, Strategic Management, Industry Electives</td>
+                <td style="padding: 12px 16px;">Pre-Placement Offers (PPO) &amp; live corporate projects</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 16px; font-weight: 700;">Semester 4 (Capstone)</td>
+                <td style="padding: 12px 16px;">International Business, Corporate Governance, Minor Electives, Master's Dissertation / Thesis</td>
+                <td style="padding: 12px 16px;">Final Campus Placements &amp; degree conferral</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">University MBA Formats &amp; Tuition Tiers</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <div style="border: 1px solid #E2E8F0; border-radius: 10px; padding: 18px; background: #FFFFFF;">
+            <h3 style="margin: 0 0 8px; color: #6B2CF5; font-size: 1.08rem;">1. Central &amp; State University Departments</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: #475569;">Institutes like <a href="/colleges/fms-delhi" style="color: #6B2CF5;">FMS Delhi</a> (₹2.0L), <a href="/colleges/jbims-mumbai" style="color: #6B2CF5;">JBIMS Mumbai</a> (₹6.1L), and <a href="/colleges/pumba-pune" style="color: #6B2CF5;">PUMBA Pune</a> deliver exceptional ROI with public fee subsidies.</p>
+          </div>
+          <div style="border: 1px solid #E2E8F0; border-radius: 10px; padding: 18px; background: #FFFFFF;">
+            <h3 style="margin: 0 0 8px; color: #6B2CF5; font-size: 1.08rem;">2. IIT &amp; IIM Statutory MBA Programs</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: #475569;">Chartered under Acts of Parliament, <a href="/colleges/iit-bombay-sjmsom" style="color: #6B2CF5;">SJMSOM IIT Bombay</a>, <a href="/colleges/dms-iit-delhi" style="color: #6B2CF5;">DMS IIT Delhi</a>, and all 21 IIMs confer full MBA degrees.</p>
+          </div>
+          <div style="border: 1px solid #E2E8F0; border-radius: 10px; padding: 18px; background: #FFFFFF;">
+            <h3 style="margin: 0 0 8px; color: #6B2CF5; font-size: 1.08rem;">3. Deemed &amp; Private Universities</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: #475569;">Schools like <a href="/colleges/sibm-pune" style="color: #6B2CF5;">SIBM Pune</a> and <a href="/colleges/nmims-mumbai" style="color: #6B2CF5;">NMIMS Mumbai</a> award UGC-recognized MBA degrees with residential corporate ecosystems.</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: #EEF2FF; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #1E3A8A; margin: 0 0 10px;">Explore Related MBA Guides &amp; Directories</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/colleges/mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Browse University MBA Colleges &rarr;</a>
+          <a href="/programs/compare" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">MBA vs PGDM Matrix &rarr;</a>
+          <a href="/programs/online-executive-mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Online &amp; Executive MBA &rarr;</a>
+          <a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Low-Fee High ROI Colleges &rarr;</a>
+          <a href="/admissions-2027" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">MBA Admissions 2027 Hub &rarr;</a>
+        </div>
+      </section>
+      <p style="font-size: 0.85rem; color: #64748B;">Last Updated: December 3, 2026 • Source: UGC &amp; Institutional Mandatory Disclosures</p>
+    </main>
+    ${COMMON_FOOTER}
+  `;
+}
+
+/**
+ * 22. Program Guide: Autonomous PGDM Diploma (/programs/pgdm)
+ */
+export function generateProgramsPgdmBodyHtml() {
+  return `
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
+      <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
+        <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt;
+        <a href="/programs" style="color: #6B2CF5; text-decoration: none;">Programs</a> &gt;
+        <span>AICTE PGDM Curriculum &amp; Equivalence Guide</span>
+      </nav>
+
+      <header style="margin-bottom: 28px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); color: #047857; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
+          <span>💼 AICTE Approved &amp; AIU Equivalent • Updated December 2026</span>
+        </div>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
+          AICTE PGDM Program Guide: Trimester Curriculum, AIU Equivalence &amp; Placements
+        </h1>
+        <p style="color: #475569; font-size: 1.12rem; line-height: 1.65; max-width: 960px;">
+          The Post Graduate Diploma in Management (PGDM) is a two-year, full-time autonomous management credential regulated by the All India Council for Technical Education (AICTE). Top standalone institutes like XLRI Jamshedpur, SPJIMR Mumbai, MDI Gurgaon, and IMT Ghaziabad opt for PGDM autonomy so their faculty boards can refresh syllabi annually with live AI, fintech, consulting, and product management tracks.
+        </p>
+      </header>
+
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">6-Trimester Autonomous PGDM Structure</h2>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; background: #FFFFFF; border-radius: 8px; overflow: hidden;">
+            <thead style="background: #ECFDF5; color: #065F46;">
+              <tr>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #A7F3D0;">Trimester</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #A7F3D0;">Academic Focus</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #A7F3D0;">Corporate Immersion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0;">
+                <td style="padding: 12px 16px; font-weight: 700;">Terms 1 – 3 (Year 1)</td>
+                <td style="padding: 12px 16px;">18–21 intensive core courses across Finance, Economics, Analytics, Marketing, and Strategy using Harvard/Ivey case pedagogy.</td>
+                <td style="padding: 12px 16px;">Case competitions &amp; Summer Internship (SIP) placement drive</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+                <td style="padding: 12px 16px; font-weight: 700;">Summer Term</td>
+                <td style="padding: 12px 16px;">Mandatory 8–10 week corporate internship evaluated by industry mentors and faculty guides.</td>
+                <td style="padding: 12px 16px;">Pre-Placement Offers (PPOs) convert 25–40% of Tier-1 batches</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 16px; font-weight: 700;">Terms 4 – 6 (Year 2)</td>
+                <td style="padding: 12px 16px;">Dual specialization electives, international student exchange, and CXO-led simulation workshops.</td>
+                <td style="padding: 12px 16px;">Final Lateral &amp; Campus Recruitment Cycles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">How to Verify a PGDM Institute Before Paying Fees</h2>
+        <ul style="padding-left: 20px; color: #334155; line-height: 1.85;">
+          <li><strong>AICTE Approval:</strong> Confirm active Postgraduate Diploma approval on the official AICTE portal for the 2027-29 intake.</li>
+          <li><strong>AIU MBA Equivalence:</strong> Check our <a href="/aiu-approved-campuses" style="color: #6B2CF5; font-weight: 600;">AIU Approved Campuses Directory</a> (121 gazetted institutes) if you need PhD, UPSC, or international equivalence.</li>
+          <li><strong>NBA / AACSB Accreditation:</strong> Programs with NBA or global AACSB/AMBA/EQUIS accreditation maintain audited faculty-to-student ratios and placement transparency.</li>
+          <li><strong>Audited Placement Disclosures:</strong> Cross-check median CTC alongside average CTC and verify whether hostel/mess expenses are separate from tuition fees.</li>
+        </ul>
+      </section>
+
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0 0 10px;">Top Entrance Exams Accepted by PGDM Colleges</h2>
+        <p style="color: #475569; margin: 0;">Autonomous PGDM institutes offer broad multi-exam flexibility: premier Tier-1 campuses accept <a href="/colleges/exam/cat" style="color: #6B2CF5; font-weight: 600;">CAT</a>, <a href="/colleges/exam/xat" style="color: #6B2CF5; font-weight: 600;">XAT</a>, and <a href="/colleges/exam/gmat" style="color: #6B2CF5; font-weight: 600;">GMAT</a>, while leading Tier-2 PGDM campuses also shortlist via <a href="/colleges/exam/cmat" style="color: #6B2CF5; font-weight: 600;">CMAT</a>, <a href="/colleges/exam/mat" style="color: #6B2CF5; font-weight: 600;">MAT</a>, and <a href="/colleges/exam/nmat" style="color: #6B2CF5; font-weight: 600;">NMAT</a>.</p>
+      </section>
+
+      <section style="background: #ECFDF5; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: #065F46; margin: 0 0 10px;">Explore Related PGDM Resources</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/colleges/pgdm" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">Browse Autonomous PGDM Colleges &rarr;</a>
+          <a href="/aiu-approved-campuses" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">121 AIU Approved Campuses &rarr;</a>
+          <a href="/programs/compare" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">MBA vs PGDM Comparison &rarr;</a>
+          <a href="/colleges/xlri-jamshedpur" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">XLRI Jamshedpur &rarr;</a>
+          <a href="/colleges/spjimr-mumbai" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">SPJIMR Mumbai &rarr;</a>
+        </div>
+      </section>
+      <p style="font-size: 0.85rem; color: #64748B;">Last Updated: December 3, 2026 • Source: AICTE &amp; AIU Gazette Notifications</p>
+    </main>
+    ${COMMON_FOOTER}
+  `;
+}
+
+/**
+ * 23. Online, Distance & Executive MBA Guide (/programs/online-executive-mba)
+ */
+export function generateProgramsOnlineMbaBodyHtml() {
+  return `
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
+      <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
+        <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt;
+        <a href="/programs" style="color: #6B2CF5; text-decoration: none;">Programs</a> &gt;
+        <span>Online, Distance &amp; Executive MBA</span>
+      </nav>
+
+      <header style="margin-bottom: 28px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(107, 44, 245, 0.08); color: #6B2CF5; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
+          <span>💻 UGC-DEB &amp; Executive Programs • Updated December 2026</span>
+        </div>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
+          Online, Distance &amp; Executive MBA in India 2027: UGC-DEB Rules, Fees &amp; ROI
+        </h1>
+        <p style="color: #475569; font-size: 1.12rem; line-height: 1.65; max-width: 960px;">
+          Working professionals with 2 to 12+ years of corporate experience often weigh three flexible alternatives to a two-year residential MBA: UGC-DEB approved Online MBA degrees, Distance MBA programs, and 1-Year Full-Time / Blended Executive MBAs (such as IIM A PGPX, IIM B EPGP, ISB PGP, and blended executive tracks). Understanding regulatory validity and placement support is critical before enrolling.
+        </p>
+      </header>
+
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0 0 16px;">Online MBA vs Distance MBA vs 1-Year Executive MBA</h2>
+        <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
+            <thead style="background: #0F172A; color: #FFFFFF;">
+              <tr>
+                <th style="padding: 12px 16px;">Criteria</th>
+                <th style="padding: 12px 16px;">UGC-DEB Online MBA</th>
+                <th style="padding: 12px 16px;">Distance / ODL MBA</th>
+                <th style="padding: 12px 16px;">1-Year / Blended Executive MBA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF;">
+                <td style="padding: 12px 16px; font-weight: 700;">Regulator</td>
+                <td style="padding: 12px 16px;">UGC-DEB (Online Mode)</td>
+                <td style="padding: 12px 16px;">UGC-DEB (ODL Mode)</td>
+                <td style="padding: 12px 16px;">IIM Act / AICTE / Global Accreditations</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+                <td style="padding: 12px 16px; font-weight: 700;">Typical Tuition Fee</td>
+                <td style="padding: 12px 16px;">₹1.2 Lakhs – ₹3.0 Lakhs</td>
+                <td style="padding: 12px 16px;">₹50,000 – ₹1.5 Lakhs</td>
+                <td style="padding: 12px 16px;">₹12 Lakhs – ₹42 Lakhs</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF;">
+                <td style="padding: 12px 16px; font-weight: 700;">Entrance Exam</td>
+                <td style="padding: 12px 16px;">Direct merit / university test</td>
+                <td style="padding: 12px 16px;">Graduation 50%+ / OPENMAT</td>
+                <td style="padding: 12px 16px;">GMAT, GRE, or CAT (with 3–5+ yrs work-ex)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+                <td style="padding: 12px 16px; font-weight: 700;">Campus Placement</td>
+                <td style="padding: 12px 16px;">Career portal &amp; alumni network (No guaranteed CTC)</td>
+                <td style="padding: 12px 16px;">Self-driven career advancement</td>
+                <td style="padding: 12px 16px;">Full lateral &amp; leadership placement cells (for 1-Yr residential)</td>
+              </tr>
+              <tr style="background: #FFFFFF;">
+                <td style="padding: 12px 16px; font-weight: 700;">Best Fit For</td>
+                <td style="padding: 12px 16px;">Working professionals seeking internal promotion or UGC degree</td>
+                <td style="padding: 12px 16px;">Budget-focused learners &amp; government exam aspirants</td>
+                <td style="padding: 12px 16px;">Mid-career switchers targeting ₹25–40+ LPA leadership roles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">UGC-DEB Verification Checklist &amp; Career Outcomes (2027-29)</h2>
+        <p style="color: #475569; margin: 0 0 12px;">Under UGC (Open and Distance Learning Programmes and Online Programmes) Regulations, only NAAC A+ / NIRF Top-100 universities or Category-I institutions can offer full-fledged Online MBA degrees without territorial restrictions. Verify university entitlement on <em>deb.ugc.ac.in</em> before paying any registration fee.</p>
+        <p style="color: #475569; margin: 0 0 12px;">If your primary objective is a career pivot into consulting, investment banking, or product management with campus placement support, compare a 1-year residential executive MBA (via GMAT) against a 2-year full-time <a href="/colleges/pgdm" style="color: #6B2CF5; font-weight: 600;">AICTE PGDM</a> or <a href="/colleges/low-fees-mba" style="color: #6B2CF5; font-weight: 600;">High-ROI University MBA</a>.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+          <a href="/blog/isb-hyderabad-pgp-2027-fees-placements-worth-it" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 600; text-decoration: none;">ISB Hyderabad PGP Review &rarr;</a>
+          <a href="/colleges/iim-ahmedabad" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 600; text-decoration: none;">IIM Ahmedabad PGPX &rarr;</a>
+          <a href="/exams/gmat" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 600; text-decoration: none;">GMAT Exam Guide &rarr;</a>
+          <a href="/programs/compare" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 600; text-decoration: none;">MBA vs PGDM Guide &rarr;</a>
+          <a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #6B2CF5; font-weight: 600; text-decoration: none;">Low-Fee Full-Time MBAs &rarr;</a>
+        </div>
+      </section>
+      <p style="font-size: 0.85rem; color: #64748B;">Last Updated: December 3, 2026 • Source: UGC-DEB &amp; Institutional Program Brochures</p>
+    </main>
+    ${COMMON_FOOTER}
+  `;
+}
+
+/**
+ * 24. CMAT Percentile Calculator Static Body (/tools/cmat-percentile-calculator)
+ */
+export function generateCmatCalculatorBodyHtml() {
+  return `
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
+      <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
+        <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt;
+        <a href="/tools/cat-college-predictor" style="color: #6B2CF5; text-decoration: none;">Calculators</a> &gt;
+        <span>CMAT Score &amp; Percentile Calculator</span>
+      </nav>
+
+      <header style="margin-bottom: 28px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(107, 44, 245, 0.08); color: #6B2CF5; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
+          <span>⚡ NTA CMAT 400-Mark Evaluator • Updated December 2026</span>
+        </div>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
+          CMAT Score Calculator &amp; JBIMS / SIMSREE Cutoff Predictor 2027
+        </h1>
+        <p style="color: #475569; font-size: 1.12rem; line-height: 1.65; max-width: 960px;">
+          Compute your Common Management Admission Test (CMAT) raw score out of 400 marks using NTA's official +4 / −1 marking scheme across all 5 sections (100 questions, 180 minutes). Check your estimated All-India NTA percentile and shortlist eligibility for JBIMS Mumbai, SIMSREE, PUMBA, GIM Goa, Great Lakes, and K J Somaiya.
+        </p>
+      </header>
+
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">Expected CMAT Marks vs Percentile &amp; Top B-School Cutoffs</h2>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; background: #FFFFFF; border-radius: 8px; overflow: hidden;">
+            <thead style="background: #EEF2FF; color: #1E3A8A;">
+              <tr>
+                <th style="padding: 12px 16px;">Raw Score (Out of 400)</th>
+                <th style="padding: 12px 16px;">Expected CMAT Percentile</th>
+                <th style="padding: 12px 16px;">Target B-Schools (All-India / CAP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0;">
+                <td style="padding: 12px 16px; font-weight: 700;">340 – 360+ Marks</td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #6B2CF5;">99.90+ %ile</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/jbims-mumbai" style="color: #6B2CF5;">JBIMS Mumbai (MMS)</a>, <a href="/colleges/simsree-mumbai" style="color: #6B2CF5;">SIMSREE Mumbai</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+                <td style="padding: 12px 16px; font-weight: 700;">300 – 339 Marks</td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #6B2CF5;">98.5 – 99.8 %ile</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/pumba-pune" style="color: #6B2CF5;">PUMBA Pune</a>, <a href="/colleges/gim-goa" style="color: #6B2CF5;">GIM Goa</a>, <a href="/colleges/great-lakes-chennai" style="color: #6B2CF5;">Great Lakes Chennai</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;">
+                <td style="padding: 12px 16px; font-weight: 700;">255 – 299 Marks</td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #10B981;">90.0 – 98.4 %ile</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/kj-somaiya-mumbai" style="color: #6B2CF5;">K J Somaiya Mumbai</a>, <a href="/colleges/welingkar-mumbai" style="color: #6B2CF5;">WeSchool Mumbai</a>, <a href="/colleges/nibm-pune" style="color: #6B2CF5;">NIBM Pune</a></td>
+              </tr>
+              <tr>
+                <td style="padding: 12px 16px; font-weight: 700;">190 – 254 Marks</td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #D97706;">75.0 – 89.9 %ile</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/bimtech-noida" style="color: #6B2CF5;">BIMTECH Noida</a>, <a href="/colleges/jaipuria-institute-of-management" style="color: #6B2CF5;">Jaipuria Noida</a>, <a href="/colleges/xime-xavier-entrepreneurship-bengaluru" style="color: #6B2CF5;">XIME Bengaluru</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">CMAT 5-Section Official Pattern, Scoring Formula &amp; Next Steps</h2>
+        <p style="color: #475569; margin: 0 0 12px;">CMAT features 20 questions each across Quantitative Techniques &amp; Data Interpretation, Logical Reasoning, Language Comprehension, General Awareness, and Innovation &amp; Entrepreneurship (Total: 400 Marks, +4 for correct, −1 for wrong, zero sectional time limit). Because there are no sectional time caps, high scorers maximize accuracy in Language and Innovation &amp; Entrepreneurship before spending extra minutes on Quant DI.</p>
+        <p style="color: #475569; margin: 0 0 14px;">All-India category candidates targeting JBIMS Mumbai or SIMSREE MMS seats through Maharashtra CAP counseling typically need 99.8+ percentile (335+ raw marks), whereas GIM Goa, Great Lakes, and K J Somaiya accept 95–98.5+ percentile. Remember that NTA normalizes scores across Shift 1 and Shift 2 using an equipercentile formula before issuing the final scorecard, so raw marks in a harder shift typically yield a higher scaled percentile.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/exams/cmat" style="padding: 8px 14px; background: #EEF2FF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">CMAT 2027 Exam Guide &rarr;</a>
+          <a href="/colleges/exam/cmat" style="padding: 8px 14px; background: #EEF2FF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Colleges Accepting CMAT &rarr;</a>
+          <a href="/mock-test/cmat" style="padding: 8px 14px; background: #EEF2FF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Free CMAT CBT Mock Test &rarr;</a>
+          <a href="/tools/cat-college-predictor" style="padding: 8px 14px; background: #F1F5F9; border-radius: 8px; color: #1E293B; font-weight: 600; text-decoration: none;">CAT Score Calculator</a>
+        </div>
+      </section>
+      <p style="font-size: 0.85rem; color: #64748B;">Last Updated: December 3, 2026 • Source: NTA CMAT Information Bulletin &amp; MAH CAP Cutoffs</p>
     </main>
     ${COMMON_FOOTER}
   `;

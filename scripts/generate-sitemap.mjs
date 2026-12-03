@@ -8,6 +8,13 @@ import { BLOGS_DATA } from '../src/data/blogsData.js';
 import { CITY_INFOGRAPHICS_DATA } from '../src/data/cityInfographicsData.js';
 import { SCHOLARSHIPS_DATA } from '../src/data/scholarshipsData.js';
 import { MOCK_TESTS } from '../src/data/mockTestsData.js';
+import {
+  isVerifiedCollege,
+  normalizeCitySlug,
+  getVerifiedCityCounts,
+  isHighValueCitySlug
+} from '../src/utils/collegeQuality.js';
+import { COMPARISON_PAIRS, EXAM_CLUSTER_CONFIGS } from './prerender-growth-helpers.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -78,6 +85,18 @@ addMain(`${BASE_URL}/programs/mba`, 'weekly', '0.85', TODAY);
 addMain(`${BASE_URL}/programs/pgdm`, 'weekly', '0.85', TODAY);
 addMain(`${BASE_URL}/programs/specializations`, 'weekly', '0.85', TODAY);
 addMain(`${BASE_URL}/programs/roi`, 'weekly', '0.85', TODAY);
+addMain(`${BASE_URL}/programs/online-executive-mba`, 'weekly', '0.85', TODAY);
+addMain(`${BASE_URL}/admissions-2027`, 'daily', '0.95', TODAY);
+addMain(`${BASE_URL}/cat-percentile-vs-colleges`, 'daily', '0.95', TODAY);
+addMain(`${BASE_URL}/colleges/low-fees-mba`, 'weekly', '0.9', TODAY);
+addMain(`${BASE_URL}/colleges/low-percentile`, 'weekly', '0.9', TODAY);
+EXAM_CLUSTER_CONFIGS.forEach(cfg => {
+  addMain(`${BASE_URL}/colleges/exam/${cfg.key}`, 'weekly', '0.85', TODAY);
+});
+addMain(`${BASE_URL}/compare`, 'weekly', '0.85', TODAY);
+COMPARISON_PAIRS.forEach(p => {
+  addMain(`${BASE_URL}/compare/${p.slug}`, 'weekly', '0.85', TODAY);
+});
 addMain(`${BASE_URL}/blog`, 'daily', '0.85', TODAY, { loc: DEFAULT_IMAGE, title: 'MBA Strategy Blog & Editorial Prep Guides' });
 addMain(`${BASE_URL}/aiu-approved-campuses`, 'daily', '0.95', TODAY, { loc: DEFAULT_IMAGE, title: 'AIU Approved MBA & PGDM Campuses Directory' });
 addMain(`${BASE_URL}/tools/cat-college-predictor`, 'daily', '1.0', TODAY, { loc: DEFAULT_IMAGE, title: 'CAT Score Calculator 2026 & Percentile Predictor' });
@@ -97,7 +116,7 @@ writeSitemapFile('sitemap-main.xml', buildUrlXml(mainUrls));
 const collegeUrls = [];
 const seenColleges = new Set();
 
-COLLEGES_DATA.forEach(college => {
+COLLEGES_DATA.filter(isVerifiedCollege).forEach(college => {
   const loc = `${BASE_URL}/colleges/${encodeURIComponent(college.id)}`;
   if (seenColleges.has(loc)) return;
   seenColleges.add(loc);
@@ -141,25 +160,13 @@ aiuCities.forEach(city => {
   }
 });
 
-// Count colleges per city to filter out thin micro-cities (< 3 colleges) from sitemap
-const cityCounts = {};
-COLLEGES_DATA.forEach(c => {
-  if (c.city) {
-    const raw = c.city.toLowerCase().trim();
-    const norm = raw === 'bangalore' ? 'bengaluru' : raw;
-    cityCounts[norm] = (cityCounts[norm] || 0) + 1;
-  }
-});
-
-const featuredCitySet = new Set(CITY_INFOGRAPHICS_DATA.map(c => {
-  const raw = c.cityName.toLowerCase().trim();
-  return raw === 'bangalore' ? 'bengaluru' : raw;
-}));
+// Count verified colleges per city to filter out thin micro-cities (< 3 verified colleges) from sitemap
+const aiuCitySet = new Set(['delhi-ncr', 'pune', 'mumbai', 'bengaluru', 'jaipur', 'kolkata', 'dehradun', 'lucknow', 'indore']);
+const cityCounts = getVerifiedCityCounts(COLLEGES_DATA);
+const featuredCitySet = new Set(CITY_INFOGRAPHICS_DATA.map(c => normalizeCitySlug(c.cityName)));
 
 CITY_INFOGRAPHICS_DATA.forEach(city => {
-  const raw = city.cityName.toLowerCase().trim();
-  const cName = raw === 'bangalore' ? 'bengaluru' : raw;
-  const slug = cName.replace(/\s+/g, '-');
+  const slug = normalizeCitySlug(city.cityName);
   const loc = `${BASE_URL}/colleges/city/${slug}`;
   if (!seenCities.has(loc)) {
     seenCities.add(loc);
@@ -169,12 +176,9 @@ CITY_INFOGRAPHICS_DATA.forEach(city => {
 
 COLLEGES_DATA.forEach(col => {
   if (col.city) {
-    const raw = col.city.toLowerCase().trim();
-    const cName = raw === 'bangalore' ? 'bengaluru' : raw;
-    const count = cityCounts[cName] || 0;
-    // Only include substantial hubs (3+ colleges or featured) in sitemap; thin cities (<3) are noindexed
-    if (count >= 3 || featuredCitySet.has(cName)) {
-      const slug = cName.replace(/\s+/g, '-');
+    const slug = normalizeCitySlug(col.city);
+    // Only include substantial hubs (3+ verified colleges or featured/AIU) in sitemap; thin cities are noindexed
+    if (isHighValueCitySlug(slug, cityCounts, featuredCitySet, aiuCitySet)) {
       const loc = `${BASE_URL}/colleges/city/${slug}`;
       if (!seenCities.has(loc)) {
         seenCities.add(loc);

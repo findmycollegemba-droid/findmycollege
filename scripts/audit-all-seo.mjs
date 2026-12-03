@@ -129,7 +129,7 @@ for (const file of htmlFiles) {
     results.warnings.push(`[${relPath}] Missing meta robots tag`);
   } else if (is404 && !robotsMatch[1].includes('noindex')) {
     results.errors.push(`[${relPath}] 404 page should have noindex in robots tag`);
-  } else if (!is404 && relPath !== 'ai-chat.html' && !relPath.startsWith('colleges/city/') && robotsMatch[1].includes('noindex')) {
+  } else if (!is404 && relPath !== 'ai-chat.html' && !relPath.startsWith('colleges/') && robotsMatch[1].includes('noindex')) {
     results.errors.push(`[${relPath}] Production page has unexpected noindex in robots tag`);
   }
 

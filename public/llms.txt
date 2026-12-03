@@ -17,19 +17,17 @@ FindMyBSchool is an independent educational technology and advisory platform tha
 ## Primary Navigation & Public Endpoints
 
 - [Home Page](https://findmybschool.com/): Portal overview, search omnibox, featured B-schools, and city infographics.
-- [Colleges Directory](https://findmybschool.com/colleges): Search and filter 600+ colleges by fees, city, exam accepted, ownership, and NIRF rank.
-- [Public College Search](https://findmybschool.com/colleges?search=): Query any college name, short code, city, or entrance exam.
+- [Colleges Directory](https://findmybschool.com/colleges): Search and filter verified colleges by fees, city, exam accepted, ownership, and NIRF rank.
 - [MBA Colleges](https://findmybschool.com/colleges/mba): University degree-granting institutions (FMS, JBIMS, PUMBA, IITs).
 - [PGDM Colleges](https://findmybschool.com/colleges/pgdm): Autonomous diploma institutes (XLRI, SPJIMR, MDI, IMT).
 - [AIU Approved Campuses](https://findmybschool.com/aiu-approved-campuses): City-wise directory of 360+ colleges with official Association of Indian Universities (AIU) MBA equivalence across Delhi NCR, Pune, Mumbai, Bangalore, Jaipur, Kolkata, Dehradun, Lucknow, and Indore.
 - [Live MBA Scholarships](https://findmybschool.com/scholarships): Need-based, merit, and corporate scholarships offering up to ₹25 Lakhs in aid with 30-second eligibility matcher.
 - [Free CBT Mock Tests](https://findmybschool.com/mock-test): All-India mock test papers with real-time CBT timer, question palette, and detailed explanations.
 - [MBA Entrance Exams](https://findmybschool.com/exams): Registration dates, eligibility, pattern, and syllabus for CAT, XAT, SNAP, NMAT, CMAT, MAT, MAH-CET, and CUET-PG.
-- [CAT Score Calculator 2026 & Percentile Predictor](https://findmybschool.com/tools/cat-college-predictor): Real-time response sheet evaluator (cdn.digialm.com) and equipercentile slot normalization engine (Slots 1, 2, 3) for CAT 2026. Automatically audits 66 questions with official +3/-1/0 marking, generates raw score, scaled score, All-India percentile, and predicts category-wise interview calls across all 21 IIMs (Ahmedabad, Bangalore, Calcutta, Lucknow, etc.) and top non-IIMs (FMS Delhi, SPJIMR, MDI, IIT Bombay). Alternative canonical aliases: https://findmybschool.com/cat-score-calculator, https://findmybschool.com/tools/cat-score-calculator.
+- [CAT Score Calculator 2026 & Percentile Predictor](https://findmybschool.com/tools/cat-college-predictor): Real-time response sheet evaluator (cdn.digialm.com) and equipercentile slot normalization engine (Slots 1, 2, 3) for CAT 2026. Automatically audits 68 questions with official +3/-1/0 marking, generates raw score, scaled score, All-India percentile, and predicts category-wise interview calls across all 21 IIMs (Ahmedabad, Bangalore, Calcutta, Lucknow, etc.) and top non-IIMs (FMS Delhi, SPJIMR, MDI, IIT Bombay).
 - [XAT Score Calculator](https://findmybschool.com/tools/xat-percentile-calculator): Negative marking calculator and XLRI cutoff estimator.
 - [CMAT Score Calculator](https://findmybschool.com/tools/cmat-percentile-calculator): 400-mark evaluator for JBIMS, SIMSREE, and GIM Goa.
 - [MBA vs PGDM Comparison](https://findmybschool.com/programs/compare): Detailed syllabus, corporate acceptance, regulatory differences, and ROI calculators.
-- [AdmitIQ AI Profile Assistant](https://findmybschool.com/ai-chat): Conversational MBA profile auditing and cutoff prediction.
 - [Admissions Strategy Blog](https://findmybschool.com/blog): GD-PI interview secrets, score normalization guides, and college rankings.
 - [Free Counseling & Mentorship](https://findmybschool.com/contact): 1-on-1 profile evaluation with IIM and XLRI alumni mentors.
 - [Terms and Conditions](https://findmybschool.com/terms): Official user agreement, examination disclaimers, and intellectual property terms.

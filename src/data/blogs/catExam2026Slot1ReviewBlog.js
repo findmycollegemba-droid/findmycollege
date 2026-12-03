@@ -173,7 +173,7 @@ Depending on your anticipated percentile bracket, multiple prestigious instituti
 
 * **99.0+ Percentile:** Strong eligibility for the flagship PGP programs of old IIMs—[IIM Ahmedabad](/colleges/iim-ahmedabad), [IIM Bangalore](/colleges/iim-bangalore), [IIM Calcutta](/colleges/iim-calcutta), [IIM Lucknow](/colleges/iim-lucknow), [IIM Kozhikode](/colleges/iim-kozhikode), as well as [FMS Delhi](/colleges/fms-delhi).
 * **95.0 – 98.9 Percentile:** Competitive calls from [SPJIMR Mumbai](/colleges/spjimr-mumbai), [MDI Gurgaon](/colleges/mdi-gurgaon), [SJMSOM IIT Bombay](/colleges/iit-bombay-sjmsom), [DMS IIT Delhi](/colleges/dms-iit-delhi), and the Common Admission Process (CAP) for New IIMs (Udaipur, Trichy, Raipur, Ranchi).
-* **85.0 – 94.9 Percentile:** Prominent programs at [IMI New Delhi](/colleges/imi-delhi), [FORE School of Management](/colleges/fore-delhi-global), [GIM Goa](/colleges/gim-goa), [TAPMI Manipal](/colleges/tapmi-manipal), and [Great Lakes Chennai](/colleges/great-lakes-pgpm-1yr).
+* **85.0 – 94.9 Percentile:** Prominent programs at [IMI New Delhi](/colleges/imi-new-delhi), [FORE School of Management](/colleges/fore-delhi-global), [GIM Goa](/colleges/gim-goa), [TAPMI Manipal](/colleges/tapmi-manipal), and [Great Lakes Chennai](/colleges/great-lakes-pgpm-1yr).
 * **70.0 – 84.9 Percentile:** Reputed business schools including [BIMTECH Greater Noida](/colleges/bimtech-noida), [Jaipuria Institute of Management](/colleges/jaipuria-institute-of-management), [WeSchool Welingkar](/colleges/welingkar-mumbai), and [NDIM New Delhi](/colleges/new-delhi-institute-of-management).
 
 ---

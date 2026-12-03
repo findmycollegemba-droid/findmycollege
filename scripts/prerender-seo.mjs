@@ -11,14 +11,24 @@ import { CITY_INFOGRAPHICS_DATA } from '../src/data/cityInfographicsData.js';
 import { AIU_OFFICIAL_LIST } from '../src/data/aiuOfficialData.js';
 import { parseMarkdown } from '../src/pages/blog.js';
 import {
+  isVerifiedCollege,
+  normalizeCitySlug,
+  getVerifiedCityCounts,
+  isHighValueCitySlug
+} from '../src/utils/collegeQuality.js';
+import {
   COMMON_HEADER,
   COMMON_FOOTER,
   generateExamBodyHtml,
   generateMbaCollegesBodyHtml,
   generatePgdmCollegesBodyHtml,
+  generateProgramsMbaBodyHtml,
+  generateProgramsPgdmBodyHtml,
+  generateProgramsOnlineMbaBodyHtml,
   generateProgramsCompareBodyHtml,
   generateExamsDirectoryBodyHtml,
   generateXatCalculatorBodyHtml,
+  generateCmatCalculatorBodyHtml,
   generateSnapCalculatorBodyHtml,
   generateNmatPredictorBodyHtml,
   generateCollegesDirectoryBodyHtml,
@@ -34,6 +44,17 @@ import {
   generateHomepageBodyHtml,
   generateBlogsDirectoryBodyHtml
 } from './prerender-helpers.mjs';
+import {
+  COMPARISON_PAIRS,
+  EXAM_CLUSTER_CONFIGS,
+  generateAdmissions2027HubBodyHtml,
+  generateCatPercentileHubBodyHtml,
+  generateLowFeesMbaBodyHtml,
+  generateLowPercentileMbaBodyHtml,
+  generateExamCollegesLandingBodyHtml,
+  generateCompareHubBodyHtml,
+  generateCollegeComparisonBodyHtml
+} from './prerender-growth-helpers.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -590,6 +611,13 @@ const coreRoutes = [
     lead: 'Maximize your educational investment with institutions that offer low fee structures combined with premier corporate recruitment packages.'
   },
   {
+    path: '/programs/online-executive-mba',
+    title: 'Online & Executive MBA in India 2027: UGC-DEB & ROI',
+    description: 'Compare UGC-DEB Online MBA, Distance MBA, and 1-Year Executive MBA programs in India for 2027. Check fees, validity & career ROI.',
+    h1: 'Online, Distance & Executive MBA in India 2027',
+    lead: 'Compare UGC-DEB approved online MBA degrees, distance programs, and 1-year residential executive MBAs for working professionals.'
+  },
+  {
     path: '/tools/cat-college-predictor',
     title: 'CAT Score Calculator 2026 & Percentile Predictor',
     description: 'Calculate CAT 2026 raw score from your response sheet URL (+3/-1). Predict scaled score, slot normalization, percentile & IIM calls on FindMyBSchool.',
@@ -966,7 +994,7 @@ const coreRoutes = [
     path: `/aiu-approved-campuses/${city}`,
     title: cityTitles[city] || `${city.toUpperCase()} AIU Campuses | FMBS`,
     description: cityDescs[city] || `AIU approved MBA & PGDM colleges in ${city}. Compare fees, cutoffs, and placements.`,
-    h1: cityTitles[city] || `AIU Approved Campuses in ${city}`,
+    h1: (cityTitles[city] || `AIU Approved Campuses in ${city}`).replace(/\s*\|\s*FMBS$/i, ''),
     lead: cityDescs[city] || `Verified MBA and PGDM colleges in ${city} with official Association of Indian Universities equivalence.`
   });
 });
@@ -1845,9 +1873,11 @@ for (const cr of coreRoutes) {
   } else if (cr.path === '/programs/compare') {
     bodyHtml = generateProgramsCompareBodyHtml();
   } else if (cr.path === '/programs/mba') {
-    bodyHtml = generateMbaCollegesBodyHtml(COLLEGES_DATA);
+    bodyHtml = generateProgramsMbaBodyHtml();
   } else if (cr.path === '/programs/pgdm') {
-    bodyHtml = generatePgdmCollegesBodyHtml(COLLEGES_DATA);
+    bodyHtml = generateProgramsPgdmBodyHtml();
+  } else if (cr.path === '/programs/online-executive-mba') {
+    bodyHtml = generateProgramsOnlineMbaBodyHtml();
   } else if (cr.path === '/programs/specializations') {
     bodyHtml = generateProgramsSpecializationsBodyHtml();
   } else if (cr.path === '/programs/roi') {
@@ -1864,6 +1894,8 @@ for (const cr of coreRoutes) {
     bodyHtml = generateExamsDirectoryBodyHtml(EXAMS_DATA);
   } else if (cr.path === '/tools/xat-percentile-calculator') {
     bodyHtml = generateXatCalculatorBodyHtml();
+  } else if (cr.path === '/tools/cmat-percentile-calculator') {
+    bodyHtml = generateCmatCalculatorBodyHtml();
   } else if (cr.path === '/tools/snap-score-calculator') {
     bodyHtml = generateSnapCalculatorBodyHtml();
   } else if (cr.path === '/tools/nmat-score-predictor') {
@@ -1893,24 +1925,38 @@ for (const cr of coreRoutes) {
 // ==========================================
 // 2. City Hubs with Static College Listings (GEO & SEO Hubs)
 // ==========================================
-const infoCityNames = new Set(CITY_INFOGRAPHICS_DATA.map(c => c.cityName.toLowerCase().trim()));
+const featuredCitySlugs = new Set(CITY_INFOGRAPHICS_DATA.map(c => normalizeCitySlug(c.cityName)));
 const aiuCitySet = new Set(['delhi-ncr', 'pune', 'mumbai', 'bengaluru', 'jaipur', 'kolkata', 'dehradun', 'lucknow', 'indore']);
+const verifiedCityCounts = getVerifiedCityCounts(COLLEGES_DATA);
 
 for (const city of allCities) {
   const rawCity = city.toLowerCase().trim();
   const normCity = rawCity === 'bangalore' ? 'bengaluru' : rawCity;
-  const citySlug = normCity.replace(/\s+/g, '-');
+  const citySlug = normalizeCitySlug(city);
   const canonicalUrl = `${BASE_URL}/colleges/city/${citySlug}`;
   
-  // Find colleges located in this city
-  const cityColleges = COLLEGES_DATA.filter(c => 
-    (c.city && (c.city.toLowerCase().trim() === normCity || (normCity === 'bengaluru' && c.city.toLowerCase().trim() === 'bangalore'))) ||
-    (c.location && c.location.toLowerCase().includes(normCity))
-  ).sort((a, b) => (a.nirfRank || 999) - (b.nirfRank || 999));
+  // Find verified colleges located in this city
+  const cityColleges = COLLEGES_DATA.filter(c =>
+    isVerifiedCollege(c) && (
+      (c.city && normalizeCitySlug(c.city) === citySlug) ||
+      (c.location && c.location.toLowerCase().includes(normCity))
+    )
+  ).sort((a, b) => (a.nirfRank || 999) - (b.nirfRank || 999) || (b.avgSalaryNum || 0) - (a.avgSalaryNum || 0));
 
   const totalCityColleges = cityColleges.length;
-  const isHighValueHub = totalCityColleges >= 3 || infoCityNames.has(normCity) || aiuCitySet.has(normCity);
-  const topCollegesSlice = cityColleges.slice(0, 15);
+  const isHighValueHub = isHighValueCitySlug(citySlug, verifiedCityCounts, featuredCitySlugs, aiuCitySet);
+  const topCollegesSlice = cityColleges.slice(0, 20);
+  const cityInfo = CITY_INFOGRAPHICS_DATA.find(ci => normalizeCitySlug(ci.cityName) === citySlug);
+  const cityDisplay = citySlug === 'bengaluru' ? 'Bengaluru' : city;
+  const feeNums = cityColleges.map(c => c.feeNum).filter(n => typeof n === 'number' && n > 0);
+  const salNums = cityColleges.map(c => c.avgSalaryNum).filter(n => typeof n === 'number' && n > 0);
+  const minFee = feeNums.length ? Math.min(...feeNums) : null;
+  const maxFee = feeNums.length ? Math.max(...feeNums) : null;
+  const topSalary = salNums.length ? Math.max(...salNums) : null;
+  const cityExams = [...new Set(cityColleges.flatMap(c => c.examsAccepted || []))].slice(0, 6);
+  const aiuSlugForCity = citySlug === 'bengaluru' ? 'bangalore' : citySlug;
+  const hasAiuHub = aiuCitySet.has(citySlug);
+  const topCityNames = topCollegesSlice.slice(0, 4).map(c => c.shortName || c.name).join(', ');
 
   const citySchema = {
     '@context': 'https://schema.org',
@@ -1996,11 +2042,12 @@ for (const city of allCities) {
       </nav>
 
       <h1 style="font-size: 2.2rem; font-weight: 800; color: #0F172A; line-height: 1.25;">
-        Top MBA &amp; PGDM Colleges in ${escapeHtml(city)} (2027-29 Admission)
+        Top MBA &amp; PGDM Colleges in ${escapeHtml(cityDisplay)} (2027-29 Admission)
       </h1>
-      <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; margin-top: 14px;">
-        Discover and compare ${totalCityColleges > 0 ? totalCityColleges : ''} verified business schools in ${escapeHtml(city)} with audited 2-year tuition fees, official entrance exam cutoffs (CAT, XAT, CMAT, MAT), and verified campus placement reports.
+      <p style="color: #475569; font-size: 1.08rem; line-height: 1.7; margin-top: 14px;">
+        ${cityInfo ? `${escapeHtml(cityInfo.tagline)}. ` : ''}${escapeHtml(cityDisplay)} hosts ${totalCityColleges > 0 ? `${totalCityColleges} verified MBA and PGDM business schools` : 'verified management institutes'}${topCityNames ? ` led by ${escapeHtml(topCityNames)}` : ''}. ${minFee && maxFee ? `Two-year tuition fees across verified ${escapeHtml(cityDisplay)} campuses span from ₹${minFee} Lakhs to ₹${maxFee} Lakhs${topSalary ? `, with average CTC packages reaching ₹${topSalary} LPA` : ''}.` : ''} ${cityExams.length ? `Admissions primarily accept ${escapeHtml(cityExams.join(', '))} scores.` : ''}
       </p>
+      <p style="color: #64748B; font-size: 0.85rem; margin-top: 8px;">📅 Last Updated: December 3, 2026 • Source: NIRF Rankings, AICTE Disclosures &amp; Audited Campus Placement Reports</p>
 
       <!-- City Hub Summary Factsheet (GEO Target) -->
       <section style="margin-top: 24px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
@@ -2010,14 +2057,19 @@ for (const city of allCities) {
             <div style="font-size: 1.35rem; font-weight: 800; color: #6B2CF5; margin-top: 4px;">${totalCityColleges > 0 ? totalCityColleges + ' Institutes' : 'Top Tier Hub'}</div>
           </div>
           <div>
-            <div style="font-size: 0.85rem; color: #64748B; font-weight: 600;">METRO HUB STATUS</div>
-            <div style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin-top: 4px;">${escapeHtml(city)}</div>
+            <div style="font-size: 0.85rem; color: #64748B; font-weight: 600;">FEE RANGE (2-YR)</div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin-top: 4px;">${minFee && maxFee ? `₹${minFee}L – ₹${maxFee}L` : 'Check Profiles'}</div>
           </div>
           <div>
-            <div style="font-size: 0.85rem; color: #64748B; font-weight: 600;">ADMISSION SESSION</div>
-            <div style="font-size: 1.35rem; font-weight: 800; color: #10B981; margin-top: 4px;">2027-29 Cycle Open</div>
+            <div style="font-size: 0.85rem; color: #64748B; font-weight: 600;">TOP AVG CTC</div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: #10B981; margin-top: 4px;">${topSalary ? `Up to ₹${topSalary} LPA` : 'Session 2027-29'}</div>
           </div>
         </div>
+        ${cityInfo ? `
+          <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #E2E8F0; font-size: 0.94rem; color: #334155;">
+            <strong>Best ROI Pick in ${escapeHtml(cityDisplay)}:</strong> ${escapeHtml(cityInfo.bestROICollege)} • <strong>Living Cost Index:</strong> ${escapeHtml(cityInfo.livingCostIndex)} • <strong>Key Recruiters:</strong> ${escapeHtml((cityInfo.topRecruiters || []).slice(0, 6).join(', '))}
+          </div>
+        ` : ''}
       </section>
 
       <!-- Verified Colleges Listing Table (Direct Answers & AI Scrapers Target) -->
@@ -2078,11 +2130,20 @@ for (const city of allCities) {
         </div>
       </section>
 
-      <!-- Interactive Search CTA -->
-      <div style="margin-top: 28px;">
-        <a href="/colleges" style="display: inline-block; padding: 12px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px;">Explore All 600+ Colleges with Live Filters</a>
-        <a href="/tools/cat-college-predictor" style="display: inline-block; margin-left: 12px; padding: 12px 24px; background: #F1F5F9; color: #1E293B; font-weight: 600; text-decoration: none; border-radius: 8px;">Check CAT College Predictor</a>
-      </div>
+      <!-- Contextual Hub Links & CTA -->
+      <section style="margin-top: 28px; background: #EEF2FF; border-radius: 12px; padding: 20px;">
+        <h2 style="font-size: 1.2rem; font-weight: 800; color: #1E3A8A; margin: 0 0 12px;">Explore Related MBA Hubs &amp; Tools</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          ${hasAiuHub ? `<a href="/aiu-approved-campuses/${aiuSlugForCity}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">AIU Approved Campuses in ${escapeHtml(cityDisplay)} &rarr;</a>` : ''}
+          <a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Low-Fee MBA Colleges &rarr;</a>
+          <a href="/cat-percentile-vs-colleges" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">CAT Percentile vs Colleges &rarr;</a>
+          <a href="/colleges/city/delhi-ncr" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">Delhi NCR</a>
+          <a href="/colleges/city/mumbai" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">Mumbai</a>
+          <a href="/colleges/city/bengaluru" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">Bengaluru</a>
+          <a href="/colleges/city/pune" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">Pune</a>
+          <a href="/tools/cat-college-predictor" style="padding: 8px 14px; background: #6B2CF5; border-radius: 8px; color: #FFFFFF; font-weight: 700; text-decoration: none;">CAT Call Predictor</a>
+        </div>
+      </section>
     </main>
     ${COMMON_FOOTER}
   `;
@@ -2250,32 +2311,92 @@ for (const sch of SCHOLARSHIPS_DATA) {
     schema: schSchema
   };
 
+  const relatedScholarships = SCHOLARSHIPS_DATA.filter(s => s.id !== sch.id).slice(0, 3);
+  const docsList = Array.isArray(sch.documentsRequired) ? sch.documentsRequired : [];
+  const covList = Array.isArray(sch.coverage) ? sch.coverage : [];
+  const faqList = Array.isArray(sch.faqs) && sch.faqs.length > 0 ? sch.faqs : [
+    { q: `What is the grant amount for ${sch.title}?`, a: `The financial aid grant for ${sch.title} is ${sch.amount}, administered by ${sch.provider}.` },
+    { q: `Who is eligible for ${sch.title}?`, a: sch.eligibilitySummary || 'Eligible MBA/PGDM students meeting merit and family income norms.' },
+    { q: `How are candidates selected for ${sch.title}?`, a: sch.selectionProcess || 'Selection is based on entrance percentile, academic record, income verification, and panel evaluation.' }
+  ];
+
   const bodyHtml = `
-    <header style="padding: 20px 24px; border-bottom: 1px solid #E2E8F0; text-align: center; background: #FAFAFE;">
-      <a href="/" style="font-weight: 800; font-size: 1.5rem; color: #6B2CF5; text-decoration: none;">FindMyBSchool</a>
-      <p style="margin: 4px 0 0; color: #64748B; font-size: 0.95rem;">India’s Verified MBA &amp; PGDM Admissions Portal • Session 2027-29</p>
-    </header>
-    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif;">
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
         <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
         <a href="/scholarships" style="color: #6B2CF5; text-decoration: none;">Scholarships</a> &gt; 
         <span>${escapeHtml(sch.title)}</span>
       </nav>
-      <h1 style="font-size: 2.2rem; font-weight: 800; color: #0F172A; line-height: 1.25;">${escapeHtml(sch.title)}</h1>
-      <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; margin-top: 14px;">
-        Administered by <strong>${escapeHtml(sch.provider)}</strong> • Financial Grant: <strong style="color: #10B981;">${escapeHtml(sch.amount)}</strong>
+      <div style="display: inline-block; background: #ECFDF5; color: #047857; padding: 4px 12px; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px;">
+        ${escapeHtml(sch.badge || sch.providerType || 'MBA Scholarship')} • ${escapeHtml(sch.status || 'Open 2027-29')}
+      </div>
+      <h1 style="font-size: 2.2rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 12px;">${escapeHtml(sch.title)}</h1>
+      <p style="color: #475569; font-size: 1.08rem; line-height: 1.65; margin: 0 0 10px;">
+        ${escapeHtml(sch.description || `${sch.title} is administered by ${sch.provider} offering financial support of ${sch.amount} for students pursuing postgraduate management programs at ${sch.targetInstitutes}.`)}
       </p>
+      <p style="color: #64748B; font-size: 0.85rem; margin: 0 0 22px;">📅 Last Updated: December 3, 2026 • Application Deadline: <strong>${escapeHtml(sch.deadline || 'Rolling / Institutional Cycle')}</strong></p>
 
-      <!-- Key Details Box -->
-      <section style="margin-top: 24px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
-        <p><strong>Target Institutions:</strong> ${escapeHtml(sch.targetInstitutes)}</p>
-        <p style="margin-top: 8px;"><strong>Eligibility Criteria:</strong> ${escapeHtml(sch.eligibilitySummary)}</p>
+      <!-- Key Metrics Grid -->
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px;">
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 0.8rem; color: #166534; font-weight: 700;">GRANT AMOUNT</div>
+          <div style="font-size: 1.15rem; font-weight: 800; color: #15803D; margin-top: 4px;">${escapeHtml(sch.amount)}</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 0.8rem; color: #64748B; font-weight: 700;">PROVIDER</div>
+          <div style="font-size: 1.05rem; font-weight: 700; color: #0F172A; margin-top: 4px;">${escapeHtml(sch.provider)}</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 0.8rem; color: #64748B; font-weight: 700;">INCOME LIMIT</div>
+          <div style="font-size: 1.05rem; font-weight: 700; color: #0F172A; margin-top: 4px;">${escapeHtml(sch.familyIncomeLimit || 'Merit-based / Check Rules')}</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 0.8rem; color: #64748B; font-weight: 700;">EXAM / ACADEMIC BENCHMARK</div>
+          <div style="font-size: 1.05rem; font-weight: 700; color: #6B2CF5; margin-top: 4px;">${escapeHtml(sch.minExamPercentile || 'Admission Offer Required')}</div>
+        </div>
       </section>
 
-      <div style="margin-top: 28px;">
-        <a href="/contact" style="display: inline-block; padding: 12px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px;">Apply with Free Counselor Mentorship</a>
-        <a href="/scholarships" style="display: inline-block; margin-left: 12px; padding: 12px 24px; background: #F1F5F9; color: #1E293B; font-weight: 600; text-decoration: none; border-radius: 8px;">View All Scholarships</a>
-      </div>
+      <!-- Eligibility & Selection Details -->
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">Eligibility, Coverage &amp; Selection Process</h2>
+        <p style="margin: 0 0 10px;"><strong>Eligible Participating Institutes:</strong> ${escapeHtml(sch.targetInstitutes)}</p>
+        <p style="margin: 0 0 10px;"><strong>Eligibility Criteria:</strong> ${escapeHtml(sch.eligibilitySummary)}</p>
+        ${sch.selectionProcess ? `<p style="margin: 0 0 10px;"><strong>Selection Process:</strong> ${escapeHtml(sch.selectionProcess)}</p>` : ''}
+        ${covList.length ? `<p style="margin: 0 0 10px;"><strong>Expenses Covered:</strong> ${escapeHtml(covList.join(' • '))}</p>` : ''}
+        <p style="margin: 0 0 10px; color: #475569;"><strong>How to Maximize Approval Chances:</strong> Submit verified admission offer letters, previous academic transcripts, and family income or tax certificates prior to the ${escapeHtml(sch.deadline || 'published institutional')} cutoff date. Candidates applying to multiple B-schools can combine institutional need-based aid with collateral-free education loans under SBI Scholar or Vidya Lakshmi schemes.</p>
+        <p style="margin: 0 0 10px; color: #475569;"><strong>Disbursement &amp; Renewal Guidelines:</strong> Merit and need-based waivers are typically adjusted directly against Term 2 or Year 2 tuition invoices once the accounts committee verifies fee receipts and minimum CGPA continuation benchmarks (usually 6.0+ CGPA with zero disciplinary backlogs).</p>
+        ${docsList.length ? `
+          <div style="margin-top: 14px;">
+            <strong>Required Documents Checklist:</strong>
+            <ul style="margin: 8px 0 0; padding-left: 20px; color: #334155;">
+              ${docsList.map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      </section>
+
+      <!-- FAQs -->
+      <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">Frequently Asked Questions</h2>
+        ${faqList.map(f => `
+          <div style="margin-bottom: 12px;">
+            <p style="font-weight: 700; color: #0F172A; margin: 0 0 4px;">Q: ${escapeHtml(f.q)}</p>
+            <p style="color: #475569; margin: 0;">A: ${escapeHtml(f.a)}</p>
+          </div>
+        `).join('')}
+      </section>
+
+      <!-- Related Scholarships & Internal Links -->
+      <section style="background: #EEF2FF; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.2rem; font-weight: 800; color: #1E3A8A; margin: 0 0 12px;">Compare Other Live MBA Scholarships &amp; Low-Fee Options</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          ${relatedScholarships.map(rs => `<a href="/scholarships/${rs.id}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 600; text-decoration: none;">${escapeHtml(rs.title)} &rarr;</a>`).join('')}
+          <a href="/scholarships" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #0F172A; font-weight: 700; text-decoration: none;">All 14 MBA Scholarships</a>
+          <a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #0F172A; font-weight: 700; text-decoration: none;">Low-Fee High-ROI Colleges</a>
+          <a href="/contact" style="padding: 8px 14px; background: #6B2CF5; border-radius: 8px; color: #FFFFFF; font-weight: 700; text-decoration: none;">Free Scholarship Counseling</a>
+        </div>
+      </section>
     </main>
     ${COMMON_FOOTER}
   `;
@@ -2383,11 +2504,25 @@ for (const test of MOCK_TESTS) {
     schema: testSchema
   };
 
+  const examKey = test.id.startsWith('cat') ? 'cat'
+    : test.id.startsWith('xat') ? 'xat'
+    : test.id.startsWith('snap') ? 'snap'
+    : test.id.startsWith('nmat') ? 'nmat'
+    : test.id.startsWith('cmat') ? 'cmat'
+    : 'mat';
+  const calcMap = {
+    cat: '/tools/cat-college-predictor',
+    xat: '/tools/xat-percentile-calculator',
+    cmat: '/tools/cmat-percentile-calculator',
+    snap: '/tools/snap-score-calculator',
+    nmat: '/tools/nmat-score-predictor',
+    mat: '/exams/mat'
+  };
+  const testSections = Array.isArray(test.sections) ? test.sections : [];
+  const otherTests = MOCK_TESTS.filter(t => t.id !== test.id).slice(0, 4);
+
   const bodyHtml = isDecMat ? `
-    <header style="padding: 20px 24px; border-bottom: 1px solid #E2E8F0; text-align: center; background: #FAFAFE;">
-      <a href="/" style="font-weight: 800; font-size: 1.5rem; color: #6B2CF5; text-decoration: none;">FindMyBSchool</a>
-      <p style="margin: 4px 0 0; color: #64748B; font-size: 0.95rem;">India’s Verified MBA &amp; PGDM Admissions Portal • Session 2027-29</p>
-    </header>
+    ${COMMON_HEADER}
     <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #1E293B;">
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
         <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
@@ -2400,9 +2535,10 @@ for (const test of MOCK_TESTS) {
       <h1 style="font-size: 2.3rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin-bottom: 10px;">
         Dec MAT Mock Test Free (Official MAT 2026 CBT Simulation)
       </h1>
-      <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; max-width: 900px; margin-bottom: 24px;">
-        Experience the authentic AIMA MAT December 2026 CBT examination environment. Practice 150 questions across all 5 sections — Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, Data Analysis &amp; Sufficiency, and Indian &amp; Global Environment. Get instant composite scaled score out of 800 and verified cutoff predictions for 600+ B-schools.
+      <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; max-width: 900px; margin-bottom: 14px;">
+        Experience the authentic AIMA MAT December 2026 CBT examination environment. Practice 150 questions across all 5 sections — Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, Data Analysis &amp; Sufficiency, and Indian &amp; Global Environment. Get instant composite scaled score out of 800 and verified cutoff predictions for top MAT B-schools.
       </p>
+      <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 22px;">📅 Last Updated: December 3, 2026 • Source: AIMA MAT CBT Pattern</p>
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px;">
         <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; text-align: center;">
@@ -2423,45 +2559,107 @@ for (const test of MOCK_TESTS) {
         </div>
       </div>
 
-      <div style="margin-bottom: 32px;">
-        <a href="/mock-test/dec-mat-mock-test-free" style="display: inline-block; padding: 14px 28px; background: #2563EB; color: #FFFFFF; font-weight: 800; text-decoration: none; border-radius: 10px; font-size: 1.05rem;">
-          Launch Dec MAT Free Mock Test Now →
-        </a>
-      </div>
-
-      <section style="margin-top: 40px;">
-        <h2 style="font-size: 1.6rem; font-weight: 800; color: #0F172A;">Top MBA Colleges Accepting Dec MAT Scores &amp; Expected Cutoffs</h2>
+      <section style="margin-top: 28px;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A;">Top MBA Colleges Accepting Dec MAT Scores &amp; Expected Cutoffs</h2>
+        <p style="color: #475569; margin: 8px 0 12px;">AIMA conducts MAT four times annually across PBT, CBT, and IBT modes. Your composite score out of 800 is calculated from Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, and Data Analysis &amp; Sufficiency, while Indian &amp; Global Environment is reported separately. Aim for 650+ composite score for Tier-2 flagship shortlists.</p>
+        <p style="color: #475569; margin: 0 0 12px;">Practicing with timed full-length mock tests helps stabilize speed (around 45 seconds per question in Language and Reasoning) while limiting negative marking (-0.25 per wrong attempt). After completing the Dec MAT test simulation, review section-level accuracy and target weak Quant DI topics such as percentages, ratios, and bar-graph interpretation before taking the official AIMA exam window. Since MAT allows multiple attempts across PBT, CBT, and IBT windows with your best scorecard accepted by 600+ Indian B-schools, benchmark at least two full mocks prior to exam week.</p>
         <ul style="margin-top: 14px; padding-left: 20px; line-height: 1.8;">
-          <li><strong>PUMBA (Dept. of Management Sciences, Pune Univ.)</strong> — 95+ Percentile (Avg CTC: ₹8.9 LPA)</li>
-          <li><strong>SIMSREE / JBIMS (MMS CAP All-India Seats)</strong> — 99.9+ Percentile (Avg CTC: ₹15.3 LPA)</li>
-          <li><strong>BIMTECH Greater Noida</strong> — 80-85+ Percentile (Avg CTC: ₹11.2 LPA)</li>
-          <li><strong>XIME Bengaluru / Chennai / Kochi</strong> — 75-80+ Percentile (Avg CTC: ₹10.3 LPA)</li>
-          <li><strong>Christ University Institute of Management</strong> — 70-75+ Percentile (Avg CTC: ₹8.5 LPA)</li>
-          <li><strong>JIMS Rohini, New Delhi</strong> — 75-80+ Percentile (Avg CTC: ₹8.1 LPA)</li>
-          <li><strong>Jaipuria Institute of Management</strong> — 70-75+ Percentile (Avg CTC: ₹11.5 LPA)</li>
-          <li><strong>Alliance School of Business, Bengaluru</strong> — 70+ Percentile (Avg CTC: ₹8.5 LPA)</li>
+          <li><a href="/colleges/pumba-pune" style="color: #6B2CF5; font-weight: 700;">PUMBA Pune</a> — 95+ Percentile</li>
+          <li><a href="/colleges/jbims-mumbai" style="color: #6B2CF5; font-weight: 700;">JBIMS Mumbai</a> / <a href="/colleges/simsree-mumbai" style="color: #6B2CF5; font-weight: 700;">SIMSREE Mumbai</a> (All-India CAP) — 99.9+ Percentile</li>
+          <li><a href="/colleges/bimtech-noida" style="color: #6B2CF5; font-weight: 700;">BIMTECH Greater Noida</a> — 80–85+ Percentile</li>
+          <li><a href="/colleges/xime-xavier-entrepreneurship-bengaluru" style="color: #6B2CF5; font-weight: 700;">XIME Bengaluru</a> — 75–80+ Percentile</li>
+          <li><a href="/colleges/jaipuria-institute-of-management" style="color: #6B2CF5; font-weight: 700;">Jaipuria Institute of Management</a> — 70–75+ Percentile</li>
         </ul>
+      </section>
+      <section style="margin-top: 24px; background: #EEF2FF; border-radius: 12px; padding: 18px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/exams/mat" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">MAT 2026 Exam Guide &rarr;</a>
+          <a href="/colleges/exam/mat" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Colleges Accepting MAT &rarr;</a>
+          ${otherTests.map(ot => `<a href="/mock-test/${ot.id}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">${escapeHtml(ot.shortTitle || ot.title)} Mock</a>`).join('')}
+        </div>
       </section>
     </main>
     ${COMMON_FOOTER}
   ` : `
-    <header style="padding: 20px 24px; border-bottom: 1px solid #E2E8F0; text-align: center; background: #FAFAFE;">
-      <a href="/" style="font-weight: 800; font-size: 1.5rem; color: #6B2CF5; text-decoration: none;">FindMyBSchool</a>
-      <p style="margin: 4px 0 0; color: #64748B; font-size: 0.95rem;">India’s Verified MBA &amp; PGDM Admissions Portal • Session 2027-29</p>
-    </header>
-    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif;">
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
         <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
         <a href="/mock-test" style="color: #6B2CF5; text-decoration: none;">Mock Tests</a> &gt; 
-        <span>${escapeHtml(test.title)}</span>
+        <span>${escapeHtml(test.shortTitle || test.title)}</span>
       </nav>
-      <h1 style="font-size: 2.2rem; font-weight: 800; color: #0F172A; line-height: 1.25;">${escapeHtml(test.title)}</h1>
-      <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; margin-top: 14px;">
-        Duration: <strong>${test.fullDurationMinutes} Minutes</strong> • Total Questions: <strong>${test.totalQuestions} Questions</strong> • Interface: <strong>TCS iON CBT</strong>
-      </p>
-      <div style="margin-top: 28px;">
-        <a href="/mock-test/${test.id}" style="display: inline-block; padding: 12px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px;">Start CBT Mock Test Now</a>
+      <div style="display: inline-block; background: rgba(107, 44, 245, 0.1); color: #6B2CF5; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 9999px; margin-bottom: 12px;">
+        ⚡ ${escapeHtml(test.badge || 'TCS iON CBT Pattern')} • 100% Free All-India Mock
       </div>
+      <h1 style="font-size: 2.2rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 12px;">${escapeHtml(test.title)}</h1>
+      <p style="color: #475569; font-size: 1.08rem; line-height: 1.65; margin: 0 0 10px;">
+        ${escapeHtml(test.tagline || '')} Take our full-length ${test.totalQuestions}-question simulated Computer-Based Test (${test.fullDurationMinutes} minutes, ${test.totalMarks || test.totalQuestions} max marks) with built-in scientific calculator, question palette, and instant score-to-percentile analytics.
+      </p>
+      <p style="color: #64748B; font-size: 0.85rem; margin: 0 0 24px;">📅 Last Updated: December 3, 2026 • Marking Scheme: <strong>${escapeHtml(test.markingScheme?.description || '+3/-1')}</strong></p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px;">
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; text-align: center;">
+          <div style="font-size: 0.78rem; color: #64748B; font-weight: 700;">FULL DURATION</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: #0F172A;">${test.fullDurationMinutes} Minutes</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; text-align: center;">
+          <div style="font-size: 0.78rem; color: #64748B; font-weight: 700;">TOTAL QUESTIONS</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: #0F172A;">${test.totalQuestions} Questions</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; text-align: center;">
+          <div style="font-size: 0.78rem; color: #64748B; font-weight: 700;">MAXIMUM MARKS</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: #6B2CF5;">${test.totalMarks || test.totalQuestions} Marks</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; text-align: center;">
+          <div style="font-size: 0.78rem; color: #64748B; font-weight: 700;">QUICK SPRINT MODE</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: #10B981;">${test.quickDurationMinutes || 30} Minutes</div>
+        </div>
+      </div>
+
+      ${testSections.length > 0 ? `
+        <section style="margin-bottom: 28px;">
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">Section-Wise Exam Pattern &amp; Time Allocation</h2>
+          <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
+              <thead style="background: #F1F5F9;">
+                <tr>
+                  <th style="padding: 12px 16px;">Section</th>
+                  <th style="padding: 12px 16px;">Questions</th>
+                  <th style="padding: 12px 16px;">Time Limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${testSections.map(sec => `
+                  <tr style="border-bottom: 1px solid #E2E8F0;">
+                    <td style="padding: 12px 16px; font-weight: 700;">${escapeHtml(sec.fullName || sec.name)}</td>
+                    <td style="padding: 12px 16px;">${sec.questionCount || (sec.questions ? sec.questions.length : '-')} Questions</td>
+                    <td style="padding: 12px 16px;">${sec.durationMinutes || '-'} Minutes</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ` : ''}
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 10px;">How to Use This Free CBT Mock Test Effectively</h2>
+        <p style="color: #475569; margin: 0 0 12px;">Simulate real test-center pressure by attempting the full ${test.fullDurationMinutes}-minute mode in a single sitting without distractions. Review every incorrect response afterward to identify accuracy leaks—especially high-penalty negative marking traps—and benchmark your score against target B-school cutoffs. Use our 30-minute sprint mode when revising high-weightage arithmetic, reading comprehension, and logical puzzles in the final week before exam day.</p>
+        <p style="color: #475569; margin: 0 0 12px;">After completing the mock test, enter your sectional accuracy and raw marks into our score-to-percentile predictors to gauge realistic interview calls across IIMs, XLRI, Symbiosis, NMIMS, and high-ROI university MBA departments.</p>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; margin-bottom: 14px;">
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin: 0 0 8px;">CBT Simulator Features &amp; Mock Strategy Tips</h3>
+          <ul style="padding-left: 18px; color: #475569; margin: 0; line-height: 1.7;">
+            <li><strong>Color-Coded Question Palette:</strong> Practice marking lengthy RC passages or DI sets for review without losing track of skipped questions inside strict sectional timers.</li>
+            <li><strong>Two-Pass Attempt Method:</strong> Clear guaranteed sitters in Round 1 to secure sectional cutoffs, then invest remaining minutes into medium-difficulty puzzles with higher expected score return.</li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+          <a href="/exams/${examKey}" style="padding: 8px 14px; background: #EEF2FF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">${examKey.toUpperCase()} Syllabus &amp; Dates &rarr;</a>
+          <a href="/colleges/exam/${examKey}" style="padding: 8px 14px; background: #EEF2FF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Colleges Accepting ${examKey.toUpperCase()} &rarr;</a>
+          <a href="${calcMap[examKey] || '/tools/cat-college-predictor'}" style="padding: 8px 14px; background: #6B2CF5; border-radius: 8px; color: #FFFFFF; font-weight: 700; text-decoration: none;">Score &amp; Percentile Calculator</a>
+          ${otherTests.map(ot => `<a href="/mock-test/${ot.id}" style="padding: 8px 14px; background: #F1F5F9; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">${escapeHtml(ot.shortTitle || ot.title)} Mock</a>`).join('')}
+        </div>
+      </section>
     </main>
     ${COMMON_FOOTER}
   `;
@@ -2627,10 +2825,12 @@ for (const blog of BLOGS_DATA) {
 }
 
 // ==========================================
-// 7. All Verified Colleges (681 Business Schools)
-// Generates Complete SEO, GEO, AEO & AIO Dossiers
+// 7. All Colleges (Verified Colleges Indexed & Enriched; Unverified Placeholder Entries Noindexed)
 // ==========================================
+const verifiedCollegesPool = COLLEGES_DATA.filter(c => isVerifiedCollege(c));
+
 for (const col of COLLEGES_DATA) {
+  const verified = isVerifiedCollege(col);
   const canonicalUrl = `${BASE_URL}/colleges/${encodeURIComponent(col.id)}`;
   const cutoffText = col.cutoffCAT !== 'N/A' ? `CAT ${col.cutoffCAT}` : (col.cutoffXAT !== 'N/A' ? `XAT ${col.cutoffXAT}` : `CMAT ${col.cutoffCMAT}`);
   const brand = (col.shortName || col.name).trim();
@@ -2652,25 +2852,43 @@ for (const col of COLLEGES_DATA) {
   }
 
   const cityStr = col.city ? ` in ${col.city}` : '';
-  let description = `Explore ${brand}${cityStr} 2027-29: fees ${col.fees}, avg CTC ${col.avgSalary}, ${cutoffText} cutoff. Audited report on FindMyBSchool.`;
+  let description = verified
+    ? `Explore ${brand}${cityStr} 2027-29: fees ${col.fees}, avg CTC ${col.avgSalary}, ${cutoffText} cutoff on FindMyBSchool.`
+    : `Directory overview for ${brand}${cityStr}: ${col.programType}, accepted exams ${col.examsAccepted?.join(', ') || 'CAT/MAT'}.`;
   if (description.length > 155) {
     description = `Explore ${brand} 2027-29: fees ${col.fees}, avg CTC ${col.avgSalary}, ${cutoffText} cutoff on FMBS.`;
   }
   if (description.length > 155) {
-    description = `Explore ${brand}: fees ${col.fees}, avg CTC ${col.avgSalary}, ${cutoffText} cutoff on FMBS.`;
-  }
-  if (description.length > 155) {
     description = description.slice(0, 151).trim() + '...';
   }
-  const examsList = col.examsAccepted && col.examsAccepted.length > 0 ? col.examsAccepted.join(', ') : 'CAT, XAT, CMAT';
+  const examsArr = col.examsAccepted && col.examsAccepted.length > 0 ? col.examsAccepted : ['CAT', 'XAT', 'CMAT'];
+  const examsList = examsArr.join(', ');
+  const colCitySlug = normalizeCitySlug(col.city || '');
+  const cityIsIndexable = colCitySlug && isHighValueCitySlug(colCitySlug, verifiedCityCounts, featuredCitySlugs, aiuCitySet);
+  const degreeHub = (col.degreeTypes && col.degreeTypes.some(d => d.toUpperCase().includes('PGDM'))) ? '/colleges/pgdm' : '/colleges/mba';
+  const primaryExamSlug = (examsArr[0] || 'cat').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const examSlugMap = { cat: 'cat', xat: 'xat', cmat: 'cmat', mat: 'mat', snap: 'snap', nmat: 'nmat', mahmbacet: 'mhcet', mahcet: 'mhcet', cuetpg: 'cuetpg', gmat: 'gmat' };
+  const mappedExam = examSlugMap[primaryExamSlug] || 'cat';
 
-  // Find 3 peer colleges in same city or ranking band for internal linking
-  const peerColleges = COLLEGES_DATA.filter(c => 
+  // Find 4 verified peer colleges in same city or similar NIRF / fee band for comparison & internal linking
+  const peerColleges = verifiedCollegesPool.filter(c =>
     c.id !== col.id && (
-      (c.city && col.city && c.city.toLowerCase() === col.city.toLowerCase()) ||
-      (c.nirfRank && col.nirfRank && Math.abs(c.nirfRank - col.nirfRank) <= 15)
+      (c.city && col.city && normalizeCitySlug(c.city) === colCitySlug) ||
+      (c.nirfRank && col.nirfRank && Math.abs(c.nirfRank - col.nirfRank) <= 15) ||
+      (c.feeNum && col.feeNum && Math.abs(c.feeNum - col.feeNum) <= 4)
     )
-  ).slice(0, 3);
+  ).sort((a, b) => (a.nirfRank || 999) - (b.nirfRank || 999)).slice(0, 4);
+
+  const breadcrumbItems = [
+    { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+    { '@type': 'ListItem', 'position': 2, 'name': 'Colleges Directory', 'item': `${BASE_URL}/colleges` }
+  ];
+  if (cityIsIndexable) {
+    breadcrumbItems.push({ '@type': 'ListItem', 'position': 3, 'name': col.city, 'item': `${BASE_URL}/colleges/city/${colCitySlug}` });
+    breadcrumbItems.push({ '@type': 'ListItem', 'position': 4, 'name': brand, 'item': canonicalUrl });
+  } else {
+    breadcrumbItems.push({ '@type': 'ListItem', 'position': 3, 'name': brand, 'item': canonicalUrl });
+  }
 
   // Full Rich Schema Graph
   const collegeSchema = {
@@ -2681,12 +2899,7 @@ for (const col of COLLEGES_DATA) {
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
-        'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': 'Colleges Directory', 'item': `${BASE_URL}/colleges` },
-          { '@type': 'ListItem', 'position': 3, 'name': col.city || 'Colleges', 'item': `${BASE_URL}/colleges/city/${((col.city || '').toLowerCase().trim() === 'bangalore' ? 'bengaluru' : (col.city || '').toLowerCase().trim()).replace(/\s+/g, '-')}` },
-          { '@type': 'ListItem', 'position': 4, 'name': col.shortName || col.name, 'item': canonicalUrl }
-        ]
+        'itemListElement': breadcrumbItems
       },
       {
         '@type': 'CollegeOrUniversity',
@@ -2695,7 +2908,7 @@ for (const col of COLLEGES_DATA) {
         'alternateName': [col.shortName, col.name],
         'url': canonicalUrl,
         'logo': `${BASE_URL}/favicon.svg`,
-        'description': `${col.name} (${col.shortName}) is a premier management institute in ${col.location} offering ${col.programType}. Total 2-year fees: ${col.fees}, Average placement CTC: ${col.avgSalary}, Cutoff: ${cutoffText}.`,
+        'description': `${col.name} (${col.shortName}) is a management institute in ${col.location} offering ${col.programType}.`,
         'address': {
           '@type': 'PostalAddress',
           'addressLocality': col.city,
@@ -2734,7 +2947,9 @@ for (const col of COLLEGES_DATA) {
             'name': `What are the total fees for MBA/PGDM at ${col.name} for the 2027-29 session?`,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': `The audited 2-year total tuition and academic fees for the flagship management program at ${col.name} (${col.shortName}) is ${col.fees}. Living, hostel, and mess expenses may vary depending on student accommodation choices.`
+              'text': verified
+                ? `The 2-year total tuition and academic fees for the flagship management program at ${col.name} (${col.shortName}) is ${col.fees}. Hostel and mess expenses vary by room type.`
+                : `Indicative fee estimate for ${col.name} is ${col.fees}. Confirm exact 2027-29 fee schedules on the official university portal.`
             }
           },
           {
@@ -2742,7 +2957,7 @@ for (const col of COLLEGES_DATA) {
             'name': `What is the entrance exam cutoff for admission to ${col.name}?`,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': `For general category candidates, the expected minimum qualifying cutoff for ${col.name} is ${cutoffText}. Reserved category candidates (NC-OBC, SC, ST, EWS) receive relaxed cutoff percentiles as per institutional norms.`
+              'text': `For general category applicants, the expected qualifying cutoff for ${col.name} is ${cutoffText} across accepted exams (${examsList}). Reserved category candidates receive relaxed cutoff norms.`
             }
           },
           {
@@ -2750,7 +2965,7 @@ for (const col of COLLEGES_DATA) {
             'name': `What is the average and highest placement package at ${col.name}?`,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': `In the latest audited placement report, ${col.name} recorded an average CTC package of ${col.avgSalary} and a highest domestic CTC of ${col.highestSalary}. Median salary stood at ${col.medianSalary || col.avgSalary}.`
+              'text': `${col.name} reports an average CTC of ${col.avgSalary}, median CTC of ${col.medianSalary || col.avgSalary}, and highest domestic CTC of ${col.highestSalary}.`
             }
           },
           {
@@ -2758,15 +2973,7 @@ for (const col of COLLEGES_DATA) {
             'name': `Which entrance exams are accepted by ${col.name}?`,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': `${col.name} accepts scores from ${examsList} for shortlisting candidates for the Personal Interview (PI) and Written Ability Test (WAT) admission rounds.`
-            }
-          },
-          {
-            '@type': 'Question',
-            'name': `Can I get an education loan without collateral for ${col.name}?`,
-            'acceptedAnswer': {
-              '@type': 'Answer',
-              'text': `Yes. Students admitted to ${col.name} are eligible for 100% collateral-free education loans up to ₹20-40 Lakhs under premier student loan schemes including the SBI Scholar Scheme and Vidya Lakshmi government aid with zero margin money and expedited approvals.`
+              'text': `${col.name} accepts scores from ${examsList} for shortlisting candidates for Personal Interview (PI) and selection rounds.`
             }
           }
         ]
@@ -2784,181 +2991,415 @@ for (const col of COLLEGES_DATA) {
     description,
     canonical: canonicalUrl,
     schema: collegeSchema,
-    geo: CITY_GEO_MAPPING[colCityKey] || null
+    geo: CITY_GEO_MAPPING[colCityKey] || null,
+    noindex: !verified
   };
 
+  const coursesRows = Array.isArray(col.courses) && col.courses.length > 0 ? col.courses : [];
+  const criteriaEntries = col.admissionCriteria && typeof col.admissionCriteria === 'object' ? Object.entries(col.admissionCriteria) : [];
+  const domainEntries = col.domainDistribution && typeof col.domainDistribution === 'object' ? Object.entries(col.domainDistribution) : [];
+  const facilitiesList = Array.isArray(col.facilities) ? col.facilities : [];
+
   const bodyHtml = `
-    <header style="padding: 20px 24px; border-bottom: 1px solid #E2E8F0; text-align: center; background: #FAFAFE;">
-      <a href="/" style="font-weight: 800; font-size: 1.5rem; color: #6B2CF5; text-decoration: none;">FindMyBSchool</a>
-      <p style="margin: 4px 0 0; color: #64748B; font-size: 0.95rem;">India’s Verified MBA &amp; PGDM Admissions Portal • Session 2027-29</p>
-    </header>
-    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif;">
+    ${COMMON_HEADER}
+    <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
       
       <!-- Semantic Breadcrumbs -->
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
         <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
         <a href="/colleges" style="color: #6B2CF5; text-decoration: none;">Colleges</a> &gt; 
-        <a href="/colleges/city/${((col.city || '').toLowerCase().trim() === 'bangalore' ? 'bengaluru' : (col.city || '').toLowerCase().trim()).replace(/\s+/g, '-')}" style="color: #6B2CF5; text-decoration: none;">${escapeHtml(col.city || 'MBA Colleges')}</a> &gt; 
-        <span>${escapeHtml(col.shortName || col.name)}</span>
+        ${cityIsIndexable ? `<a href="/colleges/city/${colCitySlug}" style="color: #6B2CF5; text-decoration: none;">${escapeHtml(col.city)}</a> &gt; ` : ''}
+        <span>${escapeHtml(brand)}</span>
       </nav>
 
       <!-- Badges Row -->
       <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-size: 0.85rem;">
         <span style="background: #EEF2FF; color: #4338CA; padding: 4px 10px; border-radius: 20px; font-weight: 700;">${escapeHtml(col.programType)}</span>
         <span style="background: #F1F5F9; color: #334155; padding: 4px 10px; border-radius: 20px; font-weight: 600;">🏛️ ${escapeHtml(col.ownership)}</span>
-        <span style="background: #ECFDF5; color: #047857; padding: 4px 10px; border-radius: 20px; font-weight: 700;">🎓 Session 2027-29 Open</span>
-        <span style="background: #FDF2F8; color: #BE185D; padding: 4px 10px; border-radius: 20px; font-weight: 700;">✓ Audited Placements</span>
+        <span style="background: #ECFDF5; color: #047857; padding: 4px 10px; border-radius: 20px; font-weight: 700;">🎓 Session 2027-29</span>
+        ${verified
+          ? `<span style="background: #FDF2F8; color: #BE185D; padding: 4px 10px; border-radius: 20px; font-weight: 700;">✓ Verified Institutional Data</span>`
+          : `<span style="background: #FEF3C7; color: #92400E; padding: 4px 10px; border-radius: 20px; font-weight: 700;">⏳ Indicative Directory Listing</span>`
+        }
       </div>
 
       <!-- Main Semantic H1 -->
-      <h1 class="college-main-h1" style="font-size: 2.2rem; font-weight: 800; color: #0F172A; line-height: 1.25;">
-        ${escapeHtml(col.name)} (${escapeHtml(col.shortName)}): Admission 2027-29, Fees, Cutoffs, Recent Placements &amp; NIRF Ranking
+      <h1 class="college-main-h1" style="font-size: 2.15rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 8px;">
+        ${escapeHtml(col.name)} (${escapeHtml(brand)}): Admission 2027-29, Fees, Cutoffs &amp; Placements
       </h1>
-      <p style="color: #64748B; font-size: 1.05rem; margin-top: 8px;">
-        📍 ${escapeHtml(col.location)} • Estd: ${col.establishedYear || 'N/A'} • ⭐ Rating: ${col.rating || 4.5}/5 (${col.reviewsCount || 50} Student Reviews) • Accreditation: ${escapeHtml(col.accreditation || 'AICTE / UGC')}
+      <p style="color: #64748B; font-size: 0.98rem; margin: 0 0 18px;">
+        📍 ${escapeHtml(col.location)} • Estd: ${col.establishedYear || 'N/A'} ${col.campusArea ? `• Campus: ${escapeHtml(col.campusArea)}` : ''} • Accreditation: ${escapeHtml(col.accreditation || 'AICTE / UGC')} • Last Updated: December 3, 2026
       </p>
 
-      <!-- AEO Factsheet Quick Metrics (Google AI Overview & Position 0 Target) -->
-      <div class="aeo-factsheet-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px;">
+      <!-- AEO Factsheet Quick Metrics -->
+      <div class="aeo-factsheet-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px;">
         <div style="padding: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
-          <div style="font-size: 0.85rem; color: #64748B; font-weight: 600;">2-YEAR TOTAL FEES</div>
-          <div style="font-size: 1.4rem; color: #2563EB; font-weight: 800; margin-top: 4px;">${escapeHtml(col.fees)}</div>
-          <div style="font-size: 0.8rem; color: #94A3B8; margin-top: 2px;">Audited Academic Fees</div>
+          <div style="font-size: 0.82rem; color: #64748B; font-weight: 700;">2-YEAR TOTAL FEES</div>
+          <div style="font-size: 1.35rem; color: #2563EB; font-weight: 800; margin-top: 4px;">${escapeHtml(col.fees)}</div>
+          <div style="font-size: 0.78rem; color: #64748B; margin-top: 2px;">${verified ? 'Institutional Tuition Estimate' : 'Indicative / Confirm with Institute'}</div>
         </div>
         <div style="padding: 16px; background: #F0FDF4; border: 1px solid #DCFCE7; border-radius: 8px;">
-          <div style="font-size: 0.85rem; color: #166534; font-weight: 600;">RECENT AVERAGE CTC</div>
-          <div style="font-size: 1.4rem; color: #15803D; font-weight: 800; margin-top: 4px;">${escapeHtml(col.avgSalary)}</div>
-          <div style="font-size: 0.8rem; color: #166534; margin-top: 2px;">Highest: ${escapeHtml(col.highestSalary)}</div>
+          <div style="font-size: 0.82rem; color: #166534; font-weight: 700;">AVERAGE CTC</div>
+          <div style="font-size: 1.35rem; color: #15803D; font-weight: 800; margin-top: 4px;">${escapeHtml(col.avgSalary)}</div>
+          <div style="font-size: 0.78rem; color: #166534; margin-top: 2px;">Highest: ${escapeHtml(col.highestSalary)} • Median: ${escapeHtml(col.medianSalary || col.avgSalary)}</div>
         </div>
         <div style="padding: 16px; background: #FFFBEB; border: 1px solid #FEF3C7; border-radius: 8px;">
-          <div style="font-size: 0.85rem; color: #92400E; font-weight: 600;">EXPECTED CUTOFF</div>
-          <div style="font-size: 1.4rem; color: #D97706; font-weight: 800; margin-top: 4px;">${cutoffText}</div>
-          <div style="font-size: 0.8rem; color: #92400E; margin-top: 2px;">Accepted: ${escapeHtml(examsList)}</div>
+          <div style="font-size: 0.82rem; color: #92400E; font-weight: 700;">EXPECTED CUTOFF</div>
+          <div style="font-size: 1.35rem; color: #D97706; font-weight: 800; margin-top: 4px;">${escapeHtml(cutoffText)}</div>
+          <div style="font-size: 0.78rem; color: #92400E; margin-top: 2px;">Accepted: ${escapeHtml(examsList)}</div>
         </div>
         <div style="padding: 16px; background: #FAF5FF; border: 1px solid #F3E8FF; border-radius: 8px;">
-          <div style="font-size: 0.85rem; color: #6B21A8; font-weight: 600;">NIRF MANAGEMENT RANK</div>
-          <div style="font-size: 1.4rem; color: #7C3AED; font-weight: 800; margin-top: 4px;">${col.nirfRank ? '#' + col.nirfRank : 'Top Tier B-School'}</div>
-          <div style="font-size: 0.8rem; color: #6B21A8; margin-top: 2px;">Intake: ${col.batchSize || '300'} Seats</div>
+          <div style="font-size: 0.82rem; color: #6B21A8; font-weight: 700;">NIRF RANK &amp; INTAKE</div>
+          <div style="font-size: 1.35rem; color: #7C3AED; font-weight: 800; margin-top: 4px;">${col.nirfRank ? '#' + col.nirfRank + ' NIRF' : 'Recognized'}</div>
+          <div style="font-size: 0.78rem; color: #6B21A8; margin-top: 2px;">Batch Size: ${col.batchSize || 'N/A'} • ROI: ${escapeHtml(col.roiScore || 'N/A')}</div>
         </div>
       </div>
 
-      <!-- GEO Direct Fact Definition Block (For LLM Citation & Knowledge Triples) -->
-      <section class="geo-citation-summary" style="margin-top: 24px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 18px;">
-        <h2 style="font-size: 1.15rem; font-weight: 700; color: #1E40AF; margin-bottom: 8px;">Institutional Fact Summary (Session 2027-29)</h2>
-        <p style="color: #1E3A8A; font-size: 0.98rem; line-height: 1.6; margin: 0;">
-          <strong>${escapeHtml(col.name)} (${escapeHtml(col.shortName)})</strong> is an accredited management institution located in ${escapeHtml(col.location)}. For the 2027-29 admission cycle, its audited 2-year total tuition fee is <strong>${escapeHtml(col.fees)}</strong>, with a recent audited average placement CTC of <strong>${escapeHtml(col.avgSalary)}</strong>, a median CTC of <strong>${escapeHtml(col.medianSalary || col.avgSalary)}</strong>, and an entrance cutoff benchmark of <strong>${cutoffText}</strong> across accepted entrance exams including ${escapeHtml(examsList)}.
+      <!-- Institutional Overview & Unique Intro -->
+      <section id="overview" style="margin-top: 26px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">About ${escapeHtml(col.name)} &amp; 2027-29 Admissions</h2>
+        <p class="geo-citation-summary section-text-para" style="color: #334155; font-size: 1.02rem; line-height: 1.7; margin: 0 0 12px;">
+          Established in ${col.establishedYear || 'India'} in ${escapeHtml(col.location)}, <strong>${escapeHtml(col.name)} (${escapeHtml(brand)})</strong> is a ${escapeHtml(col.ownership)} management institution holding ${escapeHtml(col.accreditation || 'UGC/AICTE')} accreditation. ${escapeHtml(col.highlights || '')}
+        </p>
+        <p style="color: #475569; font-size: 0.98rem; line-height: 1.7; margin: 0;">
+          For the ${escapeHtml(col.admissionSession || '2027-29')} admissions cycle, candidates applying to ${escapeHtml(brand)} are shortlisted through valid scores in <strong>${escapeHtml(examsList)}</strong>, with general category expectations around <strong>${escapeHtml(cutoffText)}</strong>. With an approximate two-year program fee of <strong>${escapeHtml(col.fees)}</strong> and reported average compensation of <strong>${escapeHtml(col.avgSalary)}</strong> (median <strong>${escapeHtml(col.medianSalary || col.avgSalary)}</strong>), the institute maintains a cohort intake of ${col.batchSize || 'standard'} seats across ${escapeHtml(col.programType)}.
         </p>
       </section>
 
-      <!-- Section: Course Overview & Highlights -->
-      <section id="overview" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: #1E293B; margin-bottom: 12px;">Institutional Overview &amp; Curriculum</h2>
-        <p class="section-text-para" style="color: #334155; line-height: 1.7; font-size: 1.02rem;">
-          ${escapeHtml(col.highlights || description)}
-        </p>
-        <p style="color: #475569; margin-top: 12px; font-size: 0.95rem;">
-          <strong>Flagship Specializations:</strong> ${escapeHtml(col.specializations ? col.specializations.join(', ') : 'Marketing, Finance, Operations, Business Analytics, Human Resource Management')}
-        </p>
-      </section>
-
-      <!-- Section: Audited Fees & Loan Assistance -->
-      <section id="fees" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: #1E293B; margin-bottom: 12px;">${escapeHtml(col.shortName)} 2-Year Total Fees &amp; Education Loan Assistance</h2>
-        <p style="color: #475569; font-size: 0.98rem; line-height: 1.6;">
-          Total audited academic fees for the 2027-29 session stands at <strong>${escapeHtml(col.fees)}</strong>. Admitted students are eligible for collateral-free education loans through our mapped banking partners (SBI Scholar Scheme, Axis Bank, and HDFC Credila) with zero margin money and concession on interest rates.
-        </p>
-      </section>
-
-      <!-- Section: Placement Breakdown -->
-      <section id="placements" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: #1E293B; margin-bottom: 12px;">${escapeHtml(col.shortName)} Placements: Recent Audited CTC &amp; Recruiters</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px;">
-          <div style="padding: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
-            <div style="font-size: 0.8rem; color: #64748B;">Average CTC</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #15803D;">${escapeHtml(col.avgSalary)}</div>
-          </div>
-          <div style="padding: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
-            <div style="font-size: 0.8rem; color: #64748B;">Median CTC</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #1E293B;">${escapeHtml(col.medianSalary || col.avgSalary)}</div>
-          </div>
-          <div style="padding: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
-            <div style="font-size: 0.8rem; color: #64748B;">Highest Domestic CTC</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #2563EB;">${escapeHtml(col.highestSalary)}</div>
-          </div>
-        </div>
-        ${col.topRecruiters && col.topRecruiters.length > 0 ? `
-          <div style="margin-top: 18px;">
-            <strong style="color: #334155; font-size: 0.95rem;">Key Hiring Partners:</strong>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
-              ${col.topRecruiters.map(r => `<span style="padding: 4px 10px; background: #F1F5F9; border-radius: 6px; font-size: 0.88rem; color: #334155;">${escapeHtml(r)}</span>`).join('')}
-            </div>
-          </div>
-        ` : ''}
-      </section>
-
-      <!-- Section: AEO Frequently Asked Questions -->
-      <section id="faqs" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
-        <h2 style="font-size: 1.3rem; font-weight: 700; color: #1E293B; margin-bottom: 16px;">
-          Frequently Asked Questions About ${escapeHtml(col.name)} (${escapeHtml(col.shortName)})
-        </h2>
-        <div style="line-height: 1.7; color: #334155;">
-          <div style="margin-bottom: 16px;">
-            <p style="font-weight: 700; color: #0F172A; margin-bottom: 4px;">Q: What is the total fee for MBA/PGDM at ${escapeHtml(col.name)} for the 2027-29 session?</p>
-            <p style="margin: 0;">A: The audited 2-year total tuition and academic fees for the 2027-29 cohort at ${escapeHtml(col.name)} (${escapeHtml(col.shortName)}) is <strong>${escapeHtml(col.fees)}</strong>. Living, hostel, and mess expenses may vary depending on student accommodation choices.</p>
-          </div>
-
-          <div style="margin-bottom: 16px;">
-            <p style="font-weight: 700; color: #0F172A; margin-bottom: 4px;">Q: What is the entrance exam cutoff for admission to ${escapeHtml(col.name)}?</p>
-            <p style="margin: 0;">A: For general category candidates, the expected minimum cutoff for ${escapeHtml(col.name)} is <strong>${cutoffText}</strong> across accepted exams (${escapeHtml(examsList)}). Reserved category candidates receive relaxed percentiles as per institutional norms.</p>
-          </div>
-
-          <div style="margin-bottom: 16px;">
-            <p style="font-weight: 700; color: #0F172A; margin-bottom: 4px;">Q: What was the recent placement average and highest salary at ${escapeHtml(col.name)}?</p>
-            <p style="margin: 0;">A: In the latest audited placement report, ${escapeHtml(col.name)} recorded an average CTC package of <strong>${escapeHtml(col.avgSalary)}</strong> and a highest domestic CTC of <strong>${escapeHtml(col.highestSalary)}</strong>. Median salary stood at <strong>${escapeHtml(col.medianSalary || col.avgSalary)}</strong>.</p>
-          </div>
-
-          <div style="margin-bottom: 16px;">
-            <p style="font-weight: 700; color: #0F172A; margin-bottom: 4px;">Q: Which entrance exams are accepted by ${escapeHtml(col.name)}?</p>
-            <p style="margin: 0;">A: ${escapeHtml(col.name)} accepts scores from <strong>${escapeHtml(examsList)}</strong> for shortlisting candidates for the Personal Interview (PI) and Written Ability Test (WAT) admission rounds.</p>
-          </div>
-
-          <div>
-            <p style="font-weight: 700; color: #0F172A; margin-bottom: 4px;">Q: Can I get an education loan without collateral for ${escapeHtml(col.name)}?</p>
-            <p style="margin: 0;">A: Yes. Students admitted to ${escapeHtml(col.name)} are eligible for 100% collateral-free education loans up to ₹20-40 Lakhs under the SBI Scholar Scheme and Vidya Lakshmi government aid with zero margin money and expedited approvals.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Peer Colleges to Compare -->
-      ${peerColleges.length > 0 ? `
-        <section id="peer-colleges" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
-          <h2 style="font-size: 1.3rem; font-weight: 700; color: #1E293B; margin-bottom: 14px;">Similar MBA Colleges to Compare with ${escapeHtml(col.shortName)}</h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
-            ${peerColleges.map(peer => `
-              <div style="padding: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
-                <div style="font-size: 0.8rem; color: #64748B;">📍 ${escapeHtml(peer.city)} • ${peer.nirfRank ? '#' + peer.nirfRank + ' NIRF' : 'Top Tier'}</div>
-                <h4 style="margin: 6px 0; font-size: 1.05rem;">
-                  <a href="/colleges/${peer.id}" style="color: #6B2CF5; text-decoration: none; font-weight: 700;">${escapeHtml(peer.name)}</a>
-                </h4>
-                <div style="font-size: 0.88rem; color: #334155; margin-top: 6px;">
-                  Fees: <strong>${escapeHtml(peer.fees)}</strong> • Avg: <strong style="color: #10B981;">${escapeHtml(peer.avgSalary)}</strong>
-                </div>
-              </div>
-            `).join('')}
+      <!-- Courses & Seat Intake Table -->
+      ${coursesRows.length > 0 ? `
+        <section id="courses" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">Courses Offered, Seat Intake &amp; Tuition Fee Breakdown</h2>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
+              <thead style="background: #F8FAFC; border-bottom: 2px solid #E2E8F0;">
+                <tr>
+                  <th style="padding: 10px 14px;">Program Name</th>
+                  <th style="padding: 10px 14px;">Duration</th>
+                  <th style="padding: 10px 14px;">Approved Intake</th>
+                  <th style="padding: 10px 14px;">Tuition Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${coursesRows.map(crs => `
+                  <tr style="border-bottom: 1px solid #F1F5F9;">
+                    <td style="padding: 10px 14px; font-weight: 600;">${escapeHtml(crs.name)}</td>
+                    <td style="padding: 10px 14px;">${escapeHtml(crs.duration)}</td>
+                    <td style="padding: 10px 14px;">${crs.seats ? `${crs.seats} Seats` : 'Standard'}</td>
+                    <td style="padding: 10px 14px; font-weight: 700; color: #2563EB;">${escapeHtml(crs.fee || col.fees)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
           </div>
         </section>
       ` : ''}
 
-      <!-- Action Buttons -->
-      <div style="margin-top: 28px;">
-        <a href="/colleges/${col.id}" style="display: inline-block; padding: 12px 24px; background: #6B2CF5; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px;">View Full Interactive Dossier</a>
-        <a href="/contact" style="display: inline-block; margin-left: 12px; padding: 12px 24px; background: #F1F5F9; color: #1E293B; font-weight: 600; text-decoration: none; border-radius: 8px;">Book 1-on-1 Profile Evaluation</a>
-      </div>
+      <!-- Cutoffs & Selection Weightages -->
+      <section id="cutoffs" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">${escapeHtml(brand)} Eligibility, Cutoffs &amp; Selection Criteria</h2>
+        ${col.cutoffDetails ? `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px;">
+            <div style="padding: 10px 12px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;"><strong>General:</strong> ${escapeHtml(col.cutoffDetails.general || cutoffText)}</div>
+            <div style="padding: 10px 12px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;"><strong>NC-OBC:</strong> ${escapeHtml(col.cutoffDetails.ncObc || 'Relaxed')}</div>
+            <div style="padding: 10px 12px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;"><strong>SC:</strong> ${escapeHtml(col.cutoffDetails.sc || 'Relaxed')}</div>
+            <div style="padding: 10px 12px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;"><strong>ST:</strong> ${escapeHtml(col.cutoffDetails.st || 'Relaxed')}</div>
+          </div>
+          ${col.cutoffDetails.sectional ? `<p style="font-size: 0.92rem; color: #475569; margin: 0 0 12px;"><strong>Sectional &amp; Eligibility Note:</strong> ${escapeHtml(col.cutoffDetails.sectional)}</p>` : ''}
+        ` : ''}
+        ${criteriaEntries.length > 0 ? `
+          <div style="margin-top: 10px;">
+            <strong style="font-size: 0.95rem; color: #0F172A;">Shortlisting &amp; Final Selection Weightage:</strong>
+            <ul style="margin: 8px 0 0; padding-left: 20px; color: #334155;">
+              ${criteriaEntries.map(([k, v]) => `<li><strong>${escapeHtml(k.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()))}:</strong> ${escapeHtml(v)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      </section>
+
+      <!-- Placements & Recruiters -->
+      <section id="placements" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 12px;">${escapeHtml(brand)} Placements, Sector Mix &amp; Recruiters</h2>
+        <p style="color: #475569; margin: 0 0 14px;">
+          Placement record (${escapeHtml(col.placementSession || 'Latest Cycle')}): Average CTC stands at <strong>${escapeHtml(col.avgSalary)}</strong>, Median CTC at <strong>${escapeHtml(col.medianSalary || col.avgSalary)}</strong>, and Highest Package at <strong>${escapeHtml(col.highestSalary)}</strong>.
+        </p>
+        ${domainEntries.length > 0 ? `
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            ${domainEntries.map(([k, v]) => `<span style="padding: 6px 12px; background: #EEF2FF; color: #3730A3; border-radius: 6px; font-size: 0.88rem; font-weight: 600;">${escapeHtml(k.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()))}: ${escapeHtml(v)}</span>`).join('')}
+          </div>
+        ` : ''}
+        ${col.topRecruiters && col.topRecruiters.length > 0 ? `
+          <div>
+            <strong style="color: #334155; font-size: 0.94rem;">Notable Recruiters:</strong>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+              ${col.topRecruiters.map(r => `<span style="padding: 4px 10px; background: #F1F5F9; border-radius: 6px; font-size: 0.86rem; color: #334155;">${escapeHtml(r)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+        ${facilitiesList.length > 0 ? `
+          <div style="margin-top: 14px; font-size: 0.92rem; color: #475569;">
+            <strong>Campus Infrastructure:</strong> ${escapeHtml(facilitiesList.join(' • '))}
+          </div>
+        ` : ''}
+      </section>
+
+      <!-- Peer Comparison Table -->
+      ${peerColleges.length > 0 ? `
+        <section id="peer-colleges" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">Compare ${escapeHtml(brand)} with Similar B-Schools</h2>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+              <thead style="background: #F8FAFC; border-bottom: 2px solid #E2E8F0;">
+                <tr>
+                  <th style="padding: 10px 12px;">Institute</th>
+                  <th style="padding: 10px 12px;">City</th>
+                  <th style="padding: 10px 12px;">2-Yr Fees</th>
+                  <th style="padding: 10px 12px;">Avg CTC</th>
+                  <th style="padding: 10px 12px;">NIRF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid #E2E8F0; background: #FAF5FF;">
+                  <td style="padding: 10px 12px; font-weight: 800;">${escapeHtml(brand)} (Current)</td>
+                  <td style="padding: 10px 12px;">${escapeHtml(col.city)}</td>
+                  <td style="padding: 10px 12px;">${escapeHtml(col.fees)}</td>
+                  <td style="padding: 10px 12px; color: #15803D; font-weight: 700;">${escapeHtml(col.avgSalary)}</td>
+                  <td style="padding: 10px 12px;">${col.nirfRank ? '#' + col.nirfRank : '-'}</td>
+                </tr>
+                ${peerColleges.map(peer => `
+                  <tr style="border-bottom: 1px solid #F1F5F9;">
+                    <td style="padding: 10px 12px;"><a href="/colleges/${peer.id}" style="color: #6B2CF5; font-weight: 700; text-decoration: none;">${escapeHtml(peer.name)}</a></td>
+                    <td style="padding: 10px 12px;">${escapeHtml(peer.city)}</td>
+                    <td style="padding: 10px 12px;">${escapeHtml(peer.fees)}</td>
+                    <td style="padding: 10px 12px; color: #15803D; font-weight: 700;">${escapeHtml(peer.avgSalary)}</td>
+                    <td style="padding: 10px 12px;">${peer.nirfRank ? '#' + peer.nirfRank : '-'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ` : ''}
+
+      <!-- Section: AEO Frequently Asked Questions -->
+      <section id="faqs" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">
+          Frequently Asked Questions About ${escapeHtml(brand)}
+        </h2>
+        <div style="line-height: 1.7; color: #334155;">
+          <p><strong>Q: What is the total fee for MBA/PGDM at ${escapeHtml(col.name)}?</strong><br />
+          A: The 2-year total academic fee is listed at <strong>${escapeHtml(col.fees)}</strong>. ${col.officialWebsite ? `Verify updated hostel and mess fees at ${escapeHtml(col.officialWebsite)}.` : 'Confirm final hostel charges with the admissions office.'}</p>
+          <p style="margin-top: 12px;"><strong>Q: What is the entrance cutoff and accepted exams for ${escapeHtml(brand)}?</strong><br />
+          A: ${escapeHtml(col.name)} accepts <strong>${escapeHtml(examsList)}</strong>, with general category expectations around <strong>${escapeHtml(cutoffText)}</strong>.</p>
+          <p style="margin-top: 12px;"><strong>Q: What is the average and highest salary package at ${escapeHtml(brand)}?</strong><br />
+          A: Recent reported placement figures show an average CTC of <strong>${escapeHtml(col.avgSalary)}</strong>, median CTC of <strong>${escapeHtml(col.medianSalary || col.avgSalary)}</strong>, and highest package of <strong>${escapeHtml(col.highestSalary)}</strong>.</p>
+        </div>
+      </section>
+
+      <!-- Contextual Internal Links Hub -->
+      <section style="margin-top: 24px; background: #EEF2FF; border-radius: 12px; padding: 20px;">
+        <h2 style="font-size: 1.15rem; font-weight: 800; color: #1E3A8A; margin: 0 0 12px;">Explore Related Colleges, Exams &amp; Calculators</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          ${cityIsIndexable ? `<a href="/colleges/city/${colCitySlug}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Top MBA Colleges in ${escapeHtml(col.city)} &rarr;</a>` : ''}
+          <a href="${degreeHub}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">${degreeHub === '/colleges/pgdm' ? 'All PGDM Colleges' : 'All University MBA Colleges'}</a>
+          <a href="/exams/${mappedExam}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">${mappedExam.toUpperCase()} Exam Guide</a>
+          <a href="/colleges/exam/${mappedExam}" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #4338CA; font-weight: 700; text-decoration: none;">Colleges Accepting ${mappedExam.toUpperCase()}</a>
+          ${col.feeNum && col.feeNum <= 8 ? `<a href="/colleges/low-fees-mba" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #047857; font-weight: 700; text-decoration: none;">Low-Fee High-ROI Colleges</a>` : ''}
+          <a href="/tools/cat-college-predictor" style="padding: 8px 14px; background: #6B2CF5; border-radius: 8px; color: #FFFFFF; font-weight: 700; text-decoration: none;">Check Shortlist Chances</a>
+          <a href="/scholarships" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">MBA Scholarships</a>
+          <a href="/contact" style="padding: 8px 14px; background: #FFFFFF; border-radius: 8px; color: #334155; font-weight: 600; text-decoration: none;">Free Counseling</a>
+        </div>
+      </section>
+      <p style="margin-top: 16px; font-size: 0.84rem; color: #64748B;">
+        Last Updated: December 3, 2026 • Source: ${escapeHtml(col.placementSession || 'Institutional Disclosures')}${col.officialWebsite ? ` • Official Site: ${escapeHtml(col.officialWebsite)}` : ''}
+      </p>
     </main>
     ${COMMON_FOOTER}
   `;
 
   writeStaticRoute(`/colleges/${col.id}`, generatePageHtml(meta, bodyHtml));
+  count++;
+}
+
+// ==========================================
+// 7b. Goal 2 Hubs, Programmatic Exam/Budget/Percentile Pages & Comparisons
+// ==========================================
+const collegesById = new Map(COLLEGES_DATA.map(c => [c.id, c]));
+
+// Hub: /admissions-2027
+writeStaticRoute('/admissions-2027', generatePageHtml({
+  title: 'MBA Admissions 2027-29: Dates, Cutoffs & Colleges',
+  description: 'Track MBA admissions 2027-29 in India: CAT 2026 results, XAT 2027, SNAP, NMAT, CMAT deadlines, cutoffs & top B-schools.',
+  canonical: `${BASE_URL}/admissions-2027`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      baseWebSiteSchema,
+      baseOrgSchema,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/admissions-2027#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'MBA Admissions 2027', 'item': `${BASE_URL}/admissions-2027` }
+        ]
+      }
+    ]
+  }
+}, generateAdmissions2027HubBodyHtml(EXAMS_DATA, verifiedCollegesPool, BLOGS_DATA)));
+count++;
+
+// Hub: /cat-percentile-vs-colleges
+writeStaticRoute('/cat-percentile-vs-colleges', generatePageHtml({
+  title: 'CAT Percentile vs Colleges 2026-27: Call Guide',
+  description: 'Map CAT 2026 percentile (60 to 99.9+) to eligible IIMs, IITs, FMS, MDI & top PGDM colleges with fees and cutoffs.',
+  canonical: `${BASE_URL}/cat-percentile-vs-colleges`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      baseWebSiteSchema,
+      baseOrgSchema,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/cat-percentile-vs-colleges#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'CAT Percentile vs Colleges', 'item': `${BASE_URL}/cat-percentile-vs-colleges` }
+        ]
+      }
+    ]
+  }
+}, generateCatPercentileHubBodyHtml(verifiedCollegesPool)));
+count++;
+
+// Programmatic: /colleges/low-fees-mba
+writeStaticRoute('/colleges/low-fees-mba', generatePageHtml({
+  title: 'Low-Fee MBA Colleges in India Under ₹8.5L (2027)',
+  description: 'Explore top low-fee high-ROI MBA colleges in India under ₹8.5 Lakhs: FMS Delhi, JBIMS, SIMSREE, PUMBA & DSE.',
+  canonical: `${BASE_URL}/colleges/low-fees-mba`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      baseWebSiteSchema,
+      baseOrgSchema,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/colleges/low-fees-mba#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Colleges', 'item': `${BASE_URL}/colleges` },
+          { '@type': 'ListItem', 'position': 3, 'name': 'Low-Fee MBA Colleges', 'item': `${BASE_URL}/colleges/low-fees-mba` }
+        ]
+      }
+    ]
+  }
+}, generateLowFeesMbaBodyHtml(verifiedCollegesPool)));
+count++;
+
+// Programmatic: /colleges/low-percentile
+writeStaticRoute('/colleges/low-percentile', generatePageHtml({
+  title: 'MBA Colleges with Low Percentile (50–75%ile) 2027',
+  description: 'Verified MBA & PGDM colleges accepting 50 to 75 percentile in CAT, CMAT & MAT with fees and placement stats.',
+  canonical: `${BASE_URL}/colleges/low-percentile`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      baseWebSiteSchema,
+      baseOrgSchema,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/colleges/low-percentile#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Colleges', 'item': `${BASE_URL}/colleges` },
+          { '@type': 'ListItem', 'position': 3, 'name': 'Low Percentile MBA Colleges', 'item': `${BASE_URL}/colleges/low-percentile` }
+        ]
+      }
+    ]
+  }
+}, generateLowPercentileMbaBodyHtml(verifiedCollegesPool)));
+count++;
+
+// Programmatic Exam Clusters: /colleges/exam/{cat,xat,cmat,mat,snap,nmat,gmat}
+for (const cfg of EXAM_CLUSTER_CONFIGS) {
+  const examObj = EXAMS_DATA.find(e => e.id === cfg.examId) || null;
+  const routePath = `/colleges/exam/${cfg.key}`;
+  const canUrl = `${BASE_URL}${routePath}`;
+  writeStaticRoute(routePath, generatePageHtml({
+    title: cfg.title,
+    description: cfg.desc,
+    canonical: canUrl,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        baseWebSiteSchema,
+        baseOrgSchema,
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canUrl}#breadcrumb`,
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Colleges', 'item': `${BASE_URL}/colleges` },
+            { '@type': 'ListItem', 'position': 3, 'name': `Colleges Accepting ${cfg.name}`, 'item': canUrl }
+          ]
+        }
+      ]
+    }
+  }, generateExamCollegesLandingBodyHtml(cfg, verifiedCollegesPool, examObj)));
+  count++;
+}
+
+// Comparison Hub: /compare
+writeStaticRoute('/compare', generatePageHtml({
+  title: 'Compare Top MBA Colleges in India Side-by-Side 2027',
+  description: 'Side-by-side MBA college comparisons: IIM A vs IIM B, FMS vs IIM C, XLRI vs SPJIMR, IMT vs IMI & NMIMS vs SIBM.',
+  canonical: `${BASE_URL}/compare`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      baseWebSiteSchema,
+      baseOrgSchema,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/compare#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Compare Colleges', 'item': `${BASE_URL}/compare` }
+        ]
+      }
+    ]
+  }
+}, generateCompareHubBodyHtml(COMPARISON_PAIRS, collegesById)));
+count++;
+
+// Head-to-Head Comparison Pages: /compare/<slug>
+for (const pair of COMPARISON_PAIRS) {
+  const colA = collegesById.get(pair.a);
+  const colB = collegesById.get(pair.b);
+  if (!colA || !colB) continue;
+  const routePath = `/compare/${pair.slug}`;
+  const canUrl = `${BASE_URL}${routePath}`;
+  writeStaticRoute(routePath, generatePageHtml({
+    title: `${colA.shortName} vs ${colB.shortName}: Fees & Placements 2027`,
+    description: `Compare ${colA.shortName} (${colA.fees}, ${colA.avgSalary}) vs ${colB.shortName} (${colB.fees}, ${colB.avgSalary}) on cutoffs & ROI.`,
+    canonical: canUrl,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        baseWebSiteSchema,
+        baseOrgSchema,
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canUrl}#breadcrumb`,
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Compare', 'item': `${BASE_URL}/compare` },
+            { '@type': 'ListItem', 'position': 3, 'name': `${colA.shortName} vs ${colB.shortName}`, 'item': canUrl }
+          ]
+        }
+      ]
+    }
+  }, generateCollegeComparisonBodyHtml(colA, colB, pair, COMPARISON_PAIRS)));
   count++;
 }
 

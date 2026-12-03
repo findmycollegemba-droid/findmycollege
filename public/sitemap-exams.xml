@@ -80,4 +80,14 @@
       <image:title>Common University Entrance Test PG (COQP12 - MBA) (CUET PG 2026) 2026-27</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://findmybschool.com/exams/gmat</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://findmybschool.com/og-image.png</image:loc>
+      <image:title>Graduate Management Admission Test (Focus Edition) (GMAT 2027) 2026-27</image:title>
+    </image:image>
+  </url>
 </urlset>

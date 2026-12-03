@@ -42,7 +42,11 @@ const EXACT_REDIRECTS = {
   '/colleges/k-j-somaiya-mumbai': '/colleges/kj-somaiya-mumbai',
   '/colleges/city': '/colleges',
   '/colleges/city/delhi': '/colleges/city/delhi-ncr',
+  '/colleges/city/new-delhi': '/colleges/city/delhi-ncr',
   '/colleges/city/bangalore': '/colleges/city/bengaluru',
+  '/colleges/city/gurgaon': '/colleges/city/gurugram',
+  '/colleges/city/trichy': '/colleges/city/tiruchirappalli',
+  '/colleges/city/cochin': '/colleges/city/kochi',
   '/colleges/indus-business-academy-bangalore': '/colleges/iba-bangalore',
   '/colleges/upes-dehradun': '/colleges/upes-school-of-business-dehradun',
   '/colleges/noida-institute-of-engineering-technology': '/colleges/niet-greater-noida',
@@ -89,6 +93,16 @@ export async function onRequest(context) {
     return context.next();
   }
 
+  // Handle /admin proxy redirects (since worker runs first on /*)
+  const lowerAdminPath = url.pathname.toLowerCase().replace(/\/+$/, '');
+  if (lowerAdminPath === '/admin') {
+    return Response.redirect('https://crm-admin.findmycollege-mba.workers.dev/admin', 302);
+  }
+  if (lowerAdminPath.startsWith('/admin/')) {
+    const splat = url.pathname.slice('/admin/'.length);
+    return Response.redirect(`https://crm-admin.findmycollege-mba.workers.dev/admin/${splat}`, 302);
+  }
+
   let redirectNeeded = false;
 
   // 1. Force HTTPS (inspect cf-visitor, x-forwarded-proto, and url.protocol)
@@ -115,6 +129,12 @@ export async function onRequest(context) {
   // 3. Normalize uppercase path to lowercase (paths only, preserving query strings)
   if (url.pathname !== url.pathname.toLowerCase()) {
     url.pathname = url.pathname.toLowerCase();
+    redirectNeeded = true;
+  }
+
+  // 3b. Collapse multiple consecutive slashes (e.g. /colleges//iim-ahmedabad -> /colleges/iim-ahmedabad)
+  if (/\/{2,}/.test(url.pathname)) {
+    url.pathname = url.pathname.replace(/\/{2,}/g, '/');
     redirectNeeded = true;
   }
 
@@ -147,11 +167,13 @@ export async function onRequest(context) {
     const city = url.searchParams.get('city');
     const type = url.searchParams.get('type');
 
+    const toSlug = (val) => encodeURIComponent(String(val).trim().toLowerCase().replace(/\s+/g, '-'));
+
     if (page === 'colleges') {
       if (id) {
-        url.pathname = `/colleges/${encodeURIComponent(id.trim())}`;
+        url.pathname = `/colleges/${toSlug(id)}`;
       } else if (city) {
-        url.pathname = `/colleges/city/${encodeURIComponent(city.trim().toLowerCase())}`;
+        url.pathname = `/colleges/city/${toSlug(city)}`;
       } else if (type && (type.toLowerCase() === 'mba' || type.toLowerCase() === 'pgdm')) {
         url.pathname = `/colleges/${type.toLowerCase()}`;
       } else {
@@ -160,31 +182,31 @@ export async function onRequest(context) {
     } else if (page === 'exams') {
       const examTarget = exam || id;
       if (examTarget) {
-        url.pathname = `/exams/${encodeURIComponent(examTarget.trim().toLowerCase())}`;
+        url.pathname = `/exams/${toSlug(examTarget)}`;
       } else {
         url.pathname = '/exams';
       }
     } else if (page === 'blog') {
       if (id) {
-        url.pathname = `/blog/${encodeURIComponent(id.trim())}`;
+        url.pathname = `/blog/${toSlug(id)}`;
       } else {
         url.pathname = '/blog';
       }
     } else if (page === 'programs') {
       if (sub) {
-        url.pathname = `/programs/${encodeURIComponent(sub.trim().toLowerCase())}`;
+        url.pathname = `/programs/${toSlug(sub)}`;
       } else {
         url.pathname = '/programs';
       }
     } else if (page === 'scholarships' || page === 'scholarship') {
       if (id) {
-        url.pathname = `/scholarships/${encodeURIComponent(id.trim())}`;
+        url.pathname = `/scholarships/${toSlug(id)}`;
       } else {
         url.pathname = '/scholarships';
       }
     } else if (page === 'mock-test' || page === 'free-mock-test') {
       if (id) {
-        const cleanId = id.trim().toLowerCase();
+        const cleanId = id.trim().toLowerCase().replace(/\s+/g, '-');
         if (cleanId === 'mat' || cleanId === 'mat-2026') {
           url.pathname = '/mock-test/dec-mat-mock-test-free';
         } else {
@@ -208,7 +230,7 @@ export async function onRequest(context) {
       }
     } else if (page === 'aiu-approved-campuses' || page === 'aiu-approved-colleges') {
       if (city) {
-        url.pathname = `/aiu-approved-campuses/${encodeURIComponent(city.trim().toLowerCase())}`;
+        url.pathname = `/aiu-approved-campuses/${toSlug(city)}`;
       } else {
         url.pathname = '/aiu-approved-campuses';
       }
@@ -220,8 +242,10 @@ export async function onRequest(context) {
       url.pathname = '/privacy';
     } else if (page === 'ai-chat') {
       url.pathname = '/ai-chat';
-    } else if (page) {
-      url.pathname = `/${page}`;
+    } else if (/^[a-z0-9-]+$/i.test(page)) {
+      url.pathname = `/${page.toLowerCase()}`;
+    } else {
+      url.pathname = '/';
     }
 
     // Strip legacy parameters
@@ -236,14 +260,14 @@ export async function onRequest(context) {
   } else if (url.pathname === '/colleges' && url.searchParams.has('id')) {
     const id = url.searchParams.get('id');
     if (id) {
-      url.pathname = `/colleges/${encodeURIComponent(id.trim())}`;
+      url.pathname = `/colleges/${encodeURIComponent(id.trim().toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('id');
       redirectNeeded = true;
     }
   } else if (url.pathname === '/colleges' && url.searchParams.has('city')) {
     const city = url.searchParams.get('city');
     if (city) {
-      url.pathname = `/colleges/city/${encodeURIComponent(city.trim().toLowerCase())}`;
+      url.pathname = `/colleges/city/${encodeURIComponent(city.trim().toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('city');
       redirectNeeded = true;
     }
@@ -257,7 +281,7 @@ export async function onRequest(context) {
   } else if (url.pathname === '/exams' && (url.searchParams.has('exam') || url.searchParams.has('id'))) {
     const ex = url.searchParams.get('exam') || url.searchParams.get('id');
     if (ex) {
-      url.pathname = `/exams/${encodeURIComponent(ex.trim().toLowerCase())}`;
+      url.pathname = `/exams/${encodeURIComponent(ex.trim().toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('exam');
       url.searchParams.delete('id');
       redirectNeeded = true;
@@ -265,7 +289,7 @@ export async function onRequest(context) {
   } else if (url.pathname === '/blog' && url.searchParams.has('id')) {
     const bId = url.searchParams.get('id');
     if (bId) {
-      url.pathname = `/blog/${encodeURIComponent(bId.trim())}`;
+      url.pathname = `/blog/${encodeURIComponent(bId.trim().toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('id');
       redirectNeeded = true;
     }
@@ -313,9 +337,21 @@ export async function onRequest(context) {
     try {
       const cleanPath = url.pathname === '/' ? '/index' : url.pathname;
       const assetUrl = new URL(`${cleanPath}.html`, url.origin);
-      const assetReq = new Request(assetUrl, context.request);
+      const assetReq = new Request(assetUrl, {
+        method: context.request.method === 'HEAD' ? 'HEAD' : 'GET',
+        headers: context.request.headers
+      });
       const assetRes = await context.env.ASSETS.fetch(assetReq);
       if (assetRes && assetRes.status === 200) {
+        if (url.pathname === '/ai-chat') {
+          const newHeaders = new Headers(assetRes.headers);
+          newHeaders.set('X-Robots-Tag', 'noindex, follow');
+          return new Response(assetRes.body, {
+            status: 200,
+            statusText: assetRes.statusText,
+            headers: newHeaders
+          });
+        }
         return assetRes;
       }
     } catch (e) {

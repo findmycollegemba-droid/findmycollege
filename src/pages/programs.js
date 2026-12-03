@@ -1,7 +1,7 @@
 import { PROGRAMS_DATA } from '../data/programsData.js';
 
 export function renderProgramsPage(activeSub = 'mba') {
-  const currentSub = ['mba', 'pgdm', 'compare', 'specializations', 'roi'].includes(activeSub) ? activeSub : 'mba';
+  const currentSub = ['mba', 'pgdm', 'compare', 'specializations', 'roi', 'online-executive-mba'].includes(activeSub) ? activeSub : 'mba';
 
   return `
     <div class="page-programs">
@@ -32,6 +32,9 @@ export function renderProgramsPage(activeSub = 'mba') {
             </button>
             <button class="program-tab-btn ${currentSub === 'roi' ? 'active' : ''}" data-program-tab="roi">
               <span class="tab-emoji">💰</span> ROI Calculator
+            </button>
+            <button class="program-tab-btn ${currentSub === 'online-executive-mba' ? 'active' : ''}" data-program-tab="online-executive-mba">
+              <span class="tab-emoji">💻</span> Online &amp; Executive MBA
             </button>
           </div>
         </div>
@@ -315,6 +318,39 @@ export function renderProgramsPage(activeSub = 'mba') {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: ONLINE & EXECUTIVE MBA -->
+        <div class="program-tab-panel ${currentSub === 'online-executive-mba' ? 'active' : ''}" id="panel-online-executive-mba">
+          <div class="comparison-card">
+            <div class="panel-header-row">
+              <div>
+                <span class="tag-badge purple">UGC-DEB &amp; Executive 2027</span>
+                <h2 class="panel-heading">Online, Distance &amp; Executive MBA in India</h2>
+              </div>
+            </div>
+            <p class="panel-lead-text">
+              Compare UGC-DEB approved Online MBA degrees (₹1.2L–₹3.0L), Distance ODL MBA programs (₹50k–₹1.5L), and 1-Year Residential Executive MBAs (IIM A PGPX, IIM B EPGP, ISB PGP) for working professionals.
+            </p>
+            <div class="table-responsive">
+              <table class="styled-compare-table">
+                <thead>
+                  <tr>
+                    <th>Criteria</th>
+                    <th>UGC-DEB Online MBA</th>
+                    <th>Distance / ODL MBA</th>
+                    <th>1-Year Executive MBA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Regulator</strong></td><td>UGC-DEB (Online)</td><td>UGC-DEB (ODL)</td><td>IIM Act / AICTE / AACSB</td></tr>
+                  <tr><td><strong>Fees</strong></td><td>₹1.2L – ₹3.0L</td><td>₹50k – ₹1.5L</td><td>₹12L – ₹42L</td></tr>
+                  <tr><td><strong>Entrance</strong></td><td>Direct / University Test</td><td>Merit / University Test</td><td>GMAT / GRE / CAT (3+ yrs exp)</td></tr>
+                  <tr><td><strong>Placements</strong></td><td>Career Portal &amp; Alumni</td><td>Self-paced Upskilling</td><td>Dedicated Lateral Placements</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

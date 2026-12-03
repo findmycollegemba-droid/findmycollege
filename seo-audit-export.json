@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-11-27T18:13:34.027Z",
+  "timestamp": "2026-12-03T18:28:30.722Z",
   "summary": {
-    "totalSitemapUrls": 836,
-    "totalRedirectRules": 50,
-    "totalNoindexedUrls": 100,
+    "totalSitemapUrls": 537,
+    "totalRedirectRules": 55,
+    "totalNoindexedUrls": 445,
     "breakdownBySitemap": {
-      "sitemap-main.xml": 23,
-      "sitemap-colleges.xml": 677,
-      "sitemap-cities.xml": 52,
-      "sitemap-exams.xml": 8,
-      "sitemap-blogs.xml": 56,
+      "sitemap-main.xml": 46,
+      "sitemap-colleges.xml": 365,
+      "sitemap-cities.xml": 30,
+      "sitemap-exams.xml": 9,
+      "sitemap-blogs.xml": 67,
       "sitemap-scholarships.xml": 14,
       "sitemap-mock-tests.xml": 6
     }
@@ -135,6 +135,13 @@
       "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
     },
     {
+      "source": "/aiu-approved-colleges/bengaluru",
+      "target": "/aiu-approved-campuses/bangalore",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-colleges/bengaluru",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/bangalore"
+    },
+    {
       "source": "/aiu-approved-campuses/bengaluru",
       "target": "/aiu-approved-campuses/bangalore",
       "code": "301",
@@ -184,11 +191,39 @@
       "fullTarget": "https://findmybschool.com/colleges/city/delhi-ncr"
     },
     {
+      "source": "/colleges/city/new-delhi",
+      "target": "/colleges/city/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/colleges/city/new-delhi",
+      "fullTarget": "https://findmybschool.com/colleges/city/delhi-ncr"
+    },
+    {
       "source": "/colleges/city/bangalore",
       "target": "/colleges/city/bengaluru",
       "code": "301",
       "fullSource": "https://findmybschool.com/colleges/city/bangalore",
       "fullTarget": "https://findmybschool.com/colleges/city/bengaluru"
+    },
+    {
+      "source": "/colleges/city/gurgaon",
+      "target": "/colleges/city/gurugram",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/colleges/city/gurgaon",
+      "fullTarget": "https://findmybschool.com/colleges/city/gurugram"
+    },
+    {
+      "source": "/colleges/city/trichy",
+      "target": "/colleges/city/tiruchirappalli",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/colleges/city/trichy",
+      "fullTarget": "https://findmybschool.com/colleges/city/tiruchirappalli"
+    },
+    {
+      "source": "/colleges/city/cochin",
+      "target": "/colleges/city/kochi",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/colleges/city/cochin",
+      "fullTarget": "https://findmybschool.com/colleges/city/kochi"
     },
     {
       "source": "/colleges/sjmsom-iit-bombay",
@@ -380,6 +415,252 @@
       "reason": "Private interactive utility"
     },
     {
+      "file": "colleges/a-k-s-university-satna.html",
+      "route": "/colleges/a-k-s-university-satna",
+      "fullUrl": "https://findmybschool.com/colleges/a-k-s-university-satna",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/abhyuday-university-khargone.html",
+      "route": "/colleges/abhyuday-university-khargone",
+      "fullUrl": "https://findmybschool.com/colleges/abhyuday-university-khargone",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/adamas-university-kolkata.html",
+      "route": "/colleges/adamas-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/adamas-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/agrawan-heritage-university-agra.html",
+      "route": "/colleges/agrawan-heritage-university-agra",
+      "fullUrl": "https://findmybschool.com/colleges/agrawan-heritage-university-agra",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/al-falah-university-faridabad.html",
+      "route": "/colleges/al-falah-university-faridabad",
+      "fullUrl": "https://findmybschool.com/colleges/al-falah-university-faridabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/alard-university-pune.html",
+      "route": "/colleges/alard-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/alard-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/aliah-university-kolkata.html",
+      "route": "/colleges/aliah-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/aliah-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/amrapali-university-haldwani.html",
+      "route": "/colleges/amrapali-university-haldwani",
+      "fullUrl": "https://findmybschool.com/colleges/amrapali-university-haldwani",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/apeejay-stya-university-gurugram.html",
+      "route": "/colleges/apeejay-stya-university-gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/apeejay-stya-university-gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/aryavart-university-sehore.html",
+      "route": "/colleges/aryavart-university-sehore",
+      "fullUrl": "https://findmybschool.com/colleges/aryavart-university-sehore",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/atharva-university-mumbai-mumbai.html",
+      "route": "/colleges/atharva-university-mumbai-mumbai",
+      "fullUrl": "https://findmybschool.com/colleges/atharva-university-mumbai-mumbai",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/avantika-university-ujjain.html",
+      "route": "/colleges/avantika-university-ujjain",
+      "fullUrl": "https://findmybschool.com/colleges/avantika-university-ujjain",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/awadesh-pratap-singh-university-rewa.html",
+      "route": "/colleges/awadesh-pratap-singh-university-rewa",
+      "fullUrl": "https://findmybschool.com/colleges/awadesh-pratap-singh-university-rewa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/baba-mast-nath-university-rohtak.html",
+      "route": "/colleges/baba-mast-nath-university-rohtak",
+      "fullUrl": "https://findmybschool.com/colleges/baba-mast-nath-university-rohtak",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/babasaheb-bhimrao-ambedkar-university-lucknow.html",
+      "route": "/colleges/babasaheb-bhimrao-ambedkar-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/babasaheb-bhimrao-ambedkar-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/babu-banarasi-das-university-varanasi.html",
+      "route": "/colleges/babu-banarasi-das-university-varanasi",
+      "fullUrl": "https://findmybschool.com/colleges/babu-banarasi-das-university-varanasi",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/banasthai-vidyapith-meerut.html",
+      "route": "/colleges/banasthai-vidyapith-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/banasthai-vidyapith-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bankura-university-kolkata.html",
+      "route": "/colleges/bankura-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/bankura-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/barkatullaah-university-bhopal.html",
+      "route": "/colleges/barkatullaah-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/barkatullaah-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bhabha-university-bhopal.html",
+      "route": "/colleges/bhabha-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/bhabha-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bhagat-phool-singh-mahila-vishwavidyalaya-meerut.html",
+      "route": "/colleges/bhagat-phool-singh-mahila-vishwavidyalaya-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/bhagat-phool-singh-mahila-vishwavidyalaya-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bhagwant-global-university-ajmer.html",
+      "route": "/colleges/bhagwant-global-university-ajmer",
+      "fullUrl": "https://findmybschool.com/colleges/bhagwant-global-university-ajmer",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bhagwant-university-ajmer.html",
+      "route": "/colleges/bhagwant-university-ajmer",
+      "fullUrl": "https://findmybschool.com/colleges/bhagwant-university-ajmer",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bharati-vidyapeeth-meerut.html",
+      "route": "/colleges/bharati-vidyapeeth-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/bharati-vidyapeeth-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bhupal-nobles-university-udaipur.html",
+      "route": "/colleges/bhupal-nobles-university-udaipur",
+      "fullUrl": "https://findmybschool.com/colleges/bhupal-nobles-university-udaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bikaner-technical-university-bikaner.html",
+      "route": "/colleges/bikaner-technical-university-bikaner",
+      "fullUrl": "https://findmybschool.com/colleges/bikaner-technical-university-bikaner",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bodhisatva-university-lucknow.html",
+      "route": "/colleges/bodhisatva-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/bodhisatva-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/brainware-university-kolkata.html",
+      "route": "/colleges/brainware-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/brainware-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/bundelkhand-university-jhansi.html",
+      "route": "/colleges/bundelkhand-university-jhansi",
+      "fullUrl": "https://findmybschool.com/colleges/bundelkhand-university-jhansi",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/burdwan-university-burdwan.html",
+      "route": "/colleges/burdwan-university-burdwan",
+      "fullUrl": "https://findmybschool.com/colleges/burdwan-university-burdwan",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/c-g-c-university-mohali-mohali.html",
+      "route": "/colleges/c-g-c-university-mohali-mohali",
+      "fullUrl": "https://findmybschool.com/colleges/c-g-c-university-mohali-mohali",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/career-point-university-kota.html",
+      "route": "/colleges/career-point-university-kota",
+      "fullUrl": "https://findmybschool.com/colleges/career-point-university-kota",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/central-university-of-haryana-mahendragarh.html",
+      "route": "/colleges/central-university-of-haryana-mahendragarh",
+      "fullUrl": "https://findmybschool.com/colleges/central-university-of-haryana-mahendragarh",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/central-university-of-punjab-bathinda.html",
+      "route": "/colleges/central-university-of-punjab-bathinda",
+      "fullUrl": "https://findmybschool.com/colleges/central-university-of-punjab-bathinda",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/central-university-of-rajasthan-jaipur.html",
+      "route": "/colleges/central-university-of-rajasthan-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/central-university-of-rajasthan-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/chaudhary-charan-singh-university-meerut.html",
+      "route": "/colleges/chaudhary-charan-singh-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/chaudhary-charan-singh-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/chaudhary-devi-lal-university-sirsa.html",
+      "route": "/colleges/chaudhary-devi-lal-university-sirsa",
+      "fullUrl": "https://findmybschool.com/colleges/chaudhary-devi-lal-university-sirsa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/chhatrapati-shahu-ji-maharaj-university-kanpur.html",
+      "route": "/colleges/chhatrapati-shahu-ji-maharaj-university-kanpur",
+      "fullUrl": "https://findmybschool.com/colleges/chhatrapati-shahu-ji-maharaj-university-kanpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/chhatrapati-shivaji-maharaj-university-mumbai.html",
+      "route": "/colleges/chhatrapati-shivaji-maharaj-university-mumbai",
+      "fullUrl": "https://findmybschool.com/colleges/chhatrapati-shivaji-maharaj-university-mumbai",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/agra.html",
+      "route": "/colleges/city/agra",
+      "fullUrl": "https://findmybschool.com/colleges/city/agra",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/ajmer.html",
+      "route": "/colleges/city/ajmer",
+      "fullUrl": "https://findmybschool.com/colleges/city/ajmer",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/aligarh.html",
       "route": "/colleges/city/aligarh",
       "fullUrl": "https://findmybschool.com/colleges/city/aligarh",
@@ -410,9 +691,27 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/amritsar.html",
+      "route": "/colleges/city/amritsar",
+      "fullUrl": "https://findmybschool.com/colleges/city/amritsar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/anand.html",
+      "route": "/colleges/city/anand",
+      "fullUrl": "https://findmybschool.com/colleges/city/anand",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/asansol.html",
       "route": "/colleges/city/asansol",
       "fullUrl": "https://findmybschool.com/colleges/city/asansol",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/aurangabad.html",
+      "route": "/colleges/city/aurangabad",
+      "fullUrl": "https://findmybschool.com/colleges/city/aurangabad",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -428,6 +727,12 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/bareilly.html",
+      "route": "/colleges/city/bareilly",
+      "fullUrl": "https://findmybschool.com/colleges/city/bareilly",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/bathinda.html",
       "route": "/colleges/city/bathinda",
       "fullUrl": "https://findmybschool.com/colleges/city/bathinda",
@@ -437,6 +742,18 @@
       "file": "colleges/city/bhilwara.html",
       "route": "/colleges/city/bhilwara",
       "fullUrl": "https://findmybschool.com/colleges/city/bhilwara",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/bhopal.html",
+      "route": "/colleges/city/bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/city/bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/bijnor.html",
+      "route": "/colleges/city/bijnor",
+      "fullUrl": "https://findmybschool.com/colleges/city/bijnor",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -488,6 +805,18 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/durg.html",
+      "route": "/colleges/city/durg",
+      "fullUrl": "https://findmybschool.com/colleges/city/durg",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/faridabad.html",
+      "route": "/colleges/city/faridabad",
+      "fullUrl": "https://findmybschool.com/colleges/city/faridabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/farrukhabad.html",
       "route": "/colleges/city/farrukhabad",
       "fullUrl": "https://findmybschool.com/colleges/city/farrukhabad",
@@ -512,9 +841,21 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/ghaziabad.html",
+      "route": "/colleges/city/ghaziabad",
+      "fullUrl": "https://findmybschool.com/colleges/city/ghaziabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/goa.html",
       "route": "/colleges/city/goa",
       "fullUrl": "https://findmybschool.com/colleges/city/goa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/gorakhpur.html",
+      "route": "/colleges/city/gorakhpur",
+      "fullUrl": "https://findmybschool.com/colleges/city/gorakhpur",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -524,9 +865,21 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/gurugram.html",
+      "route": "/colleges/city/gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/city/gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/guwahati.html",
       "route": "/colleges/city/guwahati",
       "fullUrl": "https://findmybschool.com/colleges/city/guwahati",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/gwalior.html",
+      "route": "/colleges/city/gwalior",
+      "fullUrl": "https://findmybschool.com/colleges/city/gwalior",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -539,6 +892,12 @@
       "file": "colleges/city/haldwani.html",
       "route": "/colleges/city/haldwani",
       "fullUrl": "https://findmybschool.com/colleges/city/haldwani",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/hapur.html",
+      "route": "/colleges/city/hapur",
+      "fullUrl": "https://findmybschool.com/colleges/city/hapur",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -569,6 +928,12 @@
       "file": "colleges/city/jabalpur.html",
       "route": "/colleges/city/jabalpur",
       "fullUrl": "https://findmybschool.com/colleges/city/jabalpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/jalandhar.html",
+      "route": "/colleges/city/jalandhar",
+      "fullUrl": "https://findmybschool.com/colleges/city/jalandhar",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -626,6 +991,12 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/kanpur.html",
+      "route": "/colleges/city/kanpur",
+      "fullUrl": "https://findmybschool.com/colleges/city/kanpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/kapurthala.html",
       "route": "/colleges/city/kapurthala",
       "fullUrl": "https://findmybschool.com/colleges/city/kapurthala",
@@ -653,6 +1024,12 @@
       "file": "colleges/city/kopargaon.html",
       "route": "/colleges/city/kopargaon",
       "fullUrl": "https://findmybschool.com/colleges/city/kopargaon",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/kota.html",
+      "route": "/colleges/city/kota",
+      "fullUrl": "https://findmybschool.com/colleges/city/kota",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -689,6 +1066,12 @@
       "file": "colleges/city/longowal.html",
       "route": "/colleges/city/longowal",
       "fullUrl": "https://findmybschool.com/colleges/city/longowal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/ludhiana.html",
+      "route": "/colleges/city/ludhiana",
+      "fullUrl": "https://findmybschool.com/colleges/city/ludhiana",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -740,6 +1123,30 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/mathura.html",
+      "route": "/colleges/city/mathura",
+      "fullUrl": "https://findmybschool.com/colleges/city/mathura",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/meerut.html",
+      "route": "/colleges/city/meerut",
+      "fullUrl": "https://findmybschool.com/colleges/city/meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/mohali.html",
+      "route": "/colleges/city/mohali",
+      "fullUrl": "https://findmybschool.com/colleges/city/mohali",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/nagpur.html",
+      "route": "/colleges/city/nagpur",
+      "fullUrl": "https://findmybschool.com/colleges/city/nagpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/nainital.html",
       "route": "/colleges/city/nainital",
       "fullUrl": "https://findmybschool.com/colleges/city/nainital",
@@ -761,6 +1168,12 @@
       "file": "colleges/city/neemuch.html",
       "route": "/colleges/city/neemuch",
       "fullUrl": "https://findmybschool.com/colleges/city/neemuch",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/noida.html",
+      "route": "/colleges/city/noida",
+      "fullUrl": "https://findmybschool.com/colleges/city/noida",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -800,6 +1213,12 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/prayagraj.html",
+      "route": "/colleges/city/prayagraj",
+      "fullUrl": "https://findmybschool.com/colleges/city/prayagraj",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/puducherry.html",
       "route": "/colleges/city/puducherry",
       "fullUrl": "https://findmybschool.com/colleges/city/puducherry",
@@ -830,6 +1249,18 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/rohtak.html",
+      "route": "/colleges/city/rohtak",
+      "fullUrl": "https://findmybschool.com/colleges/city/rohtak",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/roorkee.html",
+      "route": "/colleges/city/roorkee",
+      "fullUrl": "https://findmybschool.com/colleges/city/roorkee",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/ropar.html",
       "route": "/colleges/city/ropar",
       "fullUrl": "https://findmybschool.com/colleges/city/ropar",
@@ -839,6 +1270,12 @@
       "file": "colleges/city/rourkela.html",
       "route": "/colleges/city/rourkela",
       "fullUrl": "https://findmybschool.com/colleges/city/rourkela",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/sagar.html",
+      "route": "/colleges/city/sagar",
+      "fullUrl": "https://findmybschool.com/colleges/city/sagar",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -878,6 +1315,12 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/shikohabad.html",
+      "route": "/colleges/city/shikohabad",
+      "fullUrl": "https://findmybschool.com/colleges/city/shikohabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/shillong.html",
       "route": "/colleges/city/shillong",
       "fullUrl": "https://findmybschool.com/colleges/city/shillong",
@@ -911,6 +1354,18 @@
       "file": "colleges/city/sirsa.html",
       "route": "/colleges/city/sirsa",
       "fullUrl": "https://findmybschool.com/colleges/city/sirsa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/solapur.html",
+      "route": "/colleges/city/solapur",
+      "fullUrl": "https://findmybschool.com/colleges/city/solapur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/sonipat.html",
+      "route": "/colleges/city/sonipat",
+      "fullUrl": "https://findmybschool.com/colleges/city/sonipat",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -950,9 +1405,21 @@
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
+      "file": "colleges/city/udaipur.html",
+      "route": "/colleges/city/udaipur",
+      "fullUrl": "https://findmybschool.com/colleges/city/udaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
       "file": "colleges/city/ujjain.html",
       "route": "/colleges/city/ujjain",
       "fullUrl": "https://findmybschool.com/colleges/city/ujjain",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/city/varanasi.html",
+      "route": "/colleges/city/varanasi",
+      "fullUrl": "https://findmybschool.com/colleges/city/varanasi",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     },
     {
@@ -965,6 +1432,1644 @@
       "file": "colleges/city/warangal.html",
       "route": "/colleges/city/warangal",
       "fullUrl": "https://findmybschool.com/colleges/city/warangal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/coep-technological-university-pune.html",
+      "route": "/colleges/coep-technological-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/coep-technological-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/coer-university-roorkee.html",
+      "route": "/colleges/coer-university-roorkee",
+      "fullUrl": "https://findmybschool.com/colleges/coer-university-roorkee",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/cooch-behar-panchanan-barma-university-cooch-behar.html",
+      "route": "/colleges/cooch-behar-panchanan-barma-university-cooch-behar",
+      "fullUrl": "https://findmybschool.com/colleges/cooch-behar-panchanan-barma-university-cooch-behar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/ct-university-ludhiana.html",
+      "route": "/colleges/ct-university-ludhiana",
+      "fullUrl": "https://findmybschool.com/colleges/ct-university-ludhiana",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/d-a-v-university-jalandhar.html",
+      "route": "/colleges/d-a-v-university-jalandhar",
+      "fullUrl": "https://findmybschool.com/colleges/d-a-v-university-jalandhar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dayalbagh-educational-institute-agra.html",
+      "route": "/colleges/dayalbagh-educational-institute-agra",
+      "fullUrl": "https://findmybschool.com/colleges/dayalbagh-educational-institute-agra",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/deen-bandhu-chhotu-ram-university-of-sciences-tech.html",
+      "route": "/colleges/deen-bandhu-chhotu-ram-university-of-sciences-tech",
+      "fullUrl": "https://findmybschool.com/colleges/deen-bandhu-chhotu-ram-university-of-sciences-tech",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/deen-dayal-upadhyay-gorakhpur-university-gorakhpur.html",
+      "route": "/colleges/deen-dayal-upadhyay-gorakhpur-university-gorakhpur",
+      "fullUrl": "https://findmybschool.com/colleges/deen-dayal-upadhyay-gorakhpur-university-gorakhpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/delhi-skill-and-entrepreneurship-university-new-de.html",
+      "route": "/colleges/delhi-skill-and-entrepreneurship-university-new-de",
+      "fullUrl": "https://findmybschool.com/colleges/delhi-skill-and-entrepreneurship-university-new-de",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/des-pune-university-pune.html",
+      "route": "/colleges/des-pune-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/des-pune-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/desh-bhagat-university-mandi-gobindgarh.html",
+      "route": "/colleges/desh-bhagat-university-mandi-gobindgarh",
+      "fullUrl": "https://findmybschool.com/colleges/desh-bhagat-university-mandi-gobindgarh",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dev-bhoomi-uttarakhand-university-dehradun.html",
+      "route": "/colleges/dev-bhoomi-uttarakhand-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/dev-bhoomi-uttarakhand-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/diamond-harbour-women-s-university-kolkata.html",
+      "route": "/colleges/diamond-harbour-women-s-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/diamond-harbour-women-s-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dit-university-dehradun.html",
+      "route": "/colleges/dit-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/dit-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-a-p-j-abdul-kalam-technical-university-lucknow.html",
+      "route": "/colleges/dr-a-p-j-abdul-kalam-technical-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/dr-a-p-j-abdul-kalam-technical-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-a-p-j-abdul-kalam-university-bhopal.html",
+      "route": "/colleges/dr-a-p-j-abdul-kalam-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/dr-a-p-j-abdul-kalam-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-babasaheb-ambedkar-marathwada-university-aurang.html",
+      "route": "/colleges/dr-babasaheb-ambedkar-marathwada-university-aurang",
+      "fullUrl": "https://findmybschool.com/colleges/dr-babasaheb-ambedkar-marathwada-university-aurang",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-babasaheb-ambedkartechnological-university-lone.html",
+      "route": "/colleges/dr-babasaheb-ambedkartechnological-university-lone",
+      "fullUrl": "https://findmybschool.com/colleges/dr-babasaheb-ambedkartechnological-university-lone",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-c-v-raman-university-khandwa.html",
+      "route": "/colleges/dr-c-v-raman-university-khandwa",
+      "fullUrl": "https://findmybschool.com/colleges/dr-c-v-raman-university-khandwa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-harisingh-gour-vishwavidyalaya-meerut.html",
+      "route": "/colleges/dr-harisingh-gour-vishwavidyalaya-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/dr-harisingh-gour-vishwavidyalaya-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-k-n-modi-university-jaipur.html",
+      "route": "/colleges/dr-k-n-modi-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/dr-k-n-modi-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-k-n-modi-university-modinagar-ghaziabad-uttar-p.html",
+      "route": "/colleges/dr-k-n-modi-university-modinagar-ghaziabad-uttar-p",
+      "fullUrl": "https://findmybschool.com/colleges/dr-k-n-modi-university-modinagar-ghaziabad-uttar-p",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-p-a-inamdar-university-pune.html",
+      "route": "/colleges/dr-p-a-inamdar-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/dr-p-a-inamdar-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-preeti-global-university-bhopal.html",
+      "route": "/colleges/dr-preeti-global-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/dr-preeti-global-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-ram-manohar-lohia-awadh-university-lucknow.html",
+      "route": "/colleges/dr-ram-manohar-lohia-awadh-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/dr-ram-manohar-lohia-awadh-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-shakuntala-misra-national-rehabilitation-univer.html",
+      "route": "/colleges/dr-shakuntala-misra-national-rehabilitation-univer",
+      "fullUrl": "https://findmybschool.com/colleges/dr-shakuntala-misra-national-rehabilitation-univer",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/dr-vishwanath-karad-mit-world-peace-university-pun.html",
+      "route": "/colleges/dr-vishwanath-karad-mit-world-peace-university-pun",
+      "fullUrl": "https://findmybschool.com/colleges/dr-vishwanath-karad-mit-world-peace-university-pun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/eklavya-university-bhopal.html",
+      "route": "/colleges/eklavya-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/eklavya-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/ethics-university-dehradun.html",
+      "route": "/colleges/ethics-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/ethics-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/f-s-university-shikohabad.html",
+      "route": "/colleges/f-s-university-shikohabad",
+      "fullUrl": "https://findmybschool.com/colleges/f-s-university-shikohabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/future-university-bareilly.html",
+      "route": "/colleges/future-university-bareilly",
+      "fullUrl": "https://findmybschool.com/colleges/future-university-bareilly",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/g-h-raisoni-international-skill-tech-university-pu.html",
+      "route": "/colleges/g-h-raisoni-international-skill-tech-university-pu",
+      "fullUrl": "https://findmybschool.com/colleges/g-h-raisoni-international-skill-tech-university-pu",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/g-h-raisoni-skill-tech-university-nagpur-nagpur.html",
+      "route": "/colleges/g-h-raisoni-skill-tech-university-nagpur-nagpur",
+      "fullUrl": "https://findmybschool.com/colleges/g-h-raisoni-skill-tech-university-nagpur-nagpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/g-h-raisoni-university-bhopal.html",
+      "route": "/colleges/g-h-raisoni-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/g-h-raisoni-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/g-l-a-university-mathura.html",
+      "route": "/colleges/g-l-a-university-mathura",
+      "fullUrl": "https://findmybschool.com/colleges/g-l-a-university-mathura",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/g-s-university-shikohabad.html",
+      "route": "/colleges/g-s-university-shikohabad",
+      "fullUrl": "https://findmybschool.com/colleges/g-s-university-shikohabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/gautam-buddha-university-greater-noida.html",
+      "route": "/colleges/gautam-buddha-university-greater-noida",
+      "fullUrl": "https://findmybschool.com/colleges/gautam-buddha-university-greater-noida",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/geeta-university-panipat.html",
+      "route": "/colleges/geeta-university-panipat",
+      "fullUrl": "https://findmybschool.com/colleges/geeta-university-panipat",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/gna-university-phagwara.html",
+      "route": "/colleges/gna-university-phagwara",
+      "fullUrl": "https://findmybschool.com/colleges/gna-university-phagwara",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/guru-jambeshwar-university-of-science-and-technolo.html",
+      "route": "/colleges/guru-jambeshwar-university-of-science-and-technolo",
+      "fullUrl": "https://findmybschool.com/colleges/guru-jambeshwar-university-of-science-and-technolo",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/guru-jambheshwar-university-lucknow.html",
+      "route": "/colleges/guru-jambheshwar-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/guru-jambheshwar-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/guru-kashi-university-varanasi.html",
+      "route": "/colleges/guru-kashi-university-varanasi",
+      "fullUrl": "https://findmybschool.com/colleges/guru-kashi-university-varanasi",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/gurugram-university-gurugram.html",
+      "route": "/colleges/gurugram-university-gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/gurugram-university-gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/gurukul-kangri-vidyapeeth-meerut.html",
+      "route": "/colleges/gurukul-kangri-vidyapeeth-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/gurukul-kangri-vidyapeeth-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/gyanodaya-university-neemuch.html",
+      "route": "/colleges/gyanodaya-university-neemuch",
+      "fullUrl": "https://findmybschool.com/colleges/gyanodaya-university-neemuch",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/gyanveer-university-sagar.html",
+      "route": "/colleges/gyanveer-university-sagar",
+      "fullUrl": "https://findmybschool.com/colleges/gyanveer-university-sagar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/harcourt-butler-technical-university-kanpur.html",
+      "route": "/colleges/harcourt-butler-technical-university-kanpur",
+      "fullUrl": "https://findmybschool.com/colleges/harcourt-butler-technical-university-kanpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/haridwar-university-haridwar.html",
+      "route": "/colleges/haridwar-university-haridwar",
+      "fullUrl": "https://findmybschool.com/colleges/haridwar-university-haridwar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/hemvati-nandan-bahuguna-garhwal-university-srinaga.html",
+      "route": "/colleges/hemvati-nandan-bahuguna-garhwal-university-srinaga",
+      "fullUrl": "https://findmybschool.com/colleges/hemvati-nandan-bahuguna-garhwal-university-srinaga",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/hyderabad-national-collegiate-university-mumbai.html",
+      "route": "/colleges/hyderabad-national-collegiate-university-mumbai",
+      "fullUrl": "https://findmybschool.com/colleges/hyderabad-national-collegiate-university-mumbai",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/i-e-s-university-bhopal.html",
+      "route": "/colleges/i-e-s-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/i-e-s-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/i-k-gujaral-punjab-technical-university-kapurthala.html",
+      "route": "/colleges/i-k-gujaral-punjab-technical-university-kapurthala",
+      "fullUrl": "https://findmybschool.com/colleges/i-k-gujaral-punjab-technical-university-kapurthala",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/icfai-university-jaipur.html",
+      "route": "/colleges/icfai-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/icfai-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/iftm-university-lucknow.html",
+      "route": "/colleges/iftm-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/iftm-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/iimt-university-meerut.html",
+      "route": "/colleges/iimt-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/iimt-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/iis-jaipur.html",
+      "route": "/colleges/iis-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/iis-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/ims-unison-university-dehradun.html",
+      "route": "/colleges/ims-unison-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/ims-unison-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/indian-institute-of-forest-management-bhopal.html",
+      "route": "/colleges/indian-institute-of-forest-management-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/indian-institute-of-forest-management-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/indira-gandhi-delhi-technical-university-for-women.html",
+      "route": "/colleges/indira-gandhi-delhi-technical-university-for-women",
+      "fullUrl": "https://findmybschool.com/colleges/indira-gandhi-delhi-technical-university-for-women",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/indira-gandhi-national-open-university-pune.html",
+      "route": "/colleges/indira-gandhi-national-open-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/indira-gandhi-national-open-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/indira-university-pune.html",
+      "route": "/colleges/indira-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/indira-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/integral-university-lucknow.html",
+      "route": "/colleges/integral-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/integral-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/invertis-university-bareilly.html",
+      "route": "/colleges/invertis-university-bareilly",
+      "fullUrl": "https://findmybschool.com/colleges/invertis-university-bareilly",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/itm-skills-university-pune.html",
+      "route": "/colleges/itm-skills-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/itm-skills-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/itm-university-gwalior.html",
+      "route": "/colleges/itm-university-gwalior",
+      "fullUrl": "https://findmybschool.com/colleges/itm-university-gwalior",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/j-c-bose-university-of-science-technology-ymca-far.html",
+      "route": "/colleges/j-c-bose-university-of-science-technology-ymca-far",
+      "fullUrl": "https://findmybschool.com/colleges/j-c-bose-university-of-science-technology-ymca-far",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/j-e-c-r-c-university-jaipur.html",
+      "route": "/colleges/j-e-c-r-c-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/j-e-c-r-c-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/j-n-c-t-professional-university-bhopal.html",
+      "route": "/colleges/j-n-c-t-professional-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/j-n-c-t-professional-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/j-s-university-shikohabad.html",
+      "route": "/colleges/j-s-university-shikohabad",
+      "fullUrl": "https://findmybschool.com/colleges/j-s-university-shikohabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jagan-nath-university-gurugram.html",
+      "route": "/colleges/jagan-nath-university-gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/jagan-nath-university-gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jagat-guru-nanak-dev-punjab-state-open-university-.html",
+      "route": "/colleges/jagat-guru-nanak-dev-punjab-state-open-university-",
+      "fullUrl": "https://findmybschool.com/colleges/jagat-guru-nanak-dev-punjab-state-open-university-",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jagran-lakecity-university-bhopal.html",
+      "route": "/colleges/jagran-lakecity-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/jagran-lakecity-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jai-narain-vyas-university-jodhpur.html",
+      "route": "/colleges/jai-narain-vyas-university-jodhpur",
+      "fullUrl": "https://findmybschool.com/colleges/jai-narain-vyas-university-jodhpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/janardan-rai-nagar-rajasthan-vidyapeeth-meerut.html",
+      "route": "/colleges/janardan-rai-nagar-rajasthan-vidyapeeth-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/janardan-rai-nagar-rajasthan-vidyapeeth-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jayoti-vidyapeet-women-s-university-meerut.html",
+      "route": "/colleges/jayoti-vidyapeet-women-s-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/jayoti-vidyapeet-women-s-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jaypee-university-lucknow.html",
+      "route": "/colleges/jaypee-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/jaypee-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jaypee-university-of-engineering-technology-bhopal.html",
+      "route": "/colleges/jaypee-university-of-engineering-technology-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/jaypee-university-of-engineering-technology-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jigyasa-university-dehradun.html",
+      "route": "/colleges/jigyasa-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/jigyasa-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jis-university-kolkata.html",
+      "route": "/colleges/jis-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/jis-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jiwaji-university-gwalior.html",
+      "route": "/colleges/jiwaji-university-gwalior",
+      "fullUrl": "https://findmybschool.com/colleges/jiwaji-university-gwalior",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jk-lakshmipat-university-jaipur.html",
+      "route": "/colleges/jk-lakshmipat-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/jk-lakshmipat-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jodhpur-national-university-jodhpur.html",
+      "route": "/colleges/jodhpur-national-university-jodhpur",
+      "fullUrl": "https://findmybschool.com/colleges/jodhpur-national-university-jodhpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jspm-university-pune.html",
+      "route": "/colleges/jspm-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/jspm-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/jss-university-noida-uttar-pradesh-lucknow.html",
+      "route": "/colleges/jss-university-noida-uttar-pradesh-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/jss-university-noida-uttar-pradesh-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/k-d-university-mathura-uttar-pradesh-mathura.html",
+      "route": "/colleges/k-d-university-mathura-uttar-pradesh-mathura",
+      "fullUrl": "https://findmybschool.com/colleges/k-d-university-mathura-uttar-pradesh-mathura",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/k-m-university-lucknow.html",
+      "route": "/colleges/k-m-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/k-m-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/k-r-mangalam-university-gurugram.html",
+      "route": "/colleges/k-r-mangalam-university-gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/k-r-mangalam-university-gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/kalyani-university-kalyani.html",
+      "route": "/colleges/kalyani-university-kalyani",
+      "fullUrl": "https://findmybschool.com/colleges/kalyani-university-kalyani",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/karmaveer-bhaurao-patil-university-satara.html",
+      "route": "/colleges/karmaveer-bhaurao-patil-university-satara",
+      "fullUrl": "https://findmybschool.com/colleges/karmaveer-bhaurao-patil-university-satara",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/kavayitri-bahinabai-chadhari-north-maharashtra-uni.html",
+      "route": "/colleges/kavayitri-bahinabai-chadhari-north-maharashtra-uni",
+      "fullUrl": "https://findmybschool.com/colleges/kavayitri-bahinabai-chadhari-north-maharashtra-uni",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/kazi-nazrul-university-asansol.html",
+      "route": "/colleges/kazi-nazrul-university-asansol",
+      "fullUrl": "https://findmybschool.com/colleges/kazi-nazrul-university-asansol",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/khalsa-university-amritsar-amritsar.html",
+      "route": "/colleges/khalsa-university-amritsar-amritsar",
+      "fullUrl": "https://findmybschool.com/colleges/khalsa-university-amritsar-amritsar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/khwaja-moinuddin-chishti-language-university-luckn.html",
+      "route": "/colleges/khwaja-moinuddin-chishti-language-university-luckn",
+      "fullUrl": "https://findmybschool.com/colleges/khwaja-moinuddin-chishti-language-university-luckn",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/krishna-institute-of-engineering-technology-ghazia.html",
+      "route": "/colleges/krishna-institute-of-engineering-technology-ghazia",
+      "fullUrl": "https://findmybschool.com/colleges/krishna-institute-of-engineering-technology-ghazia",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/kumaun-university-nainital.html",
+      "route": "/colleges/kumaun-university-nainital",
+      "fullUrl": "https://findmybschool.com/colleges/kumaun-university-nainital",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/lamrin-tech-skills-university-ropar.html",
+      "route": "/colleges/lamrin-tech-skills-university-ropar",
+      "fullUrl": "https://findmybschool.com/colleges/lamrin-tech-skills-university-ropar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/lingaya-s-vidyapeeth-meerut.html",
+      "route": "/colleges/lingaya-s-vidyapeeth-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/lingaya-s-vidyapeeth-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/lnct-university-bhopal.html",
+      "route": "/colleges/lnct-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/lnct-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/lnct-vidhyapeeth-university-bhopal.html",
+      "route": "/colleges/lnct-vidhyapeeth-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/lnct-vidhyapeeth-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/lords-university-alwar.html",
+      "route": "/colleges/lords-university-alwar",
+      "fullUrl": "https://findmybschool.com/colleges/lords-university-alwar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/m-b-m-university-jaipur.html",
+      "route": "/colleges/m-b-m-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/m-b-m-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/m-p-bhoj-university-bhopal.html",
+      "route": "/colleges/m-p-bhoj-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/m-p-bhoj-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/m-v-n-university-palwal.html",
+      "route": "/colleges/m-v-n-university-palwal",
+      "fullUrl": "https://findmybschool.com/colleges/m-v-n-university-palwal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/madan-mohan-malaviya-university-of-technology-gora.html",
+      "route": "/colleges/madan-mohan-malaviya-university-of-technology-gora",
+      "fullUrl": "https://findmybschool.com/colleges/madan-mohan-malaviya-university-of-technology-gora",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/madhav-institute-of-technology-and-science-gwalior.html",
+      "route": "/colleges/madhav-institute-of-technology-and-science-gwalior",
+      "fullUrl": "https://findmybschool.com/colleges/madhav-institute-of-technology-and-science-gwalior",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/madhav-university-sirohi.html",
+      "route": "/colleges/madhav-university-sirohi",
+      "fullUrl": "https://findmybschool.com/colleges/madhav-university-sirohi",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/madhyanchal-professional-university-bhopal.html",
+      "route": "/colleges/madhyanchal-professional-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/madhyanchal-professional-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahakaushal-university-jabalpur.html",
+      "route": "/colleges/mahakaushal-university-jabalpur",
+      "fullUrl": "https://findmybschool.com/colleges/mahakaushal-university-jabalpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharaj-vinayak-global-university-jaipur.html",
+      "route": "/colleges/maharaj-vinayak-global-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/maharaj-vinayak-global-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharaja-agrasen-himalayan-garhwal-university-dehr.html",
+      "route": "/colleges/maharaja-agrasen-himalayan-garhwal-university-dehr",
+      "fullUrl": "https://findmybschool.com/colleges/maharaja-agrasen-himalayan-garhwal-university-dehr",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharaja-ranjit-singh-punjab-technical-university-.html",
+      "route": "/colleges/maharaja-ranjit-singh-punjab-technical-university-",
+      "fullUrl": "https://findmybschool.com/colleges/maharaja-ranjit-singh-punjab-technical-university-",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharashtra-state-skills-university-pune.html",
+      "route": "/colleges/maharashtra-state-skills-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/maharashtra-state-skills-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharishi-arvind-university-jaipur-jaipur.html",
+      "route": "/colleges/maharishi-arvind-university-jaipur-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/maharishi-arvind-university-jaipur-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharishi-markandeshwar-university-ambala.html",
+      "route": "/colleges/maharishi-markandeshwar-university-ambala",
+      "fullUrl": "https://findmybschool.com/colleges/maharishi-markandeshwar-university-ambala",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharshi-dayanand-saraswati-university-ajmer.html",
+      "route": "/colleges/maharshi-dayanand-saraswati-university-ajmer",
+      "fullUrl": "https://findmybschool.com/colleges/maharshi-dayanand-saraswati-university-ajmer",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maharshi-dayanand-university-rohtak.html",
+      "route": "/colleges/maharshi-dayanand-university-rohtak",
+      "fullUrl": "https://findmybschool.com/colleges/maharshi-dayanand-university-rohtak",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahatam-gandhi-kashi-vidyapeeth-varanasi.html",
+      "route": "/colleges/mahatam-gandhi-kashi-vidyapeeth-varanasi",
+      "fullUrl": "https://findmybschool.com/colleges/mahatam-gandhi-kashi-vidyapeeth-varanasi",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahatma-gandhi-chitrakoot-gramodaya-vishwavidyalay.html",
+      "route": "/colleges/mahatma-gandhi-chitrakoot-gramodaya-vishwavidyalay",
+      "fullUrl": "https://findmybschool.com/colleges/mahatma-gandhi-chitrakoot-gramodaya-vishwavidyalay",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahatma-gandhi-university-kolkata.html",
+      "route": "/colleges/mahatma-gandhi-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/mahatma-gandhi-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahatma-jyoti-rao-phoole-university-jaipur.html",
+      "route": "/colleges/mahatma-jyoti-rao-phoole-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/mahatma-jyoti-rao-phoole-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahatma-jyotiba-phule-rohilkhand-university-bareil.html",
+      "route": "/colleges/mahatma-jyotiba-phule-rohilkhand-university-bareil",
+      "fullUrl": "https://findmybschool.com/colleges/mahatma-jyotiba-phule-rohilkhand-university-bareil",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahaveer-university-meerut.html",
+      "route": "/colleges/mahaveer-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/mahaveer-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mahayogi-gorakhnath-university-gorakhpur-gorakhpur.html",
+      "route": "/colleges/mahayogi-gorakhnath-university-gorakhpur-gorakhpur",
+      "fullUrl": "https://findmybschool.com/colleges/mahayogi-gorakhnath-university-gorakhpur-gorakhpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/major-s-d-singh-university-farrukhabad.html",
+      "route": "/colleges/major-s-d-singh-university-farrukhabad",
+      "fullUrl": "https://findmybschool.com/colleges/major-s-d-singh-university-farrukhabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/makhanlal-chaturvedi-national-university-of-journa.html",
+      "route": "/colleges/makhanlal-chaturvedi-national-university-of-journa",
+      "fullUrl": "https://findmybschool.com/colleges/makhanlal-chaturvedi-national-university-of-journa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/manav-rachna-international-institute-of-research-a.html",
+      "route": "/colleges/manav-rachna-international-institute-of-research-a",
+      "fullUrl": "https://findmybschool.com/colleges/manav-rachna-international-institute-of-research-a",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/manav-rachna-university-faridabad.html",
+      "route": "/colleges/manav-rachna-university-faridabad",
+      "fullUrl": "https://findmybschool.com/colleges/manav-rachna-university-faridabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mandsaur-university-mandsaur.html",
+      "route": "/colleges/mandsaur-university-mandsaur",
+      "fullUrl": "https://findmybschool.com/colleges/mandsaur-university-mandsaur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mangalayatan-university-aligarh.html",
+      "route": "/colleges/mangalayatan-university-aligarh",
+      "fullUrl": "https://findmybschool.com/colleges/mangalayatan-university-aligarh",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mansarovar-global-university-sehore.html",
+      "route": "/colleges/mansarovar-global-university-sehore",
+      "fullUrl": "https://findmybschool.com/colleges/mansarovar-global-university-sehore",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maulana-abul-kalam-azad-university-of-technology-j.html",
+      "route": "/colleges/maulana-abul-kalam-azad-university-of-technology-j",
+      "fullUrl": "https://findmybschool.com/colleges/maulana-abul-kalam-azad-university-of-technology-j",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maulana-azad-university-jaipur.html",
+      "route": "/colleges/maulana-azad-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/maulana-azad-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/maya-devi-university-dehradun.html",
+      "route": "/colleges/maya-devi-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/maya-devi-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/medi-caps-university-indore.html",
+      "route": "/colleges/medi-caps-university-indore",
+      "fullUrl": "https://findmybschool.com/colleges/medi-caps-university-indore",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mewar-university-chittorgarh.html",
+      "route": "/colleges/mewar-university-chittorgarh",
+      "fullUrl": "https://findmybschool.com/colleges/mewar-university-chittorgarh",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mgm-university-aurangabad.html",
+      "route": "/colleges/mgm-university-aurangabad",
+      "fullUrl": "https://findmybschool.com/colleges/mgm-university-aurangabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mind-power-university-dehradun.html",
+      "route": "/colleges/mind-power-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/mind-power-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mit-vishwaprayag-university-solapur-solapur.html",
+      "route": "/colleges/mit-vishwaprayag-university-solapur-solapur",
+      "fullUrl": "https://findmybschool.com/colleges/mit-vishwaprayag-university-solapur-solapur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mohammad-ali-jauhar-university-rampur.html",
+      "route": "/colleges/mohammad-ali-jauhar-university-rampur",
+      "fullUrl": "https://findmybschool.com/colleges/mohammad-ali-jauhar-university-rampur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mohanlal-sukhadia-university-udaipur.html",
+      "route": "/colleges/mohanlal-sukhadia-university-udaipur",
+      "fullUrl": "https://findmybschool.com/colleges/mohanlal-sukhadia-university-udaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/monad-university-hapur.html",
+      "route": "/colleges/monad-university-hapur",
+      "fullUrl": "https://findmybschool.com/colleges/monad-university-hapur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/motherhood-university-roorkee.html",
+      "route": "/colleges/motherhood-university-roorkee",
+      "fullUrl": "https://findmybschool.com/colleges/motherhood-university-roorkee",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/mumbai-university-mumbai.html",
+      "route": "/colleges/mumbai-university-mumbai",
+      "fullUrl": "https://findmybschool.com/colleges/mumbai-university-mumbai",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/nayanta-university-pune.html",
+      "route": "/colleges/nayanta-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/nayanta-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/nehru-gram-bharati-prayagraj.html",
+      "route": "/colleges/nehru-gram-bharati-prayagraj",
+      "fullUrl": "https://findmybschool.com/colleges/nehru-gram-bharati-prayagraj",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/netaji-subhas-open-university-kolkata.html",
+      "route": "/colleges/netaji-subhas-open-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/netaji-subhas-open-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/netaji-subhas-university-of-technology-jaipur.html",
+      "route": "/colleges/netaji-subhas-university-of-technology-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/netaji-subhas-university-of-technology-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/nicmar-university-pune.html",
+      "route": "/colleges/nicmar-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/nicmar-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/niit-university-neemrana.html",
+      "route": "/colleges/niit-university-neemrana",
+      "fullUrl": "https://findmybschool.com/colleges/niit-university-neemrana",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/nirwan-university-jaipur.html",
+      "route": "/colleges/nirwan-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/nirwan-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/om-sterling-global-university-hisar.html",
+      "route": "/colleges/om-sterling-global-university-hisar",
+      "fullUrl": "https://findmybschool.com/colleges/om-sterling-global-university-hisar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/opjs-university-jaipur.html",
+      "route": "/colleges/opjs-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/opjs-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/oriental-university-indore.html",
+      "route": "/colleges/oriental-university-indore",
+      "fullUrl": "https://findmybschool.com/colleges/oriental-university-indore",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/p-k-university-bhopal.html",
+      "route": "/colleges/p-k-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/p-k-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/pacific-academy-of-higher-education-research-udaip.html",
+      "route": "/colleges/pacific-academy-of-higher-education-research-udaip",
+      "fullUrl": "https://findmybschool.com/colleges/pacific-academy-of-higher-education-research-udaip",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/pdm-university-bahadurgarh.html",
+      "route": "/colleges/pdm-university-bahadurgarh",
+      "fullUrl": "https://findmybschool.com/colleges/pdm-university-bahadurgarh",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/people-s-university-bhopal.html",
+      "route": "/colleges/people-s-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/people-s-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/phonics-university-dehradun.html",
+      "route": "/colleges/phonics-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/phonics-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/pimpri-chinchwad-university-pune.html",
+      "route": "/colleges/pimpri-chinchwad-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/pimpri-chinchwad-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/pratap-university-jaipur.html",
+      "route": "/colleges/pratap-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/pratap-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/prestige-university-indore.html",
+      "route": "/colleges/prestige-university-indore",
+      "fullUrl": "https://findmybschool.com/colleges/prestige-university-indore",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/prof-rajendra-singh-prayagraj.html",
+      "route": "/colleges/prof-rajendra-singh-prayagraj",
+      "fullUrl": "https://findmybschool.com/colleges/prof-rajendra-singh-prayagraj",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/punjabi-university-patiala.html",
+      "route": "/colleges/punjabi-university-patiala",
+      "fullUrl": "https://findmybschool.com/colleges/punjabi-university-patiala",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/punyashlok-ahilyadevi-holkar-solapur-university-so.html",
+      "route": "/colleges/punyashlok-ahilyadevi-holkar-solapur-university-so",
+      "fullUrl": "https://findmybschool.com/colleges/punyashlok-ahilyadevi-holkar-solapur-university-so",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/r-n-b-global-university-bikaner.html",
+      "route": "/colleges/r-n-b-global-university-bikaner",
+      "fullUrl": "https://findmybschool.com/colleges/r-n-b-global-university-bikaner",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rabindranath-tagore-university-bhopal.html",
+      "route": "/colleges/rabindranath-tagore-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/rabindranath-tagore-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/radha-govind-university-lucknow.html",
+      "route": "/colleges/radha-govind-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/radha-govind-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/raffles-university-neemrana.html",
+      "route": "/colleges/raffles-university-neemrana",
+      "fullUrl": "https://findmybschool.com/colleges/raffles-university-neemrana",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/raiganj-university-kolkata.html",
+      "route": "/colleges/raiganj-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/raiganj-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rajasthan-technical-university-kota.html",
+      "route": "/colleges/rajasthan-technical-university-kota",
+      "fullUrl": "https://findmybschool.com/colleges/rajasthan-technical-university-kota",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rajasthan-university-jaipur.html",
+      "route": "/colleges/rajasthan-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/rajasthan-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rajiv-gandhi-prodoyogiki-vishwavidyalaya-meerut.html",
+      "route": "/colleges/rajiv-gandhi-prodoyogiki-vishwavidyalaya-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/rajiv-gandhi-prodoyogiki-vishwavidyalaya-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rama-university-kanpur.html",
+      "route": "/colleges/rama-university-kanpur",
+      "fullUrl": "https://findmybschool.com/colleges/rama-university-kanpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/ramdeobaba-university-nagpur.html",
+      "route": "/colleges/ramdeobaba-university-nagpur",
+      "fullUrl": "https://findmybschool.com/colleges/ramdeobaba-university-nagpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rani-durgavati-vishwavidyalaya-meerut.html",
+      "route": "/colleges/rani-durgavati-vishwavidyalaya-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/rani-durgavati-vishwavidyalaya-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/ras-bihari-bose-subharti-university-dehradun.html",
+      "route": "/colleges/ras-bihari-bose-subharti-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/ras-bihari-bose-subharti-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rashtrasant-tukadoji-maharaj-nagpur-university-nag.html",
+      "route": "/colleges/rashtrasant-tukadoji-maharaj-nagpur-university-nag",
+      "fullUrl": "https://findmybschool.com/colleges/rashtrasant-tukadoji-maharaj-nagpur-university-nag",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rayat-bahra-professional-university-hoshiarpur-hos.html",
+      "route": "/colleges/rayat-bahra-professional-university-hoshiarpur-hos",
+      "fullUrl": "https://findmybschool.com/colleges/rayat-bahra-professional-university-hoshiarpur-hos",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rayat-bahra-university-mohali.html",
+      "route": "/colleges/rayat-bahra-university-mohali",
+      "fullUrl": "https://findmybschool.com/colleges/rayat-bahra-university-mohali",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/renaissance-university-indore.html",
+      "route": "/colleges/renaissance-university-indore",
+      "fullUrl": "https://findmybschool.com/colleges/renaissance-university-indore",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rimt-university-mandi-gobindgarh.html",
+      "route": "/colleges/rimt-university-mandi-gobindgarh",
+      "fullUrl": "https://findmybschool.com/colleges/rimt-university-mandi-gobindgarh",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rishihood-university-sonipat.html",
+      "route": "/colleges/rishihood-university-sonipat",
+      "fullUrl": "https://findmybschool.com/colleges/rishihood-university-sonipat",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/rkdf-university-bhopal.html",
+      "route": "/colleges/rkdf-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/rkdf-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/s-k-s-international-university-mathura.html",
+      "route": "/colleges/s-k-s-international-university-mathura",
+      "fullUrl": "https://findmybschool.com/colleges/s-k-s-international-university-mathura",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sage-university-bhopal.html",
+      "route": "/colleges/sage-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/sage-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sam-global-university-bhopal.html",
+      "route": "/colleges/sam-global-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/sam-global-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sam-higginbottom-institute-of-agriculture-technolo.html",
+      "route": "/colleges/sam-higginbottom-institute-of-agriculture-technolo",
+      "fullUrl": "https://findmybschool.com/colleges/sam-higginbottom-institute-of-agriculture-technolo",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sandip-university-nashik.html",
+      "route": "/colleges/sandip-university-nashik",
+      "fullUrl": "https://findmybschool.com/colleges/sandip-university-nashik",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sangam-university-bhilwara.html",
+      "route": "/colleges/sangam-university-bhilwara",
+      "fullUrl": "https://findmybschool.com/colleges/sangam-university-bhilwara",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sanjay-ghodawat-university-kolhapur.html",
+      "route": "/colleges/sanjay-ghodawat-university-kolhapur",
+      "fullUrl": "https://findmybschool.com/colleges/sanjay-ghodawat-university-kolhapur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sanjeev-agrawal-global-educational-university-bhop.html",
+      "route": "/colleges/sanjeev-agrawal-global-educational-university-bhop",
+      "fullUrl": "https://findmybschool.com/colleges/sanjeev-agrawal-global-educational-university-bhop",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sanjivani-university-kopargaon.html",
+      "route": "/colleges/sanjivani-university-kopargaon",
+      "fullUrl": "https://findmybschool.com/colleges/sanjivani-university-kopargaon",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sanskaram-university-jhajjar.html",
+      "route": "/colleges/sanskaram-university-jhajjar",
+      "fullUrl": "https://findmybschool.com/colleges/sanskaram-university-jhajjar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sant-baba-bhag-singh-university-jalandhar.html",
+      "route": "/colleges/sant-baba-bhag-singh-university-jalandhar",
+      "fullUrl": "https://findmybschool.com/colleges/sant-baba-bhag-singh-university-jalandhar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sant-gadge-baba-amravati-university-amravati.html",
+      "route": "/colleges/sant-gadge-baba-amravati-university-amravati",
+      "fullUrl": "https://findmybschool.com/colleges/sant-gadge-baba-amravati-university-amravati",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sant-longowal-institute-of-engineering-and-technol.html",
+      "route": "/colleges/sant-longowal-institute-of-engineering-and-technol",
+      "fullUrl": "https://findmybschool.com/colleges/sant-longowal-institute-of-engineering-and-technol",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sardar-bhagwan-singh-university-dehradun.html",
+      "route": "/colleges/sardar-bhagwan-singh-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/sardar-bhagwan-singh-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sardar-patel-university-bhopal.html",
+      "route": "/colleges/sardar-patel-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/sardar-patel-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/saroj-international-university-lucknow.html",
+      "route": "/colleges/saroj-international-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/saroj-international-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sarvepalli-radhakrishnan-university-bhopal.html",
+      "route": "/colleges/sarvepalli-radhakrishnan-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/sarvepalli-radhakrishnan-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sdgi-global-university-ghaziabad.html",
+      "route": "/colleges/sdgi-global-university-ghaziabad",
+      "fullUrl": "https://findmybschool.com/colleges/sdgi-global-university-ghaziabad",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/seacom-skills-university-santiniketan.html",
+      "route": "/colleges/seacom-skills-university-santiniketan",
+      "fullUrl": "https://findmybschool.com/colleges/seacom-skills-university-santiniketan",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shivaji-university-kolhapur.html",
+      "route": "/colleges/shivaji-university-kolhapur",
+      "fullUrl": "https://findmybschool.com/colleges/shivaji-university-kolhapur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shobhit-institute-of-engineering-technology-meerut.html",
+      "route": "/colleges/shobhit-institute-of-engineering-technology-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/shobhit-institute-of-engineering-technology-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shobhit-university-meerut.html",
+      "route": "/colleges/shobhit-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/shobhit-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shree-guru-gobind-singh-tricentenary-university-gu.html",
+      "route": "/colleges/shree-guru-gobind-singh-tricentenary-university-gu",
+      "fullUrl": "https://findmybschool.com/colleges/shree-guru-gobind-singh-tricentenary-university-gu",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-guru-ram-rai-university-dehradun.html",
+      "route": "/colleges/shri-guru-ram-rai-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/shri-guru-ram-rai-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-jagdish-prasad-jhabarmal-tibrewala-university.html",
+      "route": "/colleges/shri-jagdish-prasad-jhabarmal-tibrewala-university",
+      "fullUrl": "https://findmybschool.com/colleges/shri-jagdish-prasad-jhabarmal-tibrewala-university",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-khushal-das-university-jaipur.html",
+      "route": "/colleges/shri-khushal-das-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/shri-khushal-das-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-krishna-university-bhopal.html",
+      "route": "/colleges/shri-krishna-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/shri-krishna-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-ramswaroop-memorial-university-lucknow.html",
+      "route": "/colleges/shri-ramswaroop-memorial-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/shri-ramswaroop-memorial-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-vaishnav-vidyapeeth-vishwavidyalaya-meerut.html",
+      "route": "/colleges/shri-vaishnav-vidyapeeth-vishwavidyalaya-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/shri-vaishnav-vidyapeeth-vishwavidyalaya-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-venkateshwara-university-gajraula.html",
+      "route": "/colleges/shri-venkateshwara-university-gajraula",
+      "fullUrl": "https://findmybschool.com/colleges/shri-venkateshwara-university-gajraula",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shri-vishwakarma-skill-university-pune.html",
+      "route": "/colleges/shri-vishwakarma-skill-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/shri-vishwakarma-skill-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shridhar-university-pilani.html",
+      "route": "/colleges/shridhar-university-pilani",
+      "fullUrl": "https://findmybschool.com/colleges/shridhar-university-pilani",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shubham-university-bhopal.html",
+      "route": "/colleges/shubham-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/shubham-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/shyam-university-dausa.html",
+      "route": "/colleges/shyam-university-dausa",
+      "fullUrl": "https://findmybschool.com/colleges/shyam-university-dausa",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/siddharth-university-siddharthnagar.html",
+      "route": "/colleges/siddharth-university-siddharthnagar",
+      "fullUrl": "https://findmybschool.com/colleges/siddharth-university-siddharthnagar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sidho-kanho-birsha-university-kolkata.html",
+      "route": "/colleges/sidho-kanho-birsha-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/sidho-kanho-birsha-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/singhania-university-jhunjhunu.html",
+      "route": "/colleges/singhania-university-jhunjhunu",
+      "fullUrl": "https://findmybschool.com/colleges/singhania-university-jhunjhunu",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sir-padmapat-singhania-university-udaipur.html",
+      "route": "/colleges/sir-padmapat-singhania-university-udaipur",
+      "fullUrl": "https://findmybschool.com/colleges/sir-padmapat-singhania-university-udaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sister-nivedita-university-dehradun.html",
+      "route": "/colleges/sister-nivedita-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/sister-nivedita-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/smt-nathibai-damodar-thackersey-women-s-university.html",
+      "route": "/colleges/smt-nathibai-damodar-thackersey-women-s-university",
+      "fullUrl": "https://findmybschool.com/colleges/smt-nathibai-damodar-thackersey-women-s-university",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/spicer-adventist-university-pune.html",
+      "route": "/colleges/spicer-adventist-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/spicer-adventist-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sri-aurobindo-university-bhopal.html",
+      "route": "/colleges/sri-aurobindo-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/sri-aurobindo-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sri-guru-granth-sahib-world-university-fatehgarh-s.html",
+      "route": "/colleges/sri-guru-granth-sahib-world-university-fatehgarh-s",
+      "fullUrl": "https://findmybschool.com/colleges/sri-guru-granth-sahib-world-university-fatehgarh-s",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/starex-university-gurugram.html",
+      "route": "/colleges/starex-university-gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/starex-university-gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sunrise-university-jaipur.html",
+      "route": "/colleges/sunrise-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/sunrise-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/suresh-gyan-vihar-university-jaipur.html",
+      "route": "/colleges/suresh-gyan-vihar-university-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/suresh-gyan-vihar-university-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/sushant-university-gurugram.html",
+      "route": "/colleges/sushant-university-gurugram",
+      "fullUrl": "https://findmybschool.com/colleges/sushant-university-gurugram",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/swami-ramanand-teerth-marathwada-university-aurang.html",
+      "route": "/colleges/swami-ramanand-teerth-marathwada-university-aurang",
+      "fullUrl": "https://findmybschool.com/colleges/swami-ramanand-teerth-marathwada-university-aurang",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/swami-shukdevanand-university-shahjahanpur-shahjah.html",
+      "route": "/colleges/swami-shukdevanand-university-shahjahanpur-shahjah",
+      "fullUrl": "https://findmybschool.com/colleges/swami-shukdevanand-university-shahjahanpur-shahjah",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/swami-vivekanand-university-bijnor.html",
+      "route": "/colleges/swami-vivekanand-university-bijnor",
+      "fullUrl": "https://findmybschool.com/colleges/swami-vivekanand-university-bijnor",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/swami-vivekananda-subharti-university-meerut.html",
+      "route": "/colleges/swami-vivekananda-subharti-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/swami-vivekananda-subharti-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/swami-vivekananda-university-bijnor.html",
+      "route": "/colleges/swami-vivekananda-university-bijnor",
+      "fullUrl": "https://findmybschool.com/colleges/swami-vivekananda-university-bijnor",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/tantia-university-sri-ganganagar.html",
+      "route": "/colleges/tantia-university-sri-ganganagar",
+      "fullUrl": "https://findmybschool.com/colleges/tantia-university-sri-ganganagar",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/techno-global-university-bhopal.html",
+      "route": "/colleges/techno-global-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/techno-global-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/teerthanker-mahaveer-university-meerut.html",
+      "route": "/colleges/teerthanker-mahaveer-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/teerthanker-mahaveer-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/teri-school-of-advanced-studies-bhopal.html",
+      "route": "/colleges/teri-school-of-advanced-studies-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/teri-school-of-advanced-studies-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/thakur-college-of-engineering-and-technology-mumba.html",
+      "route": "/colleges/thakur-college-of-engineering-and-technology-mumba",
+      "fullUrl": "https://findmybschool.com/colleges/thakur-college-of-engineering-and-technology-mumba",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-bengal-engineering-science-university-howrah.html",
+      "route": "/colleges/the-bengal-engineering-science-university-howrah",
+      "fullUrl": "https://findmybschool.com/colleges/the-bengal-engineering-science-university-howrah",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-glocal-university-lucknow.html",
+      "route": "/colleges/the-glocal-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/the-glocal-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-icfai-university-dehradun.html",
+      "route": "/colleges/the-icfai-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/the-icfai-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-indira-gandhi-national-tribal-university-amark.html",
+      "route": "/colleges/the-indira-gandhi-national-tribal-university-amark",
+      "fullUrl": "https://findmybschool.com/colleges/the-indira-gandhi-national-tribal-university-amark",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-neotia-university-kolkata.html",
+      "route": "/colleges/the-neotia-university-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/the-neotia-university-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-northcap-university-gwalior.html",
+      "route": "/colleges/the-northcap-university-gwalior",
+      "fullUrl": "https://findmybschool.com/colleges/the-northcap-university-gwalior",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/the-pillai-university-navi-mumbai-mumbai.html",
+      "route": "/colleges/the-pillai-university-navi-mumbai-mumbai",
+      "fullUrl": "https://findmybschool.com/colleges/the-pillai-university-navi-mumbai-mumbai",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/tilak-maharashtra-vidyapeeth-meerut.html",
+      "route": "/colleges/tilak-maharashtra-vidyapeeth-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/tilak-maharashtra-vidyapeeth-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/u-p-rajarshi-tandon-open-university-lucknow.html",
+      "route": "/colleges/u-p-rajarshi-tandon-open-university-lucknow",
+      "fullUrl": "https://findmybschool.com/colleges/u-p-rajarshi-tandon-open-university-lucknow",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/united-university-prayagraj.html",
+      "route": "/colleges/united-university-prayagraj",
+      "fullUrl": "https://findmybschool.com/colleges/united-university-prayagraj",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/universal-skilltech-university-mumbai.html",
+      "route": "/colleges/universal-skilltech-university-mumbai",
+      "fullUrl": "https://findmybschool.com/colleges/universal-skilltech-university-mumbai",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-design-innovation-and-technology-gur.html",
+      "route": "/colleges/university-of-design-innovation-and-technology-gur",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-design-innovation-and-technology-gur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-engineering-and-management-kolkata.html",
+      "route": "/colleges/university-of-engineering-and-management-kolkata",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-engineering-and-management-kolkata",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-engineering-management-jaipur.html",
+      "route": "/colleges/university-of-engineering-management-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-engineering-management-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-gour-banga-malda.html",
+      "route": "/colleges/university-of-gour-banga-malda",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-gour-banga-malda",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-kota-kota.html",
+      "route": "/colleges/university-of-kota-kota",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-kota-kota",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-north-bengal-siliguri.html",
+      "route": "/colleges/university-of-north-bengal-siliguri",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-north-bengal-siliguri",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/university-of-technology-jaipur.html",
+      "route": "/colleges/university-of-technology-jaipur",
+      "fullUrl": "https://findmybschool.com/colleges/university-of-technology-jaipur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/uttarakhand-open-university-dehradun.html",
+      "route": "/colleges/uttarakhand-open-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/uttarakhand-open-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/uttarakhand-technical-university-dehradun.html",
+      "route": "/colleges/uttarakhand-technical-university-dehradun",
+      "fullUrl": "https://findmybschool.com/colleges/uttarakhand-technical-university-dehradun",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vardhman-mahaveer-open-university-meerut.html",
+      "route": "/colleges/vardhman-mahaveer-open-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/vardhman-mahaveer-open-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/veer-bahadur-singh-purvanchal-university-jaunpur.html",
+      "route": "/colleges/veer-bahadur-singh-purvanchal-university-jaunpur",
+      "fullUrl": "https://findmybschool.com/colleges/veer-bahadur-singh-purvanchal-university-jaunpur",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vidya-sagar-university-meerut.html",
+      "route": "/colleges/vidya-sagar-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/vidya-sagar-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vidya-university-meerut.html",
+      "route": "/colleges/vidya-university-meerut",
+      "fullUrl": "https://findmybschool.com/colleges/vidya-university-meerut",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vikram-university-ujjain.html",
+      "route": "/colleges/vikram-university-ujjain",
+      "fullUrl": "https://findmybschool.com/colleges/vikram-university-ujjain",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vikrant-university-gwalior.html",
+      "route": "/colleges/vikrant-university-gwalior",
+      "fullUrl": "https://findmybschool.com/colleges/vikrant-university-gwalior",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vishwakarma-university-pune.html",
+      "route": "/colleges/vishwakarma-university-pune",
+      "fullUrl": "https://findmybschool.com/colleges/vishwakarma-university-pune",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/visva-bharati-santiniketan.html",
+      "route": "/colleges/visva-bharati-santiniketan",
+      "fullUrl": "https://findmybschool.com/colleges/visva-bharati-santiniketan",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vit-bhopal-university-bhopal.html",
+      "route": "/colleges/vit-bhopal-university-bhopal",
+      "fullUrl": "https://findmybschool.com/colleges/vit-bhopal-university-bhopal",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/vivek-university-bijnor.html",
+      "route": "/colleges/vivek-university-bijnor",
+      "fullUrl": "https://findmybschool.com/colleges/vivek-university-bijnor",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/west-bengal-state-university-barasat.html",
+      "route": "/colleges/west-bengal-state-university-barasat",
+      "fullUrl": "https://findmybschool.com/colleges/west-bengal-state-university-barasat",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/world-university-of-design-sonipat.html",
+      "route": "/colleges/world-university-of-design-sonipat",
+      "fullUrl": "https://findmybschool.com/colleges/world-university-of-design-sonipat",
+      "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
+    },
+    {
+      "file": "colleges/yashwant-rao-chavan-maharashtra-open-university-pu.html",
+      "route": "/colleges/yashwant-rao-chavan-maharashtra-open-university-pu",
+      "fullUrl": "https://findmybschool.com/colleges/yashwant-rao-chavan-maharashtra-open-university-pu",
       "reason": "Thin micro-city hub (< 3 colleges) to preserve crawl budget"
     }
   ],
@@ -983,6 +3088,29 @@
       "https://findmybschool.com/programs/pgdm",
       "https://findmybschool.com/programs/specializations",
       "https://findmybschool.com/programs/roi",
+      "https://findmybschool.com/programs/online-executive-mba",
+      "https://findmybschool.com/admissions-2027",
+      "https://findmybschool.com/cat-percentile-vs-colleges",
+      "https://findmybschool.com/colleges/low-fees-mba",
+      "https://findmybschool.com/colleges/low-percentile",
+      "https://findmybschool.com/colleges/exam/cat",
+      "https://findmybschool.com/colleges/exam/xat",
+      "https://findmybschool.com/colleges/exam/cmat",
+      "https://findmybschool.com/colleges/exam/mat",
+      "https://findmybschool.com/colleges/exam/snap",
+      "https://findmybschool.com/colleges/exam/nmat",
+      "https://findmybschool.com/colleges/exam/gmat",
+      "https://findmybschool.com/colleges/exam/mhcet",
+      "https://findmybschool.com/colleges/exam/cuetpg",
+      "https://findmybschool.com/compare",
+      "https://findmybschool.com/compare/iim-ahmedabad-vs-iim-bangalore",
+      "https://findmybschool.com/compare/fms-delhi-vs-iim-calcutta",
+      "https://findmybschool.com/compare/xlri-jamshedpur-vs-spjimr-mumbai",
+      "https://findmybschool.com/compare/mdi-gurgaon-vs-iift-delhi",
+      "https://findmybschool.com/compare/imt-ghaziabad-vs-imi-new-delhi",
+      "https://findmybschool.com/compare/nmims-mumbai-vs-sibm-pune",
+      "https://findmybschool.com/compare/gim-goa-vs-tapmi-manipal",
+      "https://findmybschool.com/compare/jbims-mumbai-vs-fms-delhi",
       "https://findmybschool.com/blog",
       "https://findmybschool.com/aiu-approved-campuses",
       "https://findmybschool.com/tools/cat-college-predictor",
@@ -1286,334 +3414,22 @@
       "https://findmybschool.com/colleges/nr-ahmedabad",
       "https://findmybschool.com/colleges/sai-balaji-internationals-pune",
       "https://findmybschool.com/colleges/suryadatta-mass-communication-pune",
-      "https://findmybschool.com/colleges/a-k-s-university-satna",
-      "https://findmybschool.com/colleges/abhyuday-university-khargone",
-      "https://findmybschool.com/colleges/adamas-university-kolkata",
-      "https://findmybschool.com/colleges/agrawan-heritage-university-agra",
-      "https://findmybschool.com/colleges/al-falah-university-faridabad",
-      "https://findmybschool.com/colleges/alard-university-pune",
-      "https://findmybschool.com/colleges/aliah-university-kolkata",
       "https://findmybschool.com/colleges/aligarh-muslim-university-aligarh",
-      "https://findmybschool.com/colleges/amrapali-university-haldwani",
-      "https://findmybschool.com/colleges/apeejay-stya-university-gurugram",
-      "https://findmybschool.com/colleges/aryavart-university-sehore",
-      "https://findmybschool.com/colleges/atharva-university-mumbai-mumbai",
-      "https://findmybschool.com/colleges/avantika-university-ujjain",
-      "https://findmybschool.com/colleges/awadesh-pratap-singh-university-rewa",
-      "https://findmybschool.com/colleges/baba-mast-nath-university-rohtak",
-      "https://findmybschool.com/colleges/babasaheb-bhimrao-ambedkar-university-lucknow",
-      "https://findmybschool.com/colleges/babu-banarasi-das-university-varanasi",
       "https://findmybschool.com/colleges/banaras-hindu-university-varanasi",
-      "https://findmybschool.com/colleges/banasthai-vidyapith-meerut",
-      "https://findmybschool.com/colleges/bankura-university-kolkata",
-      "https://findmybschool.com/colleges/barkatullaah-university-bhopal",
-      "https://findmybschool.com/colleges/bhabha-university-bhopal",
-      "https://findmybschool.com/colleges/bhagat-phool-singh-mahila-vishwavidyalaya-meerut",
-      "https://findmybschool.com/colleges/bhagwant-global-university-ajmer",
-      "https://findmybschool.com/colleges/bhagwant-university-ajmer",
-      "https://findmybschool.com/colleges/bharati-vidyapeeth-meerut",
-      "https://findmybschool.com/colleges/bhupal-nobles-university-udaipur",
-      "https://findmybschool.com/colleges/bikaner-technical-university-bikaner",
       "https://findmybschool.com/colleges/birla-institute-of-technology-science-pilani",
-      "https://findmybschool.com/colleges/bodhisatva-university-lucknow",
-      "https://findmybschool.com/colleges/brainware-university-kolkata",
-      "https://findmybschool.com/colleges/bundelkhand-university-jhansi",
-      "https://findmybschool.com/colleges/burdwan-university-burdwan",
-      "https://findmybschool.com/colleges/c-g-c-university-mohali-mohali",
       "https://findmybschool.com/colleges/calcutta-university-kolkata",
-      "https://findmybschool.com/colleges/career-point-university-kota",
-      "https://findmybschool.com/colleges/central-university-of-haryana-mahendragarh",
-      "https://findmybschool.com/colleges/central-university-of-punjab-bathinda",
-      "https://findmybschool.com/colleges/central-university-of-rajasthan-jaipur",
-      "https://findmybschool.com/colleges/chaudhary-charan-singh-university-meerut",
-      "https://findmybschool.com/colleges/chaudhary-devi-lal-university-sirsa",
-      "https://findmybschool.com/colleges/chhatrapati-shahu-ji-maharaj-university-kanpur",
-      "https://findmybschool.com/colleges/chhatrapati-shivaji-maharaj-university-mumbai",
-      "https://findmybschool.com/colleges/coep-technological-university-pune",
-      "https://findmybschool.com/colleges/coer-university-roorkee",
-      "https://findmybschool.com/colleges/cooch-behar-panchanan-barma-university-cooch-behar",
-      "https://findmybschool.com/colleges/ct-university-ludhiana",
-      "https://findmybschool.com/colleges/d-a-v-university-jalandhar",
-      "https://findmybschool.com/colleges/dayalbagh-educational-institute-agra",
-      "https://findmybschool.com/colleges/deen-bandhu-chhotu-ram-university-of-sciences-tech",
-      "https://findmybschool.com/colleges/deen-dayal-upadhyay-gorakhpur-university-gorakhpur",
-      "https://findmybschool.com/colleges/delhi-skill-and-entrepreneurship-university-new-de",
       "https://findmybschool.com/colleges/delhi-technological-university-new-delhi",
-      "https://findmybschool.com/colleges/des-pune-university-pune",
-      "https://findmybschool.com/colleges/desh-bhagat-university-mandi-gobindgarh",
-      "https://findmybschool.com/colleges/dev-bhoomi-uttarakhand-university-dehradun",
       "https://findmybschool.com/colleges/devi-ahilya-vishwavidyalaya-indore",
-      "https://findmybschool.com/colleges/diamond-harbour-women-s-university-kolkata",
-      "https://findmybschool.com/colleges/dit-university-dehradun",
-      "https://findmybschool.com/colleges/dr-c-v-raman-university-khandwa",
-      "https://findmybschool.com/colleges/dr-k-n-modi-university-jaipur",
-      "https://findmybschool.com/colleges/dr-a-p-j-abdul-kalam-university-bhopal",
-      "https://findmybschool.com/colleges/dr-a-p-j-abdul-kalam-technical-university-lucknow",
-      "https://findmybschool.com/colleges/dr-babasaheb-ambedkar-marathwada-university-aurang",
-      "https://findmybschool.com/colleges/dr-babasaheb-ambedkartechnological-university-lone",
-      "https://findmybschool.com/colleges/dr-harisingh-gour-vishwavidyalaya-meerut",
-      "https://findmybschool.com/colleges/dr-k-n-modi-university-modinagar-ghaziabad-uttar-p",
-      "https://findmybschool.com/colleges/dr-p-a-inamdar-university-pune",
-      "https://findmybschool.com/colleges/dr-preeti-global-university-bhopal",
-      "https://findmybschool.com/colleges/dr-ram-manohar-lohia-awadh-university-lucknow",
-      "https://findmybschool.com/colleges/dr-shakuntala-misra-national-rehabilitation-univer",
-      "https://findmybschool.com/colleges/dr-vishwanath-karad-mit-world-peace-university-pun",
-      "https://findmybschool.com/colleges/eklavya-university-bhopal",
-      "https://findmybschool.com/colleges/ethics-university-dehradun",
-      "https://findmybschool.com/colleges/f-s-university-shikohabad",
-      "https://findmybschool.com/colleges/future-university-bareilly",
-      "https://findmybschool.com/colleges/g-l-a-university-mathura",
-      "https://findmybschool.com/colleges/g-h-raisoni-international-skill-tech-university-pu",
-      "https://findmybschool.com/colleges/g-s-university-shikohabad",
-      "https://findmybschool.com/colleges/g-h-raisoni-university-bhopal",
-      "https://findmybschool.com/colleges/g-h-raisoni-skill-tech-university-nagpur-nagpur",
-      "https://findmybschool.com/colleges/gautam-buddha-university-greater-noida",
-      "https://findmybschool.com/colleges/geeta-university-panipat",
-      "https://findmybschool.com/colleges/gna-university-phagwara",
       "https://findmybschool.com/colleges/guru-gobind-singh-indraprastha-vishwavidyalaya-new",
-      "https://findmybschool.com/colleges/guru-jambeshwar-university-of-science-and-technolo",
-      "https://findmybschool.com/colleges/guru-jambheshwar-university-lucknow",
-      "https://findmybschool.com/colleges/guru-kashi-university-varanasi",
       "https://findmybschool.com/colleges/guru-nanak-dev-university-amritsar",
-      "https://findmybschool.com/colleges/gurugram-university-gurugram",
-      "https://findmybschool.com/colleges/gurukul-kangri-vidyapeeth-meerut",
-      "https://findmybschool.com/colleges/gyanodaya-university-neemuch",
-      "https://findmybschool.com/colleges/gyanveer-university-sagar",
-      "https://findmybschool.com/colleges/harcourt-butler-technical-university-kanpur",
-      "https://findmybschool.com/colleges/haridwar-university-haridwar",
-      "https://findmybschool.com/colleges/hemvati-nandan-bahuguna-garhwal-university-srinaga",
-      "https://findmybschool.com/colleges/hyderabad-national-collegiate-university-mumbai",
-      "https://findmybschool.com/colleges/i-e-s-university-bhopal",
-      "https://findmybschool.com/colleges/i-k-gujaral-punjab-technical-university-kapurthala",
-      "https://findmybschool.com/colleges/icfai-university-jaipur",
-      "https://findmybschool.com/colleges/iftm-university-lucknow",
-      "https://findmybschool.com/colleges/iimt-university-meerut",
-      "https://findmybschool.com/colleges/iis-jaipur",
-      "https://findmybschool.com/colleges/ims-unison-university-dehradun",
-      "https://findmybschool.com/colleges/indian-institute-of-forest-management-bhopal",
-      "https://findmybschool.com/colleges/indira-gandhi-delhi-technical-university-for-women",
-      "https://findmybschool.com/colleges/indira-gandhi-national-open-university-pune",
-      "https://findmybschool.com/colleges/indira-university-pune",
-      "https://findmybschool.com/colleges/integral-university-lucknow",
-      "https://findmybschool.com/colleges/invertis-university-bareilly",
-      "https://findmybschool.com/colleges/itm-skills-university-pune",
-      "https://findmybschool.com/colleges/itm-university-gwalior",
-      "https://findmybschool.com/colleges/j-c-bose-university-of-science-technology-ymca-far",
-      "https://findmybschool.com/colleges/j-n-c-t-professional-university-bhopal",
-      "https://findmybschool.com/colleges/j-e-c-r-c-university-jaipur",
-      "https://findmybschool.com/colleges/j-s-university-shikohabad",
       "https://findmybschool.com/colleges/jadavpur-university-kolkata",
-      "https://findmybschool.com/colleges/jagan-nath-university-gurugram",
-      "https://findmybschool.com/colleges/jagat-guru-nanak-dev-punjab-state-open-university-",
-      "https://findmybschool.com/colleges/jagran-lakecity-university-bhopal",
-      "https://findmybschool.com/colleges/jai-narain-vyas-university-jodhpur",
       "https://findmybschool.com/colleges/jamia-millia-islamia-new-delhi",
-      "https://findmybschool.com/colleges/janardan-rai-nagar-rajasthan-vidyapeeth-meerut",
       "https://findmybschool.com/colleges/jawaharlal-nehru-university-new-delhi",
-      "https://findmybschool.com/colleges/jayoti-vidyapeet-women-s-university-meerut",
-      "https://findmybschool.com/colleges/jaypee-university-lucknow",
-      "https://findmybschool.com/colleges/jaypee-university-of-engineering-technology-bhopal",
-      "https://findmybschool.com/colleges/jigyasa-university-dehradun",
-      "https://findmybschool.com/colleges/jis-university-kolkata",
-      "https://findmybschool.com/colleges/jiwaji-university-gwalior",
-      "https://findmybschool.com/colleges/jk-lakshmipat-university-jaipur",
-      "https://findmybschool.com/colleges/jodhpur-national-university-jodhpur",
-      "https://findmybschool.com/colleges/jspm-university-pune",
-      "https://findmybschool.com/colleges/jss-university-noida-uttar-pradesh-lucknow",
-      "https://findmybschool.com/colleges/k-d-university-mathura-uttar-pradesh-mathura",
-      "https://findmybschool.com/colleges/k-m-university-lucknow",
-      "https://findmybschool.com/colleges/k-r-mangalam-university-gurugram",
-      "https://findmybschool.com/colleges/kalyani-university-kalyani",
-      "https://findmybschool.com/colleges/karmaveer-bhaurao-patil-university-satara",
-      "https://findmybschool.com/colleges/kavayitri-bahinabai-chadhari-north-maharashtra-uni",
-      "https://findmybschool.com/colleges/kazi-nazrul-university-asansol",
-      "https://findmybschool.com/colleges/khalsa-university-amritsar-amritsar",
-      "https://findmybschool.com/colleges/khwaja-moinuddin-chishti-language-university-luckn",
-      "https://findmybschool.com/colleges/krishna-institute-of-engineering-technology-ghazia",
-      "https://findmybschool.com/colleges/kumaun-university-nainital",
       "https://findmybschool.com/colleges/kurukshetra-university-kurukshetra",
-      "https://findmybschool.com/colleges/lamrin-tech-skills-university-ropar",
-      "https://findmybschool.com/colleges/lingaya-s-vidyapeeth-meerut",
-      "https://findmybschool.com/colleges/lnct-university-bhopal",
-      "https://findmybschool.com/colleges/lnct-vidhyapeeth-university-bhopal",
-      "https://findmybschool.com/colleges/lords-university-alwar",
-      "https://findmybschool.com/colleges/m-b-m-university-jaipur",
-      "https://findmybschool.com/colleges/m-p-bhoj-university-bhopal",
-      "https://findmybschool.com/colleges/m-v-n-university-palwal",
-      "https://findmybschool.com/colleges/madan-mohan-malaviya-university-of-technology-gora",
-      "https://findmybschool.com/colleges/madhav-institute-of-technology-and-science-gwalior",
-      "https://findmybschool.com/colleges/madhav-university-sirohi",
-      "https://findmybschool.com/colleges/madhyanchal-professional-university-bhopal",
-      "https://findmybschool.com/colleges/mahakaushal-university-jabalpur",
-      "https://findmybschool.com/colleges/maharaj-vinayak-global-university-jaipur",
-      "https://findmybschool.com/colleges/maharaja-agrasen-himalayan-garhwal-university-dehr",
-      "https://findmybschool.com/colleges/maharaja-ranjit-singh-punjab-technical-university-",
-      "https://findmybschool.com/colleges/maharashtra-state-skills-university-pune",
-      "https://findmybschool.com/colleges/maharishi-arvind-university-jaipur-jaipur",
-      "https://findmybschool.com/colleges/maharishi-markandeshwar-university-ambala",
-      "https://findmybschool.com/colleges/maharshi-dayanand-saraswati-university-ajmer",
-      "https://findmybschool.com/colleges/maharshi-dayanand-university-rohtak",
-      "https://findmybschool.com/colleges/mahatam-gandhi-kashi-vidyapeeth-varanasi",
-      "https://findmybschool.com/colleges/mahatma-gandhi-chitrakoot-gramodaya-vishwavidyalay",
-      "https://findmybschool.com/colleges/mahatma-gandhi-university-kolkata",
-      "https://findmybschool.com/colleges/mahatma-jyoti-rao-phoole-university-jaipur",
-      "https://findmybschool.com/colleges/mahatma-jyotiba-phule-rohilkhand-university-bareil",
-      "https://findmybschool.com/colleges/mahaveer-university-meerut",
-      "https://findmybschool.com/colleges/mahayogi-gorakhnath-university-gorakhpur-gorakhpur",
-      "https://findmybschool.com/colleges/major-s-d-singh-university-farrukhabad",
-      "https://findmybschool.com/colleges/makhanlal-chaturvedi-national-university-of-journa",
-      "https://findmybschool.com/colleges/manav-rachna-international-institute-of-research-a",
-      "https://findmybschool.com/colleges/manav-rachna-university-faridabad",
-      "https://findmybschool.com/colleges/mandsaur-university-mandsaur",
-      "https://findmybschool.com/colleges/mangalayatan-university-aligarh",
-      "https://findmybschool.com/colleges/mansarovar-global-university-sehore",
-      "https://findmybschool.com/colleges/maulana-abul-kalam-azad-university-of-technology-j",
-      "https://findmybschool.com/colleges/maulana-azad-university-jaipur",
-      "https://findmybschool.com/colleges/maya-devi-university-dehradun",
-      "https://findmybschool.com/colleges/medi-caps-university-indore",
-      "https://findmybschool.com/colleges/mewar-university-chittorgarh",
-      "https://findmybschool.com/colleges/mgm-university-aurangabad",
-      "https://findmybschool.com/colleges/mind-power-university-dehradun",
-      "https://findmybschool.com/colleges/mit-vishwaprayag-university-solapur-solapur",
-      "https://findmybschool.com/colleges/mohammad-ali-jauhar-university-rampur",
-      "https://findmybschool.com/colleges/mohanlal-sukhadia-university-udaipur",
-      "https://findmybschool.com/colleges/monad-university-hapur",
-      "https://findmybschool.com/colleges/motherhood-university-roorkee",
-      "https://findmybschool.com/colleges/mumbai-university-mumbai",
-      "https://findmybschool.com/colleges/nayanta-university-pune",
-      "https://findmybschool.com/colleges/nehru-gram-bharati-prayagraj",
-      "https://findmybschool.com/colleges/netaji-subhas-open-university-kolkata",
-      "https://findmybschool.com/colleges/netaji-subhas-university-of-technology-jaipur",
-      "https://findmybschool.com/colleges/nicmar-university-pune",
-      "https://findmybschool.com/colleges/niit-university-neemrana",
-      "https://findmybschool.com/colleges/nirwan-university-jaipur",
-      "https://findmybschool.com/colleges/om-sterling-global-university-hisar",
-      "https://findmybschool.com/colleges/opjs-university-jaipur",
-      "https://findmybschool.com/colleges/oriental-university-indore",
-      "https://findmybschool.com/colleges/p-k-university-bhopal",
-      "https://findmybschool.com/colleges/pacific-academy-of-higher-education-research-udaip",
-      "https://findmybschool.com/colleges/pdm-university-bahadurgarh",
-      "https://findmybschool.com/colleges/people-s-university-bhopal",
-      "https://findmybschool.com/colleges/phonics-university-dehradun",
-      "https://findmybschool.com/colleges/pimpri-chinchwad-university-pune",
-      "https://findmybschool.com/colleges/pratap-university-jaipur",
       "https://findmybschool.com/colleges/prestige-institute-of-management-and-research-indo",
-      "https://findmybschool.com/colleges/prestige-university-indore",
-      "https://findmybschool.com/colleges/prof-rajendra-singh-prayagraj",
-      "https://findmybschool.com/colleges/punjabi-university-patiala",
-      "https://findmybschool.com/colleges/punyashlok-ahilyadevi-holkar-solapur-university-so",
-      "https://findmybschool.com/colleges/r-n-b-global-university-bikaner",
-      "https://findmybschool.com/colleges/rabindranath-tagore-university-bhopal",
-      "https://findmybschool.com/colleges/radha-govind-university-lucknow",
-      "https://findmybschool.com/colleges/raffles-university-neemrana",
-      "https://findmybschool.com/colleges/raiganj-university-kolkata",
-      "https://findmybschool.com/colleges/rajasthan-technical-university-kota",
-      "https://findmybschool.com/colleges/rajasthan-university-jaipur",
-      "https://findmybschool.com/colleges/rajiv-gandhi-prodoyogiki-vishwavidyalaya-meerut",
-      "https://findmybschool.com/colleges/rama-university-kanpur",
-      "https://findmybschool.com/colleges/ramdeobaba-university-nagpur",
-      "https://findmybschool.com/colleges/rani-durgavati-vishwavidyalaya-meerut",
-      "https://findmybschool.com/colleges/ras-bihari-bose-subharti-university-dehradun",
-      "https://findmybschool.com/colleges/rashtrasant-tukadoji-maharaj-nagpur-university-nag",
-      "https://findmybschool.com/colleges/rayat-bahra-professional-university-hoshiarpur-hos",
-      "https://findmybschool.com/colleges/rayat-bahra-university-mohali",
-      "https://findmybschool.com/colleges/renaissance-university-indore",
-      "https://findmybschool.com/colleges/rimt-university-mandi-gobindgarh",
-      "https://findmybschool.com/colleges/rishihood-university-sonipat",
-      "https://findmybschool.com/colleges/rkdf-university-bhopal",
-      "https://findmybschool.com/colleges/s-k-s-international-university-mathura",
-      "https://findmybschool.com/colleges/sage-university-bhopal",
-      "https://findmybschool.com/colleges/sam-global-university-bhopal",
-      "https://findmybschool.com/colleges/sam-higginbottom-institute-of-agriculture-technolo",
-      "https://findmybschool.com/colleges/sandip-university-nashik",
-      "https://findmybschool.com/colleges/sangam-university-bhilwara",
-      "https://findmybschool.com/colleges/sanjay-ghodawat-university-kolhapur",
-      "https://findmybschool.com/colleges/sanjeev-agrawal-global-educational-university-bhop",
-      "https://findmybschool.com/colleges/sanjivani-university-kopargaon",
-      "https://findmybschool.com/colleges/sanskaram-university-jhajjar",
-      "https://findmybschool.com/colleges/sant-baba-bhag-singh-university-jalandhar",
-      "https://findmybschool.com/colleges/sant-gadge-baba-amravati-university-amravati",
-      "https://findmybschool.com/colleges/sant-longowal-institute-of-engineering-and-technol",
-      "https://findmybschool.com/colleges/sardar-bhagwan-singh-university-dehradun",
-      "https://findmybschool.com/colleges/sardar-patel-university-bhopal",
-      "https://findmybschool.com/colleges/saroj-international-university-lucknow",
-      "https://findmybschool.com/colleges/sarvepalli-radhakrishnan-university-bhopal",
       "https://findmybschool.com/colleges/savitribai-phule-pune-university-pune",
-      "https://findmybschool.com/colleges/sdgi-global-university-ghaziabad",
-      "https://findmybschool.com/colleges/seacom-skills-university-santiniketan",
-      "https://findmybschool.com/colleges/shivaji-university-kolhapur",
-      "https://findmybschool.com/colleges/shobhit-institute-of-engineering-technology-meerut",
-      "https://findmybschool.com/colleges/shobhit-university-meerut",
-      "https://findmybschool.com/colleges/shree-guru-gobind-singh-tricentenary-university-gu",
-      "https://findmybschool.com/colleges/shri-guru-ram-rai-university-dehradun",
-      "https://findmybschool.com/colleges/shri-jagdish-prasad-jhabarmal-tibrewala-university",
-      "https://findmybschool.com/colleges/shri-khushal-das-university-jaipur",
-      "https://findmybschool.com/colleges/shri-krishna-university-bhopal",
-      "https://findmybschool.com/colleges/shri-ramswaroop-memorial-university-lucknow",
-      "https://findmybschool.com/colleges/shri-vaishnav-vidyapeeth-vishwavidyalaya-meerut",
-      "https://findmybschool.com/colleges/shri-venkateshwara-university-gajraula",
-      "https://findmybschool.com/colleges/shri-vishwakarma-skill-university-pune",
-      "https://findmybschool.com/colleges/shridhar-university-pilani",
-      "https://findmybschool.com/colleges/shubham-university-bhopal",
-      "https://findmybschool.com/colleges/shyam-university-dausa",
-      "https://findmybschool.com/colleges/siddharth-university-siddharthnagar",
-      "https://findmybschool.com/colleges/sidho-kanho-birsha-university-kolkata",
-      "https://findmybschool.com/colleges/singhania-university-jhunjhunu",
-      "https://findmybschool.com/colleges/sir-padmapat-singhania-university-udaipur",
-      "https://findmybschool.com/colleges/sister-nivedita-university-dehradun",
-      "https://findmybschool.com/colleges/smt-nathibai-damodar-thackersey-women-s-university",
-      "https://findmybschool.com/colleges/spicer-adventist-university-pune",
-      "https://findmybschool.com/colleges/sri-aurobindo-university-bhopal",
-      "https://findmybschool.com/colleges/sri-guru-granth-sahib-world-university-fatehgarh-s",
-      "https://findmybschool.com/colleges/starex-university-gurugram",
-      "https://findmybschool.com/colleges/sunrise-university-jaipur",
-      "https://findmybschool.com/colleges/suresh-gyan-vihar-university-jaipur",
-      "https://findmybschool.com/colleges/sushant-university-gurugram",
-      "https://findmybschool.com/colleges/swami-ramanand-teerth-marathwada-university-aurang",
-      "https://findmybschool.com/colleges/swami-shukdevanand-university-shahjahanpur-shahjah",
-      "https://findmybschool.com/colleges/swami-vivekanand-university-bijnor",
-      "https://findmybschool.com/colleges/swami-vivekananda-subharti-university-meerut",
-      "https://findmybschool.com/colleges/swami-vivekananda-university-bijnor",
-      "https://findmybschool.com/colleges/tantia-university-sri-ganganagar",
-      "https://findmybschool.com/colleges/techno-global-university-bhopal",
-      "https://findmybschool.com/colleges/teerthanker-mahaveer-university-meerut",
-      "https://findmybschool.com/colleges/teri-school-of-advanced-studies-bhopal",
-      "https://findmybschool.com/colleges/thakur-college-of-engineering-and-technology-mumba",
-      "https://findmybschool.com/colleges/the-bengal-engineering-science-university-howrah",
-      "https://findmybschool.com/colleges/the-glocal-university-lucknow",
-      "https://findmybschool.com/colleges/the-icfai-university-dehradun",
-      "https://findmybschool.com/colleges/the-indira-gandhi-national-tribal-university-amark",
-      "https://findmybschool.com/colleges/the-neotia-university-kolkata",
-      "https://findmybschool.com/colleges/the-northcap-university-gwalior",
-      "https://findmybschool.com/colleges/the-pillai-university-navi-mumbai-mumbai",
-      "https://findmybschool.com/colleges/tilak-maharashtra-vidyapeeth-meerut",
-      "https://findmybschool.com/colleges/u-p-rajarshi-tandon-open-university-lucknow",
-      "https://findmybschool.com/colleges/united-university-prayagraj",
-      "https://findmybschool.com/colleges/universal-skilltech-university-mumbai",
       "https://findmybschool.com/colleges/university-of-allahabad-prayagraj",
-      "https://findmybschool.com/colleges/university-of-design-innovation-and-technology-gur",
-      "https://findmybschool.com/colleges/university-of-engineering-management-jaipur",
-      "https://findmybschool.com/colleges/university-of-engineering-and-management-kolkata",
-      "https://findmybschool.com/colleges/university-of-gour-banga-malda",
-      "https://findmybschool.com/colleges/university-of-kota-kota",
       "https://findmybschool.com/colleges/university-of-lucknow-lucknow",
-      "https://findmybschool.com/colleges/university-of-north-bengal-siliguri",
-      "https://findmybschool.com/colleges/university-of-technology-jaipur",
-      "https://findmybschool.com/colleges/uttarakhand-open-university-dehradun",
-      "https://findmybschool.com/colleges/uttarakhand-technical-university-dehradun",
-      "https://findmybschool.com/colleges/vardhman-mahaveer-open-university-meerut",
-      "https://findmybschool.com/colleges/veer-bahadur-singh-purvanchal-university-jaunpur",
-      "https://findmybschool.com/colleges/vidya-sagar-university-meerut",
-      "https://findmybschool.com/colleges/vidya-university-meerut",
-      "https://findmybschool.com/colleges/vikram-university-ujjain",
-      "https://findmybschool.com/colleges/vikrant-university-gwalior",
-      "https://findmybschool.com/colleges/vishwakarma-university-pune",
-      "https://findmybschool.com/colleges/visva-bharati-santiniketan",
-      "https://findmybschool.com/colleges/vit-bhopal-university-bhopal",
-      "https://findmybschool.com/colleges/vivek-university-bijnor",
-      "https://findmybschool.com/colleges/west-bengal-state-university-barasat",
-      "https://findmybschool.com/colleges/world-university-of-design-sonipat",
-      "https://findmybschool.com/colleges/yashwant-rao-chavan-maharashtra-open-university-pu",
       "https://findmybschool.com/colleges/iim-mumbai",
       "https://findmybschool.com/colleges/doms-iit-roorkee",
       "https://findmybschool.com/colleges/iim-kashipur",
@@ -1694,7 +3510,6 @@
       "https://findmybschool.com/colleges/city/lucknow",
       "https://findmybschool.com/colleges/city/indore",
       "https://findmybschool.com/colleges/city/chennai",
-      "https://findmybschool.com/colleges/city/udaipur",
       "https://findmybschool.com/colleges/city/tiruchirappalli",
       "https://findmybschool.com/colleges/city/bhubaneswar",
       "https://findmybschool.com/colleges/city/dehradun",
@@ -1702,30 +3517,9 @@
       "https://findmybschool.com/colleges/city/patna",
       "https://findmybschool.com/colleges/city/muzaffarpur",
       "https://findmybschool.com/colleges/city/chandigarh",
-      "https://findmybschool.com/colleges/city/jalandhar",
-      "https://findmybschool.com/colleges/city/kanpur",
-      "https://findmybschool.com/colleges/city/mohali",
       "https://findmybschool.com/colleges/city/hyderabad",
       "https://findmybschool.com/colleges/city/coimbatore",
-      "https://findmybschool.com/colleges/city/kochi",
-      "https://findmybschool.com/colleges/city/faridabad",
-      "https://findmybschool.com/colleges/city/gurugram",
-      "https://findmybschool.com/colleges/city/varanasi",
-      "https://findmybschool.com/colleges/city/meerut",
-      "https://findmybschool.com/colleges/city/bhopal",
-      "https://findmybschool.com/colleges/city/ajmer",
-      "https://findmybschool.com/colleges/city/kota",
-      "https://findmybschool.com/colleges/city/gorakhpur",
-      "https://findmybschool.com/colleges/city/aurangabad",
-      "https://findmybschool.com/colleges/city/ghaziabad",
-      "https://findmybschool.com/colleges/city/shikohabad",
-      "https://findmybschool.com/colleges/city/bareilly",
-      "https://findmybschool.com/colleges/city/mathura",
-      "https://findmybschool.com/colleges/city/nagpur",
-      "https://findmybschool.com/colleges/city/amritsar",
-      "https://findmybschool.com/colleges/city/gwalior",
-      "https://findmybschool.com/colleges/city/prayagraj",
-      "https://findmybschool.com/colleges/city/bijnor"
+      "https://findmybschool.com/colleges/city/kochi"
     ],
     "sitemap-exams.xml": [
       "https://findmybschool.com/exams/cat",
@@ -1735,9 +3529,21 @@
       "https://findmybschool.com/exams/cmat",
       "https://findmybschool.com/exams/mat",
       "https://findmybschool.com/exams/mhcet",
-      "https://findmybschool.com/exams/cuetpg"
+      "https://findmybschool.com/exams/cuetpg",
+      "https://findmybschool.com/exams/gmat"
     ],
     "sitemap-blogs.xml": [
+      "https://findmybschool.com/blog/cat-2026-result-date-scorecard-objection-window",
+      "https://findmybschool.com/blog/xat-2027-exam-date-pattern-xlri-cutoff",
+      "https://findmybschool.com/blog/snap-2026-nmat-2026-cutoffs-sibm-nmims",
+      "https://findmybschool.com/blog/cmat-2027-mat-dec-2026-dates-top-colleges",
+      "https://findmybschool.com/blog/cat-2026-score-vs-percentile-slot-wise",
+      "https://findmybschool.com/blog/cat-2026-normalization-process-raw-vs-scaled-score",
+      "https://findmybschool.com/blog/mba-forms-open-after-cat-2026-deadlines",
+      "https://findmybschool.com/blog/iim-cap-2027-cutoffs-new-baby-iims-selection-process",
+      "https://findmybschool.com/blog/iit-du-mba-admission-2027-cat-cutoffs-fees-roi",
+      "https://findmybschool.com/blog/iim-gd-pi-wat-preparation-2027-interview-questions-topics",
+      "https://findmybschool.com/blog/cat-exam-2026-slot-1-review-analysis-difficulty-level-score-vs-percentile",
       "https://findmybschool.com/blog/cat-score-calculator-2026-response-sheet-percentile-predictor",
       "https://findmybschool.com/blog/iim-ahmedabad-mba-2027-cutoff-fees-placements-reviews",
       "https://findmybschool.com/blog/iim-bangalore-pgp-2027-admission-fees-placement-report",

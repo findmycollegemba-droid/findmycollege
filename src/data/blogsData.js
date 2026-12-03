@@ -27,8 +27,12 @@ import { FMS_DELHI_BLOGS } from './blogs/fmsDelhiBlog.js';
 import { TOP_IIM_COLLEGES_2027_BLOGS } from './blogs/topIIMColleges2027Blogs.js';
 import { TIER1_ELITE_COLLEGES_2027_BLOGS } from './blogs/tier1EliteColleges2027Blogs.js';
 import { TOP_BSCHOOLS_2027_BLOGS } from './blogs/topBschools2027Blogs.js';
+import { TRENDING_2027_BLOGS } from './blogs/trending2027Blogs.js';
 
 export const BLOGS_DATA = [
+  // Live Dec 2026 / 2027 Trending Exam Updates & Cutoffs
+  ...TRENDING_2027_BLOGS,
+
   // Flagship CAT 2026 Score vs Percentile Slot Wise Analysis (Slot 1, 2 & 3)
   ...CAT_2026_SCORE_VS_PERCENTILE_SLOT_WISE_BLOG,
 

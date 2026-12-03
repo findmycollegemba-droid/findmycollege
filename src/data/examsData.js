@@ -587,5 +587,72 @@ export const EXAMS_DATA = [
       'Pay special attention to Computer Basics and Fundamentals (MS Office, Operating Systems, Networking), which can fetch 20-30 direct marks.',
       'Accuracy is critical as 75 questions in 105 minutes allows sufficient time for checking.'
     ]
+  },
+  {
+    id: 'gmat',
+    name: 'GMAT 2027',
+    fullName: 'Graduate Management Admission Test (Focus Edition)',
+    tagline: 'Year-Round Global MBA & Indian Executive MBA Gateway by GMAC',
+    conductingBody: 'Graduate Management Admission Council (GMAC)',
+    badgeColor: 'purple',
+    examDate: 'Year-Round (Flexible Appointment Slots)',
+    registrationPeriod: 'Open Year-Round via mba.com',
+    resultDate: 'Official score within 3–5 business days',
+    applicationFee: 'USD 275 (Test Center) / USD 300 (Online)',
+    totalQuestions: 64,
+    durationMinutes: 135,
+    totalMarks: 805,
+    mode: 'Computer Adaptive (Test Center & Online Proctored)',
+    negativeMarking: 'No direct negative penalty, but unanswered questions reduce scaled score',
+    difficulty: 'Moderate to High (Section-Adaptive)',
+    attemptsPerYear: 5,
+    overview: 'GMAT Focus Edition is accepted by ISB Hyderabad & Mohali, SPJIMR Mumbai, IIM Ahmedabad (PGPX), IIM Bangalore (EPGP), IIM Calcutta (MBAEx), XLRI (GMAT route), IIFT, MDI Gurgaon, and 100+ leading global and Indian MBA programs.',
+    sections: [
+      {
+        name: 'Quantitative Reasoning',
+        questions: 21,
+        timeMinutes: 45,
+        marks: 90,
+        topics: ['Arithmetic', 'Algebra', 'Word Problems', 'Ratios & Percentages', 'Number Properties']
+      },
+      {
+        name: 'Verbal Reasoning',
+        questions: 23,
+        timeMinutes: 45,
+        marks: 90,
+        topics: ['Reading Comprehension', 'Critical Reasoning', 'Argument Structure & Assumptions']
+      },
+      {
+        name: 'Data Insights',
+        questions: 20,
+        timeMinutes: 45,
+        marks: 90,
+        topics: ['Data Sufficiency', 'Multi-Source Reasoning', 'Table Analysis', 'Graphics Interpretation', 'Two-Part Analysis']
+      }
+    ],
+    eligibility: [
+      'Bachelor’s degree from a recognized university (or final-year applicant).',
+      'Minimum 2–5 years of full-time work experience required for 1-Year Executive MBAs (IIM A PGPX, IIM B EPGP, ISB PGP).',
+      'Valid passport required at test centers in India.'
+    ],
+    topColleges: [
+      { name: 'IIM Ahmedabad (PGPX)', cutoff: '675+ (Focus) / 710+ Classic', avgSalary: '₹36.98 LPA', fees: '₹33.0 Lakhs' },
+      { name: 'IIM Bangalore (EPGP)', cutoff: '665+ (Focus)', avgSalary: '₹35.35 LPA', fees: '₹26.0 Lakhs' },
+      { name: 'SPJIMR Mumbai (PGDM / PGPM)', cutoff: '645+ (Focus)', avgSalary: '₹33.02 LPA', fees: '₹22.5 Lakhs' },
+      { name: 'XLRI Jamshedpur (PGDM GM)', cutoff: '645+ (Focus)', avgSalary: '₹32.70 LPA', fees: '₹28.6 Lakhs' },
+      { name: 'MDI Gurgaon (PGDM)', cutoff: '645+ (Focus)', avgSalary: '₹27.67 LPA', fees: '₹24.16 Lakhs' },
+      { name: 'IMT Ghaziabad (PGDM)', cutoff: '605+ (Focus)', avgSalary: '₹17.35 LPA', fees: '₹21.5 Lakhs' }
+    ],
+    scoreVsPercentile: [
+      { percentile: '99th %ile', score: '705 – 805 (Focus)' },
+      { percentile: '95th %ile', score: '665 – 695 (Focus)' },
+      { percentile: '90th %ile', score: '645 – 655 (Focus)' },
+      { percentile: '80th %ile', score: '615 – 635 (Focus)' }
+    ],
+    prepTips: [
+      'Never leave questions unanswered at the end of a GMAT section; the penalty for unanswered questions hurts more than an educated guess.',
+      'Practice Data Insights multi-source reasoning early since it contributes equally to the 205–805 total score.',
+      'Use the Question Review & Edit feature (up to 3 edits per section) strategically only when time permits.'
+    ]
   }
 ];

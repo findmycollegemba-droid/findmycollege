@@ -21,6 +21,22 @@ export const state = {
   chatHistory: []
 };
 
+// Captured static prerendered main content (used when hydrating dedicated SEO hubs)
+let INITIAL_PRERENDERED_MAIN_HTML = null;
+
+function isDedicatedStaticHubPath(pathname) {
+  const clean = pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
+  return (
+    clean === '/admissions-2027' ||
+    clean === '/cat-percentile-vs-colleges' ||
+    clean === '/colleges/low-fees-mba' ||
+    clean === '/colleges/low-percentile' ||
+    clean.startsWith('/colleges/exam/') ||
+    clean === '/compare' ||
+    clean.startsWith('/compare/')
+  );
+}
+
 // Initialize App
 function initApp() {
   // Initialize Google Analytics 4 (non-blocking)
@@ -28,6 +44,12 @@ function initApp() {
 
   document.documentElement.setAttribute('data-theme', 'light');
   
+  // Capture prerendered main HTML before replacing #app
+  const initialMainEl = document.querySelector('#app main');
+  if (initialMainEl && isDedicatedStaticHubPath(window.location.pathname)) {
+    INITIAL_PRERENDERED_MAIN_HTML = initialMainEl.innerHTML;
+  }
+
   // Render App Skeleton
   const appEl = document.getElementById('app');
   appEl.innerHTML = `
@@ -252,6 +274,9 @@ async function handleRouteChange() {
     page = 'colleges';
     sub = 'pgdm';
     params.set('type', 'pgdm');
+  } else if (isDedicatedStaticHubPath(pathname)) {
+    page = 'static-hub';
+    sub = pathname;
   } else if (pathname.startsWith('/colleges/')) {
     const rawCollegeSlug = decodeURIComponent(pathname.replace('/colleges/', '').trim());
     const DUP_SLUG_MAP = {
@@ -377,6 +402,15 @@ async function handleRouteChange() {
     case 'home':
       mainEl.innerHTML = renderHomePage();
       initHomeInteractions();
+      break;
+
+    case 'static-hub':
+      if (INITIAL_PRERENDERED_MAIN_HTML) {
+        mainEl.innerHTML = `<main style="max-width: 1160px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">${INITIAL_PRERENDERED_MAIN_HTML}</main>`;
+      } else {
+        window.location.assign(window.location.pathname + window.location.search);
+        return;
+      }
       break;
 
     case 'colleges': {
@@ -544,6 +578,9 @@ function setupGlobalEvents() {
     }
 
     if (href.startsWith('/')) {
+      if (isDedicatedStaticHubPath(href.split('?')[0].split('#')[0])) {
+        return; // Let browser load pre-rendered static SEO hub directly
+      }
       e.preventDefault();
       navigateTo(href);
     }

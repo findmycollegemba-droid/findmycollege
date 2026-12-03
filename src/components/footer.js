@@ -85,8 +85,8 @@ export function renderFooter() {
                 <span class="footer-mini-badge">₹25L</span>
               </a>
             </li>
-            <li><a href="/ai-chat" data-route="ai-chat">AdmitIQ AI Profile Evaluator</a></li>
             <li><a href="/blog" data-route="blog">MBA Strategy & GD-PI Insights</a></li>
+            <li><a href="/programs/online-executive-mba" data-route="programs" data-sub="online-executive-mba">Online & Executive MBA Guide</a></li>
           </ul>
           
           <div class="footer-subscribe-box">

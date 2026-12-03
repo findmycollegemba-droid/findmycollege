@@ -22,6 +22,7 @@
 # AIU Approved Campuses Redirects (Fixing 404s & Chains)
 /aiu-approved-colleges/delhi     /aiu-approved-campuses/delhi-ncr 301
 /aiu-approved-campuses/delhi     /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-colleges/bengaluru /aiu-approved-campuses/bangalore 301
 /aiu-approved-campuses/bengaluru /aiu-approved-campuses/bangalore 301
 /aiu-approved-colleges/bangalore /aiu-approved-campuses/bangalore 301
 /aiu-approved-colleges           /aiu-approved-campuses           301
@@ -31,7 +32,11 @@
 # College Slug & City Hub Normalization
 /colleges/city           /colleges                              301
 /colleges/city/delhi     /colleges/city/delhi-ncr               301
+/colleges/city/new-delhi /colleges/city/delhi-ncr               301
 /colleges/city/bangalore /colleges/city/bengaluru               301
+/colleges/city/gurgaon   /colleges/city/gurugram                301
+/colleges/city/trichy    /colleges/city/tiruchirappalli         301
+/colleges/city/cochin    /colleges/city/kochi                   301
 /colleges/sjmsom-iit-bombay /colleges/iit-bombay-sjmsom         301
 /colleges/imi-delhi      /colleges/imi-new-delhi                301
 /colleges/k-j-somaiya-mumbai /colleges/kj-somaiya-mumbai        301

@@ -1,7 +1,16 @@
 import { trackPageView } from './analytics.js';
+import {
+  isVerifiedCollege,
+  normalizeCitySlug,
+  getVerifiedCityCounts,
+  isHighValueCitySlug,
+  clampSeoTitle,
+  clampSeoDescription
+} from './collegeQuality.js';
 
 const BASE_URL = 'https://findmybschool.com';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
+const AIU_CITY_SET = new Set(['delhi-ncr', 'pune', 'mumbai', 'bengaluru', 'jaipur', 'kolkata', 'dehradun', 'lucknow', 'indore']);
 
 /**
  * Updates dynamic meta tags, titles, canonicals, Open Graph, Twitter Cards,
@@ -44,42 +53,39 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
       }
 
       if (specificCollege) {
+        const verified = isVerifiedCollege(specificCollege);
         const cutoff = specificCollege.cutoffCAT !== 'N/A' ? `CAT ${specificCollege.cutoffCAT}` : (specificCollege.cutoffXAT !== 'N/A' ? `XAT ${specificCollege.cutoffXAT}` : `CMAT ${specificCollege.cutoffCMAT}`);
         const brand = (specificCollege.shortName || specificCollege.name).trim();
-        if (brand.length <= 22) {
-          meta.title = `${brand} MBA Admission 2027: Fees & Placements`;
-        } else if (brand.length <= 36) {
-          meta.title = `${brand} Admission 2027: Fees & Cutoff`;
-        } else {
-          meta.title = `${brand.slice(0, 38).trim()} Admission & Fees 2027`;
-        }
-        if (meta.title.length > 68) {
-          meta.title = `${brand.slice(0, 36).trim()} Admission 2027`;
-        }
+        meta.title = clampSeoTitle(`${brand} MBA Admission 2027: Fees & Cutoff`, 60);
 
         const cityStr = specificCollege.city ? ` in ${specificCollege.city}` : '';
-        let desc = `Explore ${brand}${cityStr} 2027-29: fees ${specificCollege.fees}, avg CTC ${specificCollege.avgSalary}, ${cutoff} cutoff. Audited report on FindMyBSchool.`;
-        if (desc.length > 158) {
-          desc = `Explore ${brand} 2027-29: fees ${specificCollege.fees}, avg CTC ${specificCollege.avgSalary}, ${cutoff} cutoff on FMBS.`;
-        }
-        if (desc.length > 158) {
-          desc = desc.slice(0, 155).trim() + '...';
-        }
-        meta.description = desc;
+        meta.description = verified
+          ? clampSeoDescription(`Explore ${brand}${cityStr} 2027-29: fees ${specificCollege.fees}, avg CTC ${specificCollege.avgSalary}, ${cutoff} cutoff on FindMyBSchool.`, 155)
+          : clampSeoDescription(`Directory profile for ${brand}${cityStr}: program type ${specificCollege.programType}, accepted exams ${specificCollege.examsAccepted?.join(', ') || 'CAT/MAT'}.`, 155);
         meta.canonical = `${BASE_URL}/colleges/${encodeURIComponent(specificCollege.id)}`;
+        if (!verified) {
+          meta.robots = 'noindex, follow';
+        }
         meta.ogType = 'article';
         meta.collegeData = specificCollege;
-        const rawColCity = (specificCollege.city || '').toLowerCase().trim();
-        const colCitySlug = (rawColCity === 'bangalore' ? 'bengaluru' : rawColCity).replace(/\s+/g, '-');
+        const colCitySlug = normalizeCitySlug(specificCollege.city || '');
+        const [{ getCollegesData: _g, ..._rest }, { CITY_INFOGRAPHICS_DATA }] = await Promise.all([
+          import('../data/collegesLoader.js'),
+          import('../data/cityInfographicsData.js')
+        ]);
+        const allCols = await _g();
+        const verifiedCityCounts = getVerifiedCityCounts(allCols);
+        const featuredCitySet = new Set(CITY_INFOGRAPHICS_DATA.map(c => normalizeCitySlug(c.cityName)));
+        const cityIsIndexable = colCitySlug && isHighValueCitySlug(colCitySlug, verifiedCityCounts, featuredCitySet, AIU_CITY_SET);
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
           { name: 'Colleges', url: `${BASE_URL}/colleges` },
-          { name: specificCollege.city || 'MBA Colleges', url: `${BASE_URL}/colleges/city/${colCitySlug}` },
+          ...(cityIsIndexable ? [{ name: specificCollege.city || 'MBA Colleges', url: `${BASE_URL}/colleges/city/${colCitySlug}` }] : []),
           { name: specificCollege.shortName || specificCollege.name, url: meta.canonical }
         ];
       } else if (searchQuery) {
-        meta.title = `Colleges matching "${searchQuery}" — Directory | FMBS`;
-        meta.description = `Search results for "${searchQuery}" across verified business schools in India. Compare tuition fees, entrance exams, and placement packages on FindMyBSchool.`;
+        meta.title = clampSeoTitle(`Colleges matching "${searchQuery}" | FMBS`, 60);
+        meta.description = clampSeoDescription(`Search results for "${searchQuery}" across verified business schools in India. Compare tuition fees, entrance exams, and placement packages.`, 155);
         meta.canonical = `${BASE_URL}/colleges`;
         meta.robots = 'noindex, follow';
         meta.breadcrumbs = [
@@ -88,13 +94,21 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
           { name: `Search: ${searchQuery}`, url: `${BASE_URL}/colleges?search=${encodeURIComponent(searchQuery)}` }
         ];
       } else if (cityParam) {
-        meta.title = `Top MBA Colleges in ${cityParam}: Fees & Cutoffs 2027`;
-        let cityDesc = `Explore top MBA & PGDM colleges in ${cityParam} for 2027-29. Compare audited fees, average CTC, and entrance cutoffs on FindMyBSchool.`;
-        if (cityDesc.length > 158) cityDesc = cityDesc.slice(0, 155).trim() + '...';
-        meta.description = cityDesc;
-        const rawCityParam = (cityParam || '').toLowerCase().trim();
-        const normCityParam = (rawCityParam === 'bangalore' ? 'bengaluru' : rawCityParam).replace(/\s+/g, '-');
+        const [{ getCollegesData }, { CITY_INFOGRAPHICS_DATA }] = await Promise.all([
+          import('../data/collegesLoader.js'),
+          import('../data/cityInfographicsData.js')
+        ]);
+        const allCols = await getCollegesData();
+        const verifiedCityCounts = getVerifiedCityCounts(allCols);
+        const featuredCitySet = new Set(CITY_INFOGRAPHICS_DATA.map(c => normalizeCitySlug(c.cityName)));
+        const normCityParam = normalizeCitySlug(cityParam);
+        const isHighValCity = isHighValueCitySlug(normCityParam, verifiedCityCounts, featuredCitySet, AIU_CITY_SET);
+        meta.title = clampSeoTitle(`Top MBA Colleges in ${cityParam}: Fees & Cutoffs 2027`, 60);
+        meta.description = clampSeoDescription(`Explore top MBA & PGDM colleges in ${cityParam} for 2027-29. Compare audited fees, average CTC, and entrance cutoffs on FindMyBSchool.`, 155);
         meta.canonical = `${BASE_URL}/colleges/city/${normCityParam}`;
+        if (!isHighValCity) {
+          meta.robots = 'noindex, follow';
+        }
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
           { name: 'Colleges', url: `${BASE_URL}/colleges` },
@@ -242,6 +256,10 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
         meta.title = 'Top MBA Specializations 2027-29: Scope, Salary & Career | FMBS';
         meta.description = 'Compare high-paying MBA specializations: Finance, Marketing, Business Analytics, Strategy, Operations, and HR. Average salaries and top hiring sectors.';
         meta.canonical = `${BASE_URL}/programs/specializations`;
+      } else if (progSub === 'online-executive-mba') {
+        meta.title = 'Online & Executive MBA in India 2027: UGC-DEB & ROI';
+        meta.description = 'Compare UGC-DEB Online MBA, Distance MBA, and 1-Year Executive MBA programs in India for 2027. Check fees, validity & career ROI.';
+        meta.canonical = `${BASE_URL}/programs/online-executive-mba`;
       } else if (progSub === 'roi') {
         meta.title = 'Top High-ROI MBA Colleges in India: Low Fees & Top CTC | FMBS';
         meta.description = 'Calculate MBA Return on Investment. Discover high-ROI colleges like FMS Delhi, JBIMS, and TISS offering top placement packages at nominal tuition fees.';
@@ -331,9 +349,10 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
       break;
 
     case 'ai-chat':
-      meta.title = 'AdmitIQ AI Assistant: MBA Profile & College Evaluator | FMBS';
+      meta.title = 'AdmitIQ AI Assistant: MBA Profile Evaluator | FMBS';
       meta.description = 'Chat with AdmitIQ, India’s specialized AI MBA admissions assistant. Get immediate answers on college cutoffs, fee structures, and profile shortlist chances.';
       meta.canonical = `${BASE_URL}/ai-chat`;
+      meta.robots = 'noindex, follow';
       meta.breadcrumbs = [
         { name: 'Home', url: `${BASE_URL}/` },
         { name: 'AdmitIQ AI Assistant', url: meta.canonical }
@@ -474,6 +493,20 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
       ];
       break;
 
+    case 'static-hub': {
+      const existingTitle = document.title;
+      const existingDesc = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const existingCanon = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+      meta.title = existingTitle || meta.title;
+      meta.description = existingDesc || meta.description;
+      meta.canonical = existingCanon || `${BASE_URL}${sub || window.location.pathname}`;
+      meta.breadcrumbs = [
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: meta.title, url: meta.canonical }
+      ];
+      break;
+    }
+
     case '404':
       meta.title = 'Page Not Found (404) | FindMyBSchool';
       meta.description = 'Page not found. Explore 600+ verified MBA colleges, fee structures, cutoffs, and percentile calculators on FindMyBSchool.';
@@ -485,6 +518,10 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
       ];
       break;
   }
+
+  // Enforce strict SERP length limits globally (title <= 60, description <= 155)
+  meta.title = clampSeoTitle(meta.title, 60);
+  meta.description = clampSeoDescription(meta.description, 155);
 
   // 1. Apply DOM Title
   document.title = meta.title;
@@ -508,11 +545,18 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
   const robotsDirective = meta.robots || 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
   setMeta('name', 'robots', robotsDirective);
 
-  // Geo Tags (for India Local & Geo SEO)
-  setMeta('name', 'geo.region', 'IN-DL');
-  setMeta('name', 'geo.placename', 'New Delhi, India');
-  setMeta('name', 'geo.position', '28.6139;77.2090');
-  setMeta('name', 'ICBM', '28.6139, 77.2090');
+  // Geo Tags (only on home, contact, or Delhi routes — avoid false New Delhi tags on other cities/colleges)
+  const isDelhiRoute = page === 'home' || page === 'contact' || (meta.canonical && meta.canonical.includes('delhi'));
+  if (isDelhiRoute) {
+    setMeta('name', 'geo.region', 'IN-DL');
+    setMeta('name', 'geo.placename', 'New Delhi, India');
+    setMeta('name', 'geo.position', '28.6139;77.2090');
+    setMeta('name', 'ICBM', '28.6139, 77.2090');
+  } else {
+    ['geo.region', 'geo.placename', 'geo.position', 'ICBM'].forEach(g => {
+      document.querySelector(`meta[name="${g}"]`)?.remove();
+    });
+  }
 
   // Open Graph
   const shareImage = meta.image || DEFAULT_OG_IMAGE;
