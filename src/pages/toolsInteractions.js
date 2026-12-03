@@ -1,5 +1,5 @@
 import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, parseResponseSheetHTML } from '../utils/calculators.js';
-import { promptCalculatorGate, getSavedCalculatorLead, openCalculatorGate } from '../components/calculatorGateModal.js';
+import { promptCalculatorGate, getSavedCalculatorLead, openCalculatorGate, syncCalculatedScoreToCRM } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { openInquiryModal } from '../components/inquiryModal.js';
@@ -572,7 +572,15 @@ export function initToolsInteractions() {
   };
 
   // Change / Edit Details button handlers
-  document.getElementById('btnChangeStudentCat')?.addEventListener('click', () => openCalculatorGate('CAT'));
+  document.getElementById('btnChangeStudentCat')?.addEventListener('click', () => {
+    openCalculatorGate('CAT', {
+      getResult: () => lastCatResult || getCatCalculatedResult(),
+      onUnlocked: (lead, res) => {
+        updateCatLockState(lead);
+        if (res) applyAndDisplayCatResults(res);
+      }
+    });
+  });
   document.getElementById('btnChangeStudentXat')?.addEventListener('click', () => openCalculatorGate('XAT'));
   document.getElementById('btnChangeStudentCmat')?.addEventListener('click', () => openCalculatorGate('CMAT'));
 
@@ -669,15 +677,23 @@ export function initToolsInteractions() {
       return;
     }
 
-    const computeScannedResult = () => calculateCATScore({
-      slot: parsedData.slot || '1',
-      category: document.getElementById('catCategorySelect')?.value || 'GEN',
-      varc: parsedData.varc,
-      dilr: parsedData.dilr,
-      qa: parsedData.qa,
-      questions: parsedData.questions,
-      profile: getProfileData()
-    });
+    const computeScannedResult = () => {
+      const calculated = calculateCATScore({
+        slot: parsedData.slot || '1',
+        category: document.getElementById('catCategorySelect')?.value || 'GEN',
+        varc: parsedData.varc,
+        dilr: parsedData.dilr,
+        qa: parsedData.qa,
+        questions: parsedData.questions,
+        profile: getProfileData()
+      });
+      return {
+        ...calculated,
+        responseSheetUrl: inputUrl,
+        candidateNameFromSheet: parsedData.candidateName || '',
+        rollNumberFromSheet: parsedData.rollNumber || ''
+      };
+    };
 
     promptCalculatorGate({
       exam: 'CAT',
@@ -688,8 +704,8 @@ export function initToolsInteractions() {
         if (parsedData.unknownTitaCount > 0) {
           showScanError(`Note: ${parsedData.unknownTitaCount} TITA question(s) did not contain an answer key in the HTML and were evaluated with 0 marks.`);
         }
-        applyAndDisplayCatResults(res, parsedData);
         syncInputsFromObject(parsedData.varc, parsedData.dilr, parsedData.qa);
+        applyAndDisplayCatResults(res, parsedData);
       }
     });
   });
@@ -726,7 +742,7 @@ export function initToolsInteractions() {
   const getCatSourceResult = () => {
     const source = catSourceInput?.value || '';
     const parsed = parseResponseSheetHTML(source);
-    return calculateCATScore({
+    const calculated = calculateCATScore({
       slot: parsed.slot || '1',
       category: document.getElementById('catCategorySelect')?.value || 'GEN',
       varc: parsed.varc,
@@ -735,6 +751,11 @@ export function initToolsInteractions() {
       questions: parsed.questions,
       profile: getProfileData()
     });
+    return {
+      ...calculated,
+      candidateNameFromSheet: parsed.candidateName || '',
+      rollNumberFromSheet: parsed.rollNumber || ''
+    };
   };
 
   const executeSourceParse = (studentLead = null) => {
@@ -954,14 +975,47 @@ export function initToolsInteractions() {
   };
 
   document.getElementById('btnCalculateCAT')?.addEventListener('click', handleCatCalculateClick);
-  document.getElementById('btnUnlockScorecardCat')?.addEventListener('click', handleCatCalculateClick);
+  document.getElementById('btnUnlockScorecardCat')?.addEventListener('click', () => {
+    const isUrlMode = btnModeUrl?.classList.contains('active');
+    const isSourceMode = btnModeSource?.classList.contains('active');
+    const urlVal = catUrlInput?.value.trim() || '';
+    const sourceVal = catSourceInput?.value.trim() || '';
+
+    if (isUrlMode) {
+      if (urlVal) {
+        btnScanUrl?.click();
+      } else {
+        showScanError('Please paste your official cdn.digialm.com response sheet link above, or switch to Manual Marks to enter your attempts.');
+        catUrlInput?.focus();
+      }
+      return;
+    }
+
+    if (isSourceMode) {
+      if (sourceVal) {
+        btnParseSource?.click();
+      } else {
+        showScanError('Please upload your saved .html file or paste the response sheet HTML source above, or switch to Manual Marks.');
+        catSourceInput?.focus();
+      }
+      return;
+    }
+
+    handleCatCalculateClick();
+  });
 
   document.getElementById('catSlotSelect')?.addEventListener('change', () => {
     updateManualLiveScores();
-    if (getSavedCalculatorLead()) runCatCalc();
+    if (getSavedCalculatorLead()) {
+      const res = runCatCalc();
+      syncCalculatedScoreToCRM('CAT', res);
+    }
   });
   document.getElementById('catCategorySelect')?.addEventListener('change', () => {
-    if (getSavedCalculatorLead()) runCatCalc();
+    if (getSavedCalculatorLead()) {
+      const res = runCatCalc();
+      syncCalculatedScoreToCRM('CAT', res);
+    }
   });
 
   // Profile Inputs Live Listeners
@@ -1005,7 +1059,7 @@ export function initToolsInteractions() {
         sourceInput.value = event.data.html;
       }
       switchCatMode('source');
-      executeSourceParse();
+      btnParseSource?.click();
     }
   });
 

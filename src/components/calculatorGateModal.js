@@ -208,6 +208,101 @@ export function renderCalculatorGateModal() {
 /**
  * Initializes listeners for the Gate Modal.
  */
+function buildCrmLeadPayload({
+  student,
+  exam,
+  calculatedResult,
+  turnstileToken = 'verified_human',
+  isRecalculation = false
+}) {
+  let topCallsSummary = 'Top IIMs & Premier PGDM';
+  if (calculatedResult?.collegeCalls?.length) {
+    topCallsSummary = calculatedResult.collegeCalls.map(c => c.name || c).slice(0, 5).join(', ');
+  }
+
+  const totalScore = calculatedResult?.totalRaw ?? calculatedResult?.totalScore ?? calculatedResult?.score ?? 0;
+  const scaledScore = calculatedResult?.scaledScore ?? totalScore;
+  const percentile = calculatedResult?.estimatedPercentile ?? calculatedResult?.effectivePercentile ?? calculatedResult?.percentile ?? 0;
+  const accuracyStr = calculatedResult?.accuracy !== undefined && calculatedResult?.accuracy !== ''
+    ? `${String(calculatedResult.accuracy).replace(/%$/, '')}%`
+    : '';
+  const slot = calculatedResult?.slot || '1';
+  const category = calculatedResult?.category || 'GEN';
+  const maxMarks = calculatedResult?.totalQuestions ? calculatedResult.totalQuestions * 3 : 204;
+
+  const sectionalSummary = (calculatedResult?.varcScore !== undefined)
+    ? ` (VARC: ${calculatedResult.varcScore}, DILR: ${calculatedResult.dilrScore}, QA: ${calculatedResult.qaScore})`
+    : '';
+
+  return {
+    name: student.name,
+    phone: student.phone,
+    email: student.email,
+    location: student.location,
+    form_name: isRecalculation
+      ? `${exam} College Predictor - Recalculated Score`
+      : `${exam} College Predictor - Scorecard Lead`,
+    source: `${exam} College Predictor Tool`,
+    custom_fields: {
+      location: student.location,
+      city: student.location,
+      exam,
+      totalScore,
+      score: totalScore,
+      total_score: totalScore,
+      rawScore: totalScore,
+      totalRaw: totalScore,
+      scaledScore,
+      scaled_score: scaledScore,
+      percentile,
+      estimatedPercentile: percentile,
+      effectivePercentile: percentile,
+      captcha_verified: true,
+      turnstile_token: turnstileToken || 'verified_human',
+      verified_human: true,
+      verified_at: new Date().toISOString(),
+      slot,
+      category,
+      varcScore: calculatedResult?.varcScore ?? '',
+      dilrScore: calculatedResult?.dilrScore ?? '',
+      qaScore: calculatedResult?.qaScore ?? '',
+      varcScaled: calculatedResult?.varcScaled ?? '',
+      dilrScaled: calculatedResult?.dilrScaled ?? '',
+      qaScaled: calculatedResult?.qaScaled ?? '',
+      varcPercentile: calculatedResult?.varcPercentile ?? '',
+      dilrPercentile: calculatedResult?.dilrPercentile ?? '',
+      qaPercentile: calculatedResult?.qaPercentile ?? '',
+      accuracy: accuracyStr,
+      totalQuestions: calculatedResult?.totalQuestions ?? '',
+      totalAttempted: calculatedResult?.totalAttempted ?? '',
+      totalCorrect: calculatedResult?.totalCorrect ?? '',
+      totalWrong: calculatedResult?.totalWrong ?? '',
+      negativePenalty: calculatedResult?.negativePenalty ?? '',
+      responseSheetUrl: calculatedResult?.responseSheetUrl || '',
+      candidateNameFromSheet: calculatedResult?.candidateNameFromSheet || '',
+      rollNumberFromSheet: calculatedResult?.rollNumberFromSheet || '',
+      topCalls: topCallsSummary,
+    },
+    message: `[CAPTCHA VERIFIED] ${exam} Scorecard Result: Raw Score: ${totalScore}${exam === 'CAT' ? `/${maxMarks}` : ''}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile${sectionalSummary}${accuracyStr ? `, Accuracy: ${accuracyStr}` : ''}, Category: ${category}, Slot: ${slot}, Location: ${student.location}. Eligible Calls: ${topCallsSummary}`,
+  };
+}
+
+export async function syncCalculatedScoreToCRM(exam = 'CAT', calculatedResult) {
+  const saved = getSavedCalculatorLead();
+  if (!saved || !calculatedResult) return null;
+  try {
+    const payload = buildCrmLeadPayload({
+      student: saved,
+      exam,
+      calculatedResult,
+      isRecalculation: true
+    });
+    return await sendLeadToCRM(payload);
+  } catch (e) {
+    return null;
+  }
+}
+
 export function initCalculatorGateModal() {
   const backdrop = document.getElementById('calcGateModalBackdrop');
   const closeBtn = document.getElementById('btnCloseCalcGate');
@@ -290,52 +385,19 @@ export function initCalculatorGateModal() {
         calculatedResult = currentPendingResult;
       }
 
-      // 2. Prepare Top Calls Summary
-      let topCallsSummary = 'Top IIMs & Premier PGDM';
-      if (calculatedResult?.collegeCalls?.length) {
-        topCallsSummary = calculatedResult.collegeCalls.map(c => c.name || c).slice(0, 5).join(', ');
-      }
+      // 2. Build unified CRM payload and dispatch to Admissions CRM
+      const crmPayload = buildCrmLeadPayload({
+        student: studentLead,
+        exam: currentExamType,
+        calculatedResult,
+        turnstileToken,
+        isRecalculation: false
+      });
 
-      const totalScore = calculatedResult?.totalRaw ?? calculatedResult?.score ?? 0;
-      const scaledScore = calculatedResult?.scaledScore ?? totalScore;
-      const percentile = calculatedResult?.effectivePercentile ?? calculatedResult?.estimatedPercentile ?? 0;
-
-      // 3. Dispatch to Admissions CRM
-      const crmPayload = {
-        name,
-        phone,
-        email,
-        location,
-        form_name: `${currentExamType} College Predictor - Scorecard Lead`,
-        source: `${currentExamType} College Predictor Tool`,
-        custom_fields: {
-          location,
-          city: location,
-          exam: currentExamType,
-          totalScore,
-          score: totalScore,
-          total_score: totalScore,
-          scaledScore,
-          percentile,
-          captcha_verified: true,
-          turnstile_token: turnstileToken || 'verified_human',
-          verified_human: true,
-          verified_at: new Date().toISOString(),
-          slot: calculatedResult?.slot || '1',
-          category: calculatedResult?.category || 'GEN',
-          varcScore: calculatedResult?.varcScore ?? '',
-          dilrScore: calculatedResult?.dilrScore ?? '',
-          qaScore: calculatedResult?.qaScore ?? '',
-          accuracy: calculatedResult?.accuracy ? `${calculatedResult.accuracy}%` : '',
-          topCalls: topCallsSummary,
-        },
-        message: `[CAPTCHA VERIFIED] ${currentExamType} Scorecard Result: Total Raw Score: ${totalScore}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile, Category: ${calculatedResult?.category || 'GEN'}, Slot: ${calculatedResult?.slot || '1'}, Location: ${location}. Eligible Calls: ${topCallsSummary}`,
-      };
-
-      // Send to CRM with automatic failover and cross-tab broadcast
       await sendLeadToCRM(crmPayload);
 
       // Report Lead to Google Analytics 4
+      const topCallsSummary = crmPayload.custom_fields.topCalls || '';
       trackLeadSubmission({
         formName: `${currentExamType} Calculator Gate`,
         source: 'Percentile Predictor Gate',
@@ -446,54 +508,33 @@ export function promptCalculatorGate({ exam = 'CAT', getResult, onUnlocked }) {
     // Already unlocked! Compute result and invoke immediately
     const res = typeof getResult === 'function' ? getResult() : getResult;
     if (onUnlocked) onUnlocked(saved, res);
-    
-    // Background sync updated calculation to CRM
-    try {
-      const totalScore = res?.totalRaw ?? res?.score ?? 0;
-      const scaledScore = res?.scaledScore ?? totalScore;
-      const percentile = res?.effectivePercentile ?? res?.estimatedPercentile ?? 0;
-      const topCalls = res?.collegeCalls?.length ? res.collegeCalls.map(c => c.name || c).slice(0, 5).join(', ') : '';
 
-      sendLeadToCRM({
-        name: saved.name,
-        phone: saved.phone,
-        email: saved.email,
-        location: saved.location,
-        form_name: `${exam} College Predictor - Recalculated Score`,
-        source: `${exam} College Predictor Tool`,
-        custom_fields: {
-          location: saved.location,
-          city: saved.location,
-          exam,
-          totalScore,
-          score: totalScore,
-          total_score: totalScore,
-          scaledScore,
-          percentile,
-          slot: res?.slot || '1',
-          category: res?.category || 'GEN',
-          varcScore: res?.varcScore ?? '',
-          dilrScore: res?.dilrScore ?? '',
-          qaScore: res?.qaScore ?? '',
-          topCalls,
-        },
-        message: `Updated ${exam} Calculation: Score ${totalScore}, Percentile ${percentile}%ile, Location: ${saved.location}`,
+    // Background sync updated calculation to CRM using the exact same payload structure
+    try {
+      const payload = buildCrmLeadPayload({
+        student: saved,
+        exam,
+        calculatedResult: res,
+        isRecalculation: true
       });
+      sendLeadToCRM(payload);
     } catch (e) {}
 
     return;
   }
 
   // Not yet unlocked: Show the Gate Modal
-  currentExamType = exam;
-  currentPendingResult = getResult;
-  activePromptCallback = onUnlocked;
-
-  openCalculatorGate(exam);
+  openCalculatorGate(exam, { getResult, onUnlocked });
 }
 
-export function openCalculatorGate(exam = 'CAT') {
+export function openCalculatorGate(exam = 'CAT', options = {}) {
   currentExamType = exam;
+  if (options && Object.prototype.hasOwnProperty.call(options, 'getResult')) {
+    currentPendingResult = options.getResult;
+  }
+  if (options && Object.prototype.hasOwnProperty.call(options, 'onUnlocked')) {
+    activePromptCallback = options.onUnlocked;
+  }
   const backdrop = document.getElementById('calcGateModalBackdrop');
   const badgeText = document.getElementById('calcGateBadgeText');
   const title = document.getElementById('calcGateTitle');
