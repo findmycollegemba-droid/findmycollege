@@ -1,5 +1,5 @@
 import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, parseResponseSheetHTML, getSampleResponseSheet } from '../utils/calculators.js';
-import { promptCalculatorGate, getSavedCalculatorLead } from '../components/calculatorGateModal.js';
+import { promptCalculatorGate, getSavedCalculatorLead, openCalculatorGate } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
 import { openInquiryModal } from '../components/inquiryModal.js';
@@ -145,18 +145,18 @@ export function initToolsInteractions() {
     const barDilr = document.getElementById('catBarDilr');
     const barQa = document.getElementById('catBarQa');
 
-    if (percEl) percEl.innerText = `${res.effectivePercentile || res.estimatedPercentile} %ile`;
+    if (percEl) percEl.innerText = `${res.estimatedPercentile} %ile`;
     if (rawEl) rawEl.innerText = `${res.totalRaw}`;
     if (scaleEl) scaleEl.innerText = `${res.scaledScore}`;
     if (accEl) accEl.innerText = `${res.accuracy}%`;
-    if (attEl) attEl.innerText = `${res.totalAttempted} / 66`;
+    if (attEl) attEl.innerText = `${res.totalAttempted} / ${res.totalQuestions || 68}`;
 
-    if (varcScEl) varcScEl.innerText = `${res.varcScore} Marks (~${res.varcPercentile}%ile)`;
-    if (dilrScEl) dilrScEl.innerText = `${res.dilrScore} Marks (~${res.dilrPercentile}%ile)`;
-    if (qaScEl) qaScEl.innerText = `${res.qaScore} Marks (~${res.qaPercentile}%ile)`;
+    if (varcScEl) varcScEl.innerText = `${res.varcScore} Raw (${res.varcScaled} Scaled • ~${res.varcPercentile}%ile)`;
+    if (dilrScEl) dilrScEl.innerText = `${res.dilrScore} Raw (${res.dilrScaled} Scaled • ~${res.dilrPercentile}%ile)`;
+    if (qaScEl) qaScEl.innerText = `${res.qaScore} Raw (${res.qaScaled} Scaled • ~${res.qaPercentile}%ile)`;
 
     if (barVarc) barVarc.style.width = `${Math.min(100, Math.max(5, (res.varcScore / 72) * 100))}%`;
-    if (barDilr) barDilr.style.width = `${Math.min(100, Math.max(5, (res.dilrScore / 60) * 100))}%`;
+    if (barDilr) barDilr.style.width = `${Math.min(100, Math.max(5, (res.dilrScore / 66) * 100))}%`;
     if (barQa) barQa.style.width = `${Math.min(100, Math.max(5, (res.qaScore / 66) * 100))}%`;
 
     // Audit counters
@@ -168,10 +168,15 @@ export function initToolsInteractions() {
     const nameSub = document.getElementById('candidateNameSub');
 
     if (auditCorrect) auditCorrect.innerText = `${res.totalCorrect}`;
-    if (auditWrong) auditWrong.innerText = `${res.totalWrong}`;
-    if (auditTita) auditTita.innerText = `${(res.varcScore || 0) + (res.dilrScore || 0) + (res.qaScore || 0) > 0 ? '5' : '0'}`;
-    if (auditUnatt) auditUnatt.innerText = `${Math.max(0, 66 - res.totalAttempted)}`;
+    if (auditWrong) auditWrong.innerText = `${res.wrongMcqCount ?? res.totalWrong}`;
+    if (auditTita) auditTita.innerText = `${res.correctTitaCount ?? 0}`;
+    if (auditUnatt) auditUnatt.innerText = `${Math.max(0, (res.totalQuestions || 68) - res.totalAttempted)}`;
     if (penaltySpan) penaltySpan.innerText = `-${res.negativePenalty} Marks`;
+
+    const slotSelectEl = document.getElementById('catSlotSelect');
+    if (slotSelectEl && res.slot && ['1', '2', '3'].includes(String(res.slot))) {
+      slotSelectEl.value = String(res.slot);
+    }
 
     const savedStudent = getSavedCalculatorLead();
     if (savedStudent && nameSub) {
@@ -193,7 +198,7 @@ export function initToolsInteractions() {
     renderCalls(res.tierCalls, activeTierFilter);
 
     // Confetti celebration if high percentile
-    if (parseFloat(res.effectivePercentile || res.estimatedPercentile) >= 95) {
+    if (parseFloat(res.estimatedPercentile) >= 95) {
       try {
         fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       } catch (err) {}
@@ -255,11 +260,11 @@ export function initToolsInteractions() {
       <div class="blueprint-summary-row">
         <div class="blueprint-metric-box">
           <span class="bm-lbl">Target Score Needed</span>
-          <strong class="bm-val text-blue">${plan.targetScore} / 198</strong>
+          <strong class="bm-val text-blue">${plan.targetScore} / 204</strong>
         </div>
         <div class="blueprint-metric-box">
           <span class="bm-lbl">Required Total Attempts</span>
-          <strong class="bm-val text-coral">${plan.targetAttempts} / 66 Qs</strong>
+          <strong class="bm-val text-coral">${plan.targetAttempts} / 68 Qs</strong>
         </div>
         <div class="blueprint-metric-box">
           <span class="bm-lbl">Minimum Accuracy</span>
@@ -418,45 +423,80 @@ export function initToolsInteractions() {
   // Digialm URL Scan Handler
   const btnScanUrl = document.getElementById('btnScanUrl');
   const catUrlInput = document.getElementById('catUrlInput');
+  const scanErrorBanner = document.getElementById('catScanErrorBanner');
 
-  const executeUrlScan = async (slotNum = '1', studentLead = null) => {
+  const showScanError = (message) => {
+    if (scanErrorBanner) {
+      scanErrorBanner.innerText = `⚠️ ${message}`;
+      scanErrorBanner.style.display = 'block';
+    }
+  };
+
+  const clearScanError = () => {
+    if (scanErrorBanner) {
+      scanErrorBanner.innerText = '';
+      scanErrorBanner.style.display = 'none';
+    }
+  };
+
+  const isValidDigialmUrl = (url = '') => {
+    try {
+      const parsed = new URL(url);
+      return (
+        parsed.hostname.includes('digialm.com') ||
+        parsed.hostname.includes('iimcat.ac.in') ||
+        parsed.hostname.includes('tcsion.com')
+      );
+    } catch {
+      return false;
+    }
+  };
+
+  const executeUrlScan = async (slotNum = '1', studentLead = null, isSample = false) => {
+    clearScanError();
     const student = studentLead || getSavedCalculatorLead();
     const candidateName = student ? student.name : 'Rahul Sharma';
+    const inputUrl = catUrlInput?.value.trim() || '';
 
     if (btnScanUrl) {
-      btnScanUrl.innerHTML = `<span>⚡ Analyzing 66 Questions...</span>`;
+      btnScanUrl.innerHTML = `<span>⚡ Analyzing 68 Questions...</span>`;
       btnScanUrl.disabled = true;
     }
 
-    const inputUrl = catUrlInput?.value.trim() || '';
-    const isSamplePlaceholderUrl =
-      inputUrl.includes('/CAT2026/CandidateResponseSheet.html') ||
-      inputUrl.includes('/CAT2026_Slot1/CandidateResponseSheet.html') ||
-      inputUrl.includes('/CAT2026_Slot2/CandidateResponseSheet.html');
     let parsedData = null;
+    let scanError = '';
 
-    // Check if live response sheet URL from Digialm or IIM CAT is provided
-    if (inputUrl && !isSamplePlaceholderUrl && (inputUrl.includes('digialm.com') || inputUrl.includes('iimcat.ac.in'))) {
+    if (isSample) {
+      parsedData = getSampleResponseSheet(slotNum, candidateName);
+    } else if (!inputUrl || !isValidDigialmUrl(inputUrl)) {
+      scanError = 'Please enter a valid official response sheet link from cdn.digialm.com or iimcat.ac.in (or click a Sample Demo button below).';
+    } else {
       try {
         const resp = await fetch('/api/scan-cat-response', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: inputUrl })
         });
-        if (resp.ok) {
-          const json = await resp.json();
-          if (json.success) {
-            parsedData = json;
-          }
+        const json = await resp.json().catch(() => null);
+        if (resp.ok && json?.success) {
+          parsedData = json;
+        } else {
+          scanError = json?.error || `Could not fetch or parse this response sheet (HTTP ${resp.status}). Try using the HTML Source tab (Ctrl+U / Cmd+U) or the 1-Click Bookmarklet.`;
         }
       } catch (err) {
         console.warn('Backend response sheet scan proxy offline or unreachable:', err);
+        scanError = 'Live response sheet scanner is unavailable offline. Please copy the page source (Ctrl+U / Cmd+U) and paste it into the HTML Source tab.';
       }
     }
 
-    // Seamless fallback to sample response sheet if proxy is offline or demo clicked
+    if (btnScanUrl) {
+      btnScanUrl.innerHTML = `<span>Scan Response Sheet</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+      btnScanUrl.disabled = false;
+    }
+
     if (!parsedData) {
-      parsedData = getSampleResponseSheet(slotNum, candidateName);
+      showScanError(scanError || 'Failed to scan response sheet.');
+      return;
     }
 
     const res = calculateCATScore({
@@ -468,16 +508,13 @@ export function initToolsInteractions() {
       profile: getProfileData()
     });
 
+    if (parsedData.unknownTitaCount > 0) {
+      showScanError(`Note: ${parsedData.unknownTitaCount} TITA question(s) did not contain an answer key in the HTML and were evaluated with 0 marks.`);
+    }
+
     updateCatLockState(student);
     applyAndDisplayCatResults(res, parsedData);
-
-    // Sync manual inputs as well
     syncInputsFromObject(parsedData.varc, parsedData.dilr, parsedData.qa);
-
-    if (btnScanUrl) {
-      btnScanUrl.innerHTML = `<span>Scan Response Sheet</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
-      btnScanUrl.disabled = false;
-    }
   };
 
   const getCatUrlScanResult = (slotNum = '1') => {
@@ -494,23 +531,25 @@ export function initToolsInteractions() {
   };
 
   btnScanUrl?.addEventListener('click', () => {
-    const val = catUrlInput?.value.trim();
-    if (!val) {
-      if (catUrlInput) {
-        catUrlInput.value = 'https://cdn.digialm.com//per/g01/pub/756/touchstone/AssessmentQPHTMLMode1//CAT2026/CandidateResponseSheet.html';
-      }
+    clearScanError();
+    const val = catUrlInput?.value.trim() || '';
+    if (!val || !isValidDigialmUrl(val)) {
+      showScanError('Please paste your official cdn.digialm.com / iimcat.ac.in response sheet URL, or click one of the Sample Demo buttons below.');
+      catUrlInput?.focus();
+      return;
     }
     promptCalculatorGate({
       exam: 'CAT',
       getResult: () => getCatUrlScanResult('1'),
       onUnlocked: (lead) => {
         updateCatLockState(lead);
-        executeUrlScan('1', lead);
+        executeUrlScan('1', lead, false);
       }
     });
   });
 
   document.getElementById('btnLoadSampleUrl')?.addEventListener('click', () => {
+    clearScanError();
     if (catUrlInput) {
       catUrlInput.value = 'https://cdn.digialm.com//per/g01/pub/756/touchstone/AssessmentQPHTMLMode1//CAT2026_Slot1/CandidateResponseSheet.html';
     }
@@ -519,12 +558,13 @@ export function initToolsInteractions() {
       getResult: () => getCatUrlScanResult('1'),
       onUnlocked: (lead) => {
         updateCatLockState(lead);
-        executeUrlScan('1', lead);
+        executeUrlScan('1', lead, true);
       }
     });
   });
 
   document.getElementById('btnLoadSampleSlot2')?.addEventListener('click', () => {
+    clearScanError();
     if (catUrlInput) {
       catUrlInput.value = 'https://cdn.digialm.com//per/g01/pub/756/touchstone/AssessmentQPHTMLMode1//CAT2026_Slot2/CandidateResponseSheet.html';
     }
@@ -533,7 +573,7 @@ export function initToolsInteractions() {
       getResult: () => getCatUrlScanResult('2'),
       onUnlocked: (lead) => {
         updateCatLockState(lead);
-        executeUrlScan('2', lead);
+        executeUrlScan('2', lead, true);
       }
     });
   });
@@ -556,9 +596,27 @@ export function initToolsInteractions() {
   };
 
   const executeSourceParse = (studentLead = null) => {
+    clearScanError();
     const student = studentLead || getSavedCalculatorLead();
     const source = catSourceInput?.value || '';
-    const parsed = parseResponseSheetHTML(source);
+    let parsed;
+    try {
+      parsed = parseResponseSheetHTML(source);
+    } catch (err) {
+      showScanError(err.message);
+      return;
+    }
+
+    if (!parsed.totalParsedQuestions) {
+      showScanError('No CAT questions were found in the pasted HTML. Make sure you copied the full page source (Ctrl+U / Cmd+U) from your Digialm response sheet.');
+      return;
+    }
+
+    if (!parsed.hasAnswerKey) {
+      showScanError('Questions were detected, but the official answer key (rightAns / Correct Answer) is missing in this HTML. Please wait until the provisional answer key is published.');
+      return;
+    }
+
     if (student) {
       parsed.candidateName = student.name;
     }
@@ -571,12 +629,39 @@ export function initToolsInteractions() {
       profile: getProfileData()
     });
 
+    if (parsed.unknownTitaCount > 0) {
+      showScanError(`Note: ${parsed.unknownTitaCount} TITA question(s) did not contain an answer key in the HTML and were evaluated with 0 marks.`);
+    }
+
     updateCatLockState(student);
     applyAndDisplayCatResults(res, parsed);
     syncInputsFromObject(parsed.varc, parsed.dilr, parsed.qa);
   };
 
   btnParseSource?.addEventListener('click', () => {
+    clearScanError();
+    const source = catSourceInput?.value.trim() || '';
+    if (!source) {
+      showScanError('Please paste the complete HTML source of your Digialm response sheet, or click "Load Demo HTML Source".');
+      catSourceInput?.focus();
+      return;
+    }
+    let previewParsed;
+    try {
+      previewParsed = parseResponseSheetHTML(source);
+    } catch (err) {
+      showScanError(err.message);
+      return;
+    }
+    if (!previewParsed.totalParsedQuestions) {
+      showScanError('No CAT questions were found in the pasted HTML. Make sure you copied the complete page source (Ctrl+U / Cmd+U) from your response sheet.');
+      return;
+    }
+    if (!previewParsed.hasAnswerKey) {
+      showScanError('Questions were detected, but the official answer key (rightAns / Correct Answer) is missing in this HTML.');
+      return;
+    }
+
     promptCalculatorGate({
       exam: 'CAT',
       getResult: () => getCatSourceResult(),
@@ -588,8 +673,49 @@ export function initToolsInteractions() {
   });
 
   document.getElementById('btnLoadSampleSource')?.addEventListener('click', () => {
+    clearScanError();
     if (catSourceInput) {
-      catSourceInput.value = `<!-- TCS iON Candidate Response Sheet -->\n<table class="menu-tbl"><tr><td>Candidate Name</td><td>Pooja Verma</td></tr><tr><td>Test Date</td><td>29/11/2026</td></tr><tr><td>Test Time</td><td>12:30 PM - 2:30 PM</td></tr></table>\n<!-- Section : VARC Question Type : MCQ Chosen Option : 2 class="rightAns" -->`;
+      catSourceInput.value = `<!DOCTYPE html><html><body>
+<table class="menu-tbl">
+  <tr><td>Candidate Name</td><td>Pooja Verma</td></tr>
+  <tr><td>Roll Number</td><td>CAT26029841</td></tr>
+  <tr><td>Test Date</td><td>29/11/2026</td></tr>
+  <tr><td>Test Time</td><td>12:30 PM - 2:30 PM</td></tr>
+</table>
+<div class="section-cntnr">
+  <div class="section-lbl"><span>Section : VARC</span></div>
+  <div class="question-pnl">
+    <table class="questionRowTbl"><tr><td class="rightAns">2. Correct Option 2</td></tr></table>
+    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>101</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Chosen Option :</td><td>2</td></tr></table>
+  </div>
+  <div class="question-pnl">
+    <table class="questionRowTbl"><tr><td class="rightAns">1. Correct Option 1</td></tr></table>
+    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>102</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Chosen Option :</td><td>3</td></tr></table>
+  </div>
+  <div class="question-pnl">
+    <table class="questionRowTbl"><tr><td>Possible Answer :</td><td>3412</td></tr></table>
+    <table class="menu-tbl"><tr><td>Question Type :</td><td>SA</td></tr><tr><td>Question ID :</td><td>103</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Given Answer :</td><td>3412</td></tr></table>
+  </div>
+</div>
+<div class="section-cntnr">
+  <div class="section-lbl"><span>Section : DILR</span></div>
+  <div class="question-pnl">
+    <table class="questionRowTbl"><tr><td class="rightAns">4. Correct Option 4</td></tr></table>
+    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>201</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Chosen Option :</td><td>4</td></tr></table>
+  </div>
+  <div class="question-pnl">
+    <table class="questionRowTbl"><tr><td class="rightAns">2. Correct Option 2</td></tr></table>
+    <table class="menu-tbl"><tr><td>Question Type :</td><td>MCQ</td></tr><tr><td>Question ID :</td><td>202</td></tr><tr><td>Status :</td><td>Not Answered</td></tr><tr><td>Chosen Option :</td><td>--</td></tr></table>
+  </div>
+</div>
+<div class="section-cntnr">
+  <div class="section-lbl"><span>Section : QA</span></div>
+  <div class="question-pnl">
+    <table class="questionRowTbl"><tr><td>Possible Answer :</td><td>42</td></tr></table>
+    <table class="menu-tbl"><tr><td>Question Type :</td><td>SA</td></tr><tr><td>Question ID :</td><td>301</td></tr><tr><td>Status :</td><td>Answered</td></tr><tr><td>Given Answer :</td><td>42</td></tr></table>
+  </div>
+</div>
+</body></html>`;
     }
     promptCalculatorGate({
       exam: 'CAT',
@@ -638,29 +764,42 @@ export function initToolsInteractions() {
 
   // Live Manual Input Calculation
   const updateManualLiveScores = () => {
+    const slot = document.getElementById('catSlotSelect')?.value || '1';
     const vC = Number(document.getElementById('catVarcCorrectMcq')?.value || 0);
     const vW = Number(document.getElementById('catVarcWrongMcq')?.value || 0);
     const vTc = Number(document.getElementById('catVarcCorrectTita')?.value || 0);
+    const vTw = Number(document.getElementById('catVarcWrongTita')?.value || 0);
 
     const dC = Number(document.getElementById('catDilrCorrectMcq')?.value || 0);
     const dW = Number(document.getElementById('catDilrWrongMcq')?.value || 0);
     const dTc = Number(document.getElementById('catDilrCorrectTita')?.value || 0);
+    const dTw = Number(document.getElementById('catDilrWrongTita')?.value || 0);
 
     const qC = Number(document.getElementById('catQaCorrectMcq')?.value || 0);
     const qW = Number(document.getElementById('catQaWrongMcq')?.value || 0);
     const qTc = Number(document.getElementById('catQaCorrectTita')?.value || 0);
+    const qTw = Number(document.getElementById('catQaWrongTita')?.value || 0);
 
-    const vScore = (vC * 3) - (vW * 1) + (vTc * 3);
-    const dScore = (dC * 3) - (dW * 1) + (dTc * 3);
-    const qScore = (qC * 3) - (qW * 1) + (qTc * 3);
+    const liveRes = calculateCATScore({
+      slot,
+      varc: { correctMcq: vC, wrongMcq: vW, correctTita: vTc, wrongTita: vTw },
+      dilr: { correctMcq: dC, wrongMcq: dW, correctTita: dTc, wrongTita: dTw },
+      qa: { correctMcq: qC, wrongMcq: qW, correctTita: qTc, wrongTita: qTw }
+    });
 
     const vLive = document.getElementById('varcLiveScore');
     const dLive = document.getElementById('dilrLiveScore');
     const qLive = document.getElementById('qaLiveScore');
+    const vLivePerc = document.getElementById('varcLivePercentile');
+    const dLivePerc = document.getElementById('dilrLivePercentile');
+    const qLivePerc = document.getElementById('qaLivePercentile');
 
-    if (vLive) vLive.innerText = vScore;
-    if (dLive) dLive.innerText = dScore;
-    if (qLive) qLive.innerText = qScore;
+    if (vLive) vLive.innerText = liveRes.varcScore;
+    if (dLive) dLive.innerText = liveRes.dilrScore;
+    if (qLive) qLive.innerText = liveRes.qaScore;
+    if (vLivePerc) vLivePerc.innerText = `~${liveRes.varcPercentile} %ile`;
+    if (dLivePerc) dLivePerc.innerText = `~${liveRes.dilrPercentile} %ile`;
+    if (qLivePerc) qLivePerc.innerText = `~${liveRes.qaPercentile} %ile`;
   };
 
   // Manual Inputs Change Listeners
@@ -719,6 +858,7 @@ export function initToolsInteractions() {
   document.getElementById('btnUnlockScorecardCat')?.addEventListener('click', handleCatCalculateClick);
 
   document.getElementById('catSlotSelect')?.addEventListener('change', () => {
+    updateManualLiveScores();
     if (getSavedCalculatorLead()) runCatCalc();
   });
   document.getElementById('catCategorySelect')?.addEventListener('change', () => {
@@ -771,22 +911,25 @@ export function initToolsInteractions() {
   });
 
   // CAT Presets
-  const setCatInputs = (vC, vW, vTc, dC, dW, dTc, qC, qW, qTc) => {
+  const setCatInputs = (vC, vW, vTc, dC, dW, dTc, qC, qW, qTc, vTw = 0, dTw = 0, qTw = 0) => {
     const el = id => document.getElementById(id);
     if (el('catVarcCorrectMcq')) el('catVarcCorrectMcq').value = vC;
     if (el('catVarcWrongMcq')) el('catVarcWrongMcq').value = vW;
     if (el('catVarcCorrectTita')) el('catVarcCorrectTita').value = vTc;
+    if (el('catVarcWrongTita')) el('catVarcWrongTita').value = vTw;
     if (el('catDilrCorrectMcq')) el('catDilrCorrectMcq').value = dC;
     if (el('catDilrWrongMcq')) el('catDilrWrongMcq').value = dW;
     if (el('catDilrCorrectTita')) el('catDilrCorrectTita').value = dTc;
+    if (el('catDilrWrongTita')) el('catDilrWrongTita').value = dTw;
     if (el('catQaCorrectMcq')) el('catQaCorrectMcq').value = qC;
     if (el('catQaWrongMcq')) el('catQaWrongMcq').value = qW;
     if (el('catQaCorrectTita')) el('catQaCorrectTita').value = qTc;
+    if (el('catQaWrongTita')) el('catQaWrongTita').value = qTw;
     updateManualLiveScores();
   };
 
   const triggerPreset = (vC, vW, vTc, dC, dW, dTc, qC, qW, qTc) => {
-    setCatInputs(vC, vW, vTc, dC, dW, dTc, qC, qW, qTc);
+    setCatInputs(vC, vW, vTc, dC, dW, dTc, qC, qW, qTc, 0, 0, 0);
     promptCalculatorGate({
       exam: 'CAT',
       getResult: () => getCatCalculatedResult(),
@@ -798,12 +941,12 @@ export function initToolsInteractions() {
     });
   };
 
-  document.getElementById('presetCat99')?.addEventListener('click', () => triggerPreset(14, 2, 3, 10, 1, 2, 12, 1, 3));
-  document.getElementById('presetCat95')?.addEventListener('click', () => triggerPreset(10, 4, 1, 7, 3, 1, 8, 3, 1));
-  document.getElementById('presetCat90')?.addEventListener('click', () => triggerPreset(8, 5, 1, 5, 3, 1, 6, 4, 1));
-  document.getElementById('presetCat80')?.addEventListener('click', () => triggerPreset(6, 4, 1, 4, 2, 1, 4, 2, 1));
+  document.getElementById('presetCat99')?.addEventListener('click', () => triggerPreset(12, 3, 2, 8, 2, 1, 9, 2, 2));
+  document.getElementById('presetCat95')?.addEventListener('click', () => triggerPreset(9, 4, 1, 6, 3, 1, 6, 2, 1));
+  document.getElementById('presetCat90')?.addEventListener('click', () => triggerPreset(7, 4, 1, 5, 2, 1, 5, 2, 1));
+  document.getElementById('presetCat80')?.addEventListener('click', () => triggerPreset(5, 3, 1, 4, 2, 0, 4, 2, 1));
   document.getElementById('presetCatReset')?.addEventListener('click', () => {
-    setCatInputs(0, 0, 0, 0, 0, 0, 0, 0, 0);
+    setCatInputs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (getSavedCalculatorLead()) runCatCalc();
   });
 
@@ -1044,6 +1187,7 @@ export function initToolsInteractions() {
   // ============================================================
   // INITIAL LOAD STATE (Locks scorecards if lead not yet provided)
   // ============================================================
+  updateManualLiveScores();
   const isUnlockedCat = updateCatLockState();
   const isUnlockedXat = updateXatLockState();
   const isUnlockedCmat = updateCmatLockState();

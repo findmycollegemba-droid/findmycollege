@@ -1,12 +1,12 @@
 // Score and percentile estimators based on official normalized data curves
-// Benchmarked against CAT, XAT, and CMAT official scoring & competitor algorithms
-// (Cracku, iQuanta, Collegedunia, Shiksha, CollegeDekho)
+// Benchmarked against CAT (68 Qs / 204 Marks), XAT, CMAT, SNAP, and NMAT official scoring
+// & Cracku / IMS / TIME / Career Launcher percentile curves
 
 /**
  * Continuous Piecewise Linear Interpolation Helper
  * Evaluates smooth, realistic percentiles without stepped jumps.
  */
-function interpolatePercentile(score, anchors) {
+export function interpolatePercentile(score, anchors) {
   if (typeof score !== 'number' || isNaN(score)) return 0;
   if (score <= anchors[anchors.length - 1].score) {
     return anchors[anchors.length - 1].perc;
@@ -27,58 +27,63 @@ function interpolatePercentile(score, anchors) {
   return 0;
 }
 
-// CAT Overall Score vs Percentile Benchmarks (Max 198 Marks, 66 Qs)
+// CAT Overall Scaled Score vs Percentile Benchmarks (Max 204 Marks, 68 Qs: VARC 24, DILR 22, QA 22)
+// Calibrated to Cracku / TIME / IMS CAT 2025-2026 normalized curves
 export const CAT_OVERALL_ANCHORS = [
-  { score: 130, perc: 99.99 },
+  { score: 132, perc: 99.99 },
   { score: 120, perc: 99.95 },
-  { score: 110, perc: 99.85 },
-  { score: 104, perc: 99.70 },
-  { score: 98,  perc: 99.50 },
-  { score: 92,  perc: 99.25 },
+  { score: 111, perc: 99.90 },
+  { score: 103, perc: 99.75 },
+  { score: 95,  perc: 99.50 },
+  { score: 90,  perc: 99.25 },
   { score: 86,  perc: 99.00 },
-  { score: 80,  perc: 98.40 },
+  { score: 80,  perc: 98.50 },
   { score: 74,  perc: 97.50 },
   { score: 68,  perc: 96.00 },
-  { score: 62,  perc: 95.00 },
-  { score: 56,  perc: 92.50 },
-  { score: 50,  perc: 90.00 },
-  { score: 44,  perc: 86.00 },
-  { score: 39,  perc: 82.00 },
-  { score: 35,  perc: 80.00 },
-  { score: 30,  perc: 75.00 },
-  { score: 25,  perc: 70.00 },
-  { score: 20,  perc: 60.00 },
-  { score: 15,  perc: 50.00 },
-  { score: 10,  perc: 35.00 },
-  { score: 5,   perc: 18.00 },
-  { score: 0,   perc: 0.00 }
+  { score: 64,  perc: 95.00 },
+  { score: 56,  perc: 92.00 },
+  { score: 51,  perc: 90.00 },
+  { score: 43,  perc: 85.00 },
+  { score: 37,  perc: 80.00 },
+  { score: 32,  perc: 75.00 },
+  { score: 27,  perc: 70.00 },
+  { score: 21,  perc: 60.00 },
+  { score: 16,  perc: 50.00 },
+  { score: 11,  perc: 35.00 },
+  { score: 6,   perc: 18.00 },
+  { score: 0,   perc: 8.00 },
+  { score: -5,  perc: 2.00 },
+  { score: -15, perc: 0.00 }
 ];
 
-// CAT Sectional Anchors
+// CAT Sectional Scaled Score Anchors
+// VARC: 24 Qs (72 Marks)
 export const CAT_VARC_ANCHORS = [
   { score: 52, perc: 99.95 },
-  { score: 46, perc: 99.80 },
-  { score: 42, perc: 99.50 },
+  { score: 46, perc: 99.75 },
+  { score: 42, perc: 99.40 },
   { score: 39, perc: 99.00 },
   { score: 35, perc: 98.00 },
   { score: 30, perc: 95.00 },
   { score: 26, perc: 92.00 },
-  { score: 23, perc: 90.00 },
-  { score: 19, perc: 85.00 },
-  { score: 16, perc: 80.00 },
-  { score: 13, perc: 75.00 },
-  { score: 10, perc: 68.00 },
-  { score: 7,  perc: 55.00 },
-  { score: 4,  perc: 35.00 },
-  { score: 0,  perc: 0.00 }
+  { score: 24, perc: 90.00 },
+  { score: 20, perc: 85.00 },
+  { score: 17, perc: 80.00 },
+  { score: 14, perc: 75.00 },
+  { score: 11, perc: 65.00 },
+  { score: 8,  perc: 50.00 },
+  { score: 4,  perc: 30.00 },
+  { score: 0,  perc: 8.00 },
+  { score: -5, perc: 0.00 }
 ];
 
+// DILR: 22 Qs (66 Marks)
 export const CAT_DILR_ANCHORS = [
-  { score: 42, perc: 99.95 },
-  { score: 36, perc: 99.80 },
-  { score: 32, perc: 99.50 },
-  { score: 29, perc: 99.00 },
-  { score: 25, perc: 98.00 },
+  { score: 45, perc: 99.95 },
+  { score: 39, perc: 99.80 },
+  { score: 34, perc: 99.50 },
+  { score: 30, perc: 99.00 },
+  { score: 26, perc: 98.00 },
   { score: 22, perc: 95.00 },
   { score: 19, perc: 92.00 },
   { score: 17, perc: 90.00 },
@@ -87,24 +92,27 @@ export const CAT_DILR_ANCHORS = [
   { score: 9,  perc: 72.00 },
   { score: 6,  perc: 55.00 },
   { score: 3,  perc: 35.00 },
-  { score: 0,  perc: 0.00 }
+  { score: 0,  perc: 8.00 },
+  { score: -5, perc: 0.00 }
 ];
 
+// QA: 22 Qs (66 Marks)
 export const CAT_QA_ANCHORS = [
-  { score: 44, perc: 99.95 },
-  { score: 38, perc: 99.80 },
-  { score: 33, perc: 99.50 },
-  { score: 29, perc: 99.00 },
-  { score: 25, perc: 98.00 },
-  { score: 21, perc: 95.00 },
-  { score: 18, perc: 92.00 },
-  { score: 15, perc: 90.00 },
-  { score: 13, perc: 85.00 },
-  { score: 10, perc: 80.00 },
-  { score: 8,  perc: 72.00 },
-  { score: 5,  perc: 55.00 },
-  { score: 3,  perc: 35.00 },
-  { score: 0,  perc: 0.00 }
+  { score: 46, perc: 99.95 },
+  { score: 39, perc: 99.80 },
+  { score: 35, perc: 99.50 },
+  { score: 31, perc: 99.00 },
+  { score: 27, perc: 98.00 },
+  { score: 22, perc: 95.00 },
+  { score: 19, perc: 92.00 },
+  { score: 17, perc: 90.00 },
+  { score: 14, perc: 85.00 },
+  { score: 11, perc: 80.00 },
+  { score: 8,  perc: 70.00 },
+  { score: 5,  perc: 50.00 },
+  { score: 2,  perc: 30.00 },
+  { score: 0,  perc: 8.00 },
+  { score: -5, perc: 0.00 }
 ];
 
 // XAT Score vs Percentile Anchors (Part 1, 75-76 Questions)
@@ -179,15 +187,61 @@ export const NMAT_OVERALL_ANCHORS = [
   { score: 0,   perc: 0.00 }
 ];
 
-export function calculateCATScore({ 
-  slot = '1', 
-  category = 'GEN', 
-  varc = {}, 
-  dilr = {}, 
+// Section-wise Slot Normalization Parameters (Official IIM Linear Equating Formula)
+// Scaled = mu_g + ((raw - mu_slot) / sd_slot) * sd_g
+// Calibrated against CAT 2025/2026 Cracku slot difficulty trends (68 Qs / 204 Marks)
+const CAT_SLOT_NORM_PARAMS = {
+  global: {
+    varc: { mu: 14.5, sd: 10.5, min: -24, max: 72 },
+    dilr: { mu: 10.5, sd: 8.2,  min: -22, max: 66 },
+    qa:   { mu: 10.5, sd: 8.8,  min: -22, max: 66 }
+  },
+  slots: {
+    '1': {
+      varc: { mu: 15.0, sd: 10.7 },
+      dilr: { mu: 11.0, sd: 8.4 },
+      qa:   { mu: 11.3, sd: 9.1 }
+    },
+    '2': {
+      varc: { mu: 13.8, sd: 10.2 },
+      dilr: { mu: 9.9,  sd: 8.0 },
+      qa:   { mu: 10.4, sd: 8.7 }
+    },
+    '3': {
+      varc: { mu: 14.6, sd: 10.5 },
+      dilr: { mu: 10.0, sd: 7.9 },
+      qa:   { mu: 9.8,  sd: 8.4 }
+    }
+  }
+};
+
+function scaleSectionScore(rawScore, attempts, sectionKey, slot) {
+  if (attempts === 0 && rawScore === 0) return 0;
+  const g = CAT_SLOT_NORM_PARAMS.global[sectionKey];
+  const s = (CAT_SLOT_NORM_PARAMS.slots[slot] || CAT_SLOT_NORM_PARAMS.slots['1'])[sectionKey];
+  const scaled = g.mu + ((rawScore - s.mu) / s.sd) * g.sd;
+  return Number(Math.min(g.max, Math.max(g.min, scaled)).toFixed(2));
+}
+
+function getCategoryCutoffKey(category = 'GEN') {
+  const cat = String(category || 'GEN').toUpperCase();
+  if (cat === 'EWS') return 'EWS';
+  if (cat === 'OBC' || cat === 'NC-OBC') return 'NC-OBC';
+  if (cat === 'SC') return 'SC';
+  if (cat === 'ST') return 'ST';
+  if (cat === 'PWD') return 'PWD';
+  return 'GEN';
+}
+
+export function calculateCATScore({
+  slot = '1',
+  category = 'GEN',
+  varc = {},
+  dilr = {},
   qa = {},
   profile = {}
 }) {
-  // Score per section: Correct MCQ * 3 - Wrong MCQ * 1 + Correct TITA * 3
+  // Official CAT marking scheme: +3 Correct MCQ, -1 Wrong MCQ, +3 Correct TITA, 0 Wrong TITA
   const vCorrMcq = Math.max(0, Number(varc.correctMcq || 0));
   const vWrongMcq = Math.max(0, Number(varc.wrongMcq || 0));
   const vCorrTita = Math.max(0, Number(varc.correctTita || 0));
@@ -209,44 +263,46 @@ export function calculateCATScore({
 
   const totalRaw = varcScore + dilrScore + qaScore;
 
-  const totalAttempted = 
-    (vCorrMcq + vWrongMcq + vCorrTita + vWrongTita) +
-    (dCorrMcq + dWrongMcq + dCorrTita + dWrongTita) +
-    (qCorrMcq + qWrongMcq + qCorrTita + qWrongTita);
+  const vAttempted = vCorrMcq + vWrongMcq + vCorrTita + vWrongTita;
+  const dAttempted = dCorrMcq + dWrongMcq + dCorrTita + dWrongTita;
+  const qAttempted = qCorrMcq + qWrongMcq + qCorrTita + qWrongTita;
+  const totalAttempted = vAttempted + dAttempted + qAttempted;
 
-  const totalCorrect = 
-    vCorrMcq + vCorrTita +
-    dCorrMcq + dCorrTita +
-    qCorrMcq + qCorrTita;
+  const parsedTotalQuestions =
+    Number(varc.totalQuestions || 0) +
+    Number(dilr.totalQuestions || 0) +
+    Number(qa.totalQuestions || 0);
+  const totalQuestions = parsedTotalQuestions > 0 ? parsedTotalQuestions : Math.max(68, totalAttempted);
 
-  const totalWrong = vWrongMcq + vWrongTita + dWrongMcq + dWrongTita + qWrongMcq + qWrongTita;
-  const negativePenalty = (vWrongMcq * 1) + (dWrongMcq * 1) + (qWrongMcq * 1);
+  const correctMcqCount = vCorrMcq + dCorrMcq + qCorrMcq;
+  const wrongMcqCount = vWrongMcq + dWrongMcq + qWrongMcq;
+  const correctTitaCount = vCorrTita + dCorrTita + qCorrTita;
+  const wrongTitaCount = vWrongTita + dWrongTita + qWrongTita;
 
-  const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) : '0';
+  const totalCorrect = correctMcqCount + correctTitaCount;
+  const totalWrong = wrongMcqCount + wrongTitaCount;
+  const negativePenalty = wrongMcqCount;
 
-  // Slot scaling adjustment factor (Equipercentile Equating)
-  // Slot 1 (Morning baseline: 1.00), Slot 2 (Moderate: ~1.015), Slot 3 (Tougher QA/DILR: ~1.025)
-  let slotFactor = 1.0;
-  if (slot === '2') slotFactor = 1.015;
-  if (slot === '3') slotFactor = 1.025;
-  const scaledScore = Math.max(0, Number((totalRaw * slotFactor).toFixed(2)));
+  const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) : '0.0';
 
-  // Continuous All-India Percentile Calculation
-  const estimatedPercentile = interpolatePercentile(scaledScore, CAT_OVERALL_ANCHORS);
+  // Section-wise Slot Normalization (Official IIM Equating Model)
+  const normalizedSlot = ['1', '2', '3'].includes(String(slot)) ? String(slot) : '1';
+  const varcScaled = scaleSectionScore(varcScore, vAttempted, 'varc', normalizedSlot);
+  const dilrScaled = scaleSectionScore(dilrScore, dAttempted, 'dilr', normalizedSlot);
+  const qaScaled = scaleSectionScore(qaScore, qAttempted, 'qa', normalizedSlot);
+  const scaledScore = Number((varcScaled + dilrScaled + qaScaled).toFixed(2));
 
-  // Continuous Sectional percentiles
-  const varcPercentile = interpolatePercentile(varcScore, CAT_VARC_ANCHORS);
-  const dilrPercentile = interpolatePercentile(dilrScore, CAT_DILR_ANCHORS);
-  const qaPercentile = interpolatePercentile(qaScore, CAT_QA_ANCHORS);
+  // True All-India & Sectional Percentiles strictly from Scaled Scores (Cracku-aligned)
+  const estimatedPercentile = totalAttempted === 0
+    ? 0
+    : interpolatePercentile(scaledScore, CAT_OVERALL_ANCHORS);
 
-  // Reservation Category Cutoff Adjustments for IIM and Top B-School calls
-  let categoryRelaxation = 0;
-  if (category === 'EWS') categoryRelaxation = 2.5;
-  if (category === 'OBC' || category === 'NC-OBC') categoryRelaxation = 5.0;
-  if (category === 'SC') categoryRelaxation = 15.0;
-  if (category === 'ST' || category === 'PWD') categoryRelaxation = 24.0;
+  const varcPercentile = vAttempted === 0 ? 0 : interpolatePercentile(varcScaled, CAT_VARC_ANCHORS);
+  const dilrPercentile = dAttempted === 0 ? 0 : interpolatePercentile(dilrScaled, CAT_DILR_ANCHORS);
+  const qaPercentile = qAttempted === 0 ? 0 : interpolatePercentile(qaScaled, CAT_QA_ANCHORS);
+  const minSectionalPercentile = Math.min(varcPercentile, dilrPercentile, qaPercentile);
 
-  // Profile-Based Composite Score Bonus (10th, 12th, Grad, Diversity, WorkEx)
+  // Academic & Diversity Profile Evaluation (used ONLY for IIM composite call prediction, NOT percentile inflation)
   let profileBonus = 0;
   const tenth = Number(profile.tenth || 85);
   const twelfth = Number(profile.twelfth || 85);
@@ -255,116 +311,268 @@ export function calculateCATScore({
   const isFemaleOrTrans = profile.gender === 'female' || profile.gender === 'transgender';
   const workExMonths = Number(profile.workEx || 0);
 
-  // Academic consistency bonus (up to +1.5 percentile effective boost)
   if (tenth >= 90 && twelfth >= 90 && grad >= 80) profileBonus += 1.5;
   else if (tenth >= 80 && twelfth >= 80 && grad >= 75) profileBonus += 0.8;
 
-  // Academic diversity bonus (Non-engineers get priority at IIM A, B, C, L, K, I)
   if (isNonEng) profileBonus += 2.0;
-
-  // Gender diversity bonus (up to +2.5 percentile boost for female/transgender candidates)
   if (isFemaleOrTrans) profileBonus += 2.0;
 
-  // Work experience sweet spot (24-36 months receives maximum points at IIM Bangalore/Calcutta)
   if (workExMonths >= 24 && workExMonths <= 36) profileBonus += 1.5;
   else if (workExMonths >= 12 && workExMonths < 24) profileBonus += 0.8;
   else if (workExMonths > 36) profileBonus += 0.5;
 
-  const effectivePercentile = Math.min(100, Number((estimatedPercentile + categoryRelaxation + profileBonus).toFixed(2)));
-
-  // Profile Strength Label
   let profileStrength = 'Competitive';
   if (profileBonus >= 4.0) profileStrength = 'Exceptional Diversity & Profile';
   else if (profileBonus >= 2.0) profileStrength = 'High Diversity Advantage';
 
+  // Composite-adjusted effective margin for diversity-sensitive IIMs (capped at +1.8%ile equivalent)
+  const diversityMargin = Math.min(1.8, Number((profileBonus * 0.25).toFixed(2)));
+  const catKey = getCategoryCutoffKey(category);
+
+  // Category-wise sectional cutoff baselines
+  const sectionalFloorByCat = {
+    'GEN': 80,
+    'EWS': 75,
+    'NC-OBC': 75,
+    'SC': 60,
+    'ST': 50,
+    'PWD': 50
+  };
+  const iimSectionalReq = sectionalFloorByCat[catKey] ?? 80;
+
   // Grouped College Calls by Tiers with Call Probability
   const tierCalls = {
-    tier1: [],      // Mega Premier IIMs (99.0+)
-    tier1_5: [],    // Legacy IIMs & Premier B-Schools (95.0 – 98.9)
-    tier2_top: [],  // High-ROI & CAP New IIMs (88.0 – 94.9)
-    tier2: [],      // Leading Private PGDM (75.0 – 87.9)
-    tier3: [],      // Metro PGDM Hubs (60.0 – 74.9)
+    tier1: [],
+    tier1_5: [],
+    tier2_top: [],
+    tier2: [],
+    tier3: [],
   };
 
-  // Helper for Call Chance
-  const getCallChance = (effPerc, requiredCutoff) => {
-    if (effPerc >= requiredCutoff + 1.5) return { status: 'High Conversion Chance', chance: 'High' };
-    if (effPerc >= requiredCutoff - 0.5) return { status: 'Competitive / Interview Call Likely', chance: 'Moderate' };
-    return { status: 'Dream Reach / Diversity Dependent', chance: 'Low' };
+  const evaluateCall = ({ reqByCat, sectionalReq = 0, diversitySensitive = false }) => {
+    const required = reqByCat[catKey] ?? reqByCat.GEN;
+    const effectivePerc = diversitySensitive ? estimatedPercentile + diversityMargin : estimatedPercentile;
+
+    if (sectionalReq > 0 && minSectionalPercentile < sectionalReq && estimatedPercentile >= required - 1.0) {
+      return {
+        required,
+        status: `Sectional Cutoff Risk (Needs ${sectionalReq}%ile+ per section)`,
+        chance: 'Low'
+      };
+    }
+    if (effectivePerc >= required + 1.2) {
+      return { required, status: 'High Conversion Chance', chance: 'High' };
+    }
+    if (effectivePerc >= required - 0.8) {
+      return { required, status: 'Competitive / Interview Call Likely', chance: 'Moderate' };
+    }
+    return { required, status: 'Dream Reach / Composite Dependent', chance: 'Low' };
   };
 
   // Tier 1: Mega Premier IIMs & Top FMS
-  if (effectivePercentile >= 97.0) {
-    const aReq = category === 'GEN' ? 99.5 : 94.0;
-    const bReq = category === 'GEN' ? 99.3 : 93.5;
-    const cReq = category === 'GEN' ? 99.4 : 93.0;
-    const fmsReq = category === 'GEN' ? 99.2 : 91.0;
+  const tier1Schools = [
+    {
+      name: 'IIM Ahmedabad (PGP)',
+      badge: 'Tier 1',
+      sectionalReq: catKey === 'GEN' ? 85 : iimSectionalReq,
+      diversitySensitive: true,
+      reqByCat: { GEN: 99.6, EWS: 95.0, 'NC-OBC': 95.0, SC: 85.0, ST: 75.0, PWD: 75.0 }
+    },
+    {
+      name: 'IIM Bangalore (PGP)',
+      badge: 'Tier 1',
+      sectionalReq: catKey === 'GEN' ? 85 : iimSectionalReq,
+      diversitySensitive: true,
+      reqByCat: { GEN: 99.5, EWS: 94.0, 'NC-OBC': 93.0, SC: 82.0, ST: 72.0, PWD: 72.0 }
+    },
+    {
+      name: 'IIM Calcutta (MBA)',
+      badge: 'Tier 1',
+      sectionalReq: catKey === 'GEN' ? 85 : iimSectionalReq,
+      diversitySensitive: true,
+      reqByCat: { GEN: 99.4, EWS: 94.0, 'NC-OBC': 94.0, SC: 80.0, ST: 70.0, PWD: 70.0 }
+    },
+    {
+      name: 'FMS Delhi (Faculty of Management Studies)',
+      badge: 'Tier 1 • High ROI',
+      sectionalReq: 0,
+      diversitySensitive: isFemaleOrTrans,
+      reqByCat: { GEN: 99.2, EWS: 96.0, 'NC-OBC': 95.0, SC: 82.0, ST: 70.0, PWD: 70.0 }
+    }
+  ];
 
-    tierCalls.tier1.push({ name: 'IIM Ahmedabad (PGP)', cutoff: aReq + '%ile', status: getCallChance(effectivePercentile, aReq).status, chance: getCallChance(effectivePercentile, aReq).chance, badge: 'Tier 1' });
-    tierCalls.tier1.push({ name: 'IIM Bangalore (PGP)', cutoff: bReq + '%ile', status: getCallChance(effectivePercentile, bReq).status, chance: getCallChance(effectivePercentile, bReq).chance, badge: 'Tier 1' });
-    tierCalls.tier1.push({ name: 'IIM Calcutta (MBA)', cutoff: cReq + '%ile', status: getCallChance(effectivePercentile, cReq).status, chance: getCallChance(effectivePercentile, cReq).chance, badge: 'Tier 1' });
-    tierCalls.tier1.push({ name: 'FMS Delhi (Faculty of Management Studies)', cutoff: fmsReq + '%ile', status: getCallChance(effectivePercentile, fmsReq).status, chance: getCallChance(effectivePercentile, fmsReq).chance, badge: 'Tier 1 • High ROI' });
+  tier1Schools.forEach(school => {
+    const req = school.reqByCat[catKey] ?? school.reqByCat.GEN;
+    if (estimatedPercentile >= req - 2.5) {
+      const ev = evaluateCall(school);
+      tierCalls.tier1.push({
+        name: school.name,
+        cutoff: `${ev.required}%ile`,
+        status: ev.status,
+        chance: ev.chance,
+        badge: school.badge
+      });
+    }
+  });
+
+  // Tier 1.5: Legacy IIMs & Premier Non-IIMs
+  const tier15Schools = [
+    {
+      name: 'IIM Lucknow / Kozhikode / Indore',
+      badge: 'Tier 1.5',
+      sectionalReq: iimSectionalReq,
+      diversitySensitive: true,
+      reqByCat: { GEN: 98.0, EWS: 89.0, 'NC-OBC': 88.0, SC: 73.0, ST: 62.0, PWD: 62.0 }
+    },
+    {
+      name: 'IIM Mumbai (NITIE)',
+      badge: 'Tier 1.5',
+      sectionalReq: iimSectionalReq,
+      diversitySensitive: false,
+      reqByCat: { GEN: 98.0, EWS: 90.0, 'NC-OBC': 88.0, SC: 75.0, ST: 65.0, PWD: 65.0 }
+    },
+    {
+      name: 'SPJIMR Mumbai (PGDM)',
+      badge: 'Tier 1.5',
+      sectionalReq: 75,
+      diversitySensitive: true,
+      reqByCat: isNonEng || isFemaleOrTrans
+        ? { GEN: 90.0, EWS: 90.0, 'NC-OBC': 90.0, SC: 90.0, ST: 90.0, PWD: 90.0 }
+        : { GEN: 95.0, EWS: 95.0, 'NC-OBC': 95.0, SC: 95.0, ST: 95.0, PWD: 95.0 }
+    },
+    {
+      name: 'MDI Gurgaon (PGDM)',
+      badge: 'Tier 1.5',
+      sectionalReq: 70,
+      diversitySensitive: false,
+      reqByCat: { GEN: 95.0, EWS: 95.0, 'NC-OBC': 95.0, SC: 95.0, ST: 95.0, PWD: 95.0 }
+    },
+    {
+      name: 'IIT Bombay - SJMSOM',
+      badge: 'Tier 1.5 • High ROI',
+      sectionalReq: catKey === 'GEN' ? 80 : 65,
+      diversitySensitive: false,
+      reqByCat: { GEN: 98.0, EWS: 90.0, 'NC-OBC': 88.0, SC: 75.0, ST: 65.0, PWD: 65.0 }
+    },
+    {
+      name: 'IIFT Delhi (MBA-IB)',
+      badge: 'Tier 1.5',
+      sectionalReq: 65,
+      diversitySensitive: false,
+      reqByCat: { GEN: 96.5, EWS: 90.0, 'NC-OBC': 88.0, SC: 75.0, ST: 65.0, PWD: 65.0 }
+    }
+  ];
+
+  tier15Schools.forEach(school => {
+    const req = school.reqByCat[catKey] ?? school.reqByCat.GEN;
+    if (estimatedPercentile >= req - 3.5) {
+      const ev = evaluateCall(school);
+      tierCalls.tier1_5.push({
+        name: school.name,
+        cutoff: school.name.includes('SPJIMR') ? `${ev.required}%ile (Profile-Cum-Score)` : `${ev.required}%ile`,
+        status: ev.status,
+        chance: ev.chance,
+        badge: school.badge
+      });
+    }
+  });
+
+  // Tier 2 Top: High ROI & CAP / New IIMs
+  const tier2TopSchools = [
+    {
+      name: 'IIM Shillong (PGP)',
+      badge: 'Tier 2 Top',
+      sectionalReq: catKey === 'GEN' ? 75 : 55,
+      diversitySensitive: true,
+      reqByCat: { GEN: 94.0, EWS: 82.0, 'NC-OBC': 82.0, SC: 65.0, ST: 55.0, PWD: 55.0 }
+    },
+    {
+      name: 'CAP New IIMs (Udaipur, Trichy, Ranchi, Raipur)',
+      badge: 'Tier 2 Top',
+      sectionalReq: catKey === 'GEN' ? 73 : 50,
+      diversitySensitive: false,
+      reqByCat: { GEN: 94.0, EWS: 77.0, 'NC-OBC': 77.0, SC: 60.0, ST: 40.0, PWD: 40.0 }
+    },
+    {
+      name: 'IIT Delhi - DMS',
+      badge: 'Tier 2 Top • High ROI',
+      sectionalReq: 0,
+      diversitySensitive: true,
+      reqByCat: { GEN: 96.0, EWS: 88.0, 'NC-OBC': 86.0, SC: 72.0, ST: 60.0, PWD: 60.0 }
+    },
+    {
+      name: 'Delhi School of Economics (DSE Delhi)',
+      badge: 'Tier 2 Top • Top ROI',
+      sectionalReq: 0,
+      diversitySensitive: false,
+      reqByCat: { GEN: 92.0, EWS: 84.0, 'NC-OBC': 82.0, SC: 68.0, ST: 55.0, PWD: 55.0 }
+    },
+    {
+      name: 'Baby IIMs (Nagpur, Vizag, Amritsar, Bodhgaya)',
+      badge: 'Tier 2 Top',
+      sectionalReq: catKey === 'GEN' ? 70 : 45,
+      diversitySensitive: true,
+      reqByCat: { GEN: 90.0, EWS: 75.0, 'NC-OBC': 75.0, SC: 55.0, ST: 40.0, PWD: 40.0 }
+    }
+  ];
+
+  tier2TopSchools.forEach(school => {
+    const req = school.reqByCat[catKey] ?? school.reqByCat.GEN;
+    if (estimatedPercentile >= req - 4.0) {
+      const ev = evaluateCall(school);
+      tierCalls.tier2_top.push({
+        name: school.name,
+        cutoff: `${ev.required}%ile`,
+        status: ev.status,
+        chance: ev.chance,
+        badge: school.badge
+      });
+    }
+  });
+
+  // Tier 2: Leading Private PGDM (Category-agnostic cutoffs)
+  if (estimatedPercentile >= 72.0) {
+    const tier2Private = [
+      { name: 'IMT Ghaziabad (PGDM)', cutoff: 90.0 },
+      { name: 'IMI New Delhi', cutoff: 88.0 },
+      { name: 'Goa Institute of Management (GIM Goa)', cutoff: 85.0 },
+      { name: 'TAPMI Manipal', cutoff: 85.0 },
+      { name: 'FORE School of Management, New Delhi', cutoff: 83.0 },
+      { name: 'LBSIM Delhi (Lal Bahadur Shastri)', cutoff: 82.0 },
+      { name: 'Great Lakes Chennai (GLIM PGPM/PGDM)', cutoff: 80.0 },
+      { name: 'BIMTECH Greater Noida', cutoff: 75.0 }
+    ];
+    tier2Private.forEach(s => {
+      if (estimatedPercentile >= s.cutoff - 3.0) {
+        const chance = estimatedPercentile >= s.cutoff + 1.0 ? 'High' : (estimatedPercentile >= s.cutoff - 1.0 ? 'Moderate' : 'Low');
+        const status = chance === 'High' ? 'Safe Call' : (chance === 'Moderate' ? 'Competitive Call Likely' : 'Borderline');
+        tierCalls.tier2.push({
+          name: s.name,
+          cutoff: `${s.cutoff.toFixed(1)}%ile`,
+          status,
+          chance,
+          badge: 'Tier 2'
+        });
+      }
+    });
   }
 
-  // Tier 1.5: Legacy IIMs & Premier Private
-  if (effectivePercentile >= 91.0) {
-    const lkiReq = category === 'GEN' ? 97.5 : 88.0;
-    const spjReq = isNonEng || isFemaleOrTrans ? 90.0 : 95.0;
-    const mdiReq = 95.0;
-    const iitbReq = 98.0;
-    const iiftReq = 96.5;
-
-    tierCalls.tier1_5.push({ name: 'IIM Lucknow / Kozhikode / Indore', cutoff: lkiReq + '%ile', status: getCallChance(effectivePercentile, lkiReq).status, chance: getCallChance(effectivePercentile, lkiReq).chance, badge: 'Tier 1.5' });
-    tierCalls.tier1_5.push({ name: 'SPJIMR Mumbai (PGDM)', cutoff: spjReq + '%ile (Profile: 85+)', status: getCallChance(effectivePercentile, spjReq).status, chance: getCallChance(effectivePercentile, spjReq).chance, badge: 'Tier 1.5' });
-    tierCalls.tier1_5.push({ name: 'MDI Gurgaon (PGDM)', cutoff: mdiReq + '%ile', status: getCallChance(effectivePercentile, mdiReq).status, chance: getCallChance(effectivePercentile, mdiReq).chance, badge: 'Tier 1.5' });
-    tierCalls.tier1_5.push({ name: 'IIT Bombay - SJMSOM', cutoff: iitbReq + '%ile', status: getCallChance(effectivePercentile, iitbReq).status, chance: getCallChance(effectivePercentile, iitbReq).chance, badge: 'Tier 1.5 • High ROI' });
-    tierCalls.tier1_5.push({ name: 'IIFT Delhi (MBA-IB)', cutoff: iiftReq + '%ile', status: getCallChance(effectivePercentile, iiftReq).status, chance: getCallChance(effectivePercentile, iiftReq).chance, badge: 'Tier 1.5' });
-  }
-
-  // Tier 2 Top: High ROI & CAP IIMs
-  if (effectivePercentile >= 85.0) {
-    const shillongReq = category === 'GEN' ? 92.0 : 80.0;
-    const capReq = category === 'GEN' ? 92.0 : 77.0;
-    const iitdReq = 94.0;
-    const dseReq = 92.0;
-    const babyReq = category === 'GEN' ? 88.0 : 72.0;
-
-    tierCalls.tier2_top.push({ name: 'IIM Shillong (PGP)', cutoff: shillongReq + '%ile', status: getCallChance(effectivePercentile, shillongReq).status, chance: getCallChance(effectivePercentile, shillongReq).chance, badge: 'Tier 2 Top' });
-    tierCalls.tier2_top.push({ name: 'CAP New IIMs (Udaipur, Trichy, Ranchi, Raipur)', cutoff: capReq + '%ile', status: getCallChance(effectivePercentile, capReq).status, chance: getCallChance(effectivePercentile, capReq).chance, badge: 'Tier 2 Top' });
-    tierCalls.tier2_top.push({ name: 'IIT Delhi - DMS', cutoff: iitdReq + '%ile', status: getCallChance(effectivePercentile, iitdReq).status, chance: getCallChance(effectivePercentile, iitdReq).chance, badge: 'Tier 2 Top • High ROI' });
-    tierCalls.tier2_top.push({ name: 'Delhi School of Economics (DSE Delhi)', cutoff: dseReq + '%ile', status: getCallChance(effectivePercentile, dseReq).status, chance: getCallChance(effectivePercentile, dseReq).chance, badge: 'Tier 2 Top • Top ROI' });
-    tierCalls.tier2_top.push({ name: 'Baby IIMs (Nagpur, Vizag, Amritsar, Bodhgaya)', cutoff: babyReq + '%ile', status: getCallChance(effectivePercentile, babyReq).status, chance: getCallChance(effectivePercentile, babyReq).chance, badge: 'Tier 2 Top' });
-  }
-
-  // Tier 2: Leading Private PGDM
-  if (effectivePercentile >= 72.0) {
-    tierCalls.tier2.push({ name: 'IMT Ghaziabad (PGDM)', cutoff: '90.0%ile', status: effectivePercentile >= 88 ? 'Safe Call' : 'Competitive', chance: effectivePercentile >= 88 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'IMI New Delhi', cutoff: '88.0%ile', status: effectivePercentile >= 85 ? 'Safe Call' : 'Competitive', chance: effectivePercentile >= 85 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'Goa Institute of Management (GIM Goa)', cutoff: '85.0%ile', status: 'Strong Shortlist', chance: effectivePercentile >= 84 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'TAPMI Manipal', cutoff: '85.0%ile', status: 'Strong Shortlist', chance: effectivePercentile >= 84 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'FORE School of Management, New Delhi', cutoff: '83.0%ile', status: 'Safe Convert', chance: effectivePercentile >= 82 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'Great Lakes Chennai (GLIM PGPM/PGDM)', cutoff: '80.0%ile', status: 'Safe Convert', chance: effectivePercentile >= 79 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'LBSIM Delhi (Lal Bahadur Shastri)', cutoff: '82.0%ile', status: 'Safe Convert', chance: effectivePercentile >= 80 ? 'High' : 'Moderate', badge: 'Tier 2' });
-    tierCalls.tier2.push({ name: 'BIMTECH Greater Noida', cutoff: '75.0%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 2' });
-  }
-
-  // Tier 3: Metro PGDM Hubs & Targeted Direct Admissions
-  if (effectivePercentile >= 50.0) {
-    tierCalls.tier3.push({ name: 'New Delhi Institute of Management (NDIM)', cutoff: '65-70%ile', status: 'High Conversion Chance', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'FOSTIIMA Business School, Delhi', cutoff: '65%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'Fortune Institute (FIIB Delhi)', cutoff: '65%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'JIMS Kalkaji (New Delhi)', cutoff: '65-70%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'Pune Institute of Business Management (PIBM)', cutoff: '65-70%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'Lexicon MILE, Pune', cutoff: '60-65%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'JAGSoM Bangalore (Jagdish Sheth)', cutoff: '70%ile', status: 'Strong Call', chance: 'High', badge: 'Tier 3' });
+  // Tier 3: Metro PGDM Hubs & Targeted Admissions
+  if (estimatedPercentile >= 48.0) {
+    tierCalls.tier3.push({ name: 'JAGSoM Bangalore (Jagdish Sheth)', cutoff: '70%ile', status: estimatedPercentile >= 70 ? 'Strong Call' : 'Competitive', chance: estimatedPercentile >= 70 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'Jaipuria Institute of Management (Noida/Jaipur)', cutoff: '70%ile', status: estimatedPercentile >= 68 ? 'Confirmed Call' : 'Competitive', chance: estimatedPercentile >= 68 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'New Delhi Institute of Management (NDIM)', cutoff: '65-70%ile', status: estimatedPercentile >= 65 ? 'High Conversion Chance' : 'Eligible', chance: estimatedPercentile >= 65 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'FOSTIIMA Business School, Delhi', cutoff: '65%ile', status: 'Confirmed Call', chance: estimatedPercentile >= 63 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'Fortune Institute (FIIB Delhi)', cutoff: '65%ile', status: 'Confirmed Call', chance: estimatedPercentile >= 63 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'JIMS Kalkaji (New Delhi)', cutoff: '65-70%ile', status: 'Confirmed Call', chance: estimatedPercentile >= 65 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'Pune Institute of Business Management (PIBM)', cutoff: '65-70%ile', status: 'Confirmed Call', chance: estimatedPercentile >= 65 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'UPES Dehradun (School of Business)', cutoff: '65%ile', status: 'Confirmed Call', chance: estimatedPercentile >= 62 ? 'High' : 'Moderate', badge: 'Tier 3' });
+    tierCalls.tier3.push({ name: 'Lexicon MILE, Pune', cutoff: '60-65%ile', status: 'Confirmed Call', chance: estimatedPercentile >= 60 ? 'High' : 'Moderate', badge: 'Tier 3' });
     tierCalls.tier3.push({ name: 'ISBR Business School, Bangalore', cutoff: '60-65%ile', status: 'Direct Admission Available', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'UPES Dehradun (School of Business)', cutoff: '65%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
     tierCalls.tier3.push({ name: 'Doon Business School (DBS Dehradun)', cutoff: '60%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
-    tierCalls.tier3.push({ name: 'Jaipuria Institute of Management (Noida/Jaipur)', cutoff: '70%ile', status: 'Confirmed Call', chance: 'High', badge: 'Tier 3' });
     tierCalls.tier3.push({ name: 'Poornima University / VGU Jaipur', cutoff: '50-60%ile', status: 'Direct Admission Available', chance: 'High', badge: 'Tier 3' });
   }
 
-  // Flat list for compact widgets
   const collegeCalls = [
     ...tierCalls.tier1,
     ...tierCalls.tier1_5,
@@ -377,20 +585,28 @@ export function calculateCATScore({
     varcScore,
     dilrScore,
     qaScore,
+    varcScaled,
+    dilrScaled,
+    qaScaled,
     totalRaw,
     scaledScore,
     estimatedPercentile: Number(estimatedPercentile).toFixed(2),
-    effectivePercentile: Number(effectivePercentile).toFixed(2),
+    effectivePercentile: Number(estimatedPercentile).toFixed(2),
     varcPercentile: Number(varcPercentile).toFixed(2),
     dilrPercentile: Number(dilrPercentile).toFixed(2),
     qaPercentile: Number(qaPercentile).toFixed(2),
     accuracy,
+    totalQuestions,
     totalAttempted,
     totalCorrect,
     totalWrong,
+    correctMcqCount,
+    wrongMcqCount,
+    correctTitaCount,
+    wrongTitaCount,
     negativePenalty,
-    category,
-    slot,
+    category: catKey,
+    slot: normalizedSlot,
     profileBonus,
     profileStrength,
     collegeCalls,
@@ -398,174 +614,345 @@ export function calculateCATScore({
   };
 }
 
-// Percentile Goal Planner
+// Percentile Goal Planner (Calibrated to 68 Questions / 204 Marks)
 export function calculateGoalPlan(targetPercentile = 99.0) {
   const p = parseFloat(targetPercentile);
   if (p >= 99.9) {
     return {
       targetPercentile: 99.9,
-      targetScore: 115,
-      targetAttempts: 48,
-      targetAccuracy: 92,
-      varc: { targetScore: 46, targetAttempts: 18, accuracy: 90, mcq: 15, tita: 3 },
-      dilr: { targetScore: 38, targetAttempts: 14, accuracy: 95, mcq: 12, tita: 2 },
-      qa: { targetScore: 42, targetAttempts: 16, accuracy: 92, mcq: 14, tita: 2 },
-      strategy: "Target 4 clean RCs + VA summary, 3.5 complete DILR sets, and 16 high-accuracy QA questions with strict negative mark control."
+      targetScore: 111,
+      targetAttempts: 46,
+      targetAccuracy: 91,
+      varc: { targetScore: 44, targetAttempts: 18, accuracy: 89, mcq: 15, tita: 3 },
+      dilr: { targetScore: 34, targetAttempts: 14, accuracy: 93, mcq: 12, tita: 2 },
+      qa: { targetScore: 36, targetAttempts: 14, accuracy: 93, mcq: 12, tita: 2 },
+      strategy: "Target 4 clean RCs + VA summary, 3+ complete DILR sets, and 14 high-accuracy QA questions with strict negative mark control."
     };
   } else if (p >= 99.5) {
     return {
       targetPercentile: 99.5,
-      targetScore: 102,
-      targetAttempts: 42,
+      targetScore: 95,
+      targetAttempts: 41,
       targetAccuracy: 88,
-      varc: { targetScore: 42, targetAttempts: 17, accuracy: 88, mcq: 14, tita: 3 },
-      dilr: { targetScore: 32, targetAttempts: 12, accuracy: 92, mcq: 10, tita: 2 },
-      qa: { targetScore: 35, targetAttempts: 14, accuracy: 88, mcq: 12, tita: 2 },
-      strategy: "Crack 3 full DILR sets without second guessing, maintain 88% accuracy in QA arithmetic/algebra, and 15 attempts in VARC."
+      varc: { targetScore: 40, targetAttempts: 17, accuracy: 86, mcq: 14, tita: 3 },
+      dilr: { targetScore: 28, targetAttempts: 11, accuracy: 91, mcq: 9, tita: 2 },
+      qa: { targetScore: 30, targetAttempts: 13, accuracy: 88, mcq: 11, tita: 2 },
+      strategy: "Crack 2.5–3 full DILR sets without second guessing, maintain 88% accuracy in QA arithmetic/algebra, and 17 attempts in VARC."
     };
   } else if (p >= 99.0) {
     return {
       targetPercentile: 99.0,
-      targetScore: 88,
-      targetAttempts: 37,
+      targetScore: 86,
+      targetAttempts: 38,
       targetAccuracy: 86,
-      varc: { targetScore: 38, targetAttempts: 16, accuracy: 85, mcq: 13, tita: 3 },
-      dilr: { targetScore: 28, targetAttempts: 11, accuracy: 90, mcq: 9, tita: 2 },
-      qa: { targetScore: 30, targetAttempts: 12, accuracy: 87, mcq: 10, tita: 2 },
-      strategy: "Solve 2.5 DILR sets with high precision, lock down 10 correct QA questions, and prioritize high-conviction RC questions."
+      varc: { targetScore: 36, targetAttempts: 16, accuracy: 84, mcq: 13, tita: 3 },
+      dilr: { targetScore: 25, targetAttempts: 11, accuracy: 88, mcq: 9, tita: 2 },
+      qa: { targetScore: 27, targetAttempts: 11, accuracy: 88, mcq: 9, tita: 2 },
+      strategy: "Solve 2.5 DILR sets cleanly, lock down 9–10 correct QA questions, and prioritize high-conviction RC & TITA VA questions."
     };
   } else if (p >= 95.0) {
     return {
       targetPercentile: 95.0,
-      targetScore: 68,
-      targetAttempts: 31,
+      targetScore: 64,
+      targetAttempts: 30,
       targetAccuracy: 82,
       varc: { targetScore: 28, targetAttempts: 13, accuracy: 80, mcq: 10, tita: 3 },
-      dilr: { targetScore: 19, targetAttempts: 8, accuracy: 88, mcq: 7, tita: 1 },
-      qa: { targetScore: 21, targetAttempts: 10, accuracy: 80, mcq: 8, tita: 2 },
-      strategy: "Identify and conquer the 2 easiest DILR sets cleanly, avoid tricky QA traps, and capitalize on Para Jumbles & Odd-One-Out (zero negative marking)."
+      dilr: { targetScore: 18, targetAttempts: 8, accuracy: 86, mcq: 7, tita: 1 },
+      qa: { targetScore: 19, targetAttempts: 9, accuracy: 82, mcq: 7, tita: 2 },
+      strategy: "Conquer the 2 easiest DILR sets cleanly, avoid tricky QA traps, and capitalize on Para Jumbles & Odd-One-Out (zero negative marking)."
     };
   } else if (p >= 90.0) {
     return {
       targetPercentile: 90.0,
-      targetScore: 54,
+      targetScore: 51,
       targetAttempts: 25,
       targetAccuracy: 80,
-      varc: { targetScore: 23, targetAttempts: 11, accuracy: 78, mcq: 9, tita: 2 },
-      dilr: { targetScore: 15, targetAttempts: 6, accuracy: 86, mcq: 5, tita: 1 },
-      qa: { targetScore: 16, targetAttempts: 8, accuracy: 78, mcq: 6, tita: 2 },
-      strategy: "Ensure sectional cutoffs (>15 marks in each section) are secured first, then play to your strongest section."
+      varc: { targetScore: 22, targetAttempts: 11, accuracy: 78, mcq: 9, tita: 2 },
+      dilr: { targetScore: 15, targetAttempts: 7, accuracy: 85, mcq: 6, tita: 1 },
+      qa: { targetScore: 15, targetAttempts: 7, accuracy: 80, mcq: 5, tita: 2 },
+      strategy: "Ensure sectional cutoffs (>15 marks in each section) are secured first, then maximize accuracy in your strongest section."
     };
   } else if (p >= 80.0) {
     return {
       targetPercentile: 80.0,
-      targetScore: 35,
-      targetAttempts: 18,
+      targetScore: 37,
+      targetAttempts: 19,
       targetAccuracy: 75,
-      varc: { targetScore: 14, targetAttempts: 8, accuracy: 70, mcq: 6, tita: 2 },
-      dilr: { targetScore: 10, targetAttempts: 5, accuracy: 75, mcq: 4, tita: 1 },
-      qa: { targetScore: 11, targetAttempts: 5, accuracy: 75, mcq: 4, tita: 1 },
-      strategy: "Disciplined attempt strategy: do not make blind guesses. Attempt 5-6 questions per section that you are 100% confident in."
+      varc: { targetScore: 15, targetAttempts: 8, accuracy: 72, mcq: 6, tita: 2 },
+      dilr: { targetScore: 11, targetAttempts: 5, accuracy: 78, mcq: 4, tita: 1 },
+      qa: { targetScore: 11, targetAttempts: 6, accuracy: 75, mcq: 5, tita: 1 },
+      strategy: "Disciplined attempt strategy: avoid blind MCQ guesses. Attempt 5–8 high-confidence questions per section."
     };
   } else {
     return {
       targetPercentile: 70.0,
-      targetScore: 26,
-      targetAttempts: 14,
+      targetScore: 27,
+      targetAttempts: 15,
       targetAccuracy: 72,
-      varc: { targetScore: 10, targetAttempts: 6, accuracy: 70, mcq: 4, tita: 2 },
+      varc: { targetScore: 11, targetAttempts: 6, accuracy: 70, mcq: 4, tita: 2 },
       dilr: { targetScore: 8, targetAttempts: 4, accuracy: 75, mcq: 3, tita: 1 },
-      qa: { targetScore: 8, targetAttempts: 4, accuracy: 75, mcq: 3, tita: 1 },
-      strategy: "Establish baseline qualifying scores for premier private PGDM colleges (Tier 2/3) across Delhi, Mumbai, Pune, and Bangalore."
+      qa: { targetScore: 8, targetAttempts: 5, accuracy: 72, mcq: 4, tita: 1 },
+      strategy: "Establish solid qualifying scores for premier private PGDM colleges (Tier 2/3) across Delhi, Mumbai, Pune, and Bangalore."
     };
   }
 }
 
-// Digialm Candidate Response Sheet Parser
-export function parseResponseSheetHTML(htmlContent = '') {
-  if (!htmlContent || typeof htmlContent !== 'string') {
-    throw new Error('Please provide valid response sheet HTML content or text.');
+// Helper: Extract field value from Digialm <td>Label</td><td>Value</td> or inline text
+function extractDigialmField(block, labelPattern) {
+  const tdRegex = new RegExp(
+    labelPattern + '\\s*:?\\s*(?:<\\/[^>]+>\\s*)*<td[^>]*>([\\s\\S]*?)<\\/td>',
+    'i'
+  );
+  const tdMatch = block.match(tdRegex);
+  if (tdMatch) {
+    return tdMatch[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
   }
 
-  // Extract candidate details if present
+  const spanRegex = new RegExp(
+    labelPattern + '\\s*:?\\s*(?:<\\/[^>]+>\\s*)*<span[^>]*>([\\s\\S]*?)<\\/span>',
+    'i'
+  );
+  const spanMatch = block.match(spanRegex);
+  if (spanMatch) {
+    return spanMatch[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  const plainRegex = new RegExp(labelPattern + '\\s*:\\s*([^<\\n\\r]+)', 'i');
+  const plainMatch = block.match(plainRegex);
+  if (plainMatch) {
+    return plainMatch[1].replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  return '';
+}
+
+function normalizeMcqOption(raw = '') {
+  const cleaned = String(raw).trim().toUpperCase();
+  if (/^[1-4]$/.test(cleaned)) return cleaned;
+  const map = { A: '1', B: '2', C: '3', D: '4' };
+  if (map[cleaned]) return map[cleaned];
+  const leading = cleaned.match(/^(?:OPTION\s*)?([1-4A-D])\b/);
+  if (leading) return map[leading[1]] || leading[1];
+  return '';
+}
+
+function extractCorrectMcqOption(block) {
+  // Primary Digialm format: <td class="rightAns">... 2. Option text</td>
+  const rightTdMatch = block.match(/<td[^>]*class="[^"]*rightAns[^"]*"[^>]*>([\s\S]*?)<\/td>/i);
+  if (rightTdMatch) {
+    const text = rightTdMatch[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').trim();
+    const numMatch = text.match(/^(?:Ans\.?\s*)?([1-4A-D])(?:\s*[\.\):]|\s|$)/i);
+    if (numMatch) return normalizeMcqOption(numMatch[1]);
+  }
+
+  // Alternative Digialm format: <tr class="rightAns"> or tick.png inside a <td>
+  const rightTrMatch = block.match(/<tr[^>]*class="[^"]*rightAns[^"]*"[^>]*>([\s\S]*?)<\/tr>/i);
+  if (rightTrMatch) {
+    const text = rightTrMatch[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').trim();
+    const numMatch = text.match(/\b([1-4A-D])\s*[\.\)]/);
+    if (numMatch) return normalizeMcqOption(numMatch[1]);
+  }
+
+  const tickTdMatch = block.match(/<td[^>]*>(?:(?!<\/td>)[\s\S])*(?:tick\.png|correct\.png|&#10004;)(?:(?!<\/td>)[\s\S])*<\/td>/i);
+  if (tickTdMatch) {
+    const text = tickTdMatch[0].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').trim();
+    const numMatch = text.match(/^(?:Ans\.?\s*)?([1-4A-D])(?:\s*[\.\):]|\s|$)/i);
+    if (numMatch) return normalizeMcqOption(numMatch[1]);
+  }
+
+  // Explicit field fallback
+  const explicit = extractDigialmField(block, '(?:Correct|Right)\\s*(?:Option|Answer)');
+  return normalizeMcqOption(explicit);
+}
+
+function extractCorrectTitaAnswer(block) {
+  const explicit = extractDigialmField(block, '(?:Possible|Correct|Right)\\s*Answer');
+  if (explicit) return explicit;
+
+  const rightTdMatch = block.match(/<td[^>]*class="[^"]*rightAns[^"]*"[^>]*>([\s\S]*?)<\/td>/i);
+  if (rightTdMatch) {
+    return rightTdMatch[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').trim();
+  }
+  return '';
+}
+
+function matchesTitaAnswer(givenRaw, expectedRaw) {
+  const given = String(givenRaw || '').trim();
+  const expected = String(expectedRaw || '').trim();
+  if (!given || !expected || /^n\/?a$/i.test(expected) || expected === '--') return null;
+
+  // Support multiple acceptable answers (e.g., "12, 13" or "12 OR 13" or "12/13")
+  const candidates = expected
+    .split(/\s*(?:,|\/|;|\bor\b)\s*/i)
+    .map(c => c.trim())
+    .filter(Boolean);
+
+  const givenNum = Number(given);
+  const isGivenNum = given !== '' && !Number.isNaN(givenNum) && Number.isFinite(givenNum);
+
+  for (const cand of candidates) {
+    if (cand.toLowerCase() === given.toLowerCase()) return true;
+    const candNum = Number(cand);
+    if (isGivenNum && cand !== '' && !Number.isNaN(candNum) && Number.isFinite(candNum)) {
+      if (Math.abs(givenNum - candNum) < 1e-6) return true;
+    }
+  }
+  return false;
+}
+
+function detectSectionFromText(text = '') {
+  if (/\bVARC\b|Verbal Ability|Reading Comprehension/i.test(text)) return 'varc';
+  if (/\bDILR\b|\bLRDI\b|Data Interpretation|Logical Reasoning/i.test(text)) return 'dilr';
+  if (/\bQA\b|Quantitative\s*(?:Aptitude|Ability)/i.test(text)) return 'qa';
+  return null;
+}
+
+// Digialm Candidate Response Sheet Parser (TCS iON / cdn.digialm.com HTML)
+export function parseResponseSheetHTML(htmlContent = '') {
+  if (!htmlContent || typeof htmlContent !== 'string') {
+    throw new Error('Please provide valid response sheet HTML content.');
+  }
+
   let candidateName = 'CAT Aspirant';
   let rollNumber = 'CAT2026';
   let testDate = 'CAT 2026';
+  let testTime = '';
   let slot = '1';
 
-  const nameMatch = htmlContent.match(/Candidate Name\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-  if (nameMatch) candidateName = nameMatch[1].replace(/<[^>]+>/g, '').trim();
+  const extractedName = extractDigialmField(htmlContent, 'Candidate\\s*Name');
+  if (extractedName) candidateName = extractedName;
 
-  const rollMatch = htmlContent.match(/Roll Number\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-  if (rollMatch) rollNumber = rollMatch[1].replace(/<[^>]+>/g, '').trim();
+  const extractedRoll = extractDigialmField(htmlContent, '(?:Roll|Application|Registration)\\s*(?:Number|No|ID)');
+  if (extractedRoll) rollNumber = extractedRoll;
 
-  const dateMatch = htmlContent.match(/Test Date\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-  if (dateMatch) testDate = dateMatch[1].replace(/<[^>]+>/g, '').trim();
+  const extractedDate = extractDigialmField(htmlContent, 'Test\\s*Date');
+  if (extractedDate) testDate = extractedDate;
 
-  const timeMatch = htmlContent.match(/Test Time\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-  if (timeMatch) {
-    const timeText = timeMatch[1].toLowerCase();
-    if (timeText.includes('8:30') || timeText.includes('morning')) slot = '1';
-    else if (timeText.includes('12:30') || timeText.includes('afternoon')) slot = '2';
-    else if (timeText.includes('4:30') || timeText.includes('evening')) slot = '3';
+  const extractedTime = extractDigialmField(htmlContent, 'Test\\s*Time');
+  if (extractedTime) {
+    testTime = extractedTime;
+    const timeText = extractedTime.toLowerCase();
+    if (timeText.includes('8:30') || timeText.includes('morning') || timeText.includes('slot 1')) slot = '1';
+    else if (timeText.includes('12:30') || timeText.includes('afternoon') || timeText.includes('slot 2')) slot = '2';
+    else if (timeText.includes('4:30') || timeText.includes('16:30') || timeText.includes('evening') || timeText.includes('slot 3')) slot = '3';
   }
 
   const sectionsData = {
-    varc: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0 },
-    dilr: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0 },
-    qa: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0 }
+    varc: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0, totalQuestions: 0 },
+    dilr: { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0, totalQuestions: 0 },
+    qa:   { correctMcq: 0, wrongMcq: 0, correctTita: 0, wrongTita: 0, unattempted: 0, totalQuestions: 0 }
   };
 
-  const qBlocks = htmlContent.split(/(?=class="question-pnl"|class="section-lbl"|Section\s*:\s*(?:VARC|DILR|QA)|<table class="menu-tbl")/i);
+  // Split HTML cleanly at section headers and question containers without splitting a question in half
+  const hasQuestionPnl = /class="[^"]*question-pnl[^"]*"/i.test(htmlContent);
+  const splitPattern = hasQuestionPnl
+    ? /(?=<div[^>]*class="[^"]*(?:section-lbl|question-pnl)[^"]*")/i
+    : /(?=<div[^>]*class="[^"]*section-lbl[^"]*"|<table[^>]*class="[^"]*questionRowTbl[^"]*")/i;
+
+  const rawBlocks = htmlContent.split(splitPattern);
   let currentSection = 'varc';
+  let totalParsedQuestions = 0;
+  let answerKeysDetected = 0;
+  let unknownTitaCount = 0;
 
-  for (let block of qBlocks) {
-    if (/Section\s*:\s*VARC|Verbal Ability/i.test(block)) currentSection = 'varc';
-    else if (/Section\s*:\s*DILR|Data Interpretation/i.test(block)) currentSection = 'dilr';
-    else if (/Section\s*:\s*QA|Quantitative Aptitude/i.test(block)) currentSection = 'qa';
-
-    const isSa = /Question Type\s*:\s*(?:SA|TITA|Non-MCQ)/i.test(block);
-
-    const statusMatch = block.match(/Status\s*:\s*([^<\n]+)/i);
-    const status = statusMatch ? statusMatch[1].trim() : '';
-
-    const chosenMatch = block.match(/Chosen Option\s*:\s*([^<\n]+)/i);
-    const chosenOption = chosenMatch ? chosenMatch[1].trim() : '';
-
-    const isCorrect = /class="rightAns"|tick\.png|correct\.png|alt="Correct"|&#10004;/i.test(block);
-
-    if (status.includes('Not Answered') || chosenOption === '--' || chosenOption === '') {
-      sectionsData[currentSection].unattempted++;
-    } else if (isCorrect) {
-      if (isSa) sectionsData[currentSection].correctTita++;
-      else sectionsData[currentSection].correctMcq++;
-    } else {
-      if (isSa) sectionsData[currentSection].wrongTita++;
-      else sectionsData[currentSection].wrongMcq++;
+  for (const block of rawBlocks) {
+    // Check if this block introduces a new section
+    const secLblMatch = block.match(/<div[^>]*class="[^"]*section-lbl[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+    if (secLblMatch) {
+      const detected = detectSectionFromText(secLblMatch[1].replace(/<[^>]+>/g, ' '));
+      if (detected) currentSection = detected;
+    } else if (/Section\s*:/i.test(block.slice(0, 250))) {
+      const detected = detectSectionFromText(block.slice(0, 300).replace(/<[^>]+>/g, ' '));
+      if (detected) currentSection = detected;
     }
-  }
 
-  const totalParsed = 
-    sectionsData.varc.correctMcq + sectionsData.varc.wrongMcq + sectionsData.varc.correctTita +
-    sectionsData.dilr.correctMcq + sectionsData.dilr.wrongMcq + sectionsData.dilr.correctTita +
-    sectionsData.qa.correctMcq + sectionsData.qa.wrongMcq + sectionsData.qa.correctTita;
+    // Skip outer container chunks that wrap inner question-pnl blocks
+    if (hasQuestionPnl) {
+      const pnlMatches = block.match(/class="[^"]*question-pnl[^"]*"/gi);
+      if (pnlMatches && pnlMatches.length > 1) {
+        // Only examine the header part for section labels, inner panels appear as subsequent blocks
+        continue;
+      }
+    }
 
-  if (totalParsed === 0) {
-    return getSampleResponseSheet(slot, candidateName);
+    const hasQuestionData =
+      /Question\s*ID/i.test(block) ||
+      /Question\s*Type/i.test(block) ||
+      /Chosen\s*Option/i.test(block) ||
+      /Given\s*Answer/i.test(block);
+    if (!hasQuestionData) continue;
+
+    totalParsedQuestions++;
+    sectionsData[currentSection].totalQuestions++;
+
+    const questionType = extractDigialmField(block, 'Question\\s*Type');
+    const status = extractDigialmField(block, 'Status');
+    const chosenOption = extractDigialmField(block, 'Chosen\\s*Option');
+    const givenAnswer = extractDigialmField(block, 'Given\\s*Answer');
+
+    const isTita =
+      /^(?:SA|TITA|Non-MCQ|NAT)/i.test(questionType) ||
+      (!chosenOption && Boolean(givenAnswer));
+
+    const candidateAns = isTita ? (givenAnswer || chosenOption) : (chosenOption || givenAnswer);
+    const isUnattempted =
+      !candidateAns ||
+      candidateAns === '--' ||
+      candidateAns === '-' ||
+      /^n\/?a$/i.test(candidateAns) ||
+      /^not\s*(?:answered|attempted)/i.test(status);
+
+    if (isUnattempted) {
+      // Check if an answer key still exists in the HTML (for key presence detection)
+      if (!isTita && extractCorrectMcqOption(block)) answerKeysDetected++;
+      else if (isTita && extractCorrectTitaAnswer(block) && !/^n\/?a$/i.test(extractCorrectTitaAnswer(block))) answerKeysDetected++;
+      sectionsData[currentSection].unattempted++;
+      continue;
+    }
+
+    if (isTita) {
+      const expectedTita = extractCorrectTitaAnswer(block);
+      const titaResult = matchesTitaAnswer(candidateAns, expectedTita);
+      if (titaResult === null) {
+        unknownTitaCount++;
+        // TITA carries zero negative marks; treat as unverified wrong (0 marks) so raw score is conservative
+        sectionsData[currentSection].wrongTita++;
+      } else {
+        answerKeysDetected++;
+        if (titaResult) sectionsData[currentSection].correctTita++;
+        else sectionsData[currentSection].wrongTita++;
+      }
+    } else {
+      const correctOpt = extractCorrectMcqOption(block);
+      const chosenOpt = normalizeMcqOption(candidateAns);
+      if (correctOpt) answerKeysDetected++;
+
+      if (correctOpt && chosenOpt && chosenOpt === correctOpt) {
+        sectionsData[currentSection].correctMcq++;
+      } else if (correctOpt && chosenOpt) {
+        sectionsData[currentSection].wrongMcq++;
+      } else {
+        sectionsData[currentSection].unattempted++;
+      }
+    }
   }
 
   return {
     candidateName,
     rollNumber,
     testDate,
+    testTime,
     slot,
     varc: sectionsData.varc,
     dilr: sectionsData.dilr,
-    qa: sectionsData.qa
+    qa: sectionsData.qa,
+    totalParsedQuestions,
+    hasAnswerKey: answerKeysDetected > 0,
+    unknownTitaCount
   };
 }
 
-// Generate Realistic Sample CAT Response Sheet Data
+// Generate Realistic Sample CAT Response Sheet Data (68 Questions / 204 Marks)
 export function getSampleResponseSheet(slot = '1', name = 'Rahul Sharma') {
   return {
     candidateName: name,
@@ -584,12 +971,12 @@ export function getSampleResponseSheet(slot = '1', name = 'Rahul Sharma') {
     },
     dilr: {
       correctMcq: 9,
-      wrongMcq: 1,
+      wrongMcq: 2,
       correctTita: 2,
       wrongTita: 1,
-      unattempted: 7,
-      totalQuestions: 20,
-      score: (9 * 3) - 1 + (2 * 3) // 32 marks
+      unattempted: 8,
+      totalQuestions: 22,
+      score: (9 * 3) - 2 + (2 * 3) // 31 marks
     },
     qa: {
       correctMcq: 11,
@@ -600,8 +987,11 @@ export function getSampleResponseSheet(slot = '1', name = 'Rahul Sharma') {
       totalQuestions: 22,
       score: (11 * 3) - 2 + (2 * 3) // 37 marks
     },
-    totalRaw: 111,
-    summary: 'Analyzed all 66 questions from official digialm CDN response sheet.'
+    totalRaw: 110,
+    totalParsedQuestions: 68,
+    hasAnswerKey: true,
+    unknownTitaCount: 0,
+    summary: 'Analyzed all 68 questions from sample official digialm CDN response sheet.'
   };
 }
 

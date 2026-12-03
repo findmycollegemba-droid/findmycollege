@@ -7,7 +7,7 @@ export function renderToolsPage(activeSub = 'cat') {
     cat: {
       badge: '⚡ CAT 2026 Score Calculator, Response Sheet Scanner & Slot Normalization Engine',
       title: 'CAT Score Calculator 2026: Response Sheet, Percentile & College Predictor',
-      subtitle: 'Calculate your CAT 2026 raw score from your official candidate response sheet link (cdn.digialm.com) or sectional attempts. Get your estimated percentile through slot normalization (+3/-1 marking) and forecast interview calls for 21 IIMs and 50+ premier B-schools categorized as Ambitious, Moderate, or Safe.'
+      subtitle: 'Calculate your CAT 2026 raw score from your official candidate response sheet link (cdn.digialm.com) or sectional attempts. Get your estimated percentile through slot normalization (+3/-1 marking across 68 questions / 204 marks) and forecast interview calls for 21 IIMs and 50+ premier B-schools.'
     },
     xat: {
       badge: '🎯 Official XLRI Negative Marking & Unattempt Penalty Engine',
@@ -124,7 +124,7 @@ export function renderToolsPage(activeSub = 'cat') {
                   <button type="button" class="quick-sample-btn" id="btnLoadSampleSlot2">
                     <span>⚡ Try Sample Slot 2 Response Sheet</span>
                   </button>
-                  <span class="helper-hint">Instant 66-question analysis with zero upload delay</span>
+                  <span class="helper-hint">Instant 68-question analysis with zero upload delay</span>
                 </div>
 
                 <!-- URL Guide Callout -->
@@ -150,6 +150,9 @@ export function renderToolsPage(activeSub = 'cat') {
                 </div>
               </div>
             </div>
+
+            <!-- Inline Scanner Error Banner (shown if URL/HTML fails validation or lacks answer key) -->
+            <div id="catScanErrorBanner" style="display: none; margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 0.9rem; font-weight: 500;"></div>
 
             <!-- MODE 2 CONTAINER: HTML SOURCE SCANNER -->
             <div class="cat-mode-content" id="modeContainerSource" style="display:none;">
@@ -221,29 +224,29 @@ export function renderToolsPage(activeSub = 'cat') {
                       <span class="sec-tag blue">Section 1 • VARC</span>
                       <h4 class="sec-title">Verbal Ability & Reading Comprehension</h4>
                     </div>
-                    <span class="sec-meta-badge">24 Qs (19 MCQ + 5 TITA) • 72 Marks</span>
+                    <span class="sec-meta-badge">24 Qs (18–19 MCQ + 5–6 TITA) • 72 Marks</span>
                   </div>
                   <div class="inputs-row-4">
                     <div class="form-field">
                       <label>Correct MCQ (+3)</label>
-                      <input type="number" id="catVarcCorrectMcq" min="0" max="19" value="12" class="score-input" />
+                      <input type="number" id="catVarcCorrectMcq" min="0" max="24" value="12" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Wrong MCQ (-1)</label>
-                      <input type="number" id="catVarcWrongMcq" min="0" max="19" value="4" class="score-input" />
+                      <input type="number" id="catVarcWrongMcq" min="0" max="24" value="4" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Correct TITA (+3)</label>
-                      <input type="number" id="catVarcCorrectTita" min="0" max="5" value="2" class="score-input" />
+                      <input type="number" id="catVarcCorrectTita" min="0" max="10" value="2" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Wrong TITA (0)</label>
-                      <input type="number" id="catVarcWrongTita" min="0" max="5" value="1" class="score-input" />
+                      <input type="number" id="catVarcWrongTita" min="0" max="10" value="1" class="score-input" />
                     </div>
                   </div>
                   <div class="sec-live-metric-row">
                     <span class="metric-live-label">VARC Raw Score: <strong id="varcLiveScore">38</strong> / 72</span>
-                    <span class="metric-live-sub" id="varcLivePercentile">~97.5 %ile</span>
+                    <span class="metric-live-sub" id="varcLivePercentile">~98.75 %ile</span>
                   </div>
                 </div>
 
@@ -254,29 +257,29 @@ export function renderToolsPage(activeSub = 'cat') {
                       <span class="sec-tag yellow">Section 2 • DILR</span>
                       <h4 class="sec-title">Data Interpretation & Logical Reasoning</h4>
                     </div>
-                    <span class="sec-meta-badge">20 Qs (15 MCQ + 5 TITA) • 60 Marks</span>
+                    <span class="sec-meta-badge">22 Qs (16–17 MCQ + 5–6 TITA) • 66 Marks</span>
                   </div>
                   <div class="inputs-row-4">
                     <div class="form-field">
                       <label>Correct MCQ (+3)</label>
-                      <input type="number" id="catDilrCorrectMcq" min="0" max="15" value="8" class="score-input" />
+                      <input type="number" id="catDilrCorrectMcq" min="0" max="22" value="8" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Wrong MCQ (-1)</label>
-                      <input type="number" id="catDilrWrongMcq" min="0" max="15" value="2" class="score-input" />
+                      <input type="number" id="catDilrWrongMcq" min="0" max="22" value="2" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Correct TITA (+3)</label>
-                      <input type="number" id="catDilrCorrectTita" min="0" max="5" value="1" class="score-input" />
+                      <input type="number" id="catDilrCorrectTita" min="0" max="10" value="1" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Wrong TITA (0)</label>
-                      <input type="number" id="catDilrWrongTita" min="0" max="5" value="1" class="score-input" />
+                      <input type="number" id="catDilrWrongTita" min="0" max="10" value="1" class="score-input" />
                     </div>
                   </div>
                   <div class="sec-live-metric-row">
-                    <span class="metric-live-label">DILR Raw Score: <strong id="dilrLiveScore">25</strong> / 60</span>
-                    <span class="metric-live-sub" id="dilrLivePercentile">~98.0 %ile</span>
+                    <span class="metric-live-label">DILR Raw Score: <strong id="dilrLiveScore">25</strong> / 66</span>
+                    <span class="metric-live-sub" id="dilrLivePercentile">~97.25 %ile</span>
                   </div>
                 </div>
 
@@ -287,29 +290,29 @@ export function renderToolsPage(activeSub = 'cat') {
                       <span class="sec-tag green">Section 3 • QA</span>
                       <h4 class="sec-title">Quantitative Aptitude</h4>
                     </div>
-                    <span class="sec-meta-badge">22 Qs (17 MCQ + 5 TITA) • 66 Marks</span>
+                    <span class="sec-meta-badge">22 Qs (16–17 MCQ + 5–6 TITA) • 66 Marks</span>
                   </div>
                   <div class="inputs-row-4">
                     <div class="form-field">
                       <label>Correct MCQ (+3)</label>
-                      <input type="number" id="catQaCorrectMcq" min="0" max="17" value="9" class="score-input" />
+                      <input type="number" id="catQaCorrectMcq" min="0" max="22" value="9" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Wrong MCQ (-1)</label>
-                      <input type="number" id="catQaWrongMcq" min="0" max="17" value="2" class="score-input" />
+                      <input type="number" id="catQaWrongMcq" min="0" max="22" value="2" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Correct TITA (+3)</label>
-                      <input type="number" id="catQaCorrectTita" min="0" max="5" value="2" class="score-input" />
+                      <input type="number" id="catQaCorrectTita" min="0" max="10" value="2" class="score-input" />
                     </div>
                     <div class="form-field">
                       <label>Wrong TITA (0)</label>
-                      <input type="number" id="catQaWrongTita" min="0" max="5" value="1" class="score-input" />
+                      <input type="number" id="catQaWrongTita" min="0" max="10" value="1" class="score-input" />
                     </div>
                   </div>
                   <div class="sec-live-metric-row">
                     <span class="metric-live-label">QA Raw Score: <strong id="qaLiveScore">31</strong> / 66</span>
-                    <span class="metric-live-sub" id="qaLivePercentile">~98.0 %ile</span>
+                    <span class="metric-live-sub" id="qaLivePercentile">~99.00 %ile</span>
                   </div>
                 </div>
               </div>
@@ -531,11 +534,11 @@ export function renderToolsPage(activeSub = 'cat') {
 
                 <div class="score-summary-grid">
                   <div class="summary-metric">
-                    <div class="s-val text-blue" id="catResTotalRaw">85</div>
-                    <div class="s-lbl">Raw Score / 198</div>
+                    <div class="s-val text-blue" id="catResTotalRaw">94</div>
+                    <div class="s-lbl">Raw Score / 204</div>
                   </div>
                   <div class="summary-metric">
-                    <div class="s-val text-green" id="catResScaled">85.00</div>
+                    <div class="s-val text-green" id="catResScaled">90.79</div>
                     <div class="s-lbl">Scaled Score</div>
                   </div>
                   <div class="summary-metric">
@@ -543,7 +546,7 @@ export function renderToolsPage(activeSub = 'cat') {
                     <div class="s-lbl">Attempt Accuracy</div>
                   </div>
                   <div class="summary-metric">
-                    <div class="s-val text-coral" id="catResAttempts">47 / 66</div>
+                    <div class="s-val text-coral" id="catResAttempts">47 / 68</div>
                     <div class="s-lbl">Total Attempts</div>
                   </div>
                 </div>
@@ -703,8 +706,8 @@ export function renderToolsPage(activeSub = 'cat') {
               <div class="edu-block-header">
                 <div class="edu-icon-badge">📊</div>
                 <div>
-                  <h3>CAT 2026 Marks vs Percentile Target Breakdown (198 Max Marks)</h3>
-                  <p>Verified historical benchmarks across 66-question CAT administrations (~2.9 Lakh candidates)</p>
+                  <h3>CAT 2026 Marks vs Percentile Target Breakdown (204 Max Marks)</h3>
+                  <p>Verified historical benchmarks across 68-question CAT administrations (~2.9 Lakh candidates)</p>
                 </div>
               </div>
 
@@ -713,9 +716,9 @@ export function renderToolsPage(activeSub = 'cat') {
                   <thead>
                     <tr>
                       <th>Target Percentile</th>
-                      <th>Overall Raw Marks (198M)</th>
+                      <th>Overall Scaled Marks (204M)</th>
                       <th>VARC Target (72M)</th>
-                      <th>DILR Target (60M)</th>
+                      <th>DILR Target (66M)</th>
                       <th>QA Target (66M)</th>
                       <th>Top Eligible Institutions</th>
                     </tr>
@@ -723,66 +726,66 @@ export function renderToolsPage(activeSub = 'cat') {
                   <tbody>
                     <tr>
                       <td><strong style="color: #6B2CF5;">99.9+ %ile</strong></td>
-                      <td><strong>110 – 125+ Marks</strong></td>
+                      <td><strong>111+ Marks</strong></td>
                       <td>46+ Marks</td>
+                      <td>36+ Marks</td>
                       <td>38+ Marks</td>
-                      <td>42+ Marks</td>
                       <td><a href="/colleges/iim-ahmedabad" class="cat-table-link">IIM Ahmedabad</a>, <a href="/colleges/iim-bangalore" class="cat-table-link">IIM Bangalore</a>, <a href="/colleges/iim-calcutta" class="cat-table-link">IIM Calcutta</a>, <a href="/colleges/fms-delhi" class="cat-table-link">FMS Delhi</a></td>
                     </tr>
                     <tr>
                       <td><strong style="color: #6B2CF5;">99.5+ %ile</strong></td>
-                      <td><strong>95 – 109 Marks</strong></td>
+                      <td><strong>95 – 110 Marks</strong></td>
                       <td>42+ Marks</td>
                       <td>32+ Marks</td>
-                      <td>35+ Marks</td>
+                      <td>34+ Marks</td>
                       <td><a href="/colleges/iim-lucknow" class="cat-table-link">IIM Lucknow</a>, <a href="/colleges/iim-kozhikode" class="cat-table-link">IIM Kozhikode</a>, <a href="/colleges/spjimr-mumbai" class="cat-table-link">SPJIMR Mumbai</a></td>
                     </tr>
                     <tr>
                       <td><strong style="color: #6B2CF5;">99.0+ %ile</strong></td>
-                      <td><strong>82 – 94 Marks</strong></td>
+                      <td><strong>85 – 94 Marks</strong></td>
                       <td>38+ Marks</td>
-                      <td>28+ Marks</td>
+                      <td>29+ Marks</td>
                       <td>30+ Marks</td>
                       <td><a href="/colleges/iim-indore" class="cat-table-link">IIM Indore</a>, <a href="/colleges/mdi-gurgaon" class="cat-table-link">MDI Gurgaon</a>, <a href="/colleges/iit-bombay-sjmsom" class="cat-table-link">SJMSOM IIT Bombay</a></td>
                     </tr>
                     <tr>
                       <td><strong>98.0+ %ile</strong></td>
-                      <td>75 – 81 Marks</td>
+                      <td>77 – 84 Marks</td>
                       <td>34+ Marks</td>
-                      <td>24+ Marks</td>
+                      <td>25+ Marks</td>
                       <td>26+ Marks</td>
                       <td><a href="/colleges/iift-delhi" class="cat-table-link">IIFT Delhi</a>, <a href="/colleges/iim-shillong" class="cat-table-link">IIM Shillong</a>, <a href="/colleges/iim-udaipur" class="cat-table-link">CAP IIMs (Udaipur, Trichy)</a></td>
                     </tr>
                     <tr>
                       <td><strong>95.0+ %ile</strong></td>
-                      <td>60 – 74 Marks</td>
-                      <td>28+ Marks</td>
-                      <td>19+ Marks</td>
+                      <td>63 – 76 Marks</td>
+                      <td>29+ Marks</td>
                       <td>21+ Marks</td>
+                      <td>22+ Marks</td>
                       <td><a href="/colleges/iim-raipur" class="cat-table-link">IIM Raipur</a>, <a href="/colleges/iim-ranchi" class="cat-table-link">IIM Ranchi</a>, <a href="/colleges/dse-delhi" class="cat-table-link">DSE Delhi</a>, <a href="/colleges/dms-iit-delhi" class="cat-table-link">DMS IIT Delhi</a></td>
                     </tr>
                     <tr>
                       <td><strong>90.0+ %ile</strong></td>
-                      <td>48 – 59 Marks</td>
-                      <td>23+ Marks</td>
-                      <td>15+ Marks</td>
-                      <td>16+ Marks</td>
+                      <td>50 – 62 Marks</td>
+                      <td>24+ Marks</td>
+                      <td>17+ Marks</td>
+                      <td>17+ Marks</td>
                       <td><a href="/colleges/imt-ghaziabad" class="cat-table-link">IMT Ghaziabad</a>, <a href="/colleges/imi-new-delhi" class="cat-table-link">IMI New Delhi</a>, <a href="/colleges/gim-goa" class="cat-table-link">GIM Goa</a>, Baby IIMs</td>
                     </tr>
                     <tr>
                       <td><strong>85.0+ %ile</strong></td>
-                      <td>38 – 47 Marks</td>
-                      <td>18+ Marks</td>
-                      <td>12+ Marks</td>
-                      <td>13+ Marks</td>
+                      <td>42 – 49 Marks</td>
+                      <td>20+ Marks</td>
+                      <td>14+ Marks</td>
+                      <td>14+ Marks</td>
                       <td><a href="/colleges/tapmi-manipal" class="cat-table-link">TAPMI Manipal</a>, <a href="/colleges/fore-school-delhi" class="cat-table-link">FORE School</a>, <a href="/colleges/great-lakes-chennai" class="cat-table-link">Great Lakes Chennai</a>, <a href="/colleges/lbsim-delhi" class="cat-table-link">LBSIM</a></td>
                     </tr>
                     <tr>
                       <td><strong>80.0+ %ile</strong></td>
-                      <td>32 – 37 Marks</td>
-                      <td>14+ Marks</td>
-                      <td>10+ Marks</td>
-                      <td>10+ Marks</td>
+                      <td>36 – 41 Marks</td>
+                      <td>17+ Marks</td>
+                      <td>12+ Marks</td>
+                      <td>11+ Marks</td>
                       <td><a href="/colleges/bimtech-noida" class="cat-table-link">BIMTECH Greater Noida</a>, <a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya</a>, <a href="/colleges/irma-anand" class="cat-table-link">IRMA Anand</a></td>
                     </tr>
                     <tr>
@@ -1253,14 +1256,14 @@ export function renderToolsPage(activeSub = 'cat') {
                 <details class="faq-item" open>
                   <summary class="faq-question">Which is the best free CAT score calculator from response sheet?</summary>
                   <div class="faq-answer">
-                    The FindMyBSchool CAT Score Calculator is widely regarded as the most accurate free evaluation tool. It enables direct scanning of your official candidate response sheet link hosted on <code>cdn.digialm.com</code> via <a href="https://iimcat.ac.in" target="_blank" rel="noopener">iimcat.ac.in</a>, audits all 66 questions in under two seconds using the official +3 / -1 / 0 marking scheme, executes equipercentile normalization across Slots 1, 2, and 3, and forecasts interview call probabilities for 21 IIMs and 50+ premier B-schools without mandatory registration.
+                    The FindMyBSchool CAT Score Calculator is widely regarded as the most accurate free evaluation tool. It enables direct scanning of your official candidate response sheet link hosted on <code>cdn.digialm.com</code> via <a href="https://iimcat.ac.in" target="_blank" rel="noopener">iimcat.ac.in</a>, audits all 68 questions in under two seconds using the official +3 / -1 / 0 marking scheme, executes equipercentile normalization across Slots 1, 2, and 3, and forecasts interview call probabilities for 21 IIMs and 50+ premier B-schools.
                   </div>
                 </details>
 
                 <details class="faq-item">
                   <summary class="faq-question">What is the official formula to calculate CAT 2026 raw score?</summary>
                   <div class="faq-answer">
-                    The official CAT raw score formula across all 66 questions is: <code>Raw Score = (3 × Correct MCQs) + (3 × Correct Non-MCQs/TITA) − (1 × Incorrect MCQs) − (0 × Incorrect Non-MCQs)</code>. Unattempted questions carry zero penalty. The maximum achievable raw score is 198 marks across VARC (72 marks), DILR (60 marks), and QA (66 marks).
+                    The official CAT raw score formula across all 68 questions is: <code>Raw Score = (3 × Correct MCQs) + (3 × Correct Non-MCQs/TITA) − (1 × Incorrect MCQs) − (0 × Incorrect Non-MCQs)</code>. Unattempted questions carry zero penalty. The maximum achievable raw score is 204 marks across VARC (72 marks), DILR (66 marks), and QA (66 marks).
                   </div>
                 </details>
 
@@ -1281,7 +1284,7 @@ export function renderToolsPage(activeSub = 'cat') {
                 <details class="faq-item">
                   <summary class="faq-question">What is the difference between CAT raw score, scaled score, and percentile?</summary>
                   <div class="faq-answer">
-                    Your Raw Score is the direct marks (+3/-1/0) earned out of 198. The Scaled Score is mathematically adjusted through equipercentile equating to account for slight difficulty variations among Slot 1, Slot 2, and Slot 3. Your Percentile indicates the percentage of total candidates nationwide who scored equal to or lower than your scaled score.
+                    Your Raw Score is the direct marks (+3/-1/0) earned out of 204. The Scaled Score is mathematically adjusted through section-wise slot normalization to account for difficulty variations among Slot 1, Slot 2, and Slot 3. Your Percentile indicates the percentage of total candidates nationwide who scored equal to or lower than your scaled score.
                   </div>
                 </details>
 
@@ -1295,7 +1298,7 @@ export function renderToolsPage(activeSub = 'cat') {
                 <details class="faq-item">
                   <summary class="faq-question">What raw score is needed for 99+ percentile in CAT 2026?</summary>
                   <div class="faq-answer">
-                    Based on historical 66-question test administrations (~2.9 lakh candidates), an overall raw score of 82 to 94 marks out of 198 (~42%–48% aggregate marks) typically scales to the 99.0+ percentile. An estimated 60 to 74 marks corresponds to ~95 percentile, and 48 to 59 marks corresponds to ~90 percentile, depending on slot difficulty.
+                    Based on recent 68-question test administrations (~2.9 lakh candidates), an overall scaled score of 85 to 94 marks out of 204 (~42%–46% aggregate marks) typically corresponds to the 99.0+ percentile. An estimated 63 to 76 marks corresponds to ~95 percentile, and 50 to 62 marks corresponds to ~90 percentile, depending on slot difficulty.
                   </div>
                 </details>
 
@@ -1678,7 +1681,7 @@ export function renderToolsPage(activeSub = 'cat') {
           <div class="cat-aeo-summary-box" style="background: #F8FAFC; border-left: 4px solid #6B2CF5; padding: 18px 22px; border-radius: 0 10px 10px 0; margin-bottom: 24px; font-size: 0.95rem; color: #334155; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
             <p style="margin: 0 0 6px; font-weight: 800; color: #0F172A; font-size: 1rem;">⚡ Quick Answer: How to Calculate CAT Score from Response Sheet</p>
             <p style="margin: 0; line-height: 1.6;">
-              To calculate your CAT raw score, tally your answers across VARC (24 Qs), DILR (20 Qs), and QA (22 Qs). Apply the official formula: <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Raw Score = (3 × Correct MCQs) + (3 × Correct TITA) − (1 × Incorrect MCQs) − (0 × Incorrect TITA)</code>. Unattempted questions carry zero penalty. Slot difficulty is equated using IIM equipercentile normalization. Paste your official <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">cdn.digialm.com</code> response sheet link above for an automated 66-question audit in 2 seconds.
+              To calculate your CAT raw score, tally your answers across VARC (24 Qs), DILR (22 Qs), and QA (22 Qs). Apply the official formula: <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Raw Score = (3 × Correct MCQs) + (3 × Correct TITA) − (1 × Incorrect MCQs) − (0 × Incorrect TITA)</code>. Unattempted questions carry zero penalty. Slot difficulty is equated using IIM sectional normalization. Paste your official <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">cdn.digialm.com</code> response sheet link above for an automated 68-question audit in 2 seconds.
             </p>
           </div>
 

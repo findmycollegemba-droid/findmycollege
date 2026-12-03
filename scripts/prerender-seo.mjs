@@ -639,7 +639,7 @@ const coreRoutes = [
             'Automated Digialm candidate response sheet URL scanning (cdn.digialm.com)',
             'CAT 2026 Answer Key & Raw Score Calculator with +3 / -1 / 0 Marking Scheme',
             'Equipercentile slot normalization across Slot 1, Slot 2, and Slot 3',
-            'Sectional raw to scaled score conversion for VARC (72M), DILR (60M), QA (66M)',
+            'Sectional raw to scaled score conversion for VARC (72M), DILR (66M), QA (66M)',
             'Estimated All-India percentile calculation based on ~2.9 lakh test-takers',
             'Interview call probability prediction for 21 IIMs and 50+ premier MBA/PGDM colleges',
             'Category-wise cutoff matching across General, NC-OBC, EWS, SC, ST, PwD',
@@ -672,7 +672,7 @@ const coreRoutes = [
               '@type': 'HowToStep',
               'position': 2,
               'name': 'Scan or Enter Sectional Attempts',
-              'text': 'Paste your Digialm link for automated 66-question parsing, paste raw HTML source code, or input your sectional attempts manually.',
+              'text': 'Paste your Digialm link for automated 68-question parsing, paste raw HTML source code, or input your sectional attempts manually.',
               'url': `${BASE_URL}/tools/cat-college-predictor#step2`
             },
             {
@@ -707,7 +707,7 @@ const coreRoutes = [
               'name': 'Which is the best free CAT score calculator from response sheet?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'The FindMyBSchool CAT Score Calculator is widely regarded as the most accurate free evaluation tool. It enables direct scanning of your official candidate response sheet link hosted on cdn.digialm.com via iimcat.ac.in, audits all 66 questions in under two seconds using the official +3 / -1 / 0 marking scheme, executes equipercentile normalization across Slots 1, 2, and 3, and forecasts interview call probabilities for 21 IIMs and 50+ premier B-schools without mandatory registration.'
+                'text': 'The FindMyBSchool CAT Score Calculator is widely regarded as the most accurate free evaluation tool. It enables direct scanning of your official candidate response sheet link hosted on cdn.digialm.com via iimcat.ac.in, audits all 68 questions in under two seconds using the official +3 / -1 / 0 marking scheme, executes section-wise slot normalization across Slots 1, 2, and 3, and forecasts interview call probabilities for 21 IIMs and 50+ premier B-schools.'
               }
             },
             {
@@ -715,7 +715,7 @@ const coreRoutes = [
               'name': 'What is the official formula to calculate CAT 2026 raw score?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'The official CAT raw score formula across all 66 questions is: Raw Score = (3 × Correct MCQs) + (3 × Correct Non-MCQs/TITA) − (1 × Incorrect MCQs) − (0 × Incorrect Non-MCQs). Unattempted questions carry zero penalty. The maximum achievable raw score is 198 marks across VARC (72 marks), DILR (60 marks), and QA (66 marks).'
+                'text': 'The official CAT raw score formula across all 68 questions is: Raw Score = (3 × Correct MCQs) + (3 × Correct Non-MCQs/TITA) − (1 × Incorrect MCQs) − (0 × Incorrect Non-MCQs). Unattempted questions carry zero penalty. The maximum achievable raw score is 204 marks across VARC (72 marks), DILR (66 marks), and QA (66 marks).'
               }
             },
             {
@@ -739,7 +739,7 @@ const coreRoutes = [
               'name': 'What is the difference between CAT raw score, scaled score, and percentile?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Your Raw Score is the direct marks (+3/-1/0) earned out of 198. The Scaled Score is mathematically adjusted through equipercentile equating to account for slight difficulty variations among Slot 1, Slot 2, and Slot 3. Your Percentile indicates the percentage of total candidates nationwide who scored equal to or lower than your scaled score.'
+                'text': 'Your Raw Score is the direct marks (+3/-1/0) earned out of 204. The Scaled Score is mathematically adjusted through section-wise slot normalization to account for difficulty variations among Slot 1, Slot 2, and Slot 3. Your Percentile indicates the percentage of total candidates nationwide who scored equal to or lower than your scaled score.'
               }
             },
             {
@@ -755,7 +755,7 @@ const coreRoutes = [
               'name': 'What raw score is needed for 99+ percentile in CAT 2026?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Based on historical 66-question test administrations (~2.9 lakh candidates), an overall raw score of 82 to 94 marks out of 198 (~42%–48% aggregate marks) typically scales to the 99.0+ percentile. An estimated 60 to 74 marks corresponds to ~95 percentile, and 48 to 59 marks corresponds to ~90 percentile, depending on slot difficulty.'
+                'text': 'Based on recent 68-question test administrations (~2.9 lakh candidates), an overall scaled score of 85 to 94 marks out of 204 (~42%–46% aggregate marks) typically corresponds to the 99.0+ percentile. An estimated 63 to 76 marks corresponds to ~95 percentile, and 50 to 62 marks corresponds to ~90 percentile, depending on slot difficulty.'
               }
             },
             {
@@ -1009,7 +1009,7 @@ function generateCatCalculatorBodyHtml() {
       <div style="background: #F8FAFC; border-left: 4px solid #6B2CF5; padding: 16px 20px; border-radius: 0 10px 10px 0; margin-bottom: 24px; font-size: 0.95rem; color: #334155; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
         <p style="margin: 0 0 6px; font-weight: 800; color: #0F172A; font-size: 1rem;">⚡ Quick Answer: How to Calculate CAT Score from Response Sheet</p>
         <p style="margin: 0; line-height: 1.6;">
-          To calculate your CAT raw score, tally your answers across VARC (24 Qs), DILR (20 Qs), and QA (22 Qs). Apply the official formula: <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Raw Score = (3 × Correct MCQs) + (3 × Correct TITA) − (1 × Incorrect MCQs) − (0 × Incorrect TITA)</code>. Unattempted questions carry zero penalty. Slot difficulty is equated using IIM equipercentile normalization. Paste your official <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">cdn.digialm.com</code> response sheet link below for an automated 66-question audit in 2 seconds.
+          To calculate your CAT raw score, tally your answers across VARC (24 Qs), DILR (22 Qs), and QA (22 Qs). Apply the official formula: <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Raw Score = (3 × Correct MCQs) + (3 × Correct TITA) − (1 × Incorrect MCQs) − (0 × Incorrect TITA)</code>. Unattempted questions carry zero penalty. Slot difficulty is equated using IIM sectional normalization. Paste your official <code style="background: #EEF2FF; color: #4338CA; padding: 2px 6px; border-radius: 4px; font-weight: 600;">cdn.digialm.com</code> response sheet link below for an automated 68-question audit in 2 seconds.
         </p>
       </div>
 
@@ -1134,28 +1134,28 @@ function generateCatCalculatorBodyHtml() {
             <div style="border: 1px solid #FEF08A; border-radius: 10px; padding: 16px; background: #FEFCE8;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <strong style="color: #A16207; font-size: 0.95rem;">Section 2: DILR</strong>
-                <span style="font-size: 0.75rem; background: #FEF9C3; color: #854D0E; padding: 2px 8px; border-radius: 4px; font-weight: 700;">20 Qs • 60 Marks</span>
+                <span style="font-size: 0.75rem; background: #FEF9C3; color: #854D0E; padding: 2px 8px; border-radius: 4px; font-weight: 700;">22 Qs • 66 Marks</span>
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.85rem;">
                 <div>
                   <label style="display: block; color: #475569; margin-bottom: 4px;">Correct MCQ (+3)</label>
-                  <input type="number" value="8" min="0" max="15" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
+                  <input type="number" value="8" min="0" max="22" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
                 </div>
                 <div>
                   <label style="display: block; color: #475569; margin-bottom: 4px;">Wrong MCQ (-1)</label>
-                  <input type="number" value="2" min="0" max="15" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
+                  <input type="number" value="2" min="0" max="22" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
                 </div>
                 <div>
                   <label style="display: block; color: #475569; margin-bottom: 4px;">Correct TITA (+3)</label>
-                  <input type="number" value="1" min="0" max="5" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
+                  <input type="number" value="1" min="0" max="10" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
                 </div>
                 <div>
                   <label style="display: block; color: #475569; margin-bottom: 4px;">Wrong TITA (0)</label>
-                  <input type="number" value="1" min="0" max="5" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
+                  <input type="number" value="1" min="0" max="10" style="width: 100%; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box;" />
                 </div>
               </div>
               <div style="margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: #1E293B;">
-                Raw Score: <span style="color: #CA8A04;">25 Marks</span> / 60 (~98.0 %ile)
+                Raw Score: <span style="color: #CA8A04;">25 Marks</span> / 66 (~97.25 %ile)
               </div>
             </div>
 
@@ -1202,7 +1202,7 @@ function generateCatCalculatorBodyHtml() {
               <div style="display: flex; gap: 20px; flex-wrap: wrap;">
                 <div style="text-align: center;">
                   <div style="font-size: 1.6rem; font-weight: 800; color: #60A5FA;">94</div>
-                  <div style="font-size: 0.75rem; color: #94A3B8;">Raw Score / 198</div>
+                  <div style="font-size: 0.75rem; color: #94A3B8;">Raw Score / 204</div>
                 </div>
                 <div style="text-align: center;">
                   <div style="font-size: 1.6rem; font-weight: 800; color: #4ADE80;">94.20</div>
@@ -1298,7 +1298,7 @@ function generateCatCalculatorBodyHtml() {
 
         <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 20px 0 10px;">The Official CAT 2026 Marking Scheme (+3, -1, 0 Scheme)</h3>
         <p style="color: #475569; font-size: 1rem; line-height: 1.7; margin: 0 0 16px;">
-          The CAT question paper consists of exactly 66 questions partitioned into two distinct answer formats: Multiple Choice Questions (MCQs) and Non-MCQ Type In The Answer (TITA) questions. Each format has a distinct penalty model:
+          The CAT question paper consists of 68 questions partitioned into two distinct answer formats: Multiple Choice Questions (MCQs) and Non-MCQ Type In The Answer (TITA) questions. Each format has a distinct penalty model:
         </p>
 
         <div style="overflow-x: auto; margin-bottom: 20px;">
@@ -1328,8 +1328,8 @@ function generateCatCalculatorBodyHtml() {
                 <td style="padding: 12px 16px; font-size: 0.85rem; color: #475569;">Zero downside; candidates should attempt 100% of TITA questions.</td>
               </tr>
               <tr style="background: #FFFFFF;">
-                <td style="padding: 12px 16px;"><strong>Total Paper (66 Questions)</strong></td>
-                <td style="padding: 12px 16px; font-weight: 700;">Max: 198 Marks</td>
+                <td style="padding: 12px 16px;"><strong>Total Paper (68 Questions)</strong></td>
+                <td style="padding: 12px 16px; font-weight: 700;">Max: 204 Marks</td>
                 <td style="padding: 12px 16px;">Sectional caps apply</td>
                 <td style="padding: 12px 16px;">0 Marks</td>
                 <td style="padding: 12px 16px; font-size: 0.85rem; color: #475569;">120 minutes test duration (40 mins strictly per section).</td>
@@ -1359,14 +1359,14 @@ function generateCatCalculatorBodyHtml() {
           </div>
 
           <div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #E9D5FF;">
-            <strong style="color: #1E293B;">Section 2: DILR (20 Questions Total • 15 MCQs + 5 TITA)</strong>
+            <strong style="color: #1E293B;">Section 2: DILR (22 Questions Total • 16–17 MCQs + 5–6 TITA)</strong>
             <div style="color: #4C1D95; font-size: 0.95rem; margin-top: 4px;">
               • Correct MCQs: 8 &times; (+3) = +24 Marks<br />
               • Incorrect MCQs: 2 &times; (-1) = -2 Marks<br />
               • Correct TITA: 2 &times; (+3) = +6 Marks<br />
               • Incorrect TITA: 1 &times; (0) = 0 Marks<br />
-              • Unattempted: 7 &times; (0) = 0 Marks<br />
-              <strong>&rArr; DILR Raw Score = 24 - 2 + 6 - 0 = 28 Marks out of 60</strong>
+              • Unattempted: 9 &times; (0) = 0 Marks<br />
+              <strong>&rArr; DILR Raw Score = 24 - 2 + 6 - 0 = 28 Marks out of 66</strong>
             </div>
           </div>
 
@@ -1383,7 +1383,7 @@ function generateCatCalculatorBodyHtml() {
           </div>
 
           <div style="background: #FFFFFF; border: 1px solid #C084FC; border-radius: 8px; padding: 12px 16px; color: #581C87; font-weight: 700; font-size: 1.05rem;">
-            Total Raw Score = 45 (VARC) + 28 (DILR) + 31 (QA) = 104 Marks / 198 Marks<br />
+            Total Raw Score = 45 (VARC) + 28 (DILR) + 31 (QA) = 104 Marks / 204 Marks<br />
             <span style="font-size: 0.9rem; font-weight: 500; color: #6B21A8;">Projected All-India Scaled Percentile: ~99.45%ile (Eligible for IIM Ahmedabad, IIM Bangalore, IIM Calcutta, and FMS Delhi shortlists).</span>
           </div>
         </div>
@@ -1450,9 +1450,9 @@ function generateCatCalculatorBodyHtml() {
           Where N = Total test-takers across India (~2.9 Lakh candidates), R = Assigned national merit rank.
         </div>
 
-        <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 20px 0 10px;">Expected CAT 2026 Marks vs Percentile Table (198 Max Marks)</h3>
+        <h3 style="font-size: 1.3rem; font-weight: 700; color: #0F172A; margin: 20px 0 10px;">Expected CAT 2026 Marks vs Percentile Table (204 Max Marks)</h3>
         <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 16px;">
-          Based on verified empirical score distributions across recent 66-question CAT administrations (~2.9 Lakh candidates), the following benchmarks indicate the raw scores required to hit key percentile bands:
+          Based on verified empirical score distributions across recent 68-question CAT administrations (~2.9 Lakh candidates), the following benchmarks indicate the scaled scores required to hit key percentile bands:
         </p>
 
         <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px; margin-bottom: 20px;">
@@ -1460,9 +1460,9 @@ function generateCatCalculatorBodyHtml() {
             <thead>
               <tr style="background: #F8FAFC; border-bottom: 2px solid #E2E8F0;">
                 <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">Target Percentile</th>
-                <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">Overall Raw Marks (198M)</th>
+                <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">Overall Scaled Marks (204M)</th>
                 <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">VARC (72M)</th>
-                <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">DILR (60M)</th>
+                <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">DILR (66M)</th>
                 <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">QA (66M)</th>
                 <th style="padding: 12px 14px; font-weight: 700; color: #0F172A;">Eligible Top B-Schools</th>
               </tr>
