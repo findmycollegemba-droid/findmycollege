@@ -1,4 +1,4 @@
-import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, parseResponseSheetHTML } from '../utils/calculators.js';
+import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, calculateXATGoalPlan, parseResponseSheetHTML, parseXATResponseSheetHTML, interpolatePercentile, XAT_VALR_ANCHORS, XAT_DM_ANCHORS, XAT_QADI_ANCHORS } from '../utils/calculators.js';
 import { promptCalculatorGate, getSavedCalculatorLead, openCalculatorGate, syncCalculatedScoreToCRM } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
@@ -34,9 +34,9 @@ export function initToolsInteractions() {
           subtitle: 'Calculate your raw score, scaled score, and percentile from your official candidate response sheet URL or source. Features official +3/−1/0 marking, slot 1/2/3 normalization, and 2027 IIM call prediction.'
         },
         xat: {
-          badge: '🎯 Official XLRI Negative Marking & Unattempt Penalty Engine',
+          badge: '🎯 XAT 2027 Response Sheet Scanner, Score Calculator & XLRI Percentile Predictor',
           title: 'XAT 2027 Score Calculator & XLRI Percentile Predictor',
-          subtitle: 'Calculate your raw and scaled XAT score with official -0.25 negative marking and -0.10 unattempted penalty. Estimate XLRI BM, HRM, and top XAMI institute shortlist percentiles.'
+          subtitle: 'Paste your official XAT response sheet link (cdn.digialm.com) or enter sectional attempts across VALR, DM, QADI & GK. Instant +1 / −0.25 / −0.10 unattempted penalty audit and XLRI BM & HRM call prediction.'
         },
         cmat: {
           badge: '⚡ CMAT 400-Mark Score & Percentile Normalization System',
@@ -529,6 +529,7 @@ export function initToolsInteractions() {
     const student = lead || getSavedCalculatorLead();
     const teaser = document.getElementById('xatLockedTeaser');
     const unlocked = document.getElementById('xatUnlockedResults');
+    const detailedDashboard = document.getElementById('xatDetailedDashboard');
     const aspirantBar = document.getElementById('xatAspirantBar');
     const aspirantName = document.getElementById('xatAspirantName');
     const aspirantLoc = document.getElementById('xatAspirantLocation');
@@ -536,6 +537,7 @@ export function initToolsInteractions() {
     if (student) {
       if (teaser) teaser.style.display = 'none';
       if (unlocked) unlocked.style.display = 'block';
+      if (detailedDashboard) detailedDashboard.style.display = 'block';
       if (aspirantBar) aspirantBar.style.display = 'flex';
       if (aspirantName) aspirantName.innerText = student.name;
       if (aspirantLoc) aspirantLoc.innerText = `📍 ${student.location}`;
@@ -543,6 +545,7 @@ export function initToolsInteractions() {
     } else {
       if (teaser) teaser.style.display = 'block';
       if (unlocked) unlocked.style.display = 'none';
+      if (detailedDashboard) detailedDashboard.style.display = 'none';
       if (aspirantBar) aspirantBar.style.display = 'none';
       return false;
     }
@@ -581,7 +584,15 @@ export function initToolsInteractions() {
       }
     });
   });
-  document.getElementById('btnChangeStudentXat')?.addEventListener('click', () => openCalculatorGate('XAT'));
+  document.getElementById('btnChangeStudentXat')?.addEventListener('click', () => {
+    openCalculatorGate('XAT', {
+      getResult: () => lastXatResult || getXatCalculatedResult(),
+      onUnlocked: (lead, res) => {
+        updateXatLockState(lead);
+        if (res) applyAndDisplayXatResults(res);
+      }
+    });
+  });
   document.getElementById('btnChangeStudentCmat')?.addEventListener('click', () => openCalculatorGate('CMAT'));
 
   // Profile Data Extractor
@@ -1113,9 +1124,141 @@ export function initToolsInteractions() {
   });
 
   // ============================================================
-  // XAT CALCULATOR
+  // XAT CALCULATOR (CRACKU-STYLE RESPONSE SCANNER & PREDICTOR)
   // ============================================================
-  const btnCalcXat = document.getElementById('btnCalculateXAT');
+  let activeXatTierFilter = 'all';
+  let activeXatQuestionFilter = 'all';
+  let lastXatResult = null;
+  let lastXatParsedQuestions = [];
+
+  const btnXatModeUrl = document.getElementById('btnXatModeUrl');
+  const btnXatModeSource = document.getElementById('btnXatModeSource');
+  const btnXatModeManual = document.getElementById('btnXatModeManual');
+  const btnXatModeGoal = document.getElementById('btnXatModeGoal');
+
+  const xatContainerUrl = document.getElementById('xatModeContainerUrl');
+  const xatContainerSource = document.getElementById('xatModeContainerSource');
+  const xatContainerManual = document.getElementById('xatModeContainerManual');
+  const xatContainerGoal = document.getElementById('xatModeContainerGoal');
+
+  const xatScanErrorBanner = document.getElementById('xatScanErrorBanner');
+  const showXatScanError = (message) => {
+    if (xatScanErrorBanner) {
+      xatScanErrorBanner.innerText = `⚠️ ${message}`;
+      xatScanErrorBanner.style.display = 'block';
+    }
+  };
+  const clearXatScanError = () => {
+    if (xatScanErrorBanner) {
+      xatScanErrorBanner.innerText = '';
+      xatScanErrorBanner.style.display = 'none';
+    }
+  };
+
+  const renderXatGoalBlueprint = (targetPercentile = 96.0) => {
+    const goalGrid = document.getElementById('xatGoalBlueprintGrid');
+    if (!goalGrid) return;
+    const plan = calculateXATGoalPlan(targetPercentile);
+    goalGrid.innerHTML = `
+      <div class="blueprint-summary-row">
+        <div class="blueprint-metric-box">
+          <span class="bm-lbl">Target Net Part 1 Score</span>
+          <strong class="bm-val text-blue">${plan.targetScore} / 76</strong>
+        </div>
+        <div class="blueprint-metric-box">
+          <span class="bm-lbl">Optimal Attempts</span>
+          <strong class="bm-val text-coral">${plan.targetAttempts} / 76 Qs</strong>
+        </div>
+        <div class="blueprint-metric-box">
+          <span class="bm-lbl">Skip Penalty Budget</span>
+          <strong class="bm-val text-green">−${plan.maxUnattemptedPenalty.toFixed(2)} Marks</strong>
+        </div>
+      </div>
+
+      <div class="blueprint-sections-grid">
+        <div class="blueprint-sec-card">
+          <div class="b-sec-head">
+            <span class="sec-tag blue">VALR Target</span>
+            <strong>${plan.valr.targetScore} Marks</strong>
+          </div>
+          <p>Target Attempts: <strong>${plan.valr.targetAttempts} / 26 Qs</strong></p>
+          <span class="b-acc-badge">Accuracy: ${plan.valr.accuracy}%</span>
+        </div>
+
+        <div class="blueprint-sec-card">
+          <div class="b-sec-head">
+            <span class="sec-tag yellow">DM Target</span>
+            <strong>${plan.dm.targetScore} Marks</strong>
+          </div>
+          <p>Target Attempts: <strong>${plan.dm.targetAttempts} / 22 Qs</strong></p>
+          <span class="b-acc-badge">Accuracy: ${plan.dm.accuracy}%</span>
+        </div>
+
+        <div class="blueprint-sec-card">
+          <div class="b-sec-head">
+            <span class="sec-tag green">QADI Target</span>
+            <strong>${plan.qadi.targetScore} Marks</strong>
+          </div>
+          <p>Target Attempts: <strong>${plan.qadi.targetAttempts} / 28 Qs</strong></p>
+          <span class="b-acc-badge">Accuracy: ${plan.qadi.accuracy}%</span>
+        </div>
+      </div>
+
+      <div class="blueprint-strategy-box">
+        <span class="strat-icon">💡</span>
+        <div>
+          <strong>Tactical Recommendation for ${plan.targetPercentile}%ile:</strong>
+          <p>${plan.strategy}</p>
+        </div>
+      </div>
+    `;
+  };
+
+  const switchXatMode = (mode) => {
+    clearXatScanError();
+    [btnXatModeUrl, btnXatModeSource, btnXatModeManual, btnXatModeGoal].forEach(b => b?.classList.remove('active'));
+    [xatContainerUrl, xatContainerSource, xatContainerManual, xatContainerGoal].forEach(c => {
+      if (c) {
+        c.style.display = 'none';
+        c.classList.remove('active');
+      }
+    });
+
+    if (mode === 'url' && btnXatModeUrl && xatContainerUrl) {
+      btnXatModeUrl.classList.add('active');
+      xatContainerUrl.style.display = 'block';
+      xatContainerUrl.classList.add('active');
+    } else if (mode === 'source' && btnXatModeSource && xatContainerSource) {
+      btnXatModeSource.classList.add('active');
+      xatContainerSource.style.display = 'block';
+      xatContainerSource.classList.add('active');
+    } else if (mode === 'manual' && btnXatModeManual && xatContainerManual) {
+      btnXatModeManual.classList.add('active');
+      xatContainerManual.style.display = 'block';
+      xatContainerManual.classList.add('active');
+    } else if (mode === 'goal' && btnXatModeGoal && xatContainerGoal) {
+      btnXatModeGoal.classList.add('active');
+      xatContainerGoal.style.display = 'block';
+      xatContainerGoal.classList.add('active');
+      renderXatGoalBlueprint(96.0);
+    }
+  };
+
+  btnXatModeUrl?.addEventListener('click', () => switchXatMode('url'));
+  btnXatModeSource?.addEventListener('click', () => switchXatMode('source'));
+  btnXatModeManual?.addEventListener('click', () => switchXatMode('manual'));
+  btnXatModeGoal?.addEventListener('click', () => switchXatMode('goal'));
+  document.getElementById('btnXatJumpManual')?.addEventListener('click', () => switchXatMode('manual'));
+
+  document.querySelectorAll('.xat-goal-chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.xat-goal-chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const goal = parseFloat(btn.getAttribute('data-xat-goal') || '96.0');
+      renderXatGoalBlueprint(goal);
+    });
+  });
+
   const getXatCalculatedResult = () => {
     const valr = {
       correct: document.getElementById('xatValrCorrect')?.value,
@@ -1129,35 +1272,277 @@ export function initToolsInteractions() {
       correct: document.getElementById('xatQadiCorrect')?.value,
       wrong: document.getElementById('xatQadiWrong')?.value
     };
+    const gk = {
+      correct: document.getElementById('xatGkCorrect')?.value,
+      wrong: document.getElementById('xatGkWrong')?.value
+    };
+    const gender = document.getElementById('xatGenderSelect')?.value || 'male';
+    const stream = document.getElementById('xatStreamSelect')?.value || 'eng';
 
-    return calculateXATScore({ valr, dm, qadi });
+    return calculateXATScore({
+      valr,
+      dm,
+      qadi,
+      gk,
+      gender,
+      stream,
+      questions: lastXatParsedQuestions.length ? lastXatParsedQuestions : null
+    });
   };
 
-  const runXatCalc = () => {
-    const res = getXatCalculatedResult();
+  const renderXatCalls = (tierCalls, filter = 'all') => {
+    const callsBox = document.getElementById('xatCallsListBox');
+    if (!callsBox || !tierCalls) return;
 
+    const allList = [
+      ...(tierCalls.tier1 || []),
+      ...(tierCalls.tier1_5 || []),
+      ...(tierCalls.tier2 || [])
+    ];
+
+    let list = allList;
+    if (filter === 'safe') list = allList.filter(c => c.chance === 'High');
+    else if (filter === 'moderate') list = allList.filter(c => c.chance === 'Moderate');
+    else if (filter === 'tier1') list = tierCalls.tier1 || [];
+    else if (filter === 'tier2') list = [...(tierCalls.tier1_5 || []), ...(tierCalls.tier2 || [])];
+
+    if (!list.length) {
+      callsBox.innerHTML = `<div class="call-empty-state"><span>No matching institutes in this filter. Select "All Calls" to view full shortlist possibilities.</span></div>`;
+      return;
+    }
+
+    callsBox.innerHTML = list.map(c => `
+      <div class="call-badge-item">
+        <div class="call-info-left">
+          <span class="call-name">${c.name}</span>
+          <span class="call-cutoff-tag">Cutoff: ${c.cutoff}</span>
+        </div>
+        <div class="call-info-right">
+          <span class="call-tier-pill">${c.badge}</span>
+          <span class="call-status ${c.chance === 'High' ? 'confirmed' : 'dream'}">${c.status}</span>
+          ${c.chance ? `<span class="chance-tag chance-${c.chance.toLowerCase()}">${c.chance} Chance</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+  };
+
+  const renderXatSectionBreakdownTable = (res) => {
+    const tbody = document.getElementById('xatSectionBreakdownTableBody');
+    const cutoffStrip = document.getElementById('xatSectionalCutoffStrip');
+    const metaSub = document.getElementById('xatDashboardMetaSub');
+    if (!tbody || !res?.sectionsBreakdown) return;
+
+    if (metaSub) {
+      metaSub.innerText = `Profile: ${res.profileLabel} • +1 Correct, −0.25 Wrong, −0.10 Unattempted (>8 skips)`;
+    }
+
+    if (cutoffStrip) {
+      cutoffStrip.innerHTML = `
+        <span class="cutoff-pill ${res.xlriBmEligible ? 'pass' : 'warn'}">${res.xlriBmEligible ? '✓' : '✕'} XLRI BM Cutoffs</span>
+        <span class="cutoff-pill ${res.xlriHrmEligible ? 'pass' : 'warn'}">${res.xlriHrmEligible ? '✓' : '✕'} XLRI HRM Cutoffs</span>
+      `;
+    }
+
+    const part1Rows = res.sectionsBreakdown.map(sec => `
+      <tr>
+        <td><strong>${sec.label}</strong></td>
+        <td>${sec.totalQuestions}</td>
+        <td>${sec.attempted}</td>
+        <td class="text-green">+${sec.positiveMarks}</td>
+        <td class="text-coral">${sec.negativeMarks > 0 ? `−${sec.negativeMarks}` : '0'}</td>
+        <td>${sec.unattempted}</td>
+        <td><strong>${sec.netScore}</strong></td>
+        <td><strong>${sec.percentile}%ile</strong></td>
+        <td>
+          <div class="tbl-cutoff-tag ${sec.clearsBm ? 'pass-high' : 'fail'}">BM (${sec.requiredBm}%): ${sec.clearsBm ? 'Cleared' : 'Missed'}</div>
+          <div class="tbl-cutoff-tag ${sec.clearsHrm ? 'pass-high' : 'pass-mid'}" style="margin-left:4px;">HRM (${sec.requiredHrm}%): ${sec.clearsHrm ? 'Cleared' : 'Missed'}</div>
+        </td>
+      </tr>
+    `).join('');
+
+    const totalRow = `
+      <tr class="breakdown-total-row">
+        <td><strong>Part 1 Overall</strong> <span class="tbl-sub-note">(After −${res.unattemptedPenalty} Skip Penalty)</span></td>
+        <td><strong>${res.totalQuestions}</strong></td>
+        <td><strong>${res.totalAttempted}</strong></td>
+        <td class="text-green"><strong>+${res.totalCorrect}</strong></td>
+        <td class="text-coral"><strong>−${res.wrongPenalty}</strong></td>
+        <td><strong>${res.unattempted}</strong> <span class="tbl-sub-note">(${res.penalizableUnattempted} penalized)</span></td>
+        <td><strong>${res.totalRaw}</strong></td>
+        <td><strong style="color:#E11D48;">${res.estimatedPercentile}%ile</strong></td>
+        <td><strong>${res.xlriBmEligible || res.xlriHrmEligible ? 'Shortlist Safe' : 'Check Missed'}</strong></td>
+      </tr>
+    `;
+
+    const gkRow = `
+      <tr>
+        <td><strong>Part 2: General Knowledge (GK)</strong> <span class="tbl-sub-note">(Separate • Not in %ile)</span></td>
+        <td>${res.gkTotalQuestions}</td>
+        <td>${res.gkCorrect + res.gkWrong}</td>
+        <td class="text-green">+${res.gkCorrect}</td>
+        <td>0 <span class="tbl-sub-note">(No −ve)</span></td>
+        <td>${res.gkUnattempted}</td>
+        <td><strong>${res.gkScore} / ${res.gkTotalQuestions}</strong></td>
+        <td><span class="tbl-sub-note">Separate</span></td>
+        <td><span class="tbl-sub-note">Used at PI Stage</span></td>
+      </tr>
+    `;
+
+    tbody.innerHTML = part1Rows + totalRow + gkRow;
+  };
+
+  const renderXatQuestionAuditAccordion = (questions = [], filter = 'all') => {
+    const listEl = document.getElementById('xatQuestionAuditList');
+    const filterWrap = document.getElementById('xatQuestionAuditFilters');
+    if (!listEl) return;
+
+    const counts = {
+      all: questions.length,
+      correct: questions.filter(q => q.outcome === 'correct').length,
+      incorrect: questions.filter(q => q.outcome === 'incorrect').length,
+      unattempted: questions.filter(q => q.outcome === 'unattempted').length
+    };
+
+    if (filterWrap) {
+      const btnLabels = {
+        all: `All (${counts.all})`,
+        correct: `✓ Correct (${counts.correct})`,
+        incorrect: `✕ Incorrect (${counts.incorrect})`,
+        unattempted: `⚪ Unattempted (${counts.unattempted})`
+      };
+      filterWrap.querySelectorAll('.xat-q-filter-btn').forEach(btn => {
+        const key = btn.getAttribute('data-xat-q-filter');
+        if (btnLabels[key]) btn.innerText = btnLabels[key];
+      });
+    }
+
+    if (!questions.length) {
+      listEl.innerHTML = `
+        <div class="q-audit-empty">
+          Paste your official XAT response sheet link or upload your saved <code>.html</code> file above to inspect question-by-question answers, keys, and −0.25 / −0.10 deductions.
+        </div>
+      `;
+      return;
+    }
+
+    const filtered = filter === 'all' ? questions : questions.filter(q => q.outcome === filter);
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="q-audit-empty">No questions match the "${escapeHtmlStr(filter)}" filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(q => {
+      const outcomeClass = q.outcome === 'correct' ? 'is-correct' : (q.outcome === 'incorrect' ? 'is-incorrect' : 'is-unattempted');
+      const marksLabel = q.marks > 0 ? `+${q.marks}` : `${q.marks}`;
+      const ruleNote = q.outcome === 'correct'
+        ? '+1 mark awarded for correct answer.'
+        : (q.outcome === 'unattempted'
+          ? 'Unattempted (first 8 across Part 1 free; −0.10 beyond 8).'
+          : (q.section === 'GK' ? '0 marks (GK carries zero negative marking).' : '−0.25 mark deducted for incorrect MCQ.'));
+
+      return `
+        <details class="q-audit-item ${outcomeClass}">
+          <summary class="q-audit-summary">
+            <div class="q-sum-left">
+              <span class="q-num-pill">Q${q.index}</span>
+              <span class="q-sec-pill">${escapeHtmlStr(q.section)}</span>
+              <span class="q-id-text">ID: ${escapeHtmlStr(q.questionId)}</span>
+            </div>
+            <div class="q-sum-right">
+              <span class="q-ans-mini">Your: <strong>${escapeHtmlStr(q.userAnswer)}</strong></span>
+              <span class="q-ans-mini">Key: <strong>${escapeHtmlStr(q.correctAnswer)}</strong></span>
+              <span class="q-marks-pill ${outcomeClass}">${marksLabel}</span>
+            </div>
+          </summary>
+          <div class="q-audit-body">
+            ${q.questionSnippet ? `<p class="q-snippet-text">${escapeHtmlStr(q.questionSnippet)}</p>` : ''}
+            <div class="q-detail-meta-grid">
+              <div><span>Status:</span> <strong>${escapeHtmlStr(q.status)}</strong></div>
+              <div><span>Chosen Option:</span> <strong>${escapeHtmlStr(q.userAnswer)}</strong></div>
+              <div><span>Official Key:</span> <strong>${escapeHtmlStr(q.correctAnswer)}</strong></div>
+              <div><span>Scoring Rule:</span> <strong>${ruleNote}</strong></div>
+            </div>
+          </div>
+        </details>
+      `;
+    }).join('');
+  };
+
+  const applyAndDisplayXatResults = (res, candidateInfo = null) => {
+    lastXatResult = res;
+
+    // Left Audit Card Updates
+    const auditCorrect = document.getElementById('xatAuditCorrectCount');
+    const auditWrong = document.getElementById('xatAuditWrongCount');
+    const auditUnatt = document.getElementById('xatAuditUnattemptedCount');
+    const auditGk = document.getElementById('xatAuditGkCount');
+    const wrongPenSpan = document.getElementById('xatWrongPenaltySpan');
+    const wrongCountTxt = document.getElementById('xatWrongCountText');
+    const unattPenSpan = document.getElementById('xatUnattPenaltySpan');
+    const extraUnattTxt = document.getElementById('xatExtraUnattCount');
+    const candSub = document.getElementById('xatCandidateNameSub');
+
+    if (auditCorrect) auditCorrect.innerText = `${res.totalCorrect}`;
+    if (auditWrong) auditWrong.innerText = `${res.totalWrong}`;
+    if (auditUnatt) auditUnatt.innerText = `${res.unattempted}`;
+    if (auditGk) auditGk.innerText = `${res.gkScore} / ${res.gkTotalQuestions}`;
+    if (wrongPenSpan) wrongPenSpan.innerText = `−${res.wrongPenalty.toFixed(2)} Marks`;
+    if (wrongCountTxt) wrongCountTxt.innerText = `${res.totalWrong}`;
+    if (unattPenSpan) unattPenSpan.innerText = `−${res.unattemptedPenalty.toFixed(2)} Marks`;
+    if (extraUnattTxt) extraUnattTxt.innerText = `${res.penalizableUnattempted}`;
+
+    const valrScoreEl = document.getElementById('xatResValrScore');
+    const dmScoreEl = document.getElementById('xatResDmScore');
+    const qadiScoreEl = document.getElementById('xatResQadiScore');
+    const barValr = document.getElementById('xatBarValr');
+    const barDm = document.getElementById('xatBarDm');
+    const barQadi = document.getElementById('xatBarQadi');
+
+    if (valrScoreEl) valrScoreEl.innerText = `${res.valrRaw} / 26 (~${res.valrPercentile}%ile)`;
+    if (dmScoreEl) dmScoreEl.innerText = `${res.dmRaw} / 22 (~${res.dmPercentile}%ile)`;
+    if (qadiScoreEl) qadiScoreEl.innerText = `${res.qadiRaw} / 28 (~${res.qadiPercentile}%ile)`;
+    if (barValr) barValr.style.width = `${Math.min(100, Math.max(4, (res.valrRaw / 26) * 100))}%`;
+    if (barDm) barDm.style.width = `${Math.min(100, Math.max(4, (res.dmRaw / 22) * 100))}%`;
+    if (barQadi) barQadi.style.width = `${Math.min(100, Math.max(4, (res.qadiRaw / 28) * 100))}%`;
+
+    const savedStudent = getSavedCalculatorLead();
+    if (candSub) {
+      const displayName = candidateInfo?.candidateName || savedStudent?.name || 'XAT Aspirant';
+      candSub.innerText = `Candidate: ${displayName} • ${res.profileLabel} • ${candidateInfo?.testDate || 'XAT 2027'}`;
+    }
+
+    // Right Scorecard Updates
     const percEl = document.getElementById('xatResPercentile');
+    const profileLblEl = document.getElementById('xatProfileBadgeLbl');
     const rawEl = document.getElementById('xatResTotalRaw');
     const penEl = document.getElementById('xatResUnattemptedPenalty');
     const unCountEl = document.getElementById('xatResUnattemptedCount');
+    const accEl = document.getElementById('xatResAccuracy');
     const attEl = document.getElementById('xatResAttempted');
+    const gkEl = document.getElementById('xatResGkScore');
     const bmStatus = document.getElementById('xlriBmStatus');
     const hrmStatus = document.getElementById('xlriHrmStatus');
-    const callsBox = document.getElementById('xatCallsListBox');
 
     if (percEl) percEl.innerText = `${res.estimatedPercentile} %ile`;
-    if (rawEl) rawEl.innerText = `${res.totalRaw}`;
-    if (penEl) penEl.innerText = `-${res.unattemptedPenalty}`;
+    if (profileLblEl) profileLblEl.innerText = `Projected XAT Percentile • ${res.profileLabel}`;
+    if (rawEl) rawEl.innerText = `${res.totalRaw} / ${res.totalQuestions}`;
+    if (penEl) penEl.innerText = res.unattemptedPenalty > 0 ? `−${res.unattemptedPenalty.toFixed(2)}` : '0.00';
     if (unCountEl) unCountEl.innerText = `${res.unattempted} Qs`;
-    if (attEl) attEl.innerText = `${76 - res.unattempted} / 76`;
+    if (accEl) accEl.innerText = `${res.accuracy}%`;
+    if (attEl) attEl.innerText = `${res.totalAttempted} / ${res.totalQuestions}`;
+    if (gkEl) gkEl.innerText = `${res.gkScore} / ${res.gkTotalQuestions}`;
 
     if (bmStatus) {
       bmStatus.className = `xlri-check-row ${res.xlriBmEligible ? 'eligible' : 'not-eligible'}`;
       bmStatus.innerHTML = `
         <span class="xlri-check-icon">${res.xlriBmEligible ? '✅' : '⚠️'}</span>
         <div>
-          <strong>XLRI Jamshedpur BM (Business Management)</strong>
-          <div class="xlri-sub-stat">${res.xlriBmEligible ? 'Sectional & Overall Cutoffs Cleared!' : 'Below estimated cutoff (Needs ~35+ Marks, 96%ile)'}</div>
+          <strong>XLRI Jamshedpur BM (${res.profileLabel})</strong>
+          <div class="xlri-sub-stat">${
+            res.xlriBmEligible
+              ? `Overall & all sectional cutoffs cleared (${res.xlriBmCheck.required.overall}%+ overall)`
+              : `Missed: ${res.xlriBmCheck.missed.join(', ')}`
+          }</div>
         </div>
       `;
     }
@@ -1167,20 +1552,24 @@ export function initToolsInteractions() {
       hrmStatus.innerHTML = `
         <span class="xlri-check-icon">${res.xlriHrmEligible ? '✅' : '⚠️'}</span>
         <div>
-          <strong>XLRI Jamshedpur HRM (Human Resources)</strong>
-          <div class="xlri-sub-stat">${res.xlriHrmEligible ? 'Sectional & Overall Cutoffs Cleared!' : 'Below estimated cutoff (Needs ~33+ Marks, 94%ile)'}</div>
+          <strong>XLRI Jamshedpur HRM (${res.profileLabel})</strong>
+          <div class="xlri-sub-stat">${
+            res.xlriHrmEligible
+              ? `Overall & all sectional cutoffs cleared (${res.xlriHrmCheck.required.overall}%+ overall)`
+              : `Missed: ${res.xlriHrmCheck.missed.join(', ')}`
+          }</div>
         </div>
       `;
     }
 
-    if (callsBox) {
-      callsBox.innerHTML = res.collegeCalls.map(c => `
-        <div class="call-badge-item">
-          <span class="call-status confirmed">${c.status}</span>
-          <span class="call-name">${c.name}</span>
-        </div>
-      `).join('');
+    renderXatCalls(res.tierCalls, activeXatTierFilter);
+    renderXatSectionBreakdownTable(res);
+    if (Array.isArray(candidateInfo?.questions)) {
+      lastXatParsedQuestions = candidateInfo.questions;
+    } else if (Array.isArray(res.questions)) {
+      lastXatParsedQuestions = res.questions;
     }
+    renderXatQuestionAuditAccordion(lastXatParsedQuestions, activeXatQuestionFilter);
 
     if (parseFloat(res.estimatedPercentile) >= 95) {
       try {
@@ -1191,19 +1580,388 @@ export function initToolsInteractions() {
     return res;
   };
 
+  const runXatCalc = () => {
+    const res = getXatCalculatedResult();
+    return applyAndDisplayXatResults(res);
+  };
+
+  const updateXatManualLiveScores = () => {
+    const res = calculateXATScore({
+      valr: { correct: document.getElementById('xatValrCorrect')?.value, wrong: document.getElementById('xatValrWrong')?.value },
+      dm: { correct: document.getElementById('xatDmCorrect')?.value, wrong: document.getElementById('xatDmWrong')?.value },
+      qadi: { correct: document.getElementById('xatQadiCorrect')?.value, wrong: document.getElementById('xatQadiWrong')?.value },
+      gk: { correct: document.getElementById('xatGkCorrect')?.value, wrong: document.getElementById('xatGkWrong')?.value },
+      gender: document.getElementById('xatGenderSelect')?.value || 'male',
+      stream: document.getElementById('xatStreamSelect')?.value || 'eng'
+    });
+
+    const vLive = document.getElementById('xatValrLiveScore');
+    const vUnatt = document.getElementById('xatValrLiveUnatt');
+    const vPerc = document.getElementById('xatValrLivePercentile');
+    const dLive = document.getElementById('xatDmLiveScore');
+    const dUnatt = document.getElementById('xatDmLiveUnatt');
+    const dPerc = document.getElementById('xatDmLivePercentile');
+    const qLive = document.getElementById('xatQadiLiveScore');
+    const qUnatt = document.getElementById('xatQadiLiveUnatt');
+    const qPerc = document.getElementById('xatQadiLivePercentile');
+    const gLive = document.getElementById('xatGkLiveScore');
+    const attText = document.getElementById('xatLiveAttemptsText');
+    const unattText = document.getElementById('xatLiveUnattText');
+    const penVal = document.getElementById('xatLivePenaltyVal');
+
+    if (vLive) vLive.innerText = res.valrRaw.toFixed(2);
+    if (vUnatt) vUnatt.innerText = res.sectionsBreakdown[0].unattempted;
+    if (vPerc) vPerc.innerText = `~${res.valrPercentile} %ile`;
+    if (dLive) dLive.innerText = res.dmRaw.toFixed(2);
+    if (dUnatt) dUnatt.innerText = res.sectionsBreakdown[1].unattempted;
+    if (dPerc) dPerc.innerText = `~${res.dmPercentile} %ile`;
+    if (qLive) qLive.innerText = res.qadiRaw.toFixed(2);
+    if (qUnatt) qUnatt.innerText = res.sectionsBreakdown[2].unattempted;
+    if (qPerc) qPerc.innerText = `~${res.qadiPercentile} %ile`;
+    if (gLive) gLive.innerText = `${res.gkScore}`;
+    if (attText) attText.innerText = `${res.totalAttempted} / ${res.totalQuestions} Attempted`;
+    if (unattText) unattText.innerText = `${res.unattempted} Unattempted`;
+    if (penVal) penVal.innerText = res.unattemptedPenalty > 0 ? `−${res.unattemptedPenalty.toFixed(2)} Marks` : '0.00 Marks';
+
+    // Keep Left Audit card in sync live before/after unlock
+    const auditCorrect = document.getElementById('xatAuditCorrectCount');
+    const auditWrong = document.getElementById('xatAuditWrongCount');
+    const auditUnatt = document.getElementById('xatAuditUnattemptedCount');
+    const auditGk = document.getElementById('xatAuditGkCount');
+    const wrongPenSpan = document.getElementById('xatWrongPenaltySpan');
+    const wrongCountTxt = document.getElementById('xatWrongCountText');
+    const unattPenSpan = document.getElementById('xatUnattPenaltySpan');
+    const extraUnattTxt = document.getElementById('xatExtraUnattCount');
+    const valrScoreEl = document.getElementById('xatResValrScore');
+    const dmScoreEl = document.getElementById('xatResDmScore');
+    const qadiScoreEl = document.getElementById('xatResQadiScore');
+    const barValr = document.getElementById('xatBarValr');
+    const barDm = document.getElementById('xatBarDm');
+    const barQadi = document.getElementById('xatBarQadi');
+
+    if (auditCorrect) auditCorrect.innerText = `${res.totalCorrect}`;
+    if (auditWrong) auditWrong.innerText = `${res.totalWrong}`;
+    if (auditUnatt) auditUnatt.innerText = `${res.unattempted}`;
+    if (auditGk) auditGk.innerText = `${res.gkScore} / ${res.gkTotalQuestions}`;
+    if (wrongPenSpan) wrongPenSpan.innerText = `−${res.wrongPenalty.toFixed(2)} Marks`;
+    if (wrongCountTxt) wrongCountTxt.innerText = `${res.totalWrong}`;
+    if (unattPenSpan) unattPenSpan.innerText = `−${res.unattemptedPenalty.toFixed(2)} Marks`;
+    if (extraUnattTxt) extraUnattTxt.innerText = `${res.penalizableUnattempted}`;
+    if (valrScoreEl) valrScoreEl.innerText = `${res.valrRaw} / 26 (~${res.valrPercentile}%ile)`;
+    if (dmScoreEl) dmScoreEl.innerText = `${res.dmRaw} / 22 (~${res.dmPercentile}%ile)`;
+    if (qadiScoreEl) qadiScoreEl.innerText = `${res.qadiRaw} / 28 (~${res.qadiPercentile}%ile)`;
+    if (barValr) barValr.style.width = `${Math.min(100, Math.max(4, (res.valrRaw / 26) * 100))}%`;
+    if (barDm) barDm.style.width = `${Math.min(100, Math.max(4, (res.dmRaw / 22) * 100))}%`;
+    if (barQadi) barQadi.style.width = `${Math.min(100, Math.max(4, (res.qadiRaw / 28) * 100))}%`;
+  };
+
+  [
+    'xatValrCorrect', 'xatValrWrong',
+    'xatDmCorrect', 'xatDmWrong',
+    'xatQadiCorrect', 'xatQadiWrong',
+    'xatGkCorrect', 'xatGkWrong'
+  ].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', () => {
+      lastXatParsedQuestions = [];
+      updateXatManualLiveScores();
+    });
+  });
+
+  ['xatGenderSelect', 'xatStreamSelect'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', () => {
+      updateXatManualLiveScores();
+      if (getSavedCalculatorLead()) {
+        const res = runXatCalc();
+        syncCalculatedScoreToCRM('XAT', res);
+      }
+    });
+  });
+
+  const syncXatInputsFromObject = (v, d, q, g) => {
+    const el = id => document.getElementById(id);
+    if (el('xatValrCorrect') && v) el('xatValrCorrect').value = v.correct || 0;
+    if (el('xatValrWrong') && v) el('xatValrWrong').value = v.wrong || 0;
+    if (el('xatDmCorrect') && d) el('xatDmCorrect').value = d.correct || 0;
+    if (el('xatDmWrong') && d) el('xatDmWrong').value = d.wrong || 0;
+    if (el('xatQadiCorrect') && q) el('xatQadiCorrect').value = q.correct || 0;
+    if (el('xatQadiWrong') && q) el('xatQadiWrong').value = q.wrong || 0;
+    if (el('xatGkCorrect') && g) el('xatGkCorrect').value = g.correct || 0;
+    if (el('xatGkWrong') && g) el('xatGkWrong').value = g.wrong || 0;
+    updateXatManualLiveScores();
+  };
+
+  const triggerXatPreset = (vC, vW, dC, dW, qC, qW, gC, gW) => {
+    lastXatParsedQuestions = [];
+    syncXatInputsFromObject(
+      { correct: vC, wrong: vW },
+      { correct: dC, wrong: dW },
+      { correct: qC, wrong: qW },
+      { correct: gC, wrong: gW }
+    );
+    promptCalculatorGate({
+      exam: 'XAT',
+      getResult: () => getXatCalculatedResult(),
+      onUnlocked: (lead, res) => {
+        updateXatLockState(lead);
+        if (res) applyAndDisplayXatResults(res);
+        else runXatCalc();
+      }
+    });
+  };
+
+  document.getElementById('presetXat995')?.addEventListener('click', () => triggerXatPreset(16, 5, 14, 4, 17, 4, 13, 4));
+  document.getElementById('presetXat96')?.addEventListener('click', () => triggerXatPreset(13, 6, 11, 5, 14, 5, 10, 5));
+  document.getElementById('presetXat93')?.addEventListener('click', () => triggerXatPreset(11, 5, 10, 4, 12, 5, 9, 5));
+  document.getElementById('presetXat88')?.addEventListener('click', () => triggerXatPreset(10, 5, 9, 5, 10, 5, 8, 5));
+  document.getElementById('presetXatReset')?.addEventListener('click', () => {
+    lastXatParsedQuestions = [];
+    syncXatInputsFromObject(
+      { correct: 0, wrong: 0 },
+      { correct: 0, wrong: 0 },
+      { correct: 0, wrong: 0 },
+      { correct: 0, wrong: 0 }
+    );
+    if (getSavedCalculatorLead()) runXatCalc();
+  });
+
+  // XAT Digialm URL Scanner
+  const btnScanXatUrl = document.getElementById('btnScanXatUrl');
+  const xatUrlInput = document.getElementById('xatUrlInput');
+
+  const isValidXatDigialmUrl = (url = '') => {
+    try {
+      const parsed = new URL(url);
+      return (
+        parsed.hostname.includes('digialm.com') ||
+        parsed.hostname.includes('xatonline.in') ||
+        parsed.hostname.includes('tcsion.com')
+      );
+    } catch {
+      return false;
+    }
+  };
+
+  btnScanXatUrl?.addEventListener('click', async () => {
+    clearXatScanError();
+    const inputUrl = xatUrlInput?.value.trim() || '';
+    if (!inputUrl || !isValidXatDigialmUrl(inputUrl)) {
+      showXatScanError('Please paste a valid official XAT response sheet link from cdn.digialm.com or xatonline.in.');
+      xatUrlInput?.focus();
+      return;
+    }
+
+    if (btnScanXatUrl) {
+      btnScanXatUrl.innerHTML = `<span>⚡ Scanning XAT Sheet...</span>`;
+      btnScanXatUrl.disabled = true;
+    }
+
+    let parsedData = null;
+    let scanError = '';
+    try {
+      const resp = await fetch('/api/scan-xat-response', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: inputUrl })
+      });
+      const json = await resp.json().catch(() => null);
+      if (resp.ok && json?.success) {
+        parsedData = json;
+      } else {
+        scanError = json?.error || `Could not fetch or parse this XAT response sheet (HTTP ${resp.status}). Try uploading the saved .html file or pasting the page source.`;
+      }
+    } catch {
+      scanError = 'Live XAT scanner is unreachable. Please save your response sheet (Ctrl+S) and upload the .html file in the HTML tab.';
+    }
+
+    if (btnScanXatUrl) {
+      btnScanXatUrl.innerHTML = `<span>Calculate XAT Score</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+      btnScanXatUrl.disabled = false;
+    }
+
+    if (!parsedData) {
+      showXatScanError(scanError);
+      return;
+    }
+
+    const computeScannedXat = () => {
+      const calc = calculateXATScore({
+        valr: parsedData.valr,
+        dm: parsedData.dm,
+        qadi: parsedData.qadi,
+        gk: parsedData.gk,
+        gender: document.getElementById('xatGenderSelect')?.value || 'male',
+        stream: document.getElementById('xatStreamSelect')?.value || 'eng',
+        questions: parsedData.questions
+      });
+      return {
+        ...calc,
+        responseSheetUrl: inputUrl,
+        candidateNameFromSheet: parsedData.candidateName || '',
+        rollNumberFromSheet: parsedData.rollNumber || ''
+      };
+    };
+
+    promptCalculatorGate({
+      exam: 'XAT',
+      getResult: computeScannedXat,
+      onUnlocked: (lead, gateRes) => {
+        updateXatLockState(lead);
+        const res = gateRes || computeScannedXat();
+        syncXatInputsFromObject(parsedData.valr, parsedData.dm, parsedData.qadi, parsedData.gk);
+        applyAndDisplayXatResults(res, parsedData);
+      }
+    });
+  });
+
+  // XAT HTML Upload & Paste Source Parser
+  const btnParseXatSource = document.getElementById('btnParseXatSource');
+  const xatSourceInput = document.getElementById('xatSourceInput');
+  const xatHtmlFileInput = document.getElementById('xatHtmlFileInput');
+  const btnUploadXatHtmlFile = document.getElementById('btnUploadXatHtmlFile');
+  const xatUploadedFileName = document.getElementById('xatUploadedFileName');
+
+  btnUploadXatHtmlFile?.addEventListener('click', () => xatHtmlFileInput?.click());
+  xatHtmlFileInput?.addEventListener('change', async (e) => {
+    clearXatScanError();
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (xatUploadedFileName) xatUploadedFileName.innerText = `Selected: ${file.name}`;
+    try {
+      const htmlText = await file.text();
+      if (xatSourceInput) xatSourceInput.value = htmlText;
+      btnParseXatSource?.click();
+    } catch (err) {
+      showXatScanError(`Could not read uploaded HTML file: ${err.message}`);
+    }
+  });
+
+  btnParseXatSource?.addEventListener('click', () => {
+    clearXatScanError();
+    const source = xatSourceInput?.value.trim() || '';
+    if (!source) {
+      showXatScanError('Please upload your saved .html file or paste the complete XAT response sheet HTML source.');
+      xatSourceInput?.focus();
+      return;
+    }
+    let parsed;
+    try {
+      parsed = parseXATResponseSheetHTML(source);
+    } catch (err) {
+      showXatScanError(err.message);
+      return;
+    }
+    if (!parsed.totalParsedQuestions) {
+      showXatScanError('No XAT questions were detected in this HTML. Make sure you copied the complete Digialm response sheet source (Ctrl+U / Cmd+U).');
+      return;
+    }
+    if (!parsed.hasAnswerKey) {
+      showXatScanError('Questions were detected, but the official XAT answer key (rightAns) is not present in this HTML yet.');
+      return;
+    }
+
+    const computeSourceXat = () => calculateXATScore({
+      valr: parsed.valr,
+      dm: parsed.dm,
+      qadi: parsed.qadi,
+      gk: parsed.gk,
+      gender: document.getElementById('xatGenderSelect')?.value || 'male',
+      stream: document.getElementById('xatStreamSelect')?.value || 'eng',
+      questions: parsed.questions
+    });
+
+    promptCalculatorGate({
+      exam: 'XAT',
+      getResult: computeSourceXat,
+      onUnlocked: (lead, gateRes) => {
+        updateXatLockState(lead);
+        const res = gateRes || computeSourceXat();
+        syncXatInputsFromObject(parsed.valr, parsed.dm, parsed.qadi, parsed.gk);
+        applyAndDisplayXatResults(res, parsed);
+      }
+    });
+  });
+
+  // XAT 1-Click Bookmarklet
+  document.getElementById('btnCopyXatBookmarklet')?.addEventListener('click', () => {
+    const code = `javascript:(function(){try{var h=document.documentElement.outerHTML;var w=window.open('https://findmybschool.com/tools/xat-percentile-calculator');setTimeout(function(){w.postMessage({type:'FMBS_XAT_HTML',html:h},'*');},1200);}catch(e){alert('Bookmarklet error: '+e.message);}})();`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('btnCopyXatBookmarklet');
+        if (btn) {
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<span>✅ Copied to Clipboard!</span>';
+          setTimeout(() => { btn.innerHTML = originalText; }, 2500);
+        }
+      }).catch(() => prompt('Copy this 1-click XAT Bookmarklet code:', code));
+    } else {
+      prompt('Copy this 1-click XAT Bookmarklet code:', code);
+    }
+  });
+
+  window.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'FMBS_XAT_HTML' && event.data.html) {
+      if (xatSourceInput) xatSourceInput.value = event.data.html;
+      switchXatMode('source');
+      btnParseXatSource?.click();
+    }
+  });
+
+  // XAT Tier & Question Filter Tabs
+  document.querySelectorAll('.xat-tier-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.xat-tier-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeXatTierFilter = btn.getAttribute('data-xat-call-filter') || 'all';
+      if (lastXatResult) renderXatCalls(lastXatResult.tierCalls, activeXatTierFilter);
+    });
+  });
+
+  document.querySelectorAll('.xat-q-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.xat-q-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeXatQuestionFilter = btn.getAttribute('data-xat-q-filter') || 'all';
+      renderXatQuestionAuditAccordion(lastXatParsedQuestions, activeXatQuestionFilter);
+    });
+  });
+
+  document.getElementById('xatPrintScorecardBtn')?.addEventListener('click', () => window.print());
+  document.getElementById('xatBtnDownloadScorecardBottom')?.addEventListener('click', () => window.print());
+  document.getElementById('xatBtnScrollToPredictorCalls')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('xatCallsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const btnCalcXat = document.getElementById('btnCalculateXAT');
   const handleXatCalculateClick = () => {
     promptCalculatorGate({
       exam: 'XAT',
       getResult: () => getXatCalculatedResult(),
-      onUnlocked: (lead) => {
+      onUnlocked: (lead, res) => {
         updateXatLockState(lead);
-        runXatCalc();
+        if (res) applyAndDisplayXatResults(res);
+        else runXatCalc();
       }
     });
   };
 
   if (btnCalcXat) btnCalcXat.addEventListener('click', handleXatCalculateClick);
-  document.getElementById('btnUnlockScorecardXat')?.addEventListener('click', handleXatCalculateClick);
+  document.getElementById('btnUnlockScorecardXat')?.addEventListener('click', () => {
+    const isUrlMode = btnXatModeUrl?.classList.contains('active');
+    const isSourceMode = btnXatModeSource?.classList.contains('active');
+    const urlVal = xatUrlInput?.value.trim() || '';
+    const sourceVal = xatSourceInput?.value.trim() || '';
+
+    if (isUrlMode && urlVal) {
+      btnScanXatUrl?.click();
+      return;
+    }
+    if (isSourceMode && sourceVal) {
+      btnParseXatSource?.click();
+      return;
+    }
+    handleXatCalculateClick();
+  });
 
   // ============================================================
   // CMAT CALCULATOR
@@ -1347,6 +2105,7 @@ export function initToolsInteractions() {
   // INITIAL LOAD STATE (Locks scorecards if lead not yet provided)
   // ============================================================
   updateManualLiveScores();
+  updateXatManualLiveScores();
   const isUnlockedCat = updateCatLockState();
   const isUnlockedXat = updateXatLockState();
   const isUnlockedCmat = updateCmatLockState();

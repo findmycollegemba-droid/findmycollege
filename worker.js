@@ -5,6 +5,7 @@
  */
 
 import { onRequestPost as scanCatPost, onRequestOptions as scanCatOptions } from './functions/api/scan-cat-response.js';
+import { onRequestPost as scanXatPost, onRequestOptions as scanXatOptions } from './functions/api/scan-xat-response.js';
 import { onRequest as pagesMiddleware } from './functions/[[path]].js';
 
 export default {
@@ -12,12 +13,14 @@ export default {
     const url = new URL(request.url);
     const normalizedPath = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
 
-    if (normalizedPath === '/api/scan-cat-response') {
+    if (normalizedPath === '/api/scan-cat-response' || normalizedPath === '/api/scan-xat-response') {
+      const handleOptions = normalizedPath === '/api/scan-xat-response' ? scanXatOptions : scanCatOptions;
+      const handlePost = normalizedPath === '/api/scan-xat-response' ? scanXatPost : scanCatPost;
       if (request.method === 'OPTIONS') {
-        return scanCatOptions({ request, env, ctx });
+        return handleOptions({ request, env, ctx });
       }
       if (request.method === 'POST') {
-        return scanCatPost({ request, env, ctx });
+        return handlePost({ request, env, ctx });
       }
       return new Response(
         JSON.stringify({

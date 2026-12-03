@@ -10,9 +10,9 @@ export function renderToolsPage(activeSub = 'cat') {
       subtitle: 'Calculate your CAT 2026 raw score from your official candidate response sheet link (cdn.digialm.com) or sectional attempts. Get your estimated percentile through slot normalization (+3/-1 marking across 68 questions / 204 marks) and forecast interview calls for 21 IIMs and 50+ premier B-schools.'
     },
     xat: {
-      badge: '🎯 Official XLRI Negative Marking & Unattempt Penalty Engine',
+      badge: '🎯 XAT 2027 Response Sheet Scanner, Score Calculator & XLRI Percentile Predictor',
       title: 'XAT 2027 Score Calculator & XLRI Percentile Predictor',
-      subtitle: 'Calculate your raw and scaled XAT score with official -0.25 negative marking and -0.10 unattempted penalty. Estimate XLRI BM, HRM, and top XAMI institute shortlist percentiles.'
+      subtitle: 'Paste your official XAT response sheet link (cdn.digialm.com) or enter sectional attempts across VALR, DM, QADI & GK. Instant +1 / −0.25 / −0.10 unattempted penalty audit and XLRI BM & HRM call prediction.'
     },
     cmat: {
       badge: '⚡ CMAT 400-Mark Score & Percentile Normalization System',
@@ -1397,77 +1397,384 @@ export function renderToolsPage(activeSub = 'cat') {
 
         </div>
 
-        <!-- TAB 2: XAT CALCULATOR -->
+        <!-- TAB 2: XAT CALCULATOR (CRACKU-STYLE REDESIGN) -->
         <div class="tool-panel ${currentSub === 'xat' ? 'active' : ''}" id="panel-xat-calc">
-          <div class="calculator-layout">
-            <div class="calc-form-card">
-              <div class="calc-header-flex">
+
+          <!-- XAT Calculation Mode Selector Toolbar -->
+          <div class="cat-mode-selector-card xat-mode-selector-card">
+            <div class="mode-header-flex">
+              <div class="mode-title-wrap">
+                <span class="mode-num-badge xat-accent-badge">1</span>
                 <div>
-                  <h3 class="calc-card-title">XAT 2027 Score to Percentile</h3>
-                  <p class="calc-card-sub">Part 1: 76 Questions • +1 Correct, -0.25 Wrong, -0.10 Unattempted (>8)</p>
+                  <h3 class="mode-main-title">XAT Score Calculator &amp; Response Sheet Scanner</h3>
+                  <p class="mode-sub-title">Scan your official Digialm response sheet URL, upload HTML, or enter VALR, DM, QADI &amp; GK attempts manually</p>
                 </div>
               </div>
 
-              <!-- Section 1: VALR -->
-              <div class="calc-section-box">
-                <div class="sec-box-header">
-                  <span class="sec-tag blue">Section 1</span>
-                  <h4 class="sec-title">Verbal & Logical Ability (VALR • 26 Qs)</h4>
+              <div class="cat-mode-pills">
+                <button type="button" class="mode-pill-btn active" id="btnXatModeUrl">
+                  <span>⚡ Response Sheet URL</span>
+                </button>
+                <button type="button" class="mode-pill-btn" id="btnXatModeSource">
+                  <span>📄 Upload / Paste HTML</span>
+                </button>
+                <button type="button" class="mode-pill-btn" id="btnXatModeManual">
+                  <span>✏️ Manual Attempts</span>
+                </button>
+                <button type="button" class="mode-pill-btn goal-pill" id="btnXatModeGoal">
+                  <span>🎯 %ile Goal Planner</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- XAT MODE 1: OFFICIAL RESPONSE SHEET URL -->
+            <div class="cat-mode-content active" id="xatModeContainerUrl">
+              <div class="scanner-input-wrap">
+                <label for="xatUrlInput" class="scanner-input-label">
+                  Paste Official XAT Candidate Response Sheet URL (hosted on <code>cdn.digialm.com</code> or <code>xatonline.in</code>)
+                </label>
+                <div class="scanner-input-group">
+                  <div class="url-prefix-icon">🔗</div>
+                  <input
+                    type="url"
+                    id="xatUrlInput"
+                    placeholder="Paste your XAT response sheet link (e.g. https://cdn.digialm.com/...html)"
+                    class="scanner-text-input"
+                  />
+                  <button type="button" id="btnScanXatUrl" class="btn-gradient-pill xat-cta-pill scanner-action-btn">
+                    <span>Calculate XAT Score</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </button>
                 </div>
-                <div class="inputs-row-2">
-                  <div class="form-field">
-                    <label>Correct Attempts (+1)</label>
-                    <input type="number" id="xatValrCorrect" min="0" max="26" value="14" class="score-input" />
+
+                <div class="scanner-quick-helpers">
+                  <a href="https://xatonline.in" target="_blank" rel="noopener noreferrer" class="quick-sample-btn" style="text-decoration: none;">
+                    <span>🔗 Open Official xatonline.in Login ↗</span>
+                  </a>
+                  <button type="button" class="quick-sample-btn xat-manual-jump-btn" id="btnXatJumpManual">
+                    <span>✏️ Don't have link? Enter Marks Manually →</span>
+                  </button>
+                  <span class="helper-hint">Auto-evaluates Part 1 (VALR, DM, QADI) + Part 2 (GK) &amp; −0.10 unattempted penalty</span>
+                </div>
+
+                <div class="scanner-guide-callout">
+                  <div class="callout-icon">💡</div>
+                  <div class="callout-content">
+                    <strong>How to get your XAT Response Sheet URL:</strong>
+                    Log in to <a href="https://xatonline.in" target="_blank" rel="noopener">xatonline.in</a> with your XAT ID &amp; Password → Click <strong>"Candidate Response"</strong> → Open the response sheet link hosted on <code>cdn.digialm.com</code> and copy the complete URL from your address bar.
                   </div>
-                  <div class="form-field">
-                    <label>Wrong Attempts (-0.25)</label>
-                    <input type="number" id="xatValrWrong" min="0" max="26" value="4" class="score-input" />
+                </div>
+
+                <div class="bookmarklet-banner">
+                  <div class="bm-content">
+                    <span class="bm-icon">🚀</span>
+                    <div>
+                      <strong>1-Click XAT Response Sheet Bookmarklet:</strong> While viewing your official response sheet on <code>cdn.digialm.com</code>, run this bookmarklet to extract &amp; calculate your XAT percentile in 1 second!
+                    </div>
+                  </div>
+                  <button type="button" class="btn-copy-bm" id="btnCopyXatBookmarklet">
+                    <span>📋 Copy XAT Bookmarklet</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline XAT Scanner Error Banner -->
+            <div id="xatScanErrorBanner" style="display: none; margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 0.9rem; font-weight: 500;"></div>
+
+            <!-- XAT MODE 2: HTML UPLOAD / PASTE SOURCE -->
+            <div class="cat-mode-content" id="xatModeContainerSource" style="display:none;">
+              <div class="scanner-input-wrap">
+                <div class="html-upload-dropbar">
+                  <input type="file" id="xatHtmlFileInput" accept=".html,.htm,text/html" hidden />
+                  <button type="button" id="btnUploadXatHtmlFile" class="btn-upload-html">
+                    <span>📁 Upload Saved XAT Response Sheet (.html)</span>
+                  </button>
+                  <span class="helper-hint" id="xatUploadedFileName">Or paste the raw HTML source code below (Ctrl+U / Cmd+U)</span>
+                </div>
+                <label for="xatSourceInput" class="scanner-input-label">
+                  Paste Complete XAT Response Sheet HTML Source (<kbd>Ctrl+U</kbd> / <kbd>Cmd+U</kbd> → Select All → Copy &amp; Paste)
+                </label>
+                <textarea
+                  id="xatSourceInput"
+                  rows="5"
+                  placeholder="<!DOCTYPE html><html>... Paste raw XAT Digialm page source here ...</html>"
+                  class="scanner-textarea-input"
+                ></textarea>
+                <div class="scanner-quick-helpers">
+                  <button type="button" id="btnParseXatSource" class="btn-gradient-pill xat-cta-pill scanner-action-btn">
+                    <span>Parse HTML &amp; Calculate XAT Score</span>
+                  </button>
+                  <span class="helper-hint">100% private — parsed directly inside your browser</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- XAT MODE 3: MANUAL SECTIONAL ATTEMPTS -->
+            <div class="cat-mode-content" id="xatModeContainerManual" style="display:none;">
+              <div class="manual-controls-bar">
+                <div class="control-dropdown-group">
+                  <div class="ctrl-item">
+                    <label for="xatGenderSelect">Gender:</label>
+                    <select id="xatGenderSelect" class="styled-select-mini">
+                      <option value="male">Male</option>
+                      <option value="female">Female (XLRI Diversity Cutoff)</option>
+                    </select>
+                  </div>
+                  <div class="ctrl-item">
+                    <label for="xatStreamSelect">Background:</label>
+                    <select id="xatStreamSelect" class="styled-select-mini">
+                      <option value="eng">Engineering (B.Tech / B.E.)</option>
+                      <option value="non-eng">Non-Engineering (Arts / Com / Sci / BBA)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="presets-row">
+                  <span class="preset-lbl">Quick Presets:</span>
+                  <button type="button" class="preset-chip" id="presetXat995">99.5%ile (Top XLRI)</button>
+                  <button type="button" class="preset-chip" id="presetXat96">96.0%ile (XLRI BM)</button>
+                  <button type="button" class="preset-chip" id="presetXat93">93.0%ile (XLRI HRM)</button>
+                  <button type="button" class="preset-chip" id="presetXat88">88.0%ile (XIMB / IMT)</button>
+                  <button type="button" class="preset-chip text-coral" id="presetXatReset">Reset</button>
+                </div>
+              </div>
+
+              <!-- Part 1 Sections Grid -->
+              <div class="manual-sections-grid">
+                <!-- Section 1: VALR -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag blue">Part 1 • Section 1</span>
+                      <h4 class="sec-title">Verbal &amp; Logical Ability (VALR)</h4>
+                    </div>
+                    <span class="sec-meta-badge">26 Questions • +1 / −0.25 Marking</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="xatValrCorrect">Correct Attempts (+1)</label>
+                      <input type="number" id="xatValrCorrect" min="0" max="26" value="14" class="score-input" />
+                    </div>
+                    <div class="form-field">
+                      <label for="xatValrWrong">Wrong Attempts (−0.25)</label>
+                      <input type="number" id="xatValrWrong" min="0" max="26" value="5" class="score-input" />
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">VALR Score: <strong id="xatValrLiveScore">12.75</strong> / 26 <span class="tbl-sub-note" style="display:inline;">(<span id="xatValrLiveUnatt">7</span> unattempted)</span></span>
+                    <span class="metric-live-sub" id="xatValrLivePercentile">~98.38 %ile</span>
+                  </div>
+                </div>
+
+                <!-- Section 2: DM -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag yellow">Part 1 • Section 2</span>
+                      <h4 class="sec-title">Decision Making (DM)</h4>
+                    </div>
+                    <span class="sec-meta-badge">22 Questions • +1 / −0.25 Marking</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="xatDmCorrect">Correct Attempts (+1)</label>
+                      <input type="number" id="xatDmCorrect" min="0" max="22" value="12" class="score-input" />
+                    </div>
+                    <div class="form-field">
+                      <label for="xatDmWrong">Wrong Attempts (−0.25)</label>
+                      <input type="number" id="xatDmWrong" min="0" max="22" value="4" class="score-input" />
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">DM Score: <strong id="xatDmLiveScore">11.00</strong> / 22 <span class="tbl-sub-note" style="display:inline;">(<span id="xatDmLiveUnatt">6</span> unattempted)</span></span>
+                    <span class="metric-live-sub" id="xatDmLivePercentile">~97.43 %ile</span>
+                  </div>
+                </div>
+
+                <!-- Section 3: QADI -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag green">Part 1 • Section 3</span>
+                      <h4 class="sec-title">Quantitative Ability &amp; Data Interpretation (QADI)</h4>
+                    </div>
+                    <span class="sec-meta-badge">28 Questions • +1 / −0.25 Marking</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="xatQadiCorrect">Correct Attempts (+1)</label>
+                      <input type="number" id="xatQadiCorrect" min="0" max="28" value="15" class="score-input" />
+                    </div>
+                    <div class="form-field">
+                      <label for="xatQadiWrong">Wrong Attempts (−0.25)</label>
+                      <input type="number" id="xatQadiWrong" min="0" max="28" value="4" class="score-input" />
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">QADI Score: <strong id="xatQadiLiveScore">14.00</strong> / 28 <span class="tbl-sub-note" style="display:inline;">(<span id="xatQadiLiveUnatt">9</span> unattempted)</span></span>
+                    <span class="metric-live-sub" id="xatQadiLivePercentile">~98.38 %ile</span>
+                  </div>
+                </div>
+
+                <!-- Part 2: General Knowledge (Separate) -->
+                <div class="calc-section-box xat-gk-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag coral">Part 2 • Separate</span>
+                      <h4 class="sec-title">General Knowledge (GK — Not in Percentile)</h4>
+                    </div>
+                    <span class="sec-meta-badge">20 Questions • +1 / 0 Negative Marking</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="xatGkCorrect">Correct GK Attempts (+1)</label>
+                      <input type="number" id="xatGkCorrect" min="0" max="20" value="11" class="score-input" />
+                    </div>
+                    <div class="form-field">
+                      <label for="xatGkWrong">Wrong GK Attempts (0 Negative)</label>
+                      <input type="number" id="xatGkWrong" min="0" max="20" value="5" class="score-input" />
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">Part 2 GK Score: <strong id="xatGkLiveScore">11</strong> / 20</span>
+                    <span class="metric-live-sub" style="color:#64748b;">Evaluated separately by XLRI during PI</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Section 2: DM -->
-              <div class="calc-section-box">
-                <div class="sec-box-header">
-                  <span class="sec-tag yellow">Section 2</span>
-                  <h4 class="sec-title">Decision Making (DM • 22 Qs)</h4>
-                </div>
-                <div class="inputs-row-2">
-                  <div class="form-field">
-                    <label>Correct Attempts (+1)</label>
-                    <input type="number" id="xatDmCorrect" min="0" max="22" value="12" class="score-input" />
-                  </div>
-                  <div class="form-field">
-                    <label>Wrong Attempts (-0.25)</label>
-                    <input type="number" id="xatDmWrong" min="0" max="22" value="3" class="score-input" />
-                  </div>
-                </div>
+              <div class="xat-live-penalty-bar" id="xatLivePenaltyBar">
+                <span>Part 1 Summary: <strong id="xatLiveAttemptsText">54 / 76 Attempted</strong> (<span id="xatLiveUnattText">22 Unattempted</span>)</span>
+                <span>Estimated Unattempted Penalty: <strong class="text-coral" id="xatLivePenaltyVal">−1.40 Marks</strong> (first 8 skips free)</span>
               </div>
 
-              <!-- Section 3: QADI -->
-              <div class="calc-section-box">
-                <div class="sec-box-header">
-                  <span class="sec-tag green">Section 3</span>
-                  <h4 class="sec-title">Quantitative Ability & DI (QADI • 28 Qs)</h4>
-                </div>
-                <div class="inputs-row-2">
-                  <div class="form-field">
-                    <label>Correct Attempts (+1)</label>
-                    <input type="number" id="xatQadiCorrect" min="0" max="28" value="15" class="score-input" />
-                  </div>
-                  <div class="form-field">
-                    <label>Wrong Attempts (-0.25)</label>
-                    <input type="number" id="xatQadiWrong" min="0" max="28" value="3" class="score-input" />
-                  </div>
-                </div>
-              </div>
-
-              <button class="btn-gradient-pill full-width-btn" id="btnCalculateXAT">
-                <span>Calculate XAT Score & XLRI Eligibility</span>
+              <button class="btn-gradient-pill xat-cta-pill full-width-btn" id="btnCalculateXAT">
+                <span>Calculate XAT Score &amp; XLRI Eligibility</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </button>
             </div>
 
-            <!-- XAT Results -->
+            <!-- XAT MODE 4: PERCENTILE GOAL PLANNER -->
+            <div class="cat-mode-content" id="xatModeContainerGoal" style="display:none;">
+              <div class="goal-planner-card">
+                <div class="goal-planner-header">
+                  <div>
+                    <h4>🎯 Set Your Target XAT 2027 Percentile</h4>
+                    <p>Reverse-calculates optimal attempts, unattempted penalty budget, and VALR / DM / QADI score targets</p>
+                  </div>
+
+                  <div class="goal-chips-group">
+                    <button type="button" class="xat-goal-chip-btn goal-chip-btn" data-xat-goal="99.5">99.5%ile</button>
+                    <button type="button" class="xat-goal-chip-btn goal-chip-btn" data-xat-goal="99.0">99.0%ile</button>
+                    <button type="button" class="xat-goal-chip-btn goal-chip-btn active" data-xat-goal="96.0">96.0%ile (XLRI BM)</button>
+                    <button type="button" class="xat-goal-chip-btn goal-chip-btn" data-xat-goal="93.0">93.0%ile (XLRI HRM)</button>
+                    <button type="button" class="xat-goal-chip-btn goal-chip-btn" data-xat-goal="90.0">90.0%ile</button>
+                    <button type="button" class="xat-goal-chip-btn goal-chip-btn" data-xat-goal="85.0">85.0%ile</button>
+                  </div>
+                </div>
+
+                <div class="goal-blueprint-grid" id="xatGoalBlueprintGrid">
+                  <!-- Dynamically rendered by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- XAT Two-Column Live Scorecard & Audit Layout -->
+          <div class="calculator-layout" style="margin-top: 24px;">
+            <!-- Left Info Card: XAT Attempt Audit & Sectional Bars -->
+            <div class="calc-form-card" id="xatAuditSummaryCard">
+              <div class="calc-header-flex">
+                <div>
+                  <h3 class="calc-card-title">Attempt Analysis &amp; Penalty Audit</h3>
+                  <p class="calc-card-sub" id="xatCandidateNameSub">Candidate: XAT Aspirant • XAT 2027 (Part 1: 76 Qs + GK: 20 Qs)</p>
+                </div>
+                <span class="badge-tag green" id="xatScanStatusBadge">XAT Marking Engine</span>
+              </div>
+
+              <!-- 4-Stat Audit Grid -->
+              <div class="question-audit-grid">
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-green">✓</span>
+                  <div>
+                    <strong class="audit-num text-green" id="xatAuditCorrectCount">41</strong>
+                    <span class="audit-label">Correct (+1 Mark)</span>
+                  </div>
+                </div>
+
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-coral">✕</span>
+                  <div>
+                    <strong class="audit-num text-coral" id="xatAuditWrongCount">13</strong>
+                    <span class="audit-label">Wrong (−0.25 Pen.)</span>
+                  </div>
+                </div>
+
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-muted">⚪</span>
+                  <div>
+                    <strong class="audit-num text-muted" id="xatAuditUnattemptedCount">22</strong>
+                    <span class="audit-label">Unattempted (8 Free)</span>
+                  </div>
+                </div>
+
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-yellow">🌐</span>
+                  <div>
+                    <strong class="audit-num text-yellow" id="xatAuditGkCount">11 / 20</strong>
+                    <span class="audit-label">Part 2 GK (0 Neg)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sectional Performance Bars -->
+              <h4 class="breakdown-title" style="margin-top: 24px;">Part 1 Sectional Score &amp; Percentile</h4>
+              <div class="section-bars-list">
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>VALR (Verbal &amp; Logical Ability)</span>
+                    <strong id="xatResValrScore">12.75 / 26 (~98.38%ile)</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-blue" id="xatBarValr" style="width: 49%;"></div>
+                  </div>
+                </div>
+
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>DM (Decision Making)</span>
+                    <strong id="xatResDmScore">11.00 / 22 (~97.43%ile)</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-yellow" id="xatBarDm" style="width: 50%;"></div>
+                  </div>
+                </div>
+
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>QADI (Quantitative Ability &amp; DI)</span>
+                    <strong id="xatResQadiScore">14.00 / 28 (~98.38%ile)</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-green" id="xatBarQadi" style="width: 50%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dual Penalty Callout -->
+              <div class="negative-penalty-callout xat-penalty-stack">
+                <div>
+                  <span class="penalty-icon">⚠️</span>
+                  <span>Wrong Answer Deductions: <strong class="text-coral" id="xatWrongPenaltySpan">−3.25 Marks</strong> (<span id="xatWrongCountText">13</span> incorrect × 0.25)</span>
+                </div>
+                <div>
+                  <span class="penalty-icon">⏸️</span>
+                  <span>Unattempted Penalty: <strong class="text-coral" id="xatUnattPenaltySpan">−1.40 Marks</strong> (<span id="xatExtraUnattCount">14</span> skips beyond 8 free × 0.10)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Results Card: XAT Scorecard & XLRI Cutoffs -->
             <div class="calc-results-card" id="xatResultsCard">
               <!-- Aspirant Bar (Visible when unlocked) -->
               <div class="calc-aspirant-header-bar" id="xatAspirantBar" style="display: none;">
@@ -1479,19 +1786,19 @@ export function renderToolsPage(activeSub = 'cat') {
               <div class="locked-gate-teaser" id="xatLockedTeaser">
                 <div class="locked-icon-shield">🎯</div>
                 <div class="results-header" style="justify-content: center; margin-bottom: 8px;">
-                  <span class="badge-tag">XAT Scorecard</span>
+                  <span class="badge-tag">XAT 2027 Scorecard</span>
                 </div>
-                <div class="big-percentile locked-blur">96.00 %ile</div>
-                <div class="percentile-label" style="margin-bottom: 12px;">Projected All-India Percentile</div>
+                <div class="big-percentile locked-blur">98.55 %ile</div>
+                <div class="percentile-label" style="margin-bottom: 12px;">Projected XAT Percentile</div>
                 <p class="locked-teaser-desc">
-                  Your VALR, DM, and QADI attempts are configured. Enter your details to calculate and reveal your verified net score, XLRI eligibility, and matching colleges.
+                  Your VALR, DM, QADI &amp; GK attempts and unattempted penalty are computed. Enter your details to reveal your net XAT score, XLRI BM &amp; HRM call status, and matching B-schools.
                 </p>
-                <button type="button" class="btn-gradient-pill full-width-btn" id="btnUnlockScorecardXat">
-                  <span>Enter Details to Unlock Scorecard 🚀</span>
+                <button type="button" class="btn-gradient-pill xat-cta-pill full-width-btn" id="btnUnlockScorecardXat">
+                  <span>Enter Details to Unlock XAT Scorecard 🚀</span>
                 </button>
                 <div class="locked-teaser-perks">
-                  <span>✓ XLRI BM & HRM Cutoffs</span>
-                  <span>✓ Negative Marking Audit</span>
+                  <span>✓ XLRI BM &amp; HRM Cutoffs</span>
+                  <span>✓ −0.10 Unattempted Audit</span>
                   <span>✓ 100% Free</span>
                 </div>
               </div>
@@ -1500,31 +1807,573 @@ export function renderToolsPage(activeSub = 'cat') {
               <div id="xatUnlockedResults" style="display: none;">
                 <div class="results-header">
                   <span class="badge-tag">XAT Projection</span>
-                  <h3 class="results-title">Projected XAT Scorecard</h3>
+                  <h3 class="results-title">Projected XAT Scorecard 2027</h3>
                 </div>
 
-                <div class="hero-score-badge">
-                  <div class="big-percentile" id="xatResPercentile">96.00 %ile</div>
-                  <div class="percentile-label">Projected All-India Percentile</div>
+                <div class="hero-score-badge xat-hero-badge">
+                  <div class="big-percentile" id="xatResPercentile">98.55 %ile</div>
+                  <div class="percentile-label" id="xatProfileBadgeLbl">Projected XAT Percentile • Engineering Male</div>
                 </div>
 
                 <div class="score-summary-grid">
                   <div class="summary-metric">
-                    <div class="s-val text-blue" id="xatResTotal">36.50</div>
-                    <div class="s-lbl">Net Score</div>
+                    <div class="s-val text-blue" id="xatResTotalRaw">36.35 / 76</div>
+                    <div class="s-lbl">Net Part 1 Score</div>
                   </div>
                   <div class="summary-metric">
-                    <div class="s-val text-coral" id="xatResPenalty">0.00</div>
-                    <div class="s-lbl">Unattempted Penalty</div>
+                    <div class="s-val text-coral" id="xatResUnattemptedPenalty">−1.40</div>
+                    <div class="s-lbl">Unattempted Penalty (<span id="xatResUnattemptedCount">22 Qs</span>)</div>
+                  </div>
+                  <div class="summary-metric">
+                    <div class="s-val text-green" id="xatResAccuracy">75.9%</div>
+                    <div class="s-lbl">Accuracy (<span id="xatResAttempted">54 / 76</span>)</div>
+                  </div>
+                  <div class="summary-metric">
+                    <div class="s-val text-yellow" id="xatResGkScore">11 / 20</div>
+                    <div class="s-lbl">Part 2 GK (Separate)</div>
                   </div>
                 </div>
 
-                <h4 class="breakdown-title">Eligible Institutions</h4>
+                <!-- XLRI BM & HRM Shortlist Verdict -->
+                <h4 class="breakdown-title" style="margin-top: 18px;">XLRI Jamshedpur Shortlist Status</h4>
+                <div class="xlri-eligibility-stack">
+                  <div class="xlri-check-row" id="xlriBmStatus"></div>
+                  <div class="xlri-check-row" id="xlriHrmStatus"></div>
+                </div>
+
+                <!-- Eligible XAT Institutions -->
+                <h4 class="breakdown-title" id="xatCallsSection" style="margin-top: 18px;">Eligible XAT B-School Shortlists</h4>
+                <div class="calls-tier-tabs" id="xatCallsTierTabs">
+                  <button type="button" class="xat-tier-tab-btn tier-tab-btn active" data-xat-call-filter="all">All Calls</button>
+                  <button type="button" class="xat-tier-tab-btn tier-tab-btn" data-xat-call-filter="safe">🛡️ Safe (High)</button>
+                  <button type="button" class="xat-tier-tab-btn tier-tab-btn" data-xat-call-filter="moderate">🎯 Target</button>
+                  <button type="button" class="xat-tier-tab-btn tier-tab-btn" data-xat-call-filter="tier1">XLRI / Tier 1</button>
+                  <button type="button" class="xat-tier-tab-btn tier-tab-btn" data-xat-call-filter="tier2">Tier 1.5 &amp; 2</button>
+                </div>
+
                 <div class="calls-list-box" id="xatCallsListBox">
                   <!-- Dynamically populated -->
                 </div>
+
+                <div class="result-actions-row">
+                  <button type="button" class="btn-gradient-pill xat-cta-pill" id="xatPrintScorecardBtn" style="padding: 10px 18px; font-size: 0.85rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
+                    <span>Download Scorecard PDF</span>
+                  </button>
+                  <a href="/colleges" class="btn-action-outline">
+                    <span>Explore XAT Accepting Colleges →</span>
+                  </a>
+                  <a href="/contact" class="btn-action-outline ai-outline">
+                    <span>Free XLRI GD-PI Counseling</span>
+                  </a>
+                </div>
               </div>
             </div>
+          </div>
+
+          <!-- Detailed XAT Breakdown Dashboard (Revealed when unlocked) -->
+          <div id="xatDetailedDashboard" class="cat-detailed-dashboard" style="display: none;">
+            <!-- Section-Wise Score, Penalty & Cutoff Audit Table -->
+            <div class="dashboard-card-light" id="xatSectionBreakdownWrap">
+              <div class="dashboard-card-head">
+                <div>
+                  <h3 class="dashboard-card-title">XAT Section-Wise Score, Penalty &amp; XLRI Cutoff Audit</h3>
+                  <p class="dashboard-card-sub" id="xatDashboardMetaSub">Official +1 / −0.25 Marking • −0.10 Unattempted Penalty (&gt;8 skips) • Part 2 GK Evaluated Separately</p>
+                </div>
+                <div class="cutoff-clearance-strip" id="xatSectionalCutoffStrip">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="cat-breakdown-table">
+                  <thead>
+                    <tr>
+                      <th>Section</th>
+                      <th>Total Qs</th>
+                      <th>Attempted</th>
+                      <th>Correct (+1)</th>
+                      <th>Wrong (−0.25)</th>
+                      <th>Unattempted</th>
+                      <th>Net Score</th>
+                      <th>Expected %ile</th>
+                      <th>XLRI BM / HRM Cutoff</th>
+                    </tr>
+                  </thead>
+                  <tbody id="xatSectionBreakdownTableBody">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Question-by-Question Audit Accordion -->
+            <div class="dashboard-card-light" id="xatQuestionAuditWrap">
+              <div class="dashboard-card-head">
+                <div>
+                  <h3 class="dashboard-card-title">XAT Question-by-Question Response Sheet Audit</h3>
+                  <p class="dashboard-card-sub">Inspect every VALR, DM, QADI &amp; GK question against the official XAT answer key</p>
+                </div>
+                <div class="q-audit-filters" id="xatQuestionAuditFilters">
+                  <button type="button" class="q-filter-btn xat-q-filter-btn active" data-xat-q-filter="all">All</button>
+                  <button type="button" class="q-filter-btn xat-q-filter-btn" data-xat-q-filter="correct">✓ Correct</button>
+                  <button type="button" class="q-filter-btn xat-q-filter-btn" data-xat-q-filter="incorrect">✕ Incorrect</button>
+                  <button type="button" class="q-filter-btn xat-q-filter-btn" data-xat-q-filter="unattempted">⚪ Unattempted</button>
+                </div>
+              </div>
+
+              <div id="xatQuestionAuditList" class="q-audit-accordion-list">
+                <!-- Dynamically populated -->
+              </div>
+
+              <div class="dashboard-bottom-cta-bar">
+                <button type="button" class="btn-gradient-pill xat-cta-pill" id="xatBtnDownloadScorecardBottom">
+                  <span>📄 Download XAT Scorecard PDF</span>
+                </button>
+                <a href="#xatCallsSection" class="btn-action-outline" id="xatBtnScrollToPredictorCalls">
+                  <span>🏛️ View All Eligible XAT B-Schools →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comprehensive Cracku-Style XAT Reference & Educational Hub -->
+          <div class="cat-educational-hub">
+
+            <!-- Position-Zero Direct Answer Box -->
+            <div class="cat-snippet-box xat-snippet-box">
+              <div class="cat-snippet-badge">🎯 Direct Answer / XAT Score Calculator Overview</div>
+              <h3 style="margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; color: #0F172A;">How Does the XAT 2027 Score Calculator Work?</h3>
+              <p class="cat-snippet-definition">
+                Our <strong>XAT Score Calculator &amp; Percentile Predictor</strong> mirrors the official XLRI evaluation rules and Cracku-grade percentile curves. Paste your official response sheet link from <code>xatonline.in</code> (<code>cdn.digialm.com</code>) or input your attempts across <strong>VALR (26 Qs)</strong>, <strong>Decision Making (22 Qs)</strong>, and <strong>QADI (28 Qs)</strong>. The engine computes <strong>+1 for correct answers</strong>, deducts <strong>−0.25 for incorrect attempts</strong>, applies the <strong>−0.10 unattempted penalty</strong> for every skipped question beyond 8, tracks <strong>Part 2 GK (20 Qs)</strong> separately, and checks your profile-specific <strong>XLRI BM &amp; HRM cutoffs</strong>.
+              </p>
+              <div class="cat-quick-facts-grid">
+                <div class="cat-quick-fact-item">
+                  <span>📝</span>
+                  <div><strong>Part 1 Structure:</strong> 76 Qs (VALR 26, DM 22, QADI 28) • 175 Mins</div>
+                </div>
+                <div class="cat-quick-fact-item">
+                  <span>⚖️</span>
+                  <div><strong>Marking &amp; Penalty:</strong> +1 Correct, −0.25 Wrong, −0.10 Skip (&gt;8)</div>
+                </div>
+                <div class="cat-quick-fact-item">
+                  <span>🌐</span>
+                  <div><strong>Part 2 GK:</strong> 20 Qs • 10 Mins • Zero Negative Marking</div>
+                </div>
+                <div class="cat-quick-fact-item">
+                  <span>🏛️</span>
+                  <div><strong>Institutes Covered:</strong> XLRI JSR/Delhi + 160+ XAMI B-Schools</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Guide: How to Use XAT Response Sheet Calculator -->
+            <article class="edu-card-block" id="xat-response-sheet-guide">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">📋</div>
+                <div>
+                  <h3>How to Check Your XAT Score from the Official Response Sheet</h3>
+                  <p>4 quick steps to compute your raw score, unattempted penalty, and XLRI percentile from xatonline.in</p>
+                </div>
+              </div>
+
+              <div class="edu-steps-grid">
+                <div class="edu-step-card">
+                  <span class="step-num">Step 1</span>
+                  <h4>Login at xatonline.in</h4>
+                  <p>Visit <strong>xatonline.in</strong> after response sheets go live and sign in using your XAT ID and Password.</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 2</span>
+                  <h4>Open Candidate Response</h4>
+                  <p>Click the <strong>"Candidate Response"</strong> tab on your dashboard to open your official Digialm sheet.</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 3</span>
+                  <h4>Copy URL or Save HTML</h4>
+                  <p>Copy the <code>cdn.digialm.com</code> URL from your address bar, or save the webpage (<kbd>Ctrl+S</kbd> / <kbd>Ctrl+U</kbd>).</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 4</span>
+                  <h4>Get Instant XAT Percentile</h4>
+                  <p>Paste the URL or upload HTML above to see sectional marks, −0.10 skip penalty, and XLRI BM/HRM eligibility.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Marking Scheme & Unattempted Penalty Formula -->
+            <article class="edu-card-block">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">🧮</div>
+                <div>
+                  <h3>XAT Marking Scheme &amp; Unattempted Penalty Formula</h3>
+                  <p>Understanding how −0.25 negative marking and −0.10 unattempted penalties impact your Part 1 score</p>
+                </div>
+              </div>
+
+              <div class="cat-formula-card">
+                Net Part 1 Score = (Correct × 1) − (Wrong × 0.25) − (max(0, Unattempted − 8) × 0.10)<br />
+                Example: 41 Correct, 13 Wrong, 22 Unattempted → 41 − 3.25 − ((22 − 8) × 0.10) = 41 − 3.25 − 1.40 = 36.35 Marks
+              </div>
+
+              <div class="normalization-cards-grid">
+                <div class="norm-card">
+                  <div class="norm-card-num">1</div>
+                  <h4>+1 Mark Per Correct Answer</h4>
+                  <p>Every correct response in VALR, Decision Making, QADI, and Part 2 General Knowledge awards +1 mark.</p>
+                </div>
+                <div class="norm-card">
+                  <div class="norm-card-num">2</div>
+                  <h4>−0.25 Negative Marking</h4>
+                  <p>Each wrong answer in Part 1 deducts 0.25 marks. Part 2 GK carries zero negative marking.</p>
+                </div>
+                <div class="norm-card">
+                  <div class="norm-card-num">3</div>
+                  <h4>8 Free Skips, −0.10 Beyond</h4>
+                  <p>You can leave 8 questions unattempted penalty-free across Part 1; every extra skip deducts 0.10 marks.</p>
+                </div>
+                <div class="norm-card">
+                  <div class="norm-card-num">4</div>
+                  <h4>GK Excluded from Percentile</h4>
+                  <p>XLRI computes overall and sectional percentiles strictly from Part 1 (76 Qs). GK is reviewed during interviews.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- XAT Score vs Percentile Table -->
+            <article class="edu-card-block">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">📊</div>
+                <div>
+                  <h3>XAT 2027 Expected Marks vs Percentile Breakdown (Part 1: 76 Marks)</h3>
+                  <p>Benchmarked against multi-year Cracku &amp; official XLRI candidate score distributions</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="shiksha-data-table edu-benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>Expected Percentile</th>
+                      <th>Net Part 1 Score</th>
+                      <th>VALR Target (26M)</th>
+                      <th>DM Target (22M)</th>
+                      <th>QADI Target (28M)</th>
+                      <th>Top Eligible B-Schools</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong style="color: #E11D48;">99.5+ %ile</strong></td>
+                      <td><strong>40.5+ Marks</strong></td>
+                      <td>13.5+ Marks</td>
+                      <td>12.5+ Marks</td>
+                      <td>15.0+ Marks</td>
+                      <td><a href="/colleges/xlri-jamshedpur" class="cat-table-link">XLRI Jamshedpur (BM &amp; HRM)</a>, XLRI Delhi-NCR</td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color: #E11D48;">99.0+ %ile</strong></td>
+                      <td><strong>37.5 – 40.4 Marks</strong></td>
+                      <td>12.0+ Marks</td>
+                      <td>11.25+ Marks</td>
+                      <td>14.25+ Marks</td>
+                      <td><a href="/colleges/xlri-jamshedpur" class="cat-table-link">XLRI Jamshedpur (BM &amp; HRM)</a>, <a href="/colleges/ximb-bhubaneswar" class="cat-table-link">XIMB</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color: #E11D48;">96.0+ %ile</strong></td>
+                      <td><strong>32.5 – 37.4 Marks</strong></td>
+                      <td>10.5+ Marks</td>
+                      <td>9.75+ Marks</td>
+                      <td>12.25+ Marks</td>
+                      <td><a href="/colleges/xlri-jamshedpur" class="cat-table-link">XLRI BM (Engg Male)</a>, XLRI Delhi-NCR</td>
+                    </tr>
+                    <tr>
+                      <td><strong>93.0+ %ile</strong></td>
+                      <td>29.0 – 32.4 Marks</td>
+                      <td>9.5+ Marks</td>
+                      <td>9.0+ Marks</td>
+                      <td>10.5+ Marks</td>
+                      <td><a href="/colleges/xlri-jamshedpur" class="cat-table-link">XLRI HRM / Female BM</a>, <a href="/colleges/ximb-bhubaneswar" class="cat-table-link">XIMB BM</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>90.0+ %ile</strong></td>
+                      <td>27.0 – 28.9 Marks</td>
+                      <td>8.75+ Marks</td>
+                      <td>8.25+ Marks</td>
+                      <td>9.75+ Marks</td>
+                      <td><a href="/colleges/imt-ghaziabad" class="cat-table-link">IMT Ghaziabad</a>, <a href="/colleges/mica-ahmedabad" class="cat-table-link">MICA Ahmedabad</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>85.0+ %ile</strong></td>
+                      <td>24.0 – 26.9 Marks</td>
+                      <td>8.0+ Marks</td>
+                      <td>7.5+ Marks</td>
+                      <td>8.5+ Marks</td>
+                      <td><a href="/colleges/gim-goa" class="cat-table-link">GIM Goa</a>, <a href="/colleges/irma-anand" class="cat-table-link">IRMA Anand</a>, <a href="/colleges/tapmi-manipal" class="cat-table-link">TAPMI Manipal</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>80.0+ %ile</strong></td>
+                      <td>21.5 – 23.9 Marks</td>
+                      <td>7.0+ Marks</td>
+                      <td>6.75+ Marks</td>
+                      <td>7.5+ Marks</td>
+                      <td><a href="/colleges/fore-school-delhi" class="cat-table-link">FORE Delhi</a>, <a href="/colleges/great-lakes-chennai" class="cat-table-link">Great Lakes</a>, <a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya</a>, <a href="/colleges/lbsim-delhi" class="cat-table-link">LBSIM</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- XLRI Jamshedpur BM & HRM Expected Cutoffs Table -->
+            <article class="edu-card-block">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">🏛️</div>
+                <div>
+                  <h3>XLRI Jamshedpur BM &amp; HRM Expected Sectional &amp; Overall Cutoffs</h3>
+                  <p>Category, gender, and academic diversity-wise minimum percentiles required for XLRI shortlist calls</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="shiksha-data-table edu-benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate Profile</th>
+                      <th>Program</th>
+                      <th>VALR Cutoff</th>
+                      <th>DM Cutoff</th>
+                      <th>QADI Cutoff</th>
+                      <th>Overall XAT %ile</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Engineering Male</strong></td>
+                      <td>PGDM (BM)</td>
+                      <td>78+ %ile</td>
+                      <td>78+ %ile</td>
+                      <td>85+ %ile</td>
+                      <td><strong>96+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Non-Engineering Male</strong></td>
+                      <td>PGDM (BM)</td>
+                      <td>75+ %ile</td>
+                      <td>75+ %ile</td>
+                      <td>80+ %ile</td>
+                      <td><strong>95+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Engineering Female</strong></td>
+                      <td>PGDM (BM)</td>
+                      <td>74+ %ile</td>
+                      <td>74+ %ile</td>
+                      <td>78+ %ile</td>
+                      <td><strong>91+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Non-Engineering Female</strong></td>
+                      <td>PGDM (BM)</td>
+                      <td>72+ %ile</td>
+                      <td>72+ %ile</td>
+                      <td>75+ %ile</td>
+                      <td><strong>90+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Engineering Male</strong></td>
+                      <td>PGDM (HRM)</td>
+                      <td>85+ %ile</td>
+                      <td>80+ %ile</td>
+                      <td>75+ %ile</td>
+                      <td><strong>95+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Non-Engineering Male</strong></td>
+                      <td>PGDM (HRM)</td>
+                      <td>82+ %ile</td>
+                      <td>78+ %ile</td>
+                      <td>72+ %ile</td>
+                      <td><strong>93+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Engineering Female</strong></td>
+                      <td>PGDM (HRM)</td>
+                      <td>80+ %ile</td>
+                      <td>75+ %ile</td>
+                      <td>70+ %ile</td>
+                      <td><strong>91+ %ile</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Non-Engineering Female</strong></td>
+                      <td>PGDM (HRM)</td>
+                      <td>78+ %ile</td>
+                      <td>74+ %ile</td>
+                      <td>68+ %ile</td>
+                      <td><strong>90+ %ile</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Top B-Schools Accepting XAT Scores -->
+            <article class="edu-card-block">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">🏆</div>
+                <div>
+                  <h3>Top MBA / PGDM Colleges Accepting XAT Score</h3>
+                  <p>Verified cutoffs, 2-year tuition fees, and average placement packages for leading XAMI &amp; partner institutes</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="shiksha-data-table edu-benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>Institute Name</th>
+                      <th>Expected XAT Cutoff</th>
+                      <th>Total 2-Yr Fees</th>
+                      <th>Average CTC</th>
+                      <th>Program &amp; Highlights</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong><a href="/colleges/xlri-jamshedpur" class="cat-table-link">XLRI Jamshedpur</a></strong></td>
+                      <td>90 – 96+ %ile</td>
+                      <td>₹28.60 Lakhs</td>
+                      <td>₹29.89 LPA</td>
+                      <td><span class="badge-tier-1">XAT Conducting • BM &amp; Asia #1 HRM</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/ximb-bhubaneswar" class="cat-table-link">XIM University (XIMB), Bhubaneswar</a></strong></td>
+                      <td>91+ %ile</td>
+                      <td>₹22.10 Lakhs</td>
+                      <td>₹19.53 LPA</td>
+                      <td><span class="badge-tier-1">XAMI Member • Finance &amp; Strategy</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/imt-ghaziabad" class="cat-table-link">IMT Ghaziabad</a></strong></td>
+                      <td>90+ %ile</td>
+                      <td>₹21.53 Lakhs</td>
+                      <td>₹17.35 LPA</td>
+                      <td><span class="badge-tier-2">Premier Marketing &amp; NCR Hub</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/mica-ahmedabad" class="cat-table-link">MICA Ahmedabad</a></strong></td>
+                      <td>85+ %ile (+ MICAT)</td>
+                      <td>₹26.00 Lakhs</td>
+                      <td>₹20.09 LPA</td>
+                      <td><span class="badge-tier-1">India #1 Strategic Marketing &amp; Brand</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/irma-anand" class="cat-table-link">IRMA Anand</a></strong></td>
+                      <td>85+ %ile</td>
+                      <td>₹17.40 Lakhs</td>
+                      <td>₹15.50 LPA</td>
+                      <td><span class="badge-roi">High ROI • Rural &amp; Agri Management</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/gim-goa" class="cat-table-link">Goa Institute of Management (GIM Goa)</a></strong></td>
+                      <td>85+ %ile</td>
+                      <td>₹19.50 Lakhs</td>
+                      <td>₹15.00 LPA</td>
+                      <td><span class="badge-tier-2">XAMI Member • BDA &amp; Healthcare</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/tapmi-manipal" class="cat-table-link">TAPMI Manipal</a></strong></td>
+                      <td>85+ %ile</td>
+                      <td>₹18.50 Lakhs</td>
+                      <td>₹14.80 LPA</td>
+                      <td><span class="badge-tier-2">AACSB &amp; AMBA • Finance &amp; Core</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/fore-school-delhi" class="cat-table-link">FORE School of Management, Delhi</a></strong></td>
+                      <td>83+ %ile</td>
+                      <td>₹18.98 Lakhs</td>
+                      <td>₹16.01 LPA</td>
+                      <td><span class="badge-tier-2">South Delhi Corporate Exposure</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/great-lakes-chennai" class="cat-table-link">Great Lakes Institute, Chennai</a></strong></td>
+                      <td>82+ %ile</td>
+                      <td>₹20.75 Lakhs</td>
+                      <td>₹15.10 LPA</td>
+                      <td><span class="badge-tier-2">Analytics &amp; Tech Consulting</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya Institute, Mumbai</a></strong></td>
+                      <td>80+ %ile</td>
+                      <td>₹20.87 Lakhs</td>
+                      <td>₹12.32 LPA</td>
+                      <td><span class="badge-tier-2">Financial Capital Campus</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><a href="/colleges/lbsim-delhi" class="cat-table-link">LBSIM New Delhi</a></strong></td>
+                      <td>80+ %ile</td>
+                      <td>₹16.50 Lakhs</td>
+                      <td>₹12.42 LPA</td>
+                      <td><span class="badge-roi">Strong Finance &amp; Research ROI</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- XAT Frequently Asked Questions -->
+            <article class="edu-card-block" id="xat-faqs">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">❓</div>
+                <div>
+                  <h3>Frequently Asked Questions: XAT Score Calculator &amp; XLRI Cutoffs</h3>
+                  <p>Verified answers on response sheet scanning, −0.10 unattempted penalty, GK marks, and XLRI shortlisting</p>
+                </div>
+              </div>
+
+              <div class="faq-accordion-list">
+                <details class="faq-item" open>
+                  <summary class="faq-question">How do I calculate my XAT score using the response sheet link?</summary>
+                  <div class="faq-answer">
+                    Log in to <a href="https://xatonline.in" target="_blank" rel="noopener">xatonline.in</a>, open your Candidate Response tab, and copy the <code>cdn.digialm.com</code> response sheet URL. Paste that link into the Response Sheet URL box at the top of this page to automatically parse all questions, calculate your VALR, DM, QADI &amp; GK raw scores, deduct unattempted penalties, and estimate your XAT percentile.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">How does the −0.10 unattempted question penalty work in XAT?</summary>
+                  <div class="faq-answer">
+                    In XAT Part 1 (VALR + DM + QADI = 76 questions), candidates are allowed up to 8 unattempted questions with zero penalty. Beyond 8 unattempted questions, a penalty of <strong>−0.10 marks per unattempted question</strong> is subtracted from your overall Part 1 raw score. For example, leaving 18 questions unattempted results in 10 penalizable skips, deducting <code>10 × 0.10 = 1.00 mark</code>.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Is the General Knowledge (GK) score included in my XAT percentile?</summary>
+                  <div class="faq-answer">
+                    No. Part 2 General Knowledge (20 questions, +1 mark per correct answer, 0 negative marking) is excluded from your overall XAT percentile and first-stage XLRI shortlist cutoffs. However, XLRI evaluates your GK score during the Personal Interview (PI) and final merit list selection.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">What XAT score is needed for 95+ or 99+ percentile?</summary>
+                  <div class="faq-answer">
+                    Based on recent XAT papers, a net Part 1 score of <strong>37.5+ marks</strong> typically maps to <strong>99+ percentile</strong>, <strong>31–33 marks</strong> maps to <strong>95–96.5 percentile</strong> (XLRI BM cutoff range), and <strong>27–29 marks</strong> corresponds to <strong>90–93 percentile</strong>, depending on paper difficulty.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Does XLRI have different sectional cutoffs for Engineers and Non-Engineers?</summary>
+                  <div class="faq-answer">
+                    Yes. XLRI Jamshedpur publishes distinct sectional and overall cutoffs for Engineering Male, Non-Engineering Male, Engineering Female, and Non-Engineering Female candidates across both BM and HRM programs. Even with a 99+ overall percentile, failing a single sectional cutoff disqualifies a candidate from an XLRI interview call.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Which top MBA colleges besides XLRI accept XAT scores?</summary>
+                  <div class="faq-answer">
+                    Over 160 B-schools accept XAT scores, including XLRI Delhi-NCR, XIM University Bhubaneswar (XIMB), IMT Ghaziabad, MICA Ahmedabad (with MICAT), IRMA Anand, GIM Goa, TAPMI Manipal, FORE School of Management Delhi, Great Lakes Chennai, K J Somaiya Mumbai, and LBSIM Delhi.
+                  </div>
+                </details>
+              </div>
+            </article>
           </div>
         </div>
 

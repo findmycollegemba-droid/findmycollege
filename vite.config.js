@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { onRequestPost as scanCatPost, onRequestOptions as scanCatOptions } from './functions/api/scan-cat-response.js';
+import { onRequestPost as scanXatPost, onRequestOptions as scanXatOptions } from './functions/api/scan-xat-response.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -10,9 +11,13 @@ function createApiMiddleware() {
   return async (req, res, next) => {
     const rawUrl = req.url || '';
     const [pathname] = rawUrl.split('?');
-    if (pathname === '/api/scan-cat-response' || pathname === '/api/scan-cat-response/') {
+    const isCatScan = pathname === '/api/scan-cat-response' || pathname === '/api/scan-cat-response/';
+    const isXatScan = pathname === '/api/scan-xat-response' || pathname === '/api/scan-xat-response/';
+    if (isCatScan || isXatScan) {
+      const handleOptions = isXatScan ? scanXatOptions : scanCatOptions;
+      const handlePost = isXatScan ? scanXatPost : scanCatPost;
       if (req.method === 'OPTIONS') {
-        const response = await scanCatOptions();
+        const response = await handleOptions();
         res.statusCode = response.status;
         response.headers.forEach((v, k) => res.setHeader(k, v));
         res.end();
@@ -27,7 +32,7 @@ function createApiMiddleware() {
           headers: req.headers,
           body: bodyText
         });
-        const response = await scanCatPost({ request: webReq });
+        const response = await handlePost({ request: webReq });
         res.statusCode = response.status;
         response.headers.forEach((v, k) => res.setHeader(k, v));
         res.end(await response.text());

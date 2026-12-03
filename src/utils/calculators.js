@@ -115,22 +115,76 @@ export const CAT_QA_ANCHORS = [
   { score: -5, perc: 0.00 }
 ];
 
-// XAT Score vs Percentile Anchors (Part 1, 75-76 Questions)
+// XAT Score vs Percentile Anchors (Part 1, 76 Questions: 26 VALR + 22 DM + 28 QADI)
+// Calibrated to Cracku XAT 2025-2026 normalized curves
 export const XAT_OVERALL_ANCHORS = [
-  { score: 45, perc: 99.90 },
-  { score: 40, perc: 99.60 },
-  { score: 36, perc: 99.20 },
-  { score: 34, perc: 98.50 },
-  { score: 31, perc: 97.00 },
-  { score: 28, perc: 95.00 },
-  { score: 25, perc: 92.00 },
-  { score: 23, perc: 90.00 },
-  { score: 20, perc: 85.00 },
-  { score: 18, perc: 80.00 },
-  { score: 15, perc: 72.00 },
-  { score: 12, perc: 60.00 },
-  { score: 8,  perc: 45.00 },
-  { score: 0,  perc: 0.00 }
+  { score: 48, perc: 99.95 },
+  { score: 44, perc: 99.80 },
+  { score: 40.5, perc: 99.50 },
+  { score: 37.5, perc: 99.00 },
+  { score: 35, perc: 98.00 },
+  { score: 33, perc: 96.50 },
+  { score: 31, perc: 95.00 },
+  { score: 29, perc: 93.00 },
+  { score: 27, perc: 90.00 },
+  { score: 24, perc: 85.00 },
+  { score: 21.5, perc: 80.00 },
+  { score: 19, perc: 75.00 },
+  { score: 16, perc: 65.00 },
+  { score: 12, perc: 50.00 },
+  { score: 8,  perc: 35.00 },
+  { score: 4,  perc: 18.00 },
+  { score: 0,  perc: 5.00 },
+  { score: -5, perc: 0.00 }
+];
+
+// XAT Sectional Anchors (VALR: 26 Qs, DM: 22 Qs, QADI: 28 Qs)
+export const XAT_VALR_ANCHORS = [
+  { score: 16, perc: 99.80 },
+  { score: 14, perc: 99.20 },
+  { score: 12, perc: 98.00 },
+  { score: 10.5, perc: 95.00 },
+  { score: 9.25, perc: 90.00 },
+  { score: 8.25, perc: 85.00 },
+  { score: 7.25, perc: 80.00 },
+  { score: 6.50, perc: 75.00 },
+  { score: 5.50, perc: 68.00 },
+  { score: 4.00, perc: 52.00 },
+  { score: 2.00, perc: 30.00 },
+  { score: 0, perc: 8.00 },
+  { score: -4, perc: 0.00 }
+];
+
+export const XAT_DM_ANCHORS = [
+  { score: 15, perc: 99.80 },
+  { score: 13, perc: 99.20 },
+  { score: 11.25, perc: 98.00 },
+  { score: 9.75, perc: 95.00 },
+  { score: 8.50, perc: 90.00 },
+  { score: 7.50, perc: 85.00 },
+  { score: 6.75, perc: 80.00 },
+  { score: 6.00, perc: 75.00 },
+  { score: 5.00, perc: 65.00 },
+  { score: 3.50, perc: 48.00 },
+  { score: 1.50, perc: 25.00 },
+  { score: 0, perc: 8.00 },
+  { score: -4, perc: 0.00 }
+];
+
+export const XAT_QADI_ANCHORS = [
+  { score: 18, perc: 99.80 },
+  { score: 15.5, perc: 99.20 },
+  { score: 13.5, perc: 98.00 },
+  { score: 11.5, perc: 95.00 },
+  { score: 9.75, perc: 90.00 },
+  { score: 8.50, perc: 85.00 },
+  { score: 7.50, perc: 80.00 },
+  { score: 6.50, perc: 75.00 },
+  { score: 5.50, perc: 68.00 },
+  { score: 4.00, perc: 52.00 },
+  { score: 2.00, perc: 30.00 },
+  { score: 0, perc: 8.00 },
+  { score: -4, perc: 0.00 }
 ];
 
 // CMAT Score vs Percentile Anchors (Max 400 Marks, 100 Qs)
@@ -1183,56 +1237,512 @@ export function getSampleResponseSheet(slot = '1', name = 'Rahul Sharma') {
   };
 }
 
-// XAT 2027 Calculator (Benchmarked against Cracku & Collegedunia)
-export function calculateXATScore({ valr = {}, dm = {}, qadi = {} }) {
-  const valrCorrect = Math.max(0, Number(valr.correct || 0));
-  const valrWrong = Math.max(0, Number(valr.wrong || 0));
-  const dmCorrect = Math.max(0, Number(dm.correct || 0));
-  const dmWrong = Math.max(0, Number(dm.wrong || 0));
-  const qadiCorrect = Math.max(0, Number(qadi.correct || 0));
-  const qadiWrong = Math.max(0, Number(qadi.wrong || 0));
+function detectXatSectionFromText(text = '') {
+  if (/Decision\s*Making|\bDM\b/i.test(text)) return 'dm';
+  if (/Verbal|Logical\s*Ability|\bVALR\b|Reading\s*Comprehension/i.test(text)) return 'valr';
+  if (/Quantitative|Data\s*Interpretation|\bQADI\b|\bQA\b/i.test(text)) return 'qadi';
+  if (/General\s*Knowledge|\bGK\b/i.test(text)) return 'gk';
+  return null;
+}
 
-  const valrRaw = (valrCorrect * 1) - (valrWrong * 0.25);
-  const dmRaw = (dmCorrect * 1) - (dmWrong * 0.25);
-  const qadiRaw = (qadiCorrect * 1) - (qadiWrong * 0.25);
+// XAT Digialm Candidate Response Sheet Parser (cdn.digialm.com / xatonline.in HTML)
+export function parseXATResponseSheetHTML(htmlContent = '') {
+  if (!htmlContent || typeof htmlContent !== 'string') {
+    throw new Error('Please provide valid XAT response sheet HTML content.');
+  }
 
-  const totalAttempted = (valrCorrect + valrWrong) + (dmCorrect + dmWrong) + (qadiCorrect + qadiWrong);
-  const totalQuestions = 76; // Part 1 total questions (26 VALR + 22 DM + 28 QADI)
+  let candidateName = 'XAT Aspirant';
+  let rollNumber = 'XAT2027';
+  let testDate = 'XAT 2027';
+
+  const extractedName = extractDigialmField(htmlContent, 'Candidate\\s*Name');
+  if (extractedName) candidateName = extractedName;
+
+  const extractedRoll = extractDigialmField(htmlContent, '(?:XAT\\s*ID|Roll|Application|Registration)\\s*(?:Number|No|ID)?');
+  if (extractedRoll) rollNumber = extractedRoll;
+
+  const extractedDate = extractDigialmField(htmlContent, 'Test\\s*Date');
+  if (extractedDate) testDate = extractedDate;
+
+  const sectionsData = {
+    valr: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 },
+    dm:   { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 },
+    qadi: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 },
+    gk:   { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 }
+  };
+
+  const hasQuestionPnl = /class="[^"]*question-pnl[^"]*"/i.test(htmlContent);
+  const splitPattern = hasQuestionPnl
+    ? /(?=<div[^>]*class="[^"]*(?:section-lbl|question-pnl)[^"]*")/i
+    : /(?=<div[^>]*class="[^"]*section-lbl[^"]*"|<table[^>]*class="[^"]*questionRowTbl[^"]*")/i;
+
+  const rawBlocks = htmlContent.split(splitPattern);
+  let currentSection = 'valr';
+  let totalParsedQuestions = 0;
+  let answerKeysDetected = 0;
+  const questions = [];
+
+  const extractSnippet = (block) => {
+    const qRowMatch = block.match(/<table[^>]*class="[^"]*questionRowTbl[^"]*"[^>]*>([\s\S]*?)<\/table>/i);
+    const source = qRowMatch ? qRowMatch[1] : block;
+    const cleaned = source
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 130 ? `${cleaned.slice(0, 127)}...` : cleaned;
+  };
+
+  for (const block of rawBlocks) {
+    const secLblMatch = block.match(/<div[^>]*class="[^"]*section-lbl[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+    if (secLblMatch) {
+      const detected = detectXatSectionFromText(secLblMatch[1].replace(/<[^>]+>/g, ' '));
+      if (detected) currentSection = detected;
+    } else if (/Section\s*:/i.test(block.slice(0, 250))) {
+      const detected = detectXatSectionFromText(block.slice(0, 300).replace(/<[^>]+>/g, ' '));
+      if (detected) currentSection = detected;
+    }
+
+    if (hasQuestionPnl) {
+      const pnlMatches = block.match(/class="[^"]*question-pnl[^"]*"/gi);
+      if (pnlMatches && pnlMatches.length > 1) continue;
+    }
+
+    const hasQuestionData =
+      /Question\s*ID/i.test(block) ||
+      /Question\s*Type/i.test(block) ||
+      /Chosen\s*Option/i.test(block) ||
+      /Given\s*Answer/i.test(block);
+    if (!hasQuestionData) continue;
+
+    totalParsedQuestions++;
+    sectionsData[currentSection].totalQuestions++;
+
+    const questionId = extractDigialmField(block, 'Question\\s*ID') || `XQ-${totalParsedQuestions}`;
+    const status = extractDigialmField(block, 'Status') || 'Unknown';
+    const chosenOption = extractDigialmField(block, 'Chosen\\s*Option');
+    const givenAnswer = extractDigialmField(block, 'Given\\s*Answer');
+
+    const candidateAns = chosenOption || givenAnswer;
+    const isUnattempted =
+      !candidateAns ||
+      candidateAns === '--' ||
+      candidateAns === '-' ||
+      /^n\/?a$/i.test(candidateAns) ||
+      /^not\s*(?:answered|attempted)/i.test(status);
+
+    const correctOpt = extractCorrectMcqOption(block);
+    if (correctOpt) answerKeysDetected++;
+
+    let outcome = 'unattempted';
+    let marks = 0;
+    let userAnswerDisplay = '--';
+    const correctAnswerDisplay = correctOpt ? `Option ${correctOpt}` : 'Key N/A';
+
+    if (isUnattempted) {
+      sectionsData[currentSection].unattempted++;
+    } else {
+      const chosenOpt = normalizeMcqOption(candidateAns);
+      userAnswerDisplay = chosenOpt ? `Option ${chosenOpt}` : candidateAns;
+      if (correctOpt && chosenOpt && chosenOpt === correctOpt) {
+        sectionsData[currentSection].correct++;
+        outcome = 'correct';
+        marks = 1;
+      } else if (correctOpt && chosenOpt) {
+        sectionsData[currentSection].wrong++;
+        outcome = 'incorrect';
+        marks = currentSection === 'gk' ? 0 : -0.25;
+      } else {
+        sectionsData[currentSection].unattempted++;
+      }
+    }
+
+    questions.push({
+      index: totalParsedQuestions,
+      section: currentSection.toUpperCase(),
+      questionId,
+      questionType: 'MCQ',
+      status,
+      userAnswer: userAnswerDisplay,
+      correctAnswer: correctAnswerDisplay,
+      outcome,
+      marks,
+      questionSnippet: extractSnippet(block)
+    });
+  }
+
+  return {
+    candidateName,
+    rollNumber,
+    testDate,
+    valr: sectionsData.valr,
+    dm: sectionsData.dm,
+    qadi: sectionsData.qadi,
+    gk: sectionsData.gk,
+    questions,
+    totalParsedQuestions,
+    hasAnswerKey: answerKeysDetected > 0
+  };
+}
+
+// XLRI Cutoffs Matrix by Gender & Academic Stream
+const XLRI_CUTOFF_MATRIX = {
+  'male_eng':     { label: 'Engineering Male',     bm: { overall: 96, valr: 78, dm: 78, qadi: 85 }, hrm: { overall: 95, valr: 85, dm: 80, qadi: 75 } },
+  'male_non-eng': { label: 'Non-Engineering Male', bm: { overall: 95, valr: 75, dm: 75, qadi: 80 }, hrm: { overall: 93, valr: 82, dm: 78, qadi: 72 } },
+  'female_eng':   { label: 'Engineering Female',   bm: { overall: 91, valr: 74, dm: 74, qadi: 78 }, hrm: { overall: 91, valr: 80, dm: 75, qadi: 70 } },
+  'female_non-eng': { label: 'Non-Engineering Female', bm: { overall: 90, valr: 72, dm: 72, qadi: 75 }, hrm: { overall: 90, valr: 78, dm: 74, qadi: 68 } }
+};
+
+function aggregateXatQuestionsIntoSections(questions = []) {
+  const sections = {
+    valr: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 },
+    dm:   { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 },
+    qadi: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 },
+    gk:   { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0 }
+  };
+  for (const q of questions) {
+    const key = String(q.section || 'VALR').toLowerCase();
+    const target = sections[key] || sections.valr;
+    target.totalQuestions++;
+    if (q.outcome === 'correct') target.correct++;
+    else if (q.outcome === 'incorrect') target.wrong++;
+    else target.unattempted++;
+  }
+  return sections;
+}
+
+// XAT 2027 Calculator (Cracku-Aligned Part 1 + Part 2 GK + XLRI Profile Cutoffs)
+export function calculateXATScore({
+  valr = {},
+  dm = {},
+  qadi = {},
+  gk = {},
+  gender = 'male',
+  stream = 'eng',
+  questions = null
+}) {
+  if (Array.isArray(questions) && questions.length > 0) {
+    const agg = aggregateXatQuestionsIntoSections(questions);
+    valr = agg.valr;
+    dm = agg.dm;
+    qadi = agg.qadi;
+    gk = agg.gk;
+  }
+
+  const vTotalQ = Number(valr.totalQuestions || 0) > 0 ? Number(valr.totalQuestions) : 26;
+  const dTotalQ = Number(dm.totalQuestions || 0) > 0 ? Number(dm.totalQuestions) : 22;
+  const qTotalQ = Number(qadi.totalQuestions || 0) > 0 ? Number(qadi.totalQuestions) : 28;
+  const gkTotalQ = Number(gk.totalQuestions || 0) > 0 ? Number(gk.totalQuestions) : 20;
+
+  const valrCorrect = Math.min(vTotalQ, Math.max(0, Number(valr.correct || 0)));
+  const valrWrong = Math.min(Math.max(0, vTotalQ - valrCorrect), Math.max(0, Number(valr.wrong || 0)));
+  const dmCorrect = Math.min(dTotalQ, Math.max(0, Number(dm.correct || 0)));
+  const dmWrong = Math.min(Math.max(0, dTotalQ - dmCorrect), Math.max(0, Number(dm.wrong || 0)));
+  const qadiCorrect = Math.min(qTotalQ, Math.max(0, Number(qadi.correct || 0)));
+  const qadiWrong = Math.min(Math.max(0, qTotalQ - qadiCorrect), Math.max(0, Number(qadi.wrong || 0)));
+
+  const gkCorrect = Math.min(gkTotalQ, Math.max(0, Number(gk.correct || 0)));
+  const gkWrong = Math.min(Math.max(0, gkTotalQ - gkCorrect), Math.max(0, Number(gk.wrong || 0)));
+  const gkUnattempted = Math.max(0, gkTotalQ - (gkCorrect + gkWrong));
+  const gkScore = Number(gkCorrect.toFixed(2)); // Part 2 GK has 0 negative marking
+
+  const valrRaw = Number(((valrCorrect * 1) - (valrWrong * 0.25)).toFixed(2));
+  const dmRaw = Number(((dmCorrect * 1) - (dmWrong * 0.25)).toFixed(2));
+  const qadiRaw = Number(((qadiCorrect * 1) - (qadiWrong * 0.25)).toFixed(2));
+
+  const valrAttempted = valrCorrect + valrWrong;
+  const dmAttempted = dmCorrect + dmWrong;
+  const qadiAttempted = qadiCorrect + qadiWrong;
+
+  const valrUnattempted = Math.max(0, vTotalQ - valrAttempted);
+  const dmUnattempted = Math.max(0, dTotalQ - dmAttempted);
+  const qadiUnattempted = Math.max(0, qTotalQ - qadiAttempted);
+
+  const totalCorrect = valrCorrect + dmCorrect + qadiCorrect;
+  const totalWrong = valrWrong + dmWrong + qadiWrong;
+  const totalAttempted = totalCorrect + totalWrong;
+  const totalQuestions = vTotalQ + dTotalQ + qTotalQ;
   const unattempted = Math.max(0, totalQuestions - totalAttempted);
 
-  // XAT Penalty: -0.10 for each unattempted question beyond 8
+  // XAT Negative Penalties: -0.25 per wrong answer, -0.10 per unattempted beyond 8
+  const wrongPenalty = Number((totalWrong * 0.25).toFixed(2));
   const penalizableUnattempted = Math.max(0, unattempted - 8);
   const unattemptedPenalty = Number((penalizableUnattempted * 0.10).toFixed(2));
 
-  const totalRaw = Number((valrRaw + dmRaw + qadiRaw - unattemptedPenalty).toFixed(2));
+  const rawBeforeUnattemptedPenalty = Number((valrRaw + dmRaw + qadiRaw).toFixed(2));
+  const totalRaw = Number((rawBeforeUnattemptedPenalty - unattemptedPenalty).toFixed(2));
+  const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) : '0.0';
 
-  // Continuous Percentile Model using Piecewise Linear Interpolation
-  const estimatedPercentile = interpolatePercentile(totalRaw, XAT_OVERALL_ANCHORS);
+  // Continuous Percentile Model (Overall & Sectional)
+  const estimatedPercentile = totalAttempted === 0
+    ? 0
+    : interpolatePercentile(totalRaw, XAT_OVERALL_ANCHORS);
+  const valrPercentile = valrAttempted === 0 ? 0 : interpolatePercentile(valrRaw, XAT_VALR_ANCHORS);
+  const dmPercentile = dmAttempted === 0 ? 0 : interpolatePercentile(dmRaw, XAT_DM_ANCHORS);
+  const qadiPercentile = qadiAttempted === 0 ? 0 : interpolatePercentile(qadiRaw, XAT_QADI_ANCHORS);
 
-  // Sectional cutoffs check for XLRI Jamshedpur
-  const xlriBmEligible = totalRaw >= 33 && valrRaw >= 9 && dmRaw >= 8.5 && qadiRaw >= 11;
-  const xlriHrmEligible = totalRaw >= 31 && valrRaw >= 9.5 && dmRaw >= 8.0 && qadiRaw >= 9;
+  // Profile-adjusted XLRI BM & HRM Cutoffs
+  const normGender = gender === 'female' ? 'female' : 'male';
+  const normStream = stream === 'non-eng' ? 'non-eng' : 'eng';
+  const profileCfg = XLRI_CUTOFF_MATRIX[`${normGender}_${normStream}`] || XLRI_CUTOFF_MATRIX.male_eng;
 
+  const evalXlri = (req) => {
+    const missed = [];
+    if (estimatedPercentile < req.overall) missed.push(`Overall (${req.overall}%ile)`);
+    if (valrPercentile < req.valr) missed.push(`VALR (${req.valr}%ile)`);
+    if (dmPercentile < req.dm) missed.push(`DM (${req.dm}%ile)`);
+    if (qadiPercentile < req.qadi) missed.push(`QADI (${req.qadi}%ile)`);
+    return {
+      eligible: missed.length === 0,
+      required: req,
+      missed
+    };
+  };
+
+  const xlriBmCheck = evalXlri(profileCfg.bm);
+  const xlriHrmCheck = evalXlri(profileCfg.hrm);
+  const xlriBmEligible = xlriBmCheck.eligible;
+  const xlriHrmEligible = xlriHrmCheck.eligible;
+
+  const getChance = (cutoff) => {
+    if (estimatedPercentile >= cutoff + 2) return 'High';
+    if (estimatedPercentile >= cutoff - 1.5) return 'Moderate';
+    return 'Low';
+  };
+
+  const xatInstitutes = [
+    {
+      name: 'XLRI Jamshedpur (PGDM - Business Management)',
+      cutoff: `${profileCfg.bm.overall}%ile (${profileCfg.label})`,
+      minPerc: profileCfg.bm.overall,
+      badge: 'Tier 1 • XLRI Flagship',
+      tier: 'tier1',
+      customEligible: xlriBmEligible
+    },
+    {
+      name: 'XLRI Jamshedpur (PGDM - Human Resource Management)',
+      cutoff: `${profileCfg.hrm.overall}%ile (${profileCfg.label})`,
+      minPerc: profileCfg.hrm.overall,
+      badge: 'Tier 1 • Asia #1 HR',
+      tier: 'tier1',
+      customEligible: xlriHrmEligible
+    },
+    {
+      name: 'XLRI Delhi-NCR Campus (PGDM - BM)',
+      cutoff: `${Math.max(88, profileCfg.bm.overall - 2)}%ile`,
+      minPerc: Math.max(88, profileCfg.bm.overall - 2),
+      badge: 'Tier 1 • XLRI NCR',
+      tier: 'tier1',
+      customEligible: estimatedPercentile >= Math.max(88, profileCfg.bm.overall - 2) && valrPercentile >= profileCfg.bm.valr - 3 && dmPercentile >= profileCfg.bm.dm - 3 && qadiPercentile >= profileCfg.bm.qadi - 3
+    },
+    { name: 'XIM University Bhubaneswar (MBA - BM)', cutoff: '91.0+ %ile', minPerc: 91, badge: 'Tier 1.5 • XAMI', tier: 'tier1_5' },
+    { name: 'IMT Ghaziabad (PGDM Core / Marketing)', cutoff: '90.0+ %ile', minPerc: 90, badge: 'Tier 1.5 • Top ROI', tier: 'tier1_5' },
+    { name: 'MICA Ahmedabad (PGDM-C via XAT + MICAT)', cutoff: '85.0+ %ile', minPerc: 85, badge: 'Tier 1.5 • Branding', tier: 'tier1_5' },
+    { name: 'Goa Institute of Management (GIM Goa)', cutoff: '85.0+ %ile', minPerc: 85, badge: 'Tier 2 • XAMI', tier: 'tier2' },
+    { name: 'IRMA Anand (PGDM Rural Management)', cutoff: '85.0+ %ile', minPerc: 85, badge: 'Tier 2 • High ROI', tier: 'tier2' },
+    { name: 'TAPMI Manipal (MBA Core / BKFS)', cutoff: '85.0+ %ile', minPerc: 85, badge: 'Tier 2 • AACSB', tier: 'tier2' },
+    { name: 'FORE School of Management, New Delhi', cutoff: '83.0+ %ile', minPerc: 83, badge: 'Tier 2 • Delhi NCR', tier: 'tier2' },
+    { name: 'Great Lakes Institute of Management, Chennai', cutoff: '82.0+ %ile', minPerc: 82, badge: 'Tier 2 • Analytics', tier: 'tier2' },
+    { name: 'K J Somaiya Institute of Management, Mumbai', cutoff: '80.0+ %ile', minPerc: 80, badge: 'Tier 2 • Mumbai', tier: 'tier2' },
+    { name: 'LBSIM Delhi (PGDM Core / Finance)', cutoff: '80.0+ %ile', minPerc: 80, badge: 'Tier 2 • Delhi', tier: 'tier2' },
+    { name: 'BIMTECH Greater Noida / LIBA Chennai', cutoff: '75.0+ %ile', minPerc: 75, badge: 'Tier 2 • Safe Convert', tier: 'tier2' }
+  ];
+
+  const tierCalls = { tier1: [], tier1_5: [], tier2: [] };
   const collegeCalls = [];
-  if (xlriBmEligible) collegeCalls.push({ name: 'XLRI Jamshedpur (Business Management - BM)', status: 'Cutoff Cleared!', badge: 'Dream Call' });
-  if (xlriHrmEligible) collegeCalls.push({ name: 'XLRI Jamshedpur (Human Resource - HRM)', status: 'Cutoff Cleared!', badge: 'Dream Call' });
-  if (estimatedPercentile >= 92) collegeCalls.push({ name: 'XIM University Bhubaneswar (BM)', status: 'High Probability', badge: 'Tier 1.5' });
-  if (estimatedPercentile >= 88) collegeCalls.push({ name: 'IMT Ghaziabad (PGDM)', status: 'High Probability', badge: 'Tier 2' });
-  if (estimatedPercentile >= 85) collegeCalls.push({ name: 'Goa Institute of Management (GIM Goa)', status: 'High Probability', badge: 'Tier 2' });
-  if (estimatedPercentile >= 82) collegeCalls.push({ name: 'TAPMI Manipal (MBA Core)', status: 'Strong Chance', badge: 'Tier 2' });
-  if (estimatedPercentile >= 75) collegeCalls.push({ name: 'FORE School Delhi / Great Lakes Chennai', status: 'Safe Convert', badge: 'Tier 2' });
+
+  for (const inst of xatInstitutes) {
+    const chance = inst.customEligible === true
+      ? 'High'
+      : (inst.customEligible === false && inst.tier === 'tier1' ? (estimatedPercentile >= inst.minPerc ? 'Moderate' : 'Low') : getChance(inst.minPerc));
+    const status = inst.customEligible === true
+      ? 'Cutoff Cleared!'
+      : (chance === 'High' ? 'Strong Shortlist' : (chance === 'Moderate' ? 'Borderline Call' : 'Ambitious / Stretch'));
+
+    if (estimatedPercentile >= inst.minPerc - 5 || inst.tier === 'tier1') {
+      const entry = { ...inst, chance, status };
+      tierCalls[inst.tier].push(entry);
+      if (chance !== 'Low') {
+        collegeCalls.push(entry);
+      }
+    }
+  }
+
+  const sectionsBreakdown = [
+    {
+      key: 'valr',
+      label: 'Verbal & Logical Ability (VALR)',
+      shortLabel: 'VALR',
+      totalQuestions: vTotalQ,
+      attempted: valrAttempted,
+      correct: valrCorrect,
+      wrong: valrWrong,
+      unattempted: valrUnattempted,
+      positiveMarks: valrCorrect,
+      negativeMarks: Number((valrWrong * 0.25).toFixed(2)),
+      netScore: valrRaw,
+      percentile: valrPercentile,
+      clearsBm: valrPercentile >= profileCfg.bm.valr,
+      clearsHrm: valrPercentile >= profileCfg.hrm.valr,
+      requiredBm: profileCfg.bm.valr,
+      requiredHrm: profileCfg.hrm.valr
+    },
+    {
+      key: 'dm',
+      label: 'Decision Making (DM)',
+      shortLabel: 'DM',
+      totalQuestions: dTotalQ,
+      attempted: dmAttempted,
+      correct: dmCorrect,
+      wrong: dmWrong,
+      unattempted: dmUnattempted,
+      positiveMarks: dmCorrect,
+      negativeMarks: Number((dmWrong * 0.25).toFixed(2)),
+      netScore: dmRaw,
+      percentile: dmPercentile,
+      clearsBm: dmPercentile >= profileCfg.bm.dm,
+      clearsHrm: dmPercentile >= profileCfg.hrm.dm,
+      requiredBm: profileCfg.bm.dm,
+      requiredHrm: profileCfg.hrm.dm
+    },
+    {
+      key: 'qadi',
+      label: 'Quantitative Ability & DI (QADI)',
+      shortLabel: 'QADI',
+      totalQuestions: qTotalQ,
+      attempted: qadiAttempted,
+      correct: qadiCorrect,
+      wrong: qadiWrong,
+      unattempted: qadiUnattempted,
+      positiveMarks: qadiCorrect,
+      negativeMarks: Number((qadiWrong * 0.25).toFixed(2)),
+      netScore: qadiRaw,
+      percentile: qadiPercentile,
+      clearsBm: qadiPercentile >= profileCfg.bm.qadi,
+      clearsHrm: qadiPercentile >= profileCfg.hrm.qadi,
+      requiredBm: profileCfg.bm.qadi,
+      requiredHrm: profileCfg.hrm.qadi
+    }
+  ];
 
   return {
-    valrRaw: Number(valrRaw.toFixed(2)),
-    dmRaw: Number(dmRaw.toFixed(2)),
-    qadiRaw: Number(qadiRaw.toFixed(2)),
+    valrRaw,
+    dmRaw,
+    qadiRaw,
+    valrPercentile,
+    dmPercentile,
+    qadiPercentile,
+    gkScore,
+    gkCorrect,
+    gkWrong,
+    gkUnattempted,
+    gkTotalQuestions: gkTotalQ,
+    totalQuestions,
+    totalAttempted,
+    totalCorrect,
+    totalWrong,
     unattempted,
+    penalizableUnattempted,
+    wrongPenalty,
     unattemptedPenalty,
+    rawBeforeUnattemptedPenalty,
     totalRaw,
+    accuracy,
     estimatedPercentile: Number(estimatedPercentile).toFixed(2),
+    profileLabel: profileCfg.label,
+    gender: normGender,
+    stream: normStream,
     xlriBmEligible,
     xlriHrmEligible,
-    collegeCalls
+    xlriBmCheck,
+    xlriHrmCheck,
+    sectionsBreakdown,
+    collegeCalls,
+    tierCalls,
+    questions: Array.isArray(questions) ? questions : null
+  };
+}
+
+// XAT Percentile Goal Planner (Reverse-calculates optimal attempts & penalty budget)
+export function calculateXATGoalPlan(targetPercentile = 96.0) {
+  const p = parseFloat(targetPercentile);
+  if (p >= 99.5) {
+    return {
+      targetPercentile: 99.5,
+      targetScore: 40.5,
+      targetAttempts: 64,
+      maxUnattemptedPenalty: 0.4,
+      targetAccuracy: 74,
+      valr: { targetScore: 13.5, targetAttempts: 22, accuracy: 73 },
+      dm: { targetScore: 12.5, targetAttempts: 19, accuracy: 76 },
+      qadi: { targetScore: 15.0, targetAttempts: 23, accuracy: 74 },
+      strategy: 'Aim for ~64 attempts across Part 1 so your unattempted penalty stays tiny (-0.40). Prioritize high accuracy in DM caselets and selective QADI arithmetic/DI.'
+    };
+  }
+  if (p >= 99.0) {
+    return {
+      targetPercentile: 99.0,
+      targetScore: 37.5,
+      targetAttempts: 61,
+      maxUnattemptedPenalty: 0.7,
+      targetAccuracy: 72,
+      valr: { targetScore: 12.25, targetAttempts: 21, accuracy: 71 },
+      dm: { targetScore: 11.5, targetAttempts: 18, accuracy: 74 },
+      qadi: { targetScore: 14.5, targetAttempts: 22, accuracy: 73 },
+      strategy: 'Lock down 12+ marks in VALR & DM early, then push QADI to 14.5+ marks. Keep total unattempted questions at 15 or fewer to cap penalty under -0.70.'
+    };
+  }
+  if (p >= 96.0) {
+    return {
+      targetPercentile: 96.0,
+      targetScore: 32.5,
+      targetAttempts: 56,
+      maxUnattemptedPenalty: 1.2,
+      targetAccuracy: 70,
+      valr: { targetScore: 10.5, targetAttempts: 19, accuracy: 68 },
+      dm: { targetScore: 10.0, targetAttempts: 17, accuracy: 71 },
+      qadi: { targetScore: 13.25, targetAttempts: 20, accuracy: 72 },
+      strategy: 'Target XLRI BM cutoffs across all 3 sections (VALR ≥ 8.5, DM ≥ 8.0, QADI ≥ 10.5). Avoid random guessing, as each wrong answer costs 1.25 marks relative to a correct one.'
+    };
+  }
+  if (p >= 93.0) {
+    return {
+      targetPercentile: 93.0,
+      targetScore: 29.0,
+      targetAttempts: 52,
+      maxUnattemptedPenalty: 1.6,
+      targetAccuracy: 68,
+      valr: { targetScore: 9.75, targetAttempts: 18, accuracy: 67 },
+      dm: { targetScore: 9.25, targetAttempts: 16, accuracy: 69 },
+      qadi: { targetScore: 11.5, targetAttempts: 18, accuracy: 69 },
+      strategy: 'Prime zone for XLRI HRM (especially Female / Non-Eng) & XIMB BM. Emphasize Decision Making & Verbal Reading Comprehension accuracy.'
+    };
+  }
+  if (p >= 90.0) {
+    return {
+      targetPercentile: 90.0,
+      targetScore: 27.0,
+      targetAttempts: 49,
+      maxUnattemptedPenalty: 1.9,
+      targetAccuracy: 67,
+      valr: { targetScore: 9.0, targetAttempts: 17, accuracy: 66 },
+      dm: { targetScore: 8.75, targetAttempts: 15, accuracy: 68 },
+      qadi: { targetScore: 11.0, targetAttempts: 17, accuracy: 68 },
+      strategy: 'Strong position for IMT Ghaziabad, XIMB, MICA, and GIM Goa. Maintain balanced attempts across all three sections without burning time on tough QADI geometry.'
+    };
+  }
+  return {
+    targetPercentile: 85.0,
+    targetScore: 24.0,
+    targetAttempts: 45,
+    maxUnattemptedPenalty: 2.3,
+    targetAccuracy: 65,
+    valr: { targetScore: 8.25, targetAttempts: 16, accuracy: 64 },
+    dm: { targetScore: 8.0, targetAttempts: 14, accuracy: 66 },
+    qadi: { targetScore: 10.0, targetAttempts: 15, accuracy: 66 },
+    strategy: 'Secures shortlist eligibility for GIM Goa, IRMA Anand, TAPMI Manipal, FORE Delhi, and Great Lakes Chennai. Focus on clean 2-pass question selection.'
   };
 }
 
