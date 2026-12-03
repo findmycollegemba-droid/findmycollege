@@ -9,6 +9,11 @@
  */
 
 import { CAT_2026_SCORE_VS_PERCENTILE_SLOT_WISE_BLOG } from './blogs/cat2026ScoreVsPercentileSlotWiseBlog.js';
+import { CAT_2026_NORMALIZATION_PROCESS_BLOG } from './blogs/cat2026NormalizationProcessBlog.js';
+import { MBA_FORMS_OPEN_AFTER_CAT_2026_BLOG } from './blogs/mbaFormsOpenAfterCat2026Blog.js';
+import { IIM_CAP_2027_CUTOFFS_BLOG } from './blogs/iimCap2027CutoffsBlog.js';
+import { IIT_DU_MBA_ADMISSION_2027_BLOG } from './blogs/iitDuMbaAdmission2027Blog.js';
+import { GD_PI_WAT_PREPARATION_2027_BLOG } from './blogs/gdPiWatPreparation2027Blog.js';
 import { CAT_EXAM_2026_SLOT_1_REVIEW_BLOG } from './blogs/catExam2026Slot1ReviewBlog.js';
 import { CAT_SCORE_CALCULATOR_BLOG } from './blogs/catScoreCalculatorBlog.js';
 import { CAT_PERCENTILE_BLOGS } from './blogs/catPercentileBlogs.js';
@@ -26,6 +31,13 @@ import { TOP_BSCHOOLS_2027_BLOGS } from './blogs/topBschools2027Blogs.js';
 export const BLOGS_DATA = [
   // Flagship CAT 2026 Score vs Percentile Slot Wise Analysis (Slot 1, 2 & 3)
   ...CAT_2026_SCORE_VS_PERCENTILE_SLOT_WISE_BLOG,
+
+  // Post-CAT 2026 Essential Playbooks (Normalization, Open Deadlines, CAP IIMs, IIT/DU ROI & GD-PI-WAT)
+  ...CAT_2026_NORMALIZATION_PROCESS_BLOG,
+  ...MBA_FORMS_OPEN_AFTER_CAT_2026_BLOG,
+  ...IIM_CAP_2027_CUTOFFS_BLOG,
+  ...IIT_DU_MBA_ADMISSION_2027_BLOG,
+  ...GD_PI_WAT_PREPARATION_2027_BLOG,
 
   // Live CAT 2026 Slot 1 Exam Review & In-Depth Paper Analysis
   ...CAT_EXAM_2026_SLOT_1_REVIEW_BLOG,
