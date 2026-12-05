@@ -197,8 +197,8 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
           { name: 'XAT Calculator', url: meta.canonical }
         ];
       } else if (toolSub === 'cmat') {
-        meta.title = 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor | FMBS';
-        meta.description = 'Calculate your CMAT 2027 score out of 400 from your NTA response sheet URL, HTML source, or manual counts (+4/-1). Instant percentile prediction & JBIMS, SIMSREE, GIM, K J Somaiya cutoffs.';
+        meta.title = 'CMAT 2027 Score Calculator: Percentile Predictor | FMBS';
+        meta.description = 'Calculate your CMAT 2027 score out of 400 (+4/-1) from NTA response sheet URL, HTML, or manual counts. Check JBIMS, SIMSREE & GIM cutoffs.';
         meta.canonical = `${BASE_URL}/tools/cmat-percentile-calculator`;
         meta.toolSub = 'cmat';
         meta.breadcrumbs = [

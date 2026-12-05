@@ -11100,6 +11100,14 @@ html, body {
     gap: 8px !important;
     padding: 10px !important;
   }
+  .scanner-text-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .cmat-paste-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
   .scanner-action-btn {
     width: 100% !important;
     justify-content: center !important;

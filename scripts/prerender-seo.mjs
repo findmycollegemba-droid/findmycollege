@@ -849,8 +849,8 @@ const coreRoutes = [
   },
   {
     path: '/tools/cmat-percentile-calculator',
-    title: 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor | FMBS',
-    description: 'Calculate your CMAT 2027 score out of 400 from your NTA response sheet URL, HTML source, or manual counts (+4/-1). Instant percentile prediction & JBIMS, SIMSREE, GIM cutoffs.',
+    title: 'CMAT 2027 Score Calculator: Percentile Predictor | FMBS',
+    description: 'Calculate your CMAT 2027 score out of 400 (+4/-1) from NTA response sheet URL, HTML, or manual counts. Check JBIMS, SIMSREE & GIM cutoffs.',
     h1: 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor',
     lead: 'Calculate your total CMAT 2027 score out of 400 marks across all 5 sections (+4/-1) with Shift 1 & Shift 2 normalization and evaluate your admission chances at JBIMS, SIMSREE, K J Somaiya, and GIM.',
     schema: {

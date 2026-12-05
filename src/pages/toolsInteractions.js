@@ -67,6 +67,10 @@ export function initToolsInteractions() {
       window.history.pushState(null, '', targetUrl);
       state.currentSub = tab;
       updatePageSEO('tools', tab, new URLSearchParams());
+
+      if (tab === 'cmat' && updateCmatLockState()) {
+        applyAndDisplayCmatResults(getCmatCalculatedResult(), null, { skipConfetti: true });
+      }
     });
   });
 
@@ -1582,7 +1586,7 @@ export function initToolsInteractions() {
     }
     renderXatQuestionAuditAccordion(lastXatParsedQuestions, activeXatQuestionFilter);
 
-    if (parseFloat(res.estimatedPercentile) >= 95) {
+    if (!skipConfetti && parseFloat(res.estimatedPercentile) >= 95) {
       try {
         fireConfetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
       } catch (e) {}
@@ -2228,7 +2232,7 @@ export function initToolsInteractions() {
     }
   };
 
-  const applyAndDisplayCmatResults = (res, candidateInfo = null) => {
+  const applyAndDisplayCmatResults = (res, candidateInfo = null, { skipConfetti = false } = {}) => {
     lastCmatResult = res;
     syncCmatAuditAndLivePanels(res, candidateInfo);
 
@@ -2274,7 +2278,7 @@ export function initToolsInteractions() {
     }
     renderCmatQuestionAuditAccordion(lastCmatParsedQuestions, activeCmatQuestionFilter);
 
-    if (parseFloat(res.estimatedPercentile) >= 95) {
+    if (!skipConfetti && parseFloat(res.estimatedPercentile) >= 95) {
       try {
         fireConfetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
       } catch (e) {}
@@ -2315,7 +2319,11 @@ export function initToolsInteractions() {
     if (rawVal === '') {
       inputEl.value = '';
       lastCmatParsedQuestions = [];
-      updateCmatManualLiveScores();
+      if (getSavedCalculatorLead()) {
+        applyAndDisplayCmatResults(getCmatCalculatedResult(), null, { skipConfetti: true });
+      } else {
+        updateCmatManualLiveScores();
+      }
       return;
     }
 
@@ -2325,7 +2333,11 @@ export function initToolsInteractions() {
     const maxAllowed = Math.max(0, 20 - otherVal);
     inputEl.value = String(Math.min(val, maxAllowed));
     lastCmatParsedQuestions = [];
-    updateCmatManualLiveScores();
+    if (getSavedCalculatorLead()) {
+      applyAndDisplayCmatResults(getCmatCalculatedResult(), null, { skipConfetti: true });
+    } else {
+      updateCmatManualLiveScores();
+    }
   };
 
   Object.keys(CMAT_INPUT_MAP).forEach(secKey => {
@@ -2401,8 +2413,14 @@ export function initToolsInteractions() {
     if (getSavedCalculatorLead()) runCmatCalc();
   });
 
-  // CMAT Clipboard Paste
+  // CMAT Clipboard Paste & Enter key submit
   const cmatUrlInput = document.getElementById('cmatUrlInput');
+  cmatUrlInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('btnScanCmatUrl')?.click();
+    }
+  });
   document.getElementById('btnPasteCmatUrl')?.addEventListener('click', async () => {
     clearCmatScanError();
     if (!navigator.clipboard?.readText) {
@@ -2671,7 +2689,7 @@ export function initToolsInteractions() {
       `).join('');
     }
 
-    if (parseFloat(res.estimatedPercentile) >= 95) {
+    if (!skipConfetti && parseFloat(res.estimatedPercentile) >= 95) {
       try {
         fireConfetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
       } catch (e) {}
@@ -2709,7 +2727,7 @@ export function initToolsInteractions() {
       `).join('');
     }
 
-    if (parseFloat(res.estimatedPercentile) >= 95) {
+    if (!skipConfetti && parseFloat(res.estimatedPercentile) >= 95) {
       try {
         fireConfetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
       } catch (e) {}
