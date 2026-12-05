@@ -1,4 +1,4 @@
-import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, calculateXATGoalPlan, parseResponseSheetHTML, parseXATResponseSheetHTML, interpolatePercentile, XAT_VALR_ANCHORS, XAT_DM_ANCHORS, XAT_QADI_ANCHORS } from '../utils/calculators.js';
+import { calculateCATScore, calculateXATScore, calculateCMATScore, calculateSNAPScore, calculateNMATScore, calculateGoalPlan, calculateXATGoalPlan, parseResponseSheetHTML, parseXATResponseSheetHTML, parseCMATResponseSheetHTML, interpolatePercentile, XAT_VALR_ANCHORS, XAT_DM_ANCHORS, XAT_QADI_ANCHORS } from '../utils/calculators.js';
 import { promptCalculatorGate, getSavedCalculatorLead, openCalculatorGate, syncCalculatedScoreToCRM } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { sendLeadToCRM } from '../utils/crm.js';
@@ -39,9 +39,9 @@ export function initToolsInteractions() {
           subtitle: 'Paste your official XAT response sheet link (cdn.digialm.com) or enter sectional attempts across VALR, DM, QADI & GK. Instant +1 / −0.25 / −0.10 unattempted penalty audit and XLRI BM & HRM call prediction.'
         },
         cmat: {
-          badge: '⚡ CMAT 400-Mark Score & Percentile Normalization System',
-          title: 'CMAT 2026 Score Calculator & JBIMS Cutoff Predictor',
-          subtitle: 'Calculate your score across QA, LR, Language, General Awareness, and Innovation. Predict JBIMS MMS, SIMSREE, GIM Goa, and K J Somaiya percentile cutoffs.'
+          badge: '⚡ CMAT 2027 · MBA Admission 2027 Response Sheet & Percentile Engine',
+          title: 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor',
+          subtitle: 'Paste your NTA CMAT 2027 response sheet URL (exams.nta.ac.in / cmat.nta.nic.in / digialm.com), HTML source, or enter marks across all 5 sections (+4 / −1 out of 400) with Shift 1 & Shift 2 normalization.'
         },
         snap: {
           badge: '⚡ SNAP 2026 Score Calculator & SIBM Percentile Predictor',
@@ -555,6 +555,7 @@ export function initToolsInteractions() {
     const student = lead || getSavedCalculatorLead();
     const teaser = document.getElementById('cmatLockedTeaser');
     const unlocked = document.getElementById('cmatUnlockedResults');
+    const detailedDashboard = document.getElementById('cmatDetailedDashboard');
     const aspirantBar = document.getElementById('cmatAspirantBar');
     const aspirantName = document.getElementById('cmatAspirantName');
     const aspirantLoc = document.getElementById('cmatAspirantLocation');
@@ -562,6 +563,7 @@ export function initToolsInteractions() {
     if (student) {
       if (teaser) teaser.style.display = 'none';
       if (unlocked) unlocked.style.display = 'block';
+      if (detailedDashboard) detailedDashboard.style.display = 'block';
       if (aspirantBar) aspirantBar.style.display = 'flex';
       if (aspirantName) aspirantName.innerText = student.name;
       if (aspirantLoc) aspirantLoc.innerText = `📍 ${student.location}`;
@@ -569,6 +571,7 @@ export function initToolsInteractions() {
     } else {
       if (teaser) teaser.style.display = 'block';
       if (unlocked) unlocked.style.display = 'none';
+      if (detailedDashboard) detailedDashboard.style.display = 'none';
       if (aspirantBar) aspirantBar.style.display = 'none';
       return false;
     }
@@ -593,7 +596,15 @@ export function initToolsInteractions() {
       }
     });
   });
-  document.getElementById('btnChangeStudentCmat')?.addEventListener('click', () => openCalculatorGate('CMAT'));
+  document.getElementById('btnChangeStudentCmat')?.addEventListener('click', () => {
+    openCalculatorGate('CMAT', {
+      getResult: () => lastCmatResult || getCmatCalculatedResult(),
+      onUnlocked: (lead, res) => {
+        updateCmatLockState(lead);
+        if (res) applyAndDisplayCmatResults(res);
+      }
+    });
+  });
 
   // Profile Data Extractor
   const getProfileData = () => ({
@@ -1964,43 +1975,304 @@ export function initToolsInteractions() {
   });
 
   // ============================================================
-  // CMAT CALCULATOR
+  // CMAT 2027 CALCULATOR & RESPONSE SHEET SCANNER
   // ============================================================
-  const btnCalcCmat = document.getElementById('btnCalculateCMAT');
-  const getCmatCalculatedResult = () => {
-    const quant = { correct: document.getElementById('cmatQuantCorrect')?.value, wrong: document.getElementById('cmatQuantWrong')?.value };
-    const lr = { correct: document.getElementById('cmatLrCorrect')?.value, wrong: document.getElementById('cmatLrWrong')?.value };
-    const lang = { correct: document.getElementById('cmatLangCorrect')?.value, wrong: document.getElementById('cmatLangWrong')?.value };
-    const gk = { correct: document.getElementById('cmatGkCorrect')?.value, wrong: document.getElementById('cmatGkWrong')?.value };
-    const innov = { correct: document.getElementById('cmatInnovCorrect')?.value, wrong: document.getElementById('cmatInnovWrong')?.value };
+  let lastCmatResult = null;
+  let lastCmatParsedQuestions = [];
+  let activeCmatQuestionFilter = 'all';
 
-    return calculateCMATScore({ quant, lr, lang, gk, innov });
+  const cmatScanErrorBanner = document.getElementById('cmatScanErrorBanner');
+  const showCmatScanError = (msg) => {
+    if (cmatScanErrorBanner) {
+      cmatScanErrorBanner.innerText = `⚠️ ${msg}`;
+      cmatScanErrorBanner.style.display = 'block';
+    }
+  };
+  const clearCmatScanError = () => {
+    if (cmatScanErrorBanner) {
+      cmatScanErrorBanner.innerText = '';
+      cmatScanErrorBanner.style.display = 'none';
+    }
   };
 
-  const runCmatCalc = () => {
-    const res = getCmatCalculatedResult();
+  const btnCmatModeUrl = document.getElementById('btnCmatModeUrl');
+  const btnCmatModeSource = document.getElementById('btnCmatModeSource');
+  const btnCmatModeManual = document.getElementById('btnCmatModeManual');
+  const cmatContainerUrl = document.getElementById('cmatModeContainerUrl');
+  const cmatContainerSource = document.getElementById('cmatModeContainerSource');
+  const cmatContainerManual = document.getElementById('cmatModeContainerManual');
+
+  const switchCmatMode = (mode) => {
+    clearCmatScanError();
+    [btnCmatModeUrl, btnCmatModeSource, btnCmatModeManual].forEach(b => b?.classList.remove('active'));
+    [cmatContainerUrl, cmatContainerSource, cmatContainerManual].forEach(c => {
+      if (c) {
+        c.style.display = 'none';
+        c.classList.remove('active');
+      }
+    });
+
+    if (mode === 'url' && btnCmatModeUrl && cmatContainerUrl) {
+      btnCmatModeUrl.classList.add('active');
+      cmatContainerUrl.style.display = 'block';
+      cmatContainerUrl.classList.add('active');
+    } else if (mode === 'source' && btnCmatModeSource && cmatContainerSource) {
+      btnCmatModeSource.classList.add('active');
+      cmatContainerSource.style.display = 'block';
+      cmatContainerSource.classList.add('active');
+    } else if (mode === 'manual' && btnCmatModeManual && cmatContainerManual) {
+      btnCmatModeManual.classList.add('active');
+      cmatContainerManual.style.display = 'block';
+      cmatContainerManual.classList.add('active');
+    }
+  };
+
+  btnCmatModeUrl?.addEventListener('click', () => switchCmatMode('url'));
+  btnCmatModeSource?.addEventListener('click', () => switchCmatMode('source'));
+  btnCmatModeManual?.addEventListener('click', () => switchCmatMode('manual'));
+  document.getElementById('btnCmatJumpManual')?.addEventListener('click', () => switchCmatMode('manual'));
+
+  const CMAT_INPUT_MAP = {
+    qt: { c: 'cmatQtCorrect', w: 'cmatQtWrong', liveScore: 'cmatQtLiveScore', liveUnatt: 'cmatQtLiveUnatt', resScore: 'cmatResQtScore', bar: 'cmatBarQt' },
+    lr: { c: 'cmatLrCorrect', w: 'cmatLrWrong', liveScore: 'cmatLrLiveScore', liveUnatt: 'cmatLrLiveUnatt', resScore: 'cmatResLrScore', bar: 'cmatBarLr' },
+    lc: { c: 'cmatLcCorrect', w: 'cmatLcWrong', liveScore: 'cmatLcLiveScore', liveUnatt: 'cmatLcLiveUnatt', resScore: 'cmatResLcScore', bar: 'cmatBarLc' },
+    ga: { c: 'cmatGaCorrect', w: 'cmatGaWrong', liveScore: 'cmatGaLiveScore', liveUnatt: 'cmatGaLiveUnatt', resScore: 'cmatResGaScore', bar: 'cmatBarGa' },
+    ie: { c: 'cmatIeCorrect', w: 'cmatIeWrong', liveScore: 'cmatIeLiveScore', liveUnatt: 'cmatIeLiveUnatt', resScore: 'cmatResIeScore', bar: 'cmatBarIe' }
+  };
+
+  const getCmatShiftValue = () => {
+    const activePill = document.querySelector('#cmatShiftTogglePills .cmat-shift-btn.active');
+    if (activePill) return activePill.getAttribute('data-cmat-shift') || 'overall';
+    return document.getElementById('cmatShiftSelect')?.value || 'overall';
+  };
+
+  const setCmatShiftValue = (shift = 'overall') => {
+    const normalized = ['overall', 'shift1', 'shift2'].includes(shift) ? shift : 'overall';
+    const sel = document.getElementById('cmatShiftSelect');
+    if (sel) sel.value = normalized;
+    document.querySelectorAll('#cmatShiftTogglePills .cmat-shift-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-cmat-shift') === normalized);
+    });
+  };
+
+  const getCmatCalculatedResult = () => {
+    const readSec = (key) => ({
+      correct: document.getElementById(CMAT_INPUT_MAP[key].c)?.value,
+      wrong: document.getElementById(CMAT_INPUT_MAP[key].w)?.value
+    });
+    return calculateCMATScore({
+      qt: readSec('qt'),
+      lr: readSec('lr'),
+      lc: readSec('lc'),
+      ga: readSec('ga'),
+      ie: readSec('ie'),
+      shift: getCmatShiftValue(),
+      questions: lastCmatParsedQuestions.length ? lastCmatParsedQuestions : null
+    });
+  };
+
+  const renderCmatSectionBreakdownTable = (res) => {
+    const tbody = document.getElementById('cmatSectionBreakdownTableBody');
+    const metaSub = document.getElementById('cmatDashboardMetaSub');
+    if (!tbody || !res?.breakdown) return;
+
+    const shiftLabelMap = {
+      overall: 'Overall (Unadjusted)',
+      shift1: 'Shift 1 (Morning Normalization)',
+      shift2: 'Shift 2 (Afternoon Normalization)'
+    };
+    if (metaSub) {
+      metaSub.innerText = `Official NTA +4 / −1 Marking • ${shiftLabelMap[res.shift] || 'Overall'} • 100 Questions (400 Max Marks)`;
+    }
+
+    const rowsHtml = res.breakdown.map(sec => `
+      <tr>
+        <td><strong>${sec.label}</strong> <span class="tbl-sub-note">(${sec.fullName})</span></td>
+        <td>${sec.totalQuestions}</td>
+        <td>${sec.attempted}</td>
+        <td class="text-green"><strong>+${sec.positiveMarks}</strong> <span class="tbl-sub-note">(${sec.correct} Qs)</span></td>
+        <td class="text-coral">${sec.negativeMarks > 0 ? `−${sec.negativeMarks}` : '0'} <span class="tbl-sub-note">(${sec.wrong} Qs)</span></td>
+        <td>${sec.unattempted}</td>
+        <td><strong>${sec.rawScore} / ${sec.maxScore}</strong></td>
+        <td><strong>${sec.accuracy}%</strong></td>
+      </tr>
+    `).join('');
+
+    const totalRowHtml = `
+      <tr class="breakdown-total-row">
+        <td><strong>Overall CMAT 2027</strong></td>
+        <td><strong>${res.totalQuestions}</strong></td>
+        <td><strong>${res.totalAttempted}</strong></td>
+        <td class="text-green"><strong>+${res.totalCorrect * 4}</strong> <span class="tbl-sub-note">(${res.totalCorrect} Qs)</span></td>
+        <td class="text-coral"><strong>${res.totalWrong > 0 ? `−${res.totalWrong}` : '0'}</strong> <span class="tbl-sub-note">(${res.totalWrong} Qs)</span></td>
+        <td><strong>${res.totalUnattempted}</strong></td>
+        <td><strong>${res.totalRaw} / 400</strong></td>
+        <td><strong style="color:#2563EB;">${res.overallAccuracy}%</strong></td>
+      </tr>
+    `;
+
+    tbody.innerHTML = rowsHtml + totalRowHtml;
+  };
+
+  const renderCmatQuestionAuditAccordion = (questions = [], filter = 'all') => {
+    const listEl = document.getElementById('cmatQuestionAuditList');
+    const filterWrap = document.getElementById('cmatQuestionAuditFilters');
+    if (!listEl) return;
+
+    const counts = {
+      all: questions.length,
+      correct: questions.filter(q => q.outcome === 'correct').length,
+      incorrect: questions.filter(q => q.outcome === 'incorrect').length,
+      unattempted: questions.filter(q => q.outcome === 'unattempted').length
+    };
+
+    if (filterWrap) {
+      const btnLabels = {
+        all: `All (${counts.all})`,
+        correct: `✓ Correct (${counts.correct})`,
+        incorrect: `✕ Incorrect (${counts.incorrect})`,
+        unattempted: `⚪ Unattempted (${counts.unattempted})`
+      };
+      filterWrap.querySelectorAll('.cmat-q-filter-btn').forEach(btn => {
+        const key = btn.getAttribute('data-cmat-q-filter');
+        if (btnLabels[key]) btn.innerText = btnLabels[key];
+      });
+    }
+
+    if (!questions.length) {
+      listEl.innerHTML = `
+        <div class="q-audit-empty">
+          Paste your official NTA CMAT 2027 response sheet link or upload/paste your HTML source above to inspect question-by-question answers, NTA Option IDs, and +4 / −1 marks.
+        </div>
+      `;
+      return;
+    }
+
+    const filtered = filter === 'all' ? questions : questions.filter(q => q.outcome === filter);
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="q-audit-empty">No questions match the "${escapeHtmlStr(filter)}" filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(q => {
+      const outcomeClass = q.outcome === 'correct' ? 'is-correct' : (q.outcome === 'incorrect' ? 'is-incorrect' : 'is-unattempted');
+      const marksLabel = q.marks > 0 ? `+${q.marks}` : `${q.marks}`;
+      const ruleNote = q.outcome === 'correct'
+        ? '+4 marks awarded for correct answer.'
+        : (q.outcome === 'unattempted'
+          ? '0 marks (unattempted question).'
+          : '−1 mark deducted for incorrect MCQ.');
+
+      return `
+        <details class="q-audit-item ${outcomeClass}">
+          <summary class="q-audit-summary">
+            <div class="q-sum-left">
+              <span class="q-num-pill">Q${q.index}</span>
+              <span class="q-sec-pill">${escapeHtmlStr(q.section)}</span>
+              <span class="q-id-text">ID: ${escapeHtmlStr(q.questionId)}</span>
+            </div>
+            <div class="q-sum-right">
+              <span class="q-ans-mini">Your: <strong>${escapeHtmlStr(q.userAnswer)}</strong></span>
+              <span class="q-ans-mini">Key: <strong>${escapeHtmlStr(q.correctAnswer)}</strong></span>
+              <span class="q-marks-pill ${outcomeClass}">${marksLabel}</span>
+            </div>
+          </summary>
+          <div class="q-audit-body">
+            ${q.questionSnippet ? `<p class="q-snippet-text">${escapeHtmlStr(q.questionSnippet)}</p>` : ''}
+            <div class="q-detail-meta-grid">
+              <div><span>Status:</span> <strong>${escapeHtmlStr(q.status)}</strong></div>
+              <div><span>Chosen Option:</span> <strong>${escapeHtmlStr(q.userAnswer)}</strong></div>
+              <div><span>Official Key:</span> <strong>${escapeHtmlStr(q.correctAnswer)}</strong></div>
+              <div><span>Scoring Rule:</span> <strong>${ruleNote}</strong></div>
+            </div>
+          </div>
+        </details>
+      `;
+    }).join('');
+  };
+
+  const syncCmatAuditAndLivePanels = (res, candidateInfo = null) => {
+    const auditCorrect = document.getElementById('cmatAuditCorrectCount');
+    const auditWrong = document.getElementById('cmatAuditWrongCount');
+    const auditUnatt = document.getElementById('cmatAuditUnattemptedCount');
+    const auditAcc = document.getElementById('cmatAuditAccuracy');
+    const penSpan = document.getElementById('cmatPenaltyScoreSpan');
+    const wrongTxt = document.getElementById('cmatWrongCountText');
+    const candSub = document.getElementById('cmatCandidateNameSub');
+
+    if (auditCorrect) auditCorrect.innerText = `${res.totalCorrect}`;
+    if (auditWrong) auditWrong.innerText = `${res.totalWrong}`;
+    if (auditUnatt) auditUnatt.innerText = `${res.totalUnattempted}`;
+    if (auditAcc) auditAcc.innerText = `${res.overallAccuracy}%`;
+    if (penSpan) penSpan.innerText = res.totalWrong > 0 ? `−${res.totalWrong} Marks` : '0 Marks';
+    if (wrongTxt) wrongTxt.innerText = `${res.totalWrong}`;
+
+    for (const sec of res.breakdown) {
+      const cfg = CMAT_INPUT_MAP[sec.key];
+      if (!cfg) continue;
+      const liveScoreEl = document.getElementById(cfg.liveScore);
+      const liveUnattEl = document.getElementById(cfg.liveUnatt);
+      const resScoreEl = document.getElementById(cfg.resScore);
+      const barEl = document.getElementById(cfg.bar);
+
+      if (liveScoreEl) liveScoreEl.innerText = `${sec.rawScore}`;
+      if (liveUnattEl) liveUnattEl.innerText = `${sec.unattempted}`;
+      if (resScoreEl) resScoreEl.innerText = `${sec.rawScore} / ${sec.maxScore}`;
+      if (barEl) barEl.style.width = `${Math.min(100, Math.max(4, (Math.max(0, sec.rawScore) / sec.maxScore) * 100))}%`;
+    }
+
+    const savedStudent = getSavedCalculatorLead();
+    if (candSub) {
+      const displayName = candidateInfo?.candidateName || savedStudent?.name || 'CMAT Aspirant';
+      candSub.innerText = `Candidate: ${displayName} • ${candidateInfo?.testDate || 'CMAT 2027'} (5 Sections × 20 Qs)`;
+    }
+  };
+
+  const applyAndDisplayCmatResults = (res, candidateInfo = null) => {
+    lastCmatResult = res;
+    syncCmatAuditAndLivePanels(res, candidateInfo);
 
     const percEl = document.getElementById('cmatResPercentile');
+    const exactPercEl = document.getElementById('cmatResExactPercentile');
     const rawEl = document.getElementById('cmatResTotalRaw');
-    const quantEl = document.getElementById('cmatResQuant');
-    const lrEl = document.getElementById('cmatResLr');
-    const innovEl = document.getElementById('cmatResInnov');
+    const accEl = document.getElementById('cmatResAccuracy');
+    const attEl = document.getElementById('cmatResAttempts');
+    const tierLblEl = document.getElementById('cmatTierLabel');
+    const collegesEl = document.getElementById('cmatEligibleCollegesText');
     const callsBox = document.getElementById('cmatCallsListBox');
 
-    if (percEl) percEl.innerText = `${res.estimatedPercentile} %ile`;
+    if (percEl) percEl.innerText = res.percentileRange || `${res.estimatedPercentile} %ile`;
+    if (exactPercEl) exactPercEl.innerText = `Est. ~${res.estimatedPercentile} %ile • Estimate only, not the official NTA percentile`;
     if (rawEl) rawEl.innerText = `${res.totalRaw} / 400`;
-    if (quantEl) quantEl.innerText = `${res.quantScore} / 80`;
-    if (lrEl) lrEl.innerText = `${res.lrScore} / 80`;
-    if (innovEl) innovEl.innerText = `${res.innovScore} / 80`;
+    if (accEl) accEl.innerText = `${res.overallAccuracy}%`;
+    if (attEl) attEl.innerText = `${res.totalAttempted} / 100`;
+    if (tierLblEl) tierLblEl.innerText = `🏛️ ${res.tierLabel}`;
+    if (collegesEl) collegesEl.innerText = res.eligibleColleges;
+
+    setCmatShiftValue(res.shift || 'overall');
 
     if (callsBox) {
       callsBox.innerHTML = res.collegeCalls.map(c => `
         <div class="call-badge-item">
-          <span class="call-status confirmed">${c.status}</span>
-          <span class="call-name">${c.name}</span>
+          <div class="call-info-left">
+            <span class="call-name">${c.name}</span>
+            ${c.cutoff ? `<span class="call-cutoff-tag">Cutoff: ${c.cutoff}</span>` : ''}
+          </div>
+          <div class="call-info-right">
+            ${c.badge ? `<span class="call-tier-pill">${c.badge}</span>` : ''}
+            <span class="call-status confirmed">${c.status}</span>
+          </div>
         </div>
       `).join('');
     }
+
+    renderCmatSectionBreakdownTable(res);
+    if (Array.isArray(candidateInfo?.questions)) {
+      lastCmatParsedQuestions = candidateInfo.questions;
+    } else if (Array.isArray(res.questions)) {
+      lastCmatParsedQuestions = res.questions;
+    }
+    renderCmatQuestionAuditAccordion(lastCmatParsedQuestions, activeCmatQuestionFilter);
 
     if (parseFloat(res.estimatedPercentile) >= 95) {
       try {
@@ -2011,19 +2283,366 @@ export function initToolsInteractions() {
     return res;
   };
 
+  const runCmatCalc = () => {
+    const res = getCmatCalculatedResult();
+    return applyAndDisplayCmatResults(res);
+  };
+
+  const updateCmatManualLiveScores = () => {
+    const res = getCmatCalculatedResult();
+    syncCmatAuditAndLivePanels(res);
+  };
+
+  const syncCmatInputsFromSections = (sections = {}, detectedShift = null) => {
+    Object.keys(CMAT_INPUT_MAP).forEach(key => {
+      const secData = sections[key] || {};
+      const cEl = document.getElementById(CMAT_INPUT_MAP[key].c);
+      const wEl = document.getElementById(CMAT_INPUT_MAP[key].w);
+      if (cEl) cEl.value = secData.correct ?? 0;
+      if (wEl) wEl.value = secData.wrong ?? 0;
+    });
+    if (detectedShift) setCmatShiftValue(detectedShift);
+    updateCmatManualLiveScores();
+  };
+
+  const clampAndSetCmatField = (secKey, field, rawVal) => {
+    const cfg = CMAT_INPUT_MAP[secKey];
+    if (!cfg) return;
+    const inputEl = document.getElementById(field === 'correct' ? cfg.c : cfg.w);
+    const otherEl = document.getElementById(field === 'correct' ? cfg.w : cfg.c);
+    if (!inputEl) return;
+
+    if (rawVal === '') {
+      inputEl.value = '';
+      lastCmatParsedQuestions = [];
+      updateCmatManualLiveScores();
+      return;
+    }
+
+    const parsed = parseInt(rawVal, 10);
+    const val = Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
+    const otherVal = Math.max(0, Number(otherEl?.value || 0));
+    const maxAllowed = Math.max(0, 20 - otherVal);
+    inputEl.value = String(Math.min(val, maxAllowed));
+    lastCmatParsedQuestions = [];
+    updateCmatManualLiveScores();
+  };
+
+  Object.keys(CMAT_INPUT_MAP).forEach(secKey => {
+    const cfg = CMAT_INPUT_MAP[secKey];
+    document.getElementById(cfg.c)?.addEventListener('input', (e) => clampAndSetCmatField(secKey, 'correct', e.target.value));
+    document.getElementById(cfg.w)?.addEventListener('input', (e) => clampAndSetCmatField(secKey, 'wrong', e.target.value));
+  });
+
+  document.querySelectorAll('[data-cmat-step]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [secKey, field, deltaStr] = (btn.getAttribute('data-cmat-step') || '').split(':');
+      const cfg = CMAT_INPUT_MAP[secKey];
+      if (!cfg) return;
+      const inputEl = document.getElementById(field === 'correct' ? cfg.c : cfg.w);
+      const current = Number(inputEl?.value || 0);
+      clampAndSetCmatField(secKey, field, String(Math.max(0, current + Number(deltaStr || 0))));
+    });
+  });
+
+  document.getElementById('cmatShiftSelect')?.addEventListener('change', (e) => {
+    setCmatShiftValue(e.target.value);
+    updateCmatManualLiveScores();
+    if (getSavedCalculatorLead()) {
+      const res = runCmatCalc();
+      syncCalculatedScoreToCRM('CMAT', res);
+    }
+  });
+
+  document.querySelectorAll('#cmatShiftTogglePills .cmat-shift-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const shiftVal = btn.getAttribute('data-cmat-shift') || 'overall';
+      setCmatShiftValue(shiftVal);
+      if (getSavedCalculatorLead()) {
+        const res = runCmatCalc();
+        syncCalculatedScoreToCRM('CMAT', res);
+      } else {
+        updateCmatManualLiveScores();
+      }
+    });
+  });
+
+  const triggerCmatPreset = (sectionsObj) => {
+    lastCmatParsedQuestions = [];
+    syncCmatInputsFromSections(sectionsObj);
+    promptCalculatorGate({
+      exam: 'CMAT',
+      getResult: () => getCmatCalculatedResult(),
+      onUnlocked: (lead, res) => {
+        updateCmatLockState(lead);
+        if (res) applyAndDisplayCmatResults(res);
+        else runCmatCalc();
+      }
+    });
+  };
+
+  document.getElementById('presetCmat999')?.addEventListener('click', () => triggerCmatPreset({
+    qt: { correct: 19, wrong: 1 }, lr: { correct: 19, wrong: 1 }, lc: { correct: 18, wrong: 1 }, ga: { correct: 15, wrong: 2 }, ie: { correct: 18, wrong: 1 }
+  }));
+  document.getElementById('presetCmat995')?.addEventListener('click', () => triggerCmatPreset({
+    qt: { correct: 17, wrong: 2 }, lr: { correct: 18, wrong: 2 }, lc: { correct: 17, wrong: 2 }, ga: { correct: 13, wrong: 3 }, ie: { correct: 16, wrong: 2 }
+  }));
+  document.getElementById('presetCmat990')?.addEventListener('click', () => triggerCmatPreset({
+    qt: { correct: 16, wrong: 2 }, lr: { correct: 17, wrong: 2 }, lc: { correct: 16, wrong: 2 }, ga: { correct: 11, wrong: 4 }, ie: { correct: 15, wrong: 2 }
+  }));
+  document.getElementById('presetCmat900')?.addEventListener('click', () => triggerCmatPreset({
+    qt: { correct: 13, wrong: 4 }, lr: { correct: 14, wrong: 3 }, lc: { correct: 13, wrong: 4 }, ga: { correct: 9, wrong: 5 }, ie: { correct: 12, wrong: 4 }
+  }));
+  document.getElementById('presetCmatReset')?.addEventListener('click', () => {
+    lastCmatParsedQuestions = [];
+    syncCmatInputsFromSections({
+      qt: { correct: 0, wrong: 0 }, lr: { correct: 0, wrong: 0 }, lc: { correct: 0, wrong: 0 }, ga: { correct: 0, wrong: 0 }, ie: { correct: 0, wrong: 0 }
+    }, 'overall');
+    if (getSavedCalculatorLead()) runCmatCalc();
+  });
+
+  // CMAT Clipboard Paste
+  const cmatUrlInput = document.getElementById('cmatUrlInput');
+  document.getElementById('btnPasteCmatUrl')?.addEventListener('click', async () => {
+    clearCmatScanError();
+    if (!navigator.clipboard?.readText) {
+      showCmatScanError("Clipboard paste isn't supported here — long-press or Ctrl+V inside the box.");
+      cmatUrlInput?.focus();
+      return;
+    }
+    try {
+      const clipText = await navigator.clipboard.readText();
+      if (!clipText.trim()) {
+        showCmatScanError('Your clipboard looks empty. Copy your CMAT response sheet link first.');
+        return;
+      }
+      if (cmatUrlInput) cmatUrlInput.value = clipText.trim();
+    } catch {
+      showCmatScanError('Clipboard permission was blocked — tap the box and paste directly.');
+      cmatUrlInput?.focus();
+    }
+  });
+
+  // CMAT NTA URL Scanner
+  const btnScanCmatUrl = document.getElementById('btnScanCmatUrl');
+  const isValidCmatUrl = (urlStr = '') => {
+    try {
+      const u = new URL(urlStr);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+      const host = u.hostname.toLowerCase();
+      return ['nta.ac.in', 'nta.nic.in', 'ntaonline.in', 'digialm.com', 'tcsion.com']
+        .some(d => host === d || host.endsWith('.' + d));
+    } catch {
+      return false;
+    }
+  };
+
+  btnScanCmatUrl?.addEventListener('click', async () => {
+    clearCmatScanError();
+    const inputUrl = cmatUrlInput?.value.trim() || '';
+    if (!inputUrl) {
+      showCmatScanError('Please paste your CMAT 2027 response sheet URL first.');
+      cmatUrlInput?.focus();
+      return;
+    }
+    if (!isValidCmatUrl(inputUrl)) {
+      showCmatScanError('Only official NTA CMAT response sheet links from nta.ac.in, cmat.nta.nic.in, ntaonline.in, or digialm.com are supported.');
+      cmatUrlInput?.focus();
+      return;
+    }
+
+    if (btnScanCmatUrl) {
+      btnScanCmatUrl.innerHTML = '<span>⚡ Checking CMAT Sheet...</span>';
+      btnScanCmatUrl.disabled = true;
+    }
+
+    let parsedData = null;
+    let scanError = '';
+    let suggestFallback = false;
+    try {
+      const resp = await fetch('/api/scan-cmat-response', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: inputUrl })
+      });
+      const json = await resp.json().catch(() => null);
+      if (resp.ok && json?.success) {
+        parsedData = json;
+      } else {
+        scanError = json?.error || `Could not fetch your NTA response sheet directly (HTTP ${resp.status}). Try "Paste HTML Source" below.`;
+        suggestFallback = Boolean(json?.suggestHtmlFallback);
+      }
+    } catch {
+      scanError = 'Unable to connect right now. Try "Paste HTML Source" or enter marks manually.';
+      suggestFallback = true;
+    }
+
+    if (btnScanCmatUrl) {
+      btnScanCmatUrl.innerHTML = '<span>Check My Score</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>';
+      btnScanCmatUrl.disabled = false;
+    }
+
+    if (!parsedData) {
+      if (suggestFallback) switchCmatMode('source');
+      showCmatScanError(scanError);
+      return;
+    }
+
+    const computeScannedCmat = () => {
+      const calc = calculateCMATScore({
+        qt: parsedData.qt,
+        lr: parsedData.lr,
+        lc: parsedData.lc,
+        ga: parsedData.ga,
+        ie: parsedData.ie,
+        shift: parsedData.detectedShift || getCmatShiftValue(),
+        questions: parsedData.questions
+      });
+      return {
+        ...calc,
+        responseSheetUrl: inputUrl,
+        candidateNameFromSheet: parsedData.candidateName || '',
+        rollNumberFromSheet: parsedData.rollNumber || ''
+      };
+    };
+
+    promptCalculatorGate({
+      exam: 'CMAT',
+      getResult: computeScannedCmat,
+      onUnlocked: (lead, gateRes) => {
+        updateCmatLockState(lead);
+        const res = gateRes || computeScannedCmat();
+        syncCmatInputsFromSections(parsedData.sections || parsedData, parsedData.detectedShift);
+        applyAndDisplayCmatResults(res, parsedData);
+      }
+    });
+  });
+
+  // CMAT HTML Upload & Paste Source Parser
+  const btnParseCmatSource = document.getElementById('btnParseCmatSource');
+  const cmatSourceInput = document.getElementById('cmatSourceInput');
+  const cmatHtmlFileInput = document.getElementById('cmatHtmlFileInput');
+  const btnUploadCmatHtmlFile = document.getElementById('btnUploadCmatHtmlFile');
+  const cmatUploadedFileName = document.getElementById('cmatUploadedFileName');
+
+  btnUploadCmatHtmlFile?.addEventListener('click', () => cmatHtmlFileInput?.click());
+  cmatHtmlFileInput?.addEventListener('change', async (e) => {
+    clearCmatScanError();
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (cmatUploadedFileName) cmatUploadedFileName.innerText = `Selected: ${file.name}`;
+    try {
+      const htmlText = await file.text();
+      if (cmatSourceInput) cmatSourceInput.value = htmlText;
+      btnParseCmatSource?.click();
+    } catch (err) {
+      showCmatScanError(`Could not read uploaded HTML file: ${err.message}`);
+    }
+  });
+
+  btnParseCmatSource?.addEventListener('click', async () => {
+    clearCmatScanError();
+    const source = cmatSourceInput?.value.trim() || '';
+    if (!source) {
+      showCmatScanError('Please paste the HTML source of your CMAT response sheet first.');
+      cmatSourceInput?.focus();
+      return;
+    }
+
+    let parsed = null;
+    let parseErrMsg = '';
+    try {
+      parsed = parseCMATResponseSheetHTML(source);
+    } catch (err) {
+      parseErrMsg = err.message;
+    }
+
+    if (!parsed || !parsed.totalParsedQuestions || !parsed.hasAnswerKey) {
+      // Try server fallback in case of unusual format
+      try {
+        const resp = await fetch('/api/scan-cmat-response', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ html: source })
+        });
+        const json = await resp.json().catch(() => null);
+        if (resp.ok && json?.success) {
+          parsed = json;
+        } else {
+          showCmatScanError(json?.error || parseErrMsg || "This response sheet doesn't include the official NTA answer key yet. You can enter your marks manually.");
+          return;
+        }
+      } catch {
+        showCmatScanError(parseErrMsg || "Could not find CMAT question data in that HTML. Please check that you copied the complete page source.");
+        return;
+      }
+    }
+
+    const computeSourceCmat = () => calculateCMATScore({
+      qt: parsed.qt,
+      lr: parsed.lr,
+      lc: parsed.lc,
+      ga: parsed.ga,
+      ie: parsed.ie,
+      shift: parsed.detectedShift || getCmatShiftValue(),
+      questions: parsed.questions
+    });
+
+    promptCalculatorGate({
+      exam: 'CMAT',
+      getResult: computeSourceCmat,
+      onUnlocked: (lead, gateRes) => {
+        updateCmatLockState(lead);
+        const res = gateRes || computeSourceCmat();
+        syncCmatInputsFromSections(parsed.sections || parsed, parsed.detectedShift);
+        applyAndDisplayCmatResults(res, parsed);
+      }
+    });
+  });
+
+  // CMAT Question Audit Filter Tabs & Print
+  document.querySelectorAll('.cmat-q-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cmat-q-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCmatQuestionFilter = btn.getAttribute('data-cmat-q-filter') || 'all';
+      renderCmatQuestionAuditAccordion(lastCmatParsedQuestions, activeCmatQuestionFilter);
+    });
+  });
+
+  document.getElementById('cmatPrintScorecardBtn')?.addEventListener('click', () => window.print());
+  document.getElementById('cmatBtnDownloadScorecardBottom')?.addEventListener('click', () => window.print());
+
+  const btnCalcCmat = document.getElementById('btnCalculateCMAT');
   const handleCmatCalculateClick = () => {
     promptCalculatorGate({
       exam: 'CMAT',
       getResult: () => getCmatCalculatedResult(),
-      onUnlocked: (lead) => {
+      onUnlocked: (lead, res) => {
         updateCmatLockState(lead);
-        runCmatCalc();
+        if (res) applyAndDisplayCmatResults(res);
+        else runCmatCalc();
       }
     });
   };
 
   if (btnCalcCmat) btnCalcCmat.addEventListener('click', handleCmatCalculateClick);
-  document.getElementById('btnUnlockScorecardCmat')?.addEventListener('click', handleCmatCalculateClick);
+  document.getElementById('btnUnlockScorecardCmat')?.addEventListener('click', () => {
+    const isUrlMode = btnCmatModeUrl?.classList.contains('active');
+    const isSourceMode = btnCmatModeSource?.classList.contains('active');
+    const urlVal = cmatUrlInput?.value.trim() || '';
+    const sourceVal = cmatSourceInput?.value.trim() || '';
+
+    if (isUrlMode && urlVal) {
+      btnScanCmatUrl?.click();
+      return;
+    }
+    if (isSourceMode && sourceVal) {
+      btnParseCmatSource?.click();
+      return;
+    }
+    handleCmatCalculateClick();
+  });
 
   // ============================================================
   // SNAP CALCULATOR
@@ -2106,6 +2725,7 @@ export function initToolsInteractions() {
   // ============================================================
   updateManualLiveScores();
   updateXatManualLiveScores();
+  updateCmatManualLiveScores();
   const isUnlockedCat = updateCatLockState();
   const isUnlockedXat = updateXatLockState();
   const isUnlockedCmat = updateCmatLockState();

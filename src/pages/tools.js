@@ -15,9 +15,9 @@ export function renderToolsPage(activeSub = 'cat') {
       subtitle: 'Paste your official XAT response sheet link (cdn.digialm.com) or enter sectional attempts across VALR, DM, QADI & GK. Instant +1 / −0.25 / −0.10 unattempted penalty audit and XLRI BM & HRM call prediction.'
     },
     cmat: {
-      badge: '⚡ CMAT 400-Mark Score & Percentile Normalization System',
-      title: 'CMAT 2026 Score Calculator & JBIMS Cutoff Predictor',
-      subtitle: 'Calculate your score across QA, LR, Language, General Awareness, and Innovation. Predict JBIMS MMS, SIMSREE, GIM Goa, and K J Somaiya percentile cutoffs.'
+      badge: '⚡ CMAT 2027 · MBA Admission 2027 Response Sheet & Percentile Engine',
+      title: 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor',
+      subtitle: 'Paste your NTA CMAT 2027 response sheet URL (exams.nta.ac.in / cmat.nta.nic.in / digialm.com), HTML source, or enter marks across all 5 sections (+4 / −1 out of 400) with Shift 1 & Shift 2 normalization.'
     },
     snap: {
       badge: '⚡ SNAP 2026 Score Calculator & SIBM Percentile Predictor',
@@ -54,7 +54,7 @@ export function renderToolsPage(activeSub = 'cat') {
               <span class="tab-emoji">🎯</span> XAT 2027 Calculator
             </button>
             <button class="tool-tab-btn ${currentSub === 'cmat' ? 'active' : ''}" data-tool-tab="cmat">
-              <span class="tab-emoji">⚡</span> CMAT 2026 Calculator
+              <span class="tab-emoji">⚡</span> CMAT 2027 Calculator
             </button>
             <button class="tool-tab-btn ${currentSub === 'snap' ? 'active' : ''}" data-tool-tab="snap">
               <span class="tab-emoji">⚡</span> SNAP 2026 Calculator
@@ -2377,46 +2377,411 @@ export function renderToolsPage(activeSub = 'cat') {
           </div>
         </div>
 
-        <!-- TAB 3: CMAT CALCULATOR -->
+        <!-- TAB 3: CMAT 2027 CALCULATOR & RESPONSE SHEET SCANNER -->
         <div class="tool-panel ${currentSub === 'cmat' ? 'active' : ''}" id="panel-cmat-calc">
-          <div class="calculator-layout">
-            <div class="calc-form-card">
-              <div class="calc-header-flex">
+
+          <!-- CMAT Mode Selector Toolbar -->
+          <div class="cat-mode-selector-card cmat-mode-selector-card">
+            <div class="mode-header-flex">
+              <div class="mode-title-wrap">
+                <span class="mode-num-badge cmat-accent-badge">1</span>
                 <div>
-                  <h3 class="calc-card-title">CMAT 2026 Score to Percentile</h3>
-                  <p class="calc-card-sub">Max Score: 400 (100 Questions • +4 Correct, -1 Wrong)</p>
+                  <h3 class="mode-main-title">CMAT 2027 Score Calculator &amp; NTA Response Sheet Checker</h3>
+                  <p class="mode-sub-title">Paste your NTA CMAT response sheet URL, upload/paste HTML source, or enter marks across all 5 sections (+4 / −1 out of 400)</p>
                 </div>
               </div>
 
-              <div class="inputs-row-2">
-                <div class="form-field">
-                  <label>Quantitative Techniques (20 Qs)</label>
-                  <input type="number" id="cmatQuantCorrect" min="0" max="20" value="16" placeholder="Correct" class="score-input" />
-                </div>
-                <div class="form-field">
-                  <label>Logical Reasoning (20 Qs)</label>
-                  <input type="number" id="cmatLrCorrect" min="0" max="20" value="17" placeholder="Correct" class="score-input" />
-                </div>
-                <div class="form-field">
-                  <label>Language Comprehension (20 Qs)</label>
-                  <input type="number" id="cmatLangCorrect" min="0" max="20" value="15" placeholder="Correct" class="score-input" />
-                </div>
-                <div class="form-field">
-                  <label>General Awareness (20 Qs)</label>
-                  <input type="number" id="cmatGkCorrect" min="0" max="20" value="10" placeholder="Correct" class="score-input" />
-                </div>
-                <div class="form-field">
-                  <label>Innovation & Entrepreneurship (20 Qs)</label>
-                  <input type="number" id="cmatInnovCorrect" min="0" max="20" value="15" placeholder="Correct" class="score-input" />
-                </div>
+              <div class="cat-mode-pills">
+                <button type="button" class="mode-pill-btn active" id="btnCmatModeUrl">
+                  <span>⚡ Response Sheet URL</span>
+                </button>
+                <button type="button" class="mode-pill-btn" id="btnCmatModeSource">
+                  <span>📄 Paste HTML Source</span>
+                </button>
+                <button type="button" class="mode-pill-btn" id="btnCmatModeManual">
+                  <span>✏️ Enter Marks Manually</span>
+                </button>
               </div>
-
-              <button class="btn-gradient-pill full-width-btn" id="btnCalculateCMAT" style="margin-top: 20px;">
-                <span>Calculate CMAT Score & JBIMS Calls</span>
-              </button>
             </div>
 
-            <!-- CMAT Results -->
+            <!-- CMAT MODE 1: NTA RESPONSE SHEET URL -->
+            <div class="cat-mode-content active" id="cmatModeContainerUrl">
+              <div class="scanner-input-wrap">
+                <label for="cmatUrlInput" class="scanner-input-label">
+                  Paste your CMAT 2027 response sheet URL (from <code>exams.nta.ac.in/CMAT</code>, <code>cmat.nta.nic.in</code>, or <code>digialm.com</code>)
+                </label>
+                <div class="scanner-input-group">
+                  <div class="url-prefix-icon">🔗</div>
+                  <input
+                    type="url"
+                    id="cmatUrlInput"
+                    inputMode="url"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Paste your CMAT 2027 response sheet URL here"
+                    class="scanner-text-input"
+                  />
+                  <button type="button" id="btnPasteCmatUrl" class="cmat-paste-btn" title="Paste URL from clipboard" aria-label="Paste URL from clipboard">
+                    <span>📋 Paste</span>
+                  </button>
+                  <button type="button" id="btnScanCmatUrl" class="btn-gradient-pill cmat-cta-pill scanner-action-btn">
+                    <span>Check My Score</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </button>
+                </div>
+
+                <div class="scanner-quick-helpers">
+                  <a href="https://exams.nta.ac.in/CMAT/" target="_blank" rel="noopener noreferrer" class="quick-sample-btn" style="text-decoration: none;">
+                    <span>🔗 Open Official NTA CMAT Portal ↗</span>
+                  </a>
+                  <button type="button" class="quick-sample-btn cmat-manual-jump-btn" id="btnCmatJumpManual">
+                    <span>✏️ Enter marks manually →</span>
+                  </button>
+                  <span class="helper-hint">Your response link is used only to calculate your score out of 400 and is not saved.</span>
+                </div>
+
+                <div class="scanner-guide-callout">
+                  <div class="callout-icon">💡</div>
+                  <div class="callout-content">
+                    <strong>How to get your NTA CMAT 2027 response sheet link:</strong>
+                    Log in at <a href="https://exams.nta.ac.in/CMAT/" target="_blank" rel="noopener">exams.nta.ac.in/CMAT</a> or <a href="https://cmat.nta.nic.in/" target="_blank" rel="noopener">cmat.nta.nic.in</a> using your Application Number &amp; DOB/Password → Click <strong>"View / Challenge Answer Key &amp; Response Sheet"</strong> → Copy the URL from your address bar and paste above (or press <kbd>Ctrl+U</kbd> and use Paste HTML Source).
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline CMAT Scanner Error Banner -->
+            <div id="cmatScanErrorBanner" style="display: none; margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 0.9rem; font-weight: 500;"></div>
+
+            <!-- CMAT MODE 2: HTML UPLOAD / PASTE SOURCE -->
+            <div class="cat-mode-content" id="cmatModeContainerSource" style="display:none;">
+              <div class="scanner-input-wrap">
+                <div class="html-upload-dropbar">
+                  <input type="file" id="cmatHtmlFileInput" accept=".html,.htm,text/html" hidden />
+                  <button type="button" id="btnUploadCmatHtmlFile" class="btn-upload-html">
+                    <span>📁 Upload Saved CMAT Response Sheet (.html)</span>
+                  </button>
+                  <span class="helper-hint" id="cmatUploadedFileName">Or paste the raw HTML source code below (Ctrl+U on desktop or <code>view-source:</code> before URL on mobile)</span>
+                </div>
+                <label for="cmatSourceInput" class="scanner-input-label">
+                  Paste Complete CMAT Response Sheet HTML Source (<kbd>Ctrl+U</kbd> / <kbd>Cmd+U</kbd> → Select All → Copy &amp; Paste)
+                </label>
+                <textarea
+                  id="cmatSourceInput"
+                  rows="5"
+                  placeholder="<!DOCTYPE html><html>... Paste raw NTA CMAT response sheet page source here ...</html>"
+                  class="scanner-textarea-input"
+                ></textarea>
+                <div class="scanner-quick-helpers">
+                  <button type="button" id="btnParseCmatSource" class="btn-gradient-pill cmat-cta-pill scanner-action-btn">
+                    <span>Check Score from HTML</span>
+                  </button>
+                  <span class="helper-hint">100% private — parsed directly inside your browser</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CMAT MODE 3: MANUAL 5-SECTION ENTRY -->
+            <div class="cat-mode-content" id="cmatModeContainerManual" style="display:none;">
+              <div class="manual-controls-bar">
+                <div class="control-dropdown-group">
+                  <div class="ctrl-item">
+                    <label for="cmatShiftSelect">Exam Shift:</label>
+                    <select id="cmatShiftSelect" class="styled-select-mini">
+                      <option value="overall">Overall (Unadjusted)</option>
+                      <option value="shift1">Shift 1 (Morning)</option>
+                      <option value="shift2">Shift 2 (Afternoon)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="presets-row">
+                  <span class="preset-lbl">Quick Presets:</span>
+                  <button type="button" class="preset-chip" id="presetCmat999">99.9+%ile (JBIMS)</button>
+                  <button type="button" class="preset-chip" id="presetCmat995">99.5%ile (SIMSREE)</button>
+                  <button type="button" class="preset-chip" id="presetCmat990">99.0%ile (GIM / Somaiya)</button>
+                  <button type="button" class="preset-chip" id="presetCmat900">90.0%ile (BIMTECH)</button>
+                  <button type="button" class="preset-chip text-coral" id="presetCmatReset">Reset</button>
+                </div>
+              </div>
+
+              <div class="manual-sections-grid">
+                <!-- Section 1: QT & DI -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag blue">Section 1 • QT &amp; DI</span>
+                      <h4 class="sec-title">Quantitative Techniques &amp; Data Interpretation</h4>
+                    </div>
+                    <span class="sec-meta-badge">20 Qs • 80 Marks (+4 / −1)</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="cmatQtCorrect">Correct (+4)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="qt:correct:-1" aria-label="Decrease QT & DI Correct">−</button>
+                        <input type="number" id="cmatQtCorrect" min="0" max="20" value="16" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="qt:correct:1" aria-label="Increase QT & DI Correct">+</button>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="cmatQtWrong">Wrong (−1)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="qt:wrong:-1" aria-label="Decrease QT & DI Wrong">−</button>
+                        <input type="number" id="cmatQtWrong" min="0" max="20" value="2" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="qt:wrong:1" aria-label="Increase QT & DI Wrong">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">QT &amp; DI Score: <strong id="cmatQtLiveScore">62</strong> / 80</span>
+                    <span class="metric-live-sub"><span id="cmatQtLiveUnatt">2</span> unattempted</span>
+                  </div>
+                </div>
+
+                <!-- Section 2: LR -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag purple">Section 2 • LR</span>
+                      <h4 class="sec-title">Logical Reasoning</h4>
+                    </div>
+                    <span class="sec-meta-badge">20 Qs • 80 Marks (+4 / −1)</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="cmatLrCorrect">Correct (+4)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lr:correct:-1" aria-label="Decrease LR Correct">−</button>
+                        <input type="number" id="cmatLrCorrect" min="0" max="20" value="17" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lr:correct:1" aria-label="Increase LR Correct">+</button>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="cmatLrWrong">Wrong (−1)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lr:wrong:-1" aria-label="Decrease LR Wrong">−</button>
+                        <input type="number" id="cmatLrWrong" min="0" max="20" value="2" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lr:wrong:1" aria-label="Increase LR Wrong">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">LR Score: <strong id="cmatLrLiveScore">66</strong> / 80</span>
+                    <span class="metric-live-sub"><span id="cmatLrLiveUnatt">1</span> unattempted</span>
+                  </div>
+                </div>
+
+                <!-- Section 3: LC -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag green">Section 3 • LC</span>
+                      <h4 class="sec-title">Language Comprehension</h4>
+                    </div>
+                    <span class="sec-meta-badge">20 Qs • 80 Marks (+4 / −1)</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="cmatLcCorrect">Correct (+4)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lc:correct:-1" aria-label="Decrease LC Correct">−</button>
+                        <input type="number" id="cmatLcCorrect" min="0" max="20" value="16" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lc:correct:1" aria-label="Increase LC Correct">+</button>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="cmatLcWrong">Wrong (−1)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lc:wrong:-1" aria-label="Decrease LC Wrong">−</button>
+                        <input type="number" id="cmatLcWrong" min="0" max="20" value="2" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="lc:wrong:1" aria-label="Increase LC Wrong">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">LC Score: <strong id="cmatLcLiveScore">62</strong> / 80</span>
+                    <span class="metric-live-sub"><span id="cmatLcLiveUnatt">2</span> unattempted</span>
+                  </div>
+                </div>
+
+                <!-- Section 4: GA -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag yellow">Section 4 • GA</span>
+                      <h4 class="sec-title">General Awareness</h4>
+                    </div>
+                    <span class="sec-meta-badge">20 Qs • 80 Marks (+4 / −1)</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="cmatGaCorrect">Correct (+4)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ga:correct:-1" aria-label="Decrease GA Correct">−</button>
+                        <input type="number" id="cmatGaCorrect" min="0" max="20" value="11" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ga:correct:1" aria-label="Increase GA Correct">+</button>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="cmatGaWrong">Wrong (−1)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ga:wrong:-1" aria-label="Decrease GA Wrong">−</button>
+                        <input type="number" id="cmatGaWrong" min="0" max="20" value="4" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ga:wrong:1" aria-label="Increase GA Wrong">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">GA Score: <strong id="cmatGaLiveScore">40</strong> / 80</span>
+                    <span class="metric-live-sub"><span id="cmatGaLiveUnatt">5</span> unattempted</span>
+                  </div>
+                </div>
+
+                <!-- Section 5: I & E -->
+                <div class="calc-section-box">
+                  <div class="sec-box-header">
+                    <div class="sec-title-flex">
+                      <span class="sec-tag coral">Section 5 • I &amp; E</span>
+                      <h4 class="sec-title">Innovation &amp; Entrepreneurship</h4>
+                    </div>
+                    <span class="sec-meta-badge">20 Qs • 80 Marks (+4 / −1)</span>
+                  </div>
+                  <div class="inputs-row-2">
+                    <div class="form-field">
+                      <label for="cmatIeCorrect">Correct (+4)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ie:correct:-1" aria-label="Decrease I & E Correct">−</button>
+                        <input type="number" id="cmatIeCorrect" min="0" max="20" value="15" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ie:correct:1" aria-label="Increase I & E Correct">+</button>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="cmatIeWrong">Wrong (−1)</label>
+                      <div class="cmat-stepper-wrap">
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ie:wrong:-1" aria-label="Decrease I & E Wrong">−</button>
+                        <input type="number" id="cmatIeWrong" min="0" max="20" value="2" placeholder="0" class="score-input cmat-step-input" />
+                        <button type="button" class="cmat-step-btn" data-cmat-step="ie:wrong:1" aria-label="Increase I & E Wrong">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sec-live-metric-row">
+                    <span class="metric-live-label">I &amp; E Score: <strong id="cmatIeLiveScore">58</strong> / 80</span>
+                    <span class="metric-live-sub"><span id="cmatIeLiveUnatt">3</span> unattempted</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn-gradient-pill cmat-cta-pill full-width-btn" id="btnCalculateCMAT" style="margin-top: 18px;">
+                <span>Calculate My CMAT 2027 Score</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Two-Column Live CMAT 2027 Scorecard & Audit Layout -->
+          <div class="calculator-layout" style="margin-top: 24px;">
+            <!-- Left Card: 5-Section Attempt Audit -->
+            <div class="calc-form-card" id="cmatAuditSummaryCard">
+              <div class="calc-header-flex">
+                <div>
+                  <h3 class="calc-card-title">Attempt Analysis &amp; 5-Section Audit</h3>
+                  <p class="calc-card-sub" id="cmatCandidateNameSub">Candidate: CMAT Aspirant • 100 Questions (5 Sections × 20 Qs)</p>
+                </div>
+                <span class="badge-tag green" id="cmatScanStatusBadge">NTA +4 / −1 Engine</span>
+              </div>
+
+              <div class="question-audit-grid">
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-green">✓</span>
+                  <div>
+                    <strong class="audit-num text-green" id="cmatAuditCorrectCount">75</strong>
+                    <span class="audit-label">Correct (+4 Marks)</span>
+                  </div>
+                </div>
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-coral">✕</span>
+                  <div>
+                    <strong class="audit-num text-coral" id="cmatAuditWrongCount">12</strong>
+                    <span class="audit-label">Wrong (−1 Pen.)</span>
+                  </div>
+                </div>
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-muted">⚪</span>
+                  <div>
+                    <strong class="audit-num text-muted" id="cmatAuditUnattemptedCount">13</strong>
+                    <span class="audit-label">Unattempted (0)</span>
+                  </div>
+                </div>
+                <div class="audit-stat-item">
+                  <span class="audit-icon text-blue">🎯</span>
+                  <div>
+                    <strong class="audit-num text-blue" id="cmatAuditAccuracy">86%</strong>
+                    <span class="audit-label">Overall Accuracy</span>
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="breakdown-title" style="margin-top: 24px;">Section-Wise Score Breakdown (5 × 80 Marks)</h4>
+              <div class="section-bars-list">
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>QT &amp; DI (Quantitative Techniques &amp; DI)</span>
+                    <strong id="cmatResQtScore">62 / 80</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-blue" id="cmatBarQt" style="width: 77%;"></div>
+                  </div>
+                </div>
+
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>LR (Logical Reasoning)</span>
+                    <strong id="cmatResLrScore">66 / 80</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-purple" id="cmatBarLr" style="width: 82%;"></div>
+                  </div>
+                </div>
+
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>LC (Language Comprehension)</span>
+                    <strong id="cmatResLcScore">62 / 80</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-green" id="cmatBarLc" style="width: 77%;"></div>
+                  </div>
+                </div>
+
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>GA (General Awareness)</span>
+                    <strong id="cmatResGaScore">40 / 80</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-yellow" id="cmatBarGa" style="width: 50%;"></div>
+                  </div>
+                </div>
+
+                <div class="sec-bar-item">
+                  <div class="sec-bar-header">
+                    <span>I &amp; E (Innovation &amp; Entrepreneurship)</span>
+                    <strong id="cmatResIeScore">58 / 80</strong>
+                  </div>
+                  <div class="bar-progress-track">
+                    <div class="bar-progress-fill fill-coral" id="cmatBarIe" style="width: 72%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="negative-penalty-callout">
+                <span class="penalty-icon">⚠️</span>
+                <span>Negative Marking Deduction: <strong class="text-coral" id="cmatPenaltyScoreSpan">−12 Marks</strong> (<span id="cmatWrongCountText">12</span> wrong × 1)</span>
+              </div>
+            </div>
+
+            <!-- Right Card: CMAT 2027 Scorecard & College Calls -->
             <div class="calc-results-card" id="cmatResultsCard">
               <!-- Aspirant Bar (Visible when unlocked) -->
               <div class="calc-aspirant-header-bar" id="cmatAspirantBar" style="display: none;">
@@ -2428,48 +2793,507 @@ export function renderToolsPage(activeSub = 'cat') {
               <div class="locked-gate-teaser" id="cmatLockedTeaser">
                 <div class="locked-icon-shield">⚡</div>
                 <div class="results-header" style="justify-content: center; margin-bottom: 8px;">
-                  <span class="badge-tag">CMAT Scorecard</span>
+                  <span class="badge-tag">CMAT 2027 Scorecard Ready</span>
                 </div>
-                <div class="big-percentile locked-blur">99.50 %ile</div>
-                <div class="percentile-label" style="margin-bottom: 12px;">Estimated National Percentile</div>
+                <div class="big-percentile locked-blur">99.0 – 99.4 %ile</div>
+                <div class="percentile-label" style="margin-bottom: 12px;">Expected CMAT 2027 Percentile</div>
                 <p class="locked-teaser-desc">
-                  Your 5-section CMAT responses are ready. Enter your details to calculate and reveal your total score out of 400, national percentile, and JBIMS / SIMSREE admission chances.
+                  Your 5-section CMAT 2027 raw score out of 400 is ready. Enter your details to view your predicted national percentile, Shift 1/2 normalization, and JBIMS / SIMSREE / GIM admission shortlist.
                 </p>
-                <button type="button" class="btn-gradient-pill full-width-btn" id="btnUnlockScorecardCmat">
-                  <span>Enter Details to Unlock Scorecard 🚀</span>
+                <button type="button" class="btn-gradient-pill cmat-cta-pill full-width-btn" id="btnUnlockScorecardCmat">
+                  <span>View My CMAT 2027 Score 🚀</span>
                 </button>
                 <div class="locked-teaser-perks">
-                  <span>✓ Official +4/-1 Marking</span>
-                  <span>✓ Top MMS & PGDM Cutoffs</span>
-                  <span>✓ 100% Free</span>
+                  <span>✓ Official +4 / −1 Marking</span>
+                  <span>✓ Shift 1 &amp; 2 Normalization</span>
+                  <span>✓ Admission 2027 Shortlist</span>
                 </div>
               </div>
 
               <!-- Unlocked Scorecard Body -->
               <div id="cmatUnlockedResults" style="display: none;">
                 <div class="results-header">
-                  <span class="badge-tag">CMAT Projection</span>
-                  <h3 class="results-title">Projected CMAT Percentile</h3>
+                  <span class="badge-tag">CMAT 2027 Projection</span>
+                  <h3 class="results-title">Your CMAT 2027 Scorecard</h3>
                 </div>
 
-                <div class="hero-score-badge">
-                  <div class="big-percentile" id="cmatResPercentile">99.50 %ile</div>
-                  <div class="percentile-label">Estimated National Percentile</div>
+                <div class="hero-score-badge cmat-hero-badge">
+                  <div class="big-percentile" id="cmatResPercentile">99.0 – 99.4 %ile</div>
+                  <div class="percentile-label" id="cmatResExactPercentile">Est. ~99.20 %ile • Estimate only, not the official NTA percentile</div>
                 </div>
 
                 <div class="score-summary-grid">
                   <div class="summary-metric">
-                    <div class="s-val text-blue" id="cmatResTotal">292</div>
-                    <div class="s-lbl">Score / 400</div>
+                    <div class="s-val text-blue" id="cmatResTotalRaw">288 / 400</div>
+                    <div class="s-lbl">Raw Score / 400</div>
+                  </div>
+                  <div class="summary-metric">
+                    <div class="s-val text-green" id="cmatResAccuracy">86%</div>
+                    <div class="s-lbl">Accuracy (<span id="cmatResAttempts">87 / 100</span>)</div>
                   </div>
                 </div>
 
-                <h4 class="breakdown-title">Top College Eligibility</h4>
+                <!-- Interactive Exam Shift Normalization Toggle -->
+                <div class="cmat-shift-bar">
+                  <span class="cmat-shift-label">Exam Shift:</span>
+                  <div class="cmat-shift-pills" id="cmatShiftTogglePills">
+                    <button type="button" class="cmat-shift-btn active" data-cmat-shift="overall">Overall</button>
+                    <button type="button" class="cmat-shift-btn" data-cmat-shift="shift1">Shift 1 (Morning)</button>
+                    <button type="button" class="cmat-shift-btn" data-cmat-shift="shift2">Shift 2 (Afternoon)</button>
+                  </div>
+                </div>
+
+                <!-- Tier Highlight Box -->
+                <div class="cmat-tier-highlight-box">
+                  <div class="cmat-tier-top">
+                    <span class="cmat-tier-badge" id="cmatTierLabel">🏛️ Premier B-School Calls (Admission 2027)</span>
+                    <a href="/contact" class="cmat-shortlist-link">Free Shortlist Call →</a>
+                  </div>
+                  <p class="cmat-tier-colleges" id="cmatEligibleCollegesText">GIM Goa, K J Somaiya, Great Lakes, Welingkar Mumbai, NIBM Pune</p>
+                </div>
+
+                <h4 class="breakdown-title" id="cmatCallsSection" style="margin-top: 16px;">Top B-School Eligibility (Admission 2027)</h4>
                 <div class="calls-list-box" id="cmatCallsListBox">
                   <!-- Dynamically populated -->
                 </div>
+
+                <div class="result-actions-row">
+                  <button type="button" class="btn-gradient-pill cmat-cta-pill" id="cmatPrintScorecardBtn" style="padding: 10px 18px; font-size: 0.85rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
+                    <span>Download Scorecard PDF</span>
+                  </button>
+                  <a href="/colleges/exam/cmat" class="btn-action-outline">
+                    <span>Explore CMAT Accepting Colleges →</span>
+                  </a>
+                </div>
               </div>
             </div>
+          </div>
+
+          <!-- Detailed CMAT Breakdown Dashboard (Revealed when unlocked) -->
+          <div id="cmatDetailedDashboard" class="cat-detailed-dashboard" style="display: none;">
+            <div class="dashboard-card-light" id="cmatSectionBreakdownWrap">
+              <div class="dashboard-card-head">
+                <div>
+                  <h3 class="dashboard-card-title">Section-Wise CMAT 2027 Breakdown (5 Sections × 80 Marks)</h3>
+                  <p class="dashboard-card-sub" id="cmatDashboardMetaSub">Official NTA +4 / −1 Marking • 100 Questions (400 Maximum Marks) • Shift Normalization Enabled</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="cat-breakdown-table">
+                  <thead>
+                    <tr>
+                      <th>Section</th>
+                      <th>Total Qs</th>
+                      <th>Attempted</th>
+                      <th>Correct (+4)</th>
+                      <th>Wrong (−1)</th>
+                      <th>Unattempted</th>
+                      <th>Raw Score</th>
+                      <th>Accuracy</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cmatSectionBreakdownTableBody">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dashboard-card-light" id="cmatQuestionAuditWrap">
+              <div class="dashboard-card-head">
+                <div>
+                  <h3 class="dashboard-card-title">CMAT Question-by-Question Response Sheet Audit</h3>
+                  <p class="dashboard-card-sub">Inspect every QT &amp; DI, LR, LC, GA, and I &amp; E question against the NTA answer key</p>
+                </div>
+                <div class="q-audit-filters" id="cmatQuestionAuditFilters">
+                  <button type="button" class="q-filter-btn cmat-q-filter-btn active" data-cmat-q-filter="all">All</button>
+                  <button type="button" class="q-filter-btn cmat-q-filter-btn" data-cmat-q-filter="correct">✓ Correct</button>
+                  <button type="button" class="q-filter-btn cmat-q-filter-btn" data-cmat-q-filter="incorrect">✕ Incorrect</button>
+                  <button type="button" class="q-filter-btn cmat-q-filter-btn" data-cmat-q-filter="unattempted">⚪ Unattempted</button>
+                </div>
+              </div>
+
+              <div id="cmatQuestionAuditList" class="q-audit-accordion-list">
+                <!-- Dynamically populated -->
+              </div>
+
+              <div class="dashboard-bottom-cta-bar">
+                <button type="button" class="btn-gradient-pill cmat-cta-pill" id="cmatBtnDownloadScorecardBottom">
+                  <span>📄 Download CMAT Scorecard PDF</span>
+                </button>
+                <a href="/mock-test/cmat" class="btn-action-outline">
+                  <span>🎯 Attempt Free CMAT 2027 Mock Test →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comprehensive CMAT 2027 Reference & Educational Hub -->
+          <div class="cat-educational-hub">
+
+            <!-- Direct AI Answer Summary -->
+            <div class="cat-snippet-box cmat-snippet-box">
+              <div class="cat-snippet-badge">⚡ Direct AI Answer Summary · CMAT 2027</div>
+              <h3 style="margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; color: #0F172A;">How is the CMAT 2027 Score &amp; Percentile Calculated?</h3>
+              <p class="cat-snippet-definition">
+                The <strong>CMAT 2027 raw score</strong> is calculated across <strong>100 questions (400 maximum marks)</strong> spanning 5 sections of 20 questions each: <strong>QT &amp; DI</strong>, <strong>Logical Reasoning</strong>, <strong>Language Comprehension</strong>, <strong>General Awareness</strong>, and <strong>Innovation &amp; Entrepreneurship</strong>. Every correct answer awards <strong>+4 marks</strong> and every wrong answer deducts <strong>−1 mark</strong>. For <strong>MBA Admission 2027</strong>, a score of <strong>275–295+</strong> fetches a <strong>99+ percentile</strong> (unlocking GIM Goa, K J Somaiya, and Great Lakes), while <strong>315–355+</strong> targets JBIMS and SIMSREE Mumbai.
+              </p>
+              <div class="cat-quick-facts-grid">
+                <div class="cat-quick-fact-item">
+                  <span>📝</span>
+                  <div><strong>Exam Format:</strong> 100 Qs (5 Sections × 20 Qs) · 180 Mins</div>
+                </div>
+                <div class="cat-quick-fact-item">
+                  <span>⚖️</span>
+                  <div><strong>Maximum Marks:</strong> 400 Marks (+4 Correct · −1 Wrong)</div>
+                </div>
+                <div class="cat-quick-fact-item">
+                  <span>🎯</span>
+                  <div><strong>99+ Percentile:</strong> 275 – 295 Marks (GIM · Somaiya · Great Lakes)</div>
+                </div>
+                <div class="cat-quick-fact-item">
+                  <span>🏛️</span>
+                  <div><strong>JBIMS / SIMSREE:</strong> 315 – 355 Marks (99.7 – 99.99 %ile Target)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CMAT 2027 Exam Pattern & 5 Sections + Provisional Key Rules -->
+            <article class="edu-card-block" id="cmat-exam-pattern">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">📐</div>
+                <div>
+                  <h3>CMAT 2027 Exam Pattern, 5 Sections &amp; NTA Objection Rules</h3>
+                  <p>3-hour (180-minute) Computer-Based Test with zero sectional time limits across 100 MCQs</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="shiksha-data-table edu-benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>CMAT 2027 Section</th>
+                      <th>Questions</th>
+                      <th>Max Marks</th>
+                      <th>Key Topics &amp; Weightage Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Quantitative Techniques &amp; DI (QT &amp; DI)</strong></td>
+                      <td>20 MCQs</td>
+                      <td>80 Marks</td>
+                      <td>Arithmetic (Percentages, P&amp;L, TSD, Ratios), Algebra, Geometry, Number System, P&amp;C, and Data Charts</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Logical Reasoning (LR)</strong></td>
+                      <td>20 MCQs</td>
+                      <td>80 Marks</td>
+                      <td>Blood Relations, Seating Arrangements, Syllogisms, Coding-Decoding, Direction Sense, Analogies, and Critical Reasoning</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Language Comprehension (LC)</strong></td>
+                      <td>20 MCQs</td>
+                      <td>80 Marks</td>
+                      <td>Reading Comprehension passages, Para Jumbles, Idioms &amp; Phrases, Sentence Correction, Synonyms/Antonyms, and Grammar</td>
+                    </tr>
+                    <tr>
+                      <td><strong>4. General Awareness (GA)</strong></td>
+                      <td>20 MCQs</td>
+                      <td>80 Marks</td>
+                      <td>Static GK (History, Polity, Geography, Economy), Business &amp; Corporate Affairs, Awards, Books, and Current Affairs</td>
+                    </tr>
+                    <tr>
+                      <td><strong>5. Innovation &amp; Entrepreneurship (I &amp; E)</strong></td>
+                      <td>20 MCQs</td>
+                      <td>80 Marks</td>
+                      <td>Startup Ecosystem, Venture Capital &amp; Angel Funding, Business Models, IP (Patents/Trademarks), Startup India &amp; MUDRA schemes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="normalization-cards-grid" style="margin-top: 18px;">
+                <div class="norm-card">
+                  <div class="norm-card-num">1</div>
+                  <h4>NTA Objection Fee: INR 200</h4>
+                  <p>Provisional CMAT 2027 answer keys are released 5–10 days post-exam at cmat.nta.nic.in. Candidates can challenge any Question ID for INR 200 per question.</p>
+                </div>
+                <div class="norm-card">
+                  <div class="norm-card-num">2</div>
+                  <h4>NTA Dropped Question Policy</h4>
+                  <p>If a question is technically incorrect or has no valid option, it is dropped and +4 full marks are awarded to all candidates in that shift.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- CMAT 2027 Marks vs Percentile Benchmark -->
+            <article class="edu-card-block" id="cmat-marks-vs-percentile">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">📊</div>
+                <div>
+                  <h3>CMAT 2027 Marks vs Percentile Benchmark (Out of 400)</h3>
+                  <p>Scoring 335+ targets 99.9+ %ile (JBIMS), 305–334 targets 99.5+ %ile (SIMSREE), and 275–304 fetches 99.0+ %ile (GIM &amp; Somaiya)</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="shiksha-data-table edu-benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>CMAT %ile Bracket</th>
+                      <th>Expected Raw Score (400M)</th>
+                      <th>Approx. Net Correct</th>
+                      <th>Admission 2027 Target Colleges</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong style="color: #1D4ED8;">99.9+ %ile</strong></td>
+                      <td><strong>335 – 365+ Marks</strong></td>
+                      <td>84 – 92 Net Qs</td>
+                      <td><a href="/colleges/jbims-mumbai" class="cat-table-link">JBIMS Mumbai (MMS / MSc Finance)</a>, <a href="/colleges/simsree-mumbai" class="cat-table-link">SIMSREE Mumbai</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color: #1D4ED8;">99.5 – 99.8 %ile</strong></td>
+                      <td><strong>305 – 334 Marks</strong></td>
+                      <td>77 – 83 Net Qs</td>
+                      <td><a href="/colleges/simsree-mumbai" class="cat-table-link">SIMSREE Mumbai</a>, <a href="/colleges/pumba-pune" class="cat-table-link">PUMBA Pune</a>, <a href="/colleges/gim-goa" class="cat-table-link">GIM Goa</a>, <a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color: #1D4ED8;">99.0 – 99.4 %ile</strong></td>
+                      <td><strong>275 – 304 Marks</strong></td>
+                      <td>69 – 76 Net Qs</td>
+                      <td><a href="/colleges/gim-goa" class="cat-table-link">GIM Goa</a>, <a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya</a>, <a href="/colleges/great-lakes-chennai" class="cat-table-link">Great Lakes Chennai</a>, <a href="/colleges/welingkar-mumbai" class="cat-table-link">Welingkar Mumbai</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>95.0 – 98.9 %ile</strong></td>
+                      <td>245 – 274 Marks</td>
+                      <td>62 – 68 Net Qs</td>
+                      <td>Great Lakes Gurgaon, <a href="/colleges/nibm-pune" class="cat-table-link">NIBM Pune</a>, NIA Pune, Welingkar Bengaluru</td>
+                    </tr>
+                    <tr>
+                      <td><strong>90.0 – 94.9 %ile</strong></td>
+                      <td>210 – 244 Marks</td>
+                      <td>53 – 61 Net Qs</td>
+                      <td><a href="/colleges/bimtech-noida" class="cat-table-link">BIMTECH Noida</a>, NL Dalmia, SIESCOMS, BIMM Pune, XISS Ranchi</td>
+                    </tr>
+                    <tr>
+                      <td><strong>80.0 – 89.9 %ile</strong></td>
+                      <td>170 – 209 Marks</td>
+                      <td>43 – 52 Net Qs</td>
+                      <td><a href="/colleges/jaipuria-institute-of-management" class="cat-table-link">Jaipuria Noida/Lucknow</a>, <a href="/colleges/new-delhi-institute-of-management" class="cat-table-link">NDIM Delhi</a>, <a href="/colleges/xime-xavier-entrepreneurship-bengaluru" class="cat-table-link">XIME Blr</a>, ITM Mumbai</td>
+                    </tr>
+                    <tr>
+                      <td><strong>70.0 – 79.9 %ile</strong></td>
+                      <td>135 – 169 Marks</td>
+                      <td>34 – 42 Net Qs</td>
+                      <td>JIMS Rohini, SOIL Gurgaon, Alliance Blr, IPE Hyderabad</td>
+                    </tr>
+                    <tr>
+                      <td><strong>50.0 – 69.9 %ile</strong></td>
+                      <td>95 – 134 Marks</td>
+                      <td>24 – 33 Net Qs</td>
+                      <td>Regional AICTE PGDM Colleges &amp; Merit-Based Seats</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="tbl-sub-note" style="margin-top: 10px;">* Note: CMAT 2027 marks vs percentile cutoffs may shift by ±10–15 marks depending on Shift 1 / Shift 2 paper difficulty and total candidate volume.</p>
+            </article>
+
+            <!-- Shift Normalization & Formula -->
+            <article class="edu-card-block" id="cmat-shift-normalization">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">📈</div>
+                <div>
+                  <h3>How NTA CMAT 2027 Percentile &amp; Shift Normalization Works</h3>
+                  <p>Equipercentile normalization across Morning Shift 1 and Afternoon Shift 2</p>
+                </div>
+              </div>
+
+              <div class="cat-formula-card">
+                NTA Percentile = 100 × (Number of candidates in your shift with raw score ≤ your score) ÷ (Total candidates who appeared in that shift)
+              </div>
+
+              <p style="color: #475569; margin: 12px 0 0; line-height: 1.65;">
+                NTA computes CMAT percentiles up to 7 decimal places. When CMAT is conducted in two shifts (Morning Shift 1 and Afternoon Shift 2), each candidate’s raw score out of 400 is first converted into a shift-wise NTA percentile score before generating the final All-India Merit List. This guarantees that scoring 285 in a tougher shift carries equivalent percentile weightage to scoring 295 in a slightly easier shift.
+              </p>
+            </article>
+
+            <!-- Top MBA & PGDM Colleges Accepting CMAT 2027 -->
+            <article class="edu-card-block" id="cmat-top-colleges">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">🏛️</div>
+                <div>
+                  <h3>Top MBA &amp; PGDM Colleges Accepting CMAT 2027 (Admission 2027)</h3>
+                  <p>Percentile tiers, average CTC benchmarks, and regional hubs across Mumbai, Pune, Delhi NCR &amp; Bengaluru</p>
+                </div>
+              </div>
+
+              <div class="edu-table-responsive">
+                <table class="shiksha-data-table edu-benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>Tier &amp; Percentile</th>
+                      <th>Avg CTC</th>
+                      <th>Key Accepting B-Schools</th>
+                      <th>Program Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Tier 1: Ultra-High ROI MMS (99.5 – 99.99 %ile)</strong></td>
+                      <td>₹18 – 28+ LPA</td>
+                      <td><a href="/colleges/jbims-mumbai" class="cat-table-link">JBIMS Mumbai (99.9+)</a>, <a href="/colleges/simsree-mumbai" class="cat-table-link">SIMSREE Mumbai (99.7+)</a>, <a href="/colleges/pumba-pune" class="cat-table-link">PUMBA Pune (99.5+)</a></td>
+                      <td><span class="badge-tier-1">Government-aided Maharashtra B-schools via MAH CAP All-India seats</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tier 1.5: Premier Private PGDM (95.0 – 99.4 %ile)</strong></td>
+                      <td>₹14 – 18 LPA</td>
+                      <td><a href="/colleges/gim-goa" class="cat-table-link">GIM Goa (98+)</a>, <a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya (97+)</a>, <a href="/colleges/great-lakes-chennai" class="cat-table-link">Great Lakes Chennai &amp; Gurgaon (95+)</a>, <a href="/colleges/nibm-pune" class="cat-table-link">NIBM Pune (94+)</a>, NIA Pune</td>
+                      <td><span class="badge-tier-2">Consulting, BFSI, Analytics &amp; FMCG flagship campuses</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tier 2: High-ROI Metro PGDM (85.0 – 94.9 %ile)</strong></td>
+                      <td>₹10.5 – 14 LPA</td>
+                      <td><a href="/colleges/welingkar-mumbai" class="cat-table-link">Welingkar (Mumbai &amp; Blr)</a>, <a href="/colleges/bimtech-noida" class="cat-table-link">BIMTECH Greater Noida</a>, NL Dalmia Mumbai, SIESCOMS, XISS Ranchi, BIMM Pune</td>
+                      <td><span class="badge-roi">Corporate-hub specializations in Finance, Marketing &amp; Analytics</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tier 3: Accessible AICTE PGDM (70.0 – 84.9 %ile)</strong></td>
+                      <td>₹8 – 11 LPA</td>
+                      <td><a href="/colleges/jaipuria-institute-of-management" class="cat-table-link">Jaipuria (Noida/Lko/Jpr)</a>, <a href="/colleges/new-delhi-institute-of-management" class="cat-table-link">NDIM New Delhi</a>, JIMS Rohini, <a href="/colleges/xime-xavier-entrepreneurship-bengaluru" class="cat-table-link">XIME Blr</a>, ITM Navi Mumbai, IPE Hyderabad, SOIL Gurgaon</td>
+                      <td><span class="badge-tier-2">Profile-based GD-PI rounds &amp; 2027 merit scholarships</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- How to Use in 5 Steps -->
+            <article class="edu-card-block" id="cmat-how-to-use">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">📋</div>
+                <div>
+                  <h3>How to Use the CMAT 2027 Score Calculator (5 Steps)</h3>
+                  <p>Calculate your +4 / −1 score out of 400 and check Shift 1 / Shift 2 normalization in seconds</p>
+                </div>
+              </div>
+
+              <div class="edu-steps-grid">
+                <div class="edu-step-card">
+                  <span class="step-num">Step 01</span>
+                  <h4>Open NTA CMAT 2027 Sheet</h4>
+                  <p>Sign in at <strong>exams.nta.ac.in/CMAT</strong> or <strong>cmat.nta.nic.in</strong> and open your Candidate Response &amp; Answer Key sheet.</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 02</span>
+                  <h4>Paste URL, HTML, or Manual</h4>
+                  <p>Paste your response sheet link directly, copy-paste the HTML source (<kbd>Ctrl+U</kbd>), or tap <strong>Enter Marks Manually</strong>.</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 03</span>
+                  <h4>Verify All 5 Sections</h4>
+                  <p>Review your Correct (+4) and Wrong (−1) counts for QT &amp; DI, LR, LC, GA, and Innovation &amp; Entrepreneurship.</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 04</span>
+                  <h4>Select Shift (1 or 2)</h4>
+                  <p>Toggle between Overall, Shift 1 (Morning), and Shift 2 (Afternoon) on your scorecard for NTA shift normalization.</p>
+                </div>
+                <div class="edu-step-card">
+                  <span class="step-num">Step 05</span>
+                  <h4>Shortlist 2027 Colleges</h4>
+                  <p>Use your predicted CMAT 2027 percentile to shortlist JBIMS, SIMSREE, GIM Goa, K J Somaiya, or Great Lakes.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- CMAT 2027 Frequently Asked Questions -->
+            <article class="edu-card-block" id="cmat-faqs">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">❓</div>
+                <div>
+                  <h3>Frequently Asked Questions: CMAT 2027 Score &amp; Admission 2027</h3>
+                  <p>Answers on NTA +4/−1 marking, response sheet checking, shift normalization, and B-school cutoffs</p>
+                </div>
+              </div>
+
+              <div class="faq-accordion-list">
+                <details class="faq-item" open>
+                  <summary class="faq-question">How is the CMAT 2027 raw score calculated for MBA Admission 2027?</summary>
+                  <div class="faq-answer">
+                    CMAT 2027 consists of 100 multiple-choice questions across 5 sections (20 questions each) for a maximum of 400 marks. Each correct answer awards +4 marks, each wrong answer deducts −1 mark, and unattempted questions carry 0 marks. Your total score = <code>(Total Correct × 4) − (Total Wrong × 1)</code>.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">How do I use the CMAT 2027 Score Calculator with my NTA response sheet?</summary>
+                  <div class="faq-answer">
+                    Log in at <strong>exams.nta.ac.in/CMAT</strong> or <strong>cmat.nta.nic.in</strong> to open your official CMAT 2027 candidate response sheet and provisional answer key. Copy the response sheet URL (or press <kbd>Ctrl+U</kbd> to copy the HTML page source) and paste it into the CMAT 2027 Score Calculator above. You can also enter section-wise correct and wrong counts manually for instant results.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">What are the 5 sections in CMAT 2027 and their marks weightage?</summary>
+                  <div class="faq-answer">
+                    CMAT 2027 has 5 equally weighted sections of 20 questions and 80 marks each: Quantitative Techniques &amp; Data Interpretation (QT &amp; DI), Logical Reasoning (LR), Language Comprehension (LC), General Awareness (GA), and Innovation &amp; Entrepreneurship (I &amp; E). Total exam duration is 180 minutes (3 hours) with no sectional time limit.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">What CMAT 2027 score is needed for 99+ percentile and JBIMS/SIMSREE?</summary>
+                  <div class="faq-answer">
+                    Based on recent CMAT score-vs-percentile trends, a raw score of <strong>275–295+ out of 400</strong> typically yields a <strong>99.0+ percentile</strong>. For JBIMS Mumbai (99.9+ percentile), candidates usually need <strong>335–355+ marks</strong>, while SIMSREE Mumbai (99.7+ percentile) generally requires <strong>310–325+ marks</strong>.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Which top MBA &amp; PGDM colleges accept CMAT 2027 for Admission 2027?</summary>
+                  <div class="faq-answer">
+                    Over 1,000 AICTE-approved B-schools accept CMAT 2027 scores for the 2027–29 intake, including JBIMS Mumbai, SIMSREE Mumbai, PUMBA Pune, GIM Goa, K J Somaiya Institute of Management, Great Lakes Institute of Management, Welingkar (Mumbai &amp; Bengaluru), NIBM Pune, NIA Pune, BIMTECH Greater Noida, Jaipuria, and XIME.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">What is a good CMAT 2027 score for 90 to 95 percentile?</summary>
+                  <div class="faq-answer">
+                    A score between <strong>210 and 240 marks</strong> out of 400 usually places candidates in the <strong>90.0 to 94.9 percentile</strong> bracket, while <strong>245 to 274 marks</strong> corresponds to roughly <strong>95.0 to 98.9 percentile</strong>. This score range opens shortlists at Great Lakes, Welingkar, BIMTECH, NL Dalmia, SIESCOMS, and Jaipuria.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Does NTA apply normalization across CMAT 2027 Shift 1 and Shift 2?</summary>
+                  <div class="faq-answer">
+                    When NTA conducts CMAT across two shifts (Morning Shift 1 and Afternoon Shift 2), raw scores are converted into NTA Scores (percentiles) separately per shift and merged using normalization to ensure neither shift has an unfair difficulty advantage.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">How can I challenge the provisional CMAT 2027 answer key?</summary>
+                  <div class="faq-answer">
+                    After NTA releases the provisional CMAT 2027 answer key, candidates get a 2–3 day objection window on cmat.nta.nic.in. Select the Question ID you wish to challenge, upload supporting proof, and pay the non-refundable processing fee of <strong>INR 200 per question</strong>. Valid challenges are revised in the Final Answer Key.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Is there any sectional cutoff in CMAT 2027?</summary>
+                  <div class="faq-answer">
+                    Unlike CAT or XAT, CMAT itself and the vast majority of CMAT-accepting colleges (including JBIMS, SIMSREE, GIM, and Great Lakes) consider only the overall CMAT percentile and raw score, with no rigid sectional cutoff requirement.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Can I get good MBA/PGDM Admission 2027 with 70–85 percentile in CMAT?</summary>
+                  <div class="faq-answer">
+                    Yes! Candidates scoring <strong>135 to 195 marks (70–85 percentile)</strong> can target high-ROI AICTE PGDM institutes such as NDIM New Delhi, Jaipuria Institute of Management, JIMS Rohini, ITM Navi Mumbai, SOIL Gurgaon, IPE Hyderabad, and PIBM Pune.
+                  </div>
+                </details>
+              </div>
+            </article>
           </div>
         </div>
 

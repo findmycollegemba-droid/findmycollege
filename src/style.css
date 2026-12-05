@@ -21201,3 +21201,220 @@ html, body {
 .xat-snippet-box {
   border-left: 4px solid #e11d48;
 }
+
+/* ============================================================
+   CMAT 2027 CALCULATOR & RESPONSE SHEET SCANNER
+   ============================================================ */
+.cmat-mode-selector-card {
+  border-top: 3px solid #2563eb;
+}
+
+.cmat-accent-badge {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+}
+
+.cmat-cta-pill {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25) !important;
+}
+.cmat-cta-pill:hover {
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35) !important;
+}
+
+.cmat-manual-jump-btn {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+}
+.cmat-manual-jump-btn:hover {
+  background: #dbeafe !important;
+}
+[data-theme="dark"] .cmat-manual-jump-btn {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  color: #93c5fd !important;
+}
+
+.cmat-paste-btn {
+  padding: 0 14px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.cmat-paste-btn:hover {
+  background: #e2e8f0;
+}
+[data-theme="dark"] .cmat-paste-btn {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+}
+
+.cmat-stepper-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmat-step-btn {
+  width: 36px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.cmat-step-btn:hover {
+  background: #e2e8f0;
+}
+[data-theme="dark"] .cmat-step-btn {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+.cmat-step-input {
+  text-align: center;
+  font-weight: 700;
+}
+
+.cmat-shift-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+[data-theme="dark"] .cmat-shift-bar {
+  background: rgba(15, 23, 42, 0.5);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.cmat-shift-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+[data-theme="dark"] .cmat-shift-label {
+  color: #cbd5e1;
+}
+
+.cmat-shift-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cmat-shift-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cmat-shift-btn:hover {
+  background: #f1f5f9;
+}
+.cmat-shift-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+[data-theme="dark"] .cmat-shift-btn {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+}
+[data-theme="dark"] .cmat-shift-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.cmat-tier-highlight-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: rgba(236, 253, 245, 0.8);
+  border: 1px solid #a7f3d0;
+  border-radius: 14px;
+}
+[data-theme="dark"] .cmat-tier-highlight-box {
+  background: rgba(6, 78, 59, 0.22);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.cmat-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cmat-tier-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #065f46;
+}
+[data-theme="dark"] .cmat-tier-badge {
+  color: #6ee7b7;
+}
+
+.cmat-shortlist-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #065f46;
+  text-decoration: underline;
+}
+[data-theme="dark"] .cmat-shortlist-link {
+  color: #6ee7b7;
+}
+
+.cmat-tier-colleges {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+[data-theme="dark"] .cmat-tier-colleges {
+  color: #f8fafc;
+}
+
+.cmat-hero-badge {
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.cmat-snippet-box {
+  border-left: 4px solid #2563eb;
+}
+
+.bar-progress-fill.fill-purple {
+  background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+}
+.bar-progress-fill.fill-coral {
+  background: linear-gradient(90deg, #e11d48, #f43f5e);
+}

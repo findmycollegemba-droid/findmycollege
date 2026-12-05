@@ -187,21 +187,18 @@ export const XAT_QADI_ANCHORS = [
   { score: -4, perc: 0.00 }
 ];
 
-// CMAT Score vs Percentile Anchors (Max 400 Marks, 100 Qs)
+// CMAT 2027 Score vs Percentile Anchors (Max 400 Marks, 100 Qs, +4 / -1)
 export const CMAT_OVERALL_ANCHORS = [
   { score: 370, perc: 99.99 },
-  { score: 345, perc: 99.90 },
-  { score: 325, perc: 99.60 },
-  { score: 310, perc: 99.20 },
-  { score: 295, perc: 98.50 },
-  { score: 275, perc: 97.00 },
-  { score: 255, perc: 95.00 },
-  { score: 235, perc: 92.00 },
-  { score: 215, perc: 88.00 },
-  { score: 195, perc: 82.00 },
-  { score: 175, perc: 75.00 },
-  { score: 150, perc: 65.00 },
-  { score: 120, perc: 50.00 },
+  { score: 340, perc: 99.90 },
+  { score: 305, perc: 99.50 },
+  { score: 275, perc: 99.00 },
+  { score: 245, perc: 95.00 },
+  { score: 210, perc: 90.00 },
+  { score: 170, perc: 80.00 },
+  { score: 135, perc: 70.00 },
+  { score: 95,  perc: 50.00 },
+  { score: 40,  perc: 20.00 },
   { score: 0,   perc: 0.00 }
 ];
 
@@ -1746,41 +1743,507 @@ export function calculateXATGoalPlan(targetPercentile = 96.0) {
   };
 }
 
-// CMAT 2026 Calculator (Benchmarked against Shiksha & Collegedunia)
-export function calculateCMATScore({ quant = {}, lr = {}, lang = {}, gk = {}, innov = {} }) {
-  const calcSection = (s) => (Math.max(0, Number(s.correct || 0)) * 4) - (Math.max(0, Number(s.wrong || 0)) * 1);
+export const CMAT_SECTIONS_CONFIG = [
+  { key: 'qt', label: 'QT & DI', fullName: 'Quantitative Techniques & Data Interpretation', totalQuestions: 20, maxScore: 80 },
+  { key: 'lr', label: 'LR', fullName: 'Logical Reasoning', totalQuestions: 20, maxScore: 80 },
+  { key: 'lc', label: 'LC', fullName: 'Language Comprehension', totalQuestions: 20, maxScore: 80 },
+  { key: 'ga', label: 'GA', fullName: 'General Awareness', totalQuestions: 20, maxScore: 80 },
+  { key: 'ie', label: 'I & E', fullName: 'Innovation & Entrepreneurship', totalQuestions: 20, maxScore: 80 }
+];
 
-  const quantScore = calcSection(quant);
-  const lrScore = calcSection(lr);
-  const langScore = calcSection(lang);
-  const gkScore = calcSection(gk);
-  const innovScore = calcSection(innov);
+function stripCmatHtml(raw = '') {
+  return String(raw)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-  const totalRaw = quantScore + lrScore + langScore + gkScore + innovScore;
-  const maxMarks = 400;
+function detectCmatSectionFromText(text = '') {
+  const lower = String(text || '').toLowerCase();
+  if (lower.includes('innovation') || lower.includes('entrepreneurship') || /\bi\s*&\s*e\b/.test(lower)) return 'ie';
+  if (lower.includes('general awareness') || /\bgk\b/.test(lower) || /\bga\b/.test(lower)) return 'ga';
+  if (lower.includes('language') || lower.includes('comprehension') || /\bverbal\b/.test(lower) || /\blc\b/.test(lower)) return 'lc';
+  if (lower.includes('logical') || /\blr\b/.test(lower)) return 'lr';
+  if (lower.includes('quantitative') || lower.includes('data interpretation') || /\bqt\b/.test(lower) || /\bquant\b/.test(lower)) return 'qt';
+  return null;
+}
 
-  // Continuous Percentile Model using Piecewise Linear Interpolation
-  const estimatedPercentile = interpolatePercentile(totalRaw, CMAT_OVERALL_ANCHORS);
+function parseCmatQuestionBlock(block = '') {
+  const text = stripCmatHtml(block);
+  const statusMatch = text.match(/Status\s*:\s*([A-Za-z\s]+?)(?=(?:Chosen|Given|Question|Option|$))/i);
+  const statusText = statusMatch ? statusMatch[1].trim() : (extractDigialmField(block, 'Status') || 'Unknown');
+  const statusLower = statusText.toLowerCase();
+  const isMarkedUnattempted = statusLower.includes('not answered') || statusLower.includes('not attempted');
 
-  const collegeCalls = [];
-  if (estimatedPercentile >= 99.90) collegeCalls.push({ name: 'JBIMS Mumbai (MMS All India)', status: 'Prime Contender', badge: 'Top Tier 1' });
-  if (estimatedPercentile >= 99.60) collegeCalls.push({ name: 'SIMSREE Mumbai (MMS)', status: 'High Probability', badge: 'Ultra ROI' });
-  if (estimatedPercentile >= 98.00) collegeCalls.push({ name: 'Goa Institute of Management (GIM Goa)', status: 'High Probability', badge: 'Tier 1.5' });
-  if (estimatedPercentile >= 95.00) collegeCalls.push({ name: 'Great Lakes Chennai / K J Somaiya Mumbai', status: 'High Probability', badge: 'Tier 2' });
-  if (estimatedPercentile >= 88.00) collegeCalls.push({ name: 'Welingkar Mumbai (WeSchool) / PUMBA Pune', status: 'Strong Call Chance', badge: 'Tier 2' });
-  if (estimatedPercentile >= 75.00) collegeCalls.push({ name: 'SIES Navi Mumbai / Chetana Mumbai / MET', status: 'Good Options', badge: 'Tier 2.5' });
-  if (estimatedPercentile >= 60.00) collegeCalls.push({ name: 'NDIM New Delhi / JIMS / PIBM Pune', status: 'Confirmed Shortlist', badge: 'Tier 3' });
+  let chosenOption = '';
+  const chosenMatch = text.match(/Chosen\s*Option\s*:\s*([A-Za-z0-9]+|--)/i);
+  if (chosenMatch && chosenMatch[1] !== '--' && chosenMatch[1] !== '-') {
+    chosenOption = chosenMatch[1].trim();
+  } else {
+    const fieldChosen = extractDigialmField(block, 'Chosen\\s*Option') || extractDigialmField(block, 'Given\\s*Answer');
+    if (fieldChosen && fieldChosen !== '--' && fieldChosen !== '-') {
+      chosenOption = fieldChosen.trim();
+    }
+  }
+
+  const isAnswered = !isMarkedUnattempted && Boolean(chosenOption);
+
+  let hasAnswerKeyMarker = false;
+  let correctOption = '';
+
+  const rightAnsTags = [...block.matchAll(/<(?:td|div|span)[^>]*class=["'][^"']*rightAns[^"']*["'][^>]*>([\s\S]*?)<\/(?:td|div|span)>/gi)];
+  if (rightAnsTags.length > 0) {
+    hasAnswerKeyMarker = true;
+    const m = stripCmatHtml(rightAnsTags[0][1]).match(/^([1-4A-D])(?:\s*[\.\):]|\s|$)/i);
+    if (m) correctOption = normalizeMcqOption(m[1]) || m[1];
+  }
+
+  if (!hasAnswerKeyMarker) {
+    const tickTr = block.match(/<tr[^>]*>[\s\S]*?(?:tick|correct)[\s\S]*?<\/tr>/i);
+    if (tickTr) {
+      hasAnswerKeyMarker = true;
+      const m = stripCmatHtml(tickTr[0]).match(/\b([1-4A-D])(?:\s*[\.\):]|\s)/i);
+      if (m) correctOption = normalizeMcqOption(m[1]) || m[1];
+    }
+  }
+
+  const explicitCorrect = text.match(/Correct\s*(?:Answer|Option(?:\s*ID)?)\s*:\s*([A-Za-z0-9]+)(?=\s|$)/i);
+  if (explicitCorrect) {
+    hasAnswerKeyMarker = true;
+    if (!correctOption) correctOption = explicitCorrect[1].trim();
+  }
+
+  if (!correctOption) {
+    const fallbackOpt = extractCorrectMcqOption(block);
+    if (fallbackOpt) {
+      hasAnswerKeyMarker = true;
+      correctOption = fallbackOpt;
+    }
+  }
+
+  // Map Option ID -> Option Number (1-4) if NTA key gives Option ID
+  if (hasAnswerKeyMarker && chosenOption && correctOption && chosenOption !== correctOption) {
+    for (const optNum of ['1', '2', '3', '4']) {
+      const optIdRegex = new RegExp(`Option\\s*${optNum}\\s*ID\\s*:\\s*([A-Za-z0-9]+)`, 'i');
+      const optIdMatch = text.match(optIdRegex);
+      if (optIdMatch && optIdMatch[1] === correctOption) {
+        correctOption = optNum;
+        break;
+      }
+    }
+  }
+
+  const normalizedChosen = normalizeMcqOption(chosenOption) || chosenOption;
+  const normalizedCorrect = normalizeMcqOption(correctOption) || correctOption;
+  const isCorrect = Boolean(isAnswered && normalizedChosen && normalizedCorrect && normalizedChosen === normalizedCorrect);
 
   return {
-    quantScore,
-    lrScore,
-    langScore,
-    gkScore,
-    innovScore,
+    status: statusText,
+    isAnswered,
+    isCorrect,
+    hasAnswerKeyMarker,
+    userAnswer: isAnswered ? (normalizeMcqOption(chosenOption) ? `Option ${normalizeMcqOption(chosenOption)}` : chosenOption) : '--',
+    correctAnswer: normalizedCorrect ? `Option ${normalizedCorrect}` : 'Key N/A'
+  };
+}
+
+// NTA CMAT 2027 Candidate Response Sheet Parser (exams.nta.ac.in / cmat.nta.nic.in / digialm.com HTML)
+export function parseCMATResponseSheetHTML(htmlContent = '') {
+  if (!htmlContent || typeof htmlContent !== 'string' || htmlContent.trim().length < 80) {
+    throw new Error('The CMAT response sheet HTML looks empty or incomplete.');
+  }
+
+  let candidateName = 'CMAT Aspirant';
+  let rollNumber = 'CMAT2027';
+  let testDate = 'CMAT 2027';
+
+  const extractedName = extractDigialmField(htmlContent, 'Candidate\\s*Name');
+  if (extractedName) candidateName = extractedName;
+
+  const extractedRoll = extractDigialmField(htmlContent, '(?:Application|Roll|Registration)\\s*(?:Number|No|ID)?');
+  if (extractedRoll) rollNumber = extractedRoll;
+
+  const extractedDate = extractDigialmField(htmlContent, '(?:Test|Exam)\\s*Date');
+  if (extractedDate) testDate = extractedDate;
+
+  const sectionOrder = ['qt', 'lr', 'lc', 'ga', 'ie'];
+  const sectionsData = {
+    qt: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0, rawScore: 0 },
+    lr: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0, rawScore: 0 },
+    lc: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0, rawScore: 0 },
+    ga: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0, rawScore: 0 },
+    ie: { correct: 0, wrong: 0, unattempted: 0, totalQuestions: 0, rawScore: 0 }
+  };
+
+  let totalParsedQuestions = 0;
+  let answeredCount = 0;
+  let answerKeysDetected = 0;
+  const questions = [];
+
+  const extractSnippet = (block) => {
+    const qRowMatch = block.match(/<table[^>]*class=["'][^"']*questionRowTbl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
+    const cleaned = stripCmatHtml(qRowMatch ? qRowMatch[1] : block);
+    return cleaned.length > 130 ? `${cleaned.slice(0, 127)}...` : cleaned;
+  };
+
+  const sectionContainers = htmlContent
+    .split(/(?=<div[^>]*class=["'][^"']*(?:section-cntnr|grp-cntnr)[^"']*["'])/i)
+    .filter(chunk => /class=["'][^"']*(?:section-cntnr|grp-cntnr)[^"']*["']/i.test(chunk.slice(0, 200)));
+
+  if (sectionContainers.length > 0) {
+    for (const secBlock of sectionContainers) {
+      const secLblMatch = secBlock.match(/<div[^>]*class=["'][^"']*section-lbl[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+      const secHeaderText = stripCmatHtml(secLblMatch ? secLblMatch[1] : (secBlock.split(/class=["'][^"']*question-pnl/i)[0] || ''));
+      const secKey = detectCmatSectionFromText(secHeaderText) || 'qt';
+
+      const qBlocks = secBlock
+        .split(/(?=<div[^>]*class=["'][^"']*question-pnl[^"']*["']|<table[^>]*class=["'][^"']*(?:questionRowTbl|questionPnlTbl)[^"']*["'])/i)
+        .filter(q => /question-pnl|questionRowTbl|questionPnlTbl/i.test(q.slice(0, 200)));
+
+      for (const qBlock of qBlocks) {
+        totalParsedQuestions++;
+        sectionsData[secKey].totalQuestions++;
+        const parsedQ = parseCmatQuestionBlock(qBlock);
+        if (parsedQ.hasAnswerKeyMarker) answerKeysDetected++;
+
+        let outcome = 'unattempted';
+        let marks = 0;
+        if (parsedQ.isAnswered) {
+          answeredCount++;
+          if (parsedQ.isCorrect) {
+            sectionsData[secKey].correct++;
+            outcome = 'correct';
+            marks = 4;
+          } else {
+            sectionsData[secKey].wrong++;
+            outcome = 'incorrect';
+            marks = -1;
+          }
+        } else {
+          sectionsData[secKey].unattempted++;
+        }
+
+        const questionId = extractDigialmField(qBlock, 'Question\\s*ID') || `CMAT-${totalParsedQuestions}`;
+        questions.push({
+          index: totalParsedQuestions,
+          section: secKey.toUpperCase(),
+          questionId,
+          status: parsedQ.status,
+          userAnswer: parsedQ.userAnswer,
+          correctAnswer: parsedQ.correctAnswer,
+          outcome,
+          marks,
+          questionSnippet: extractSnippet(qBlock)
+        });
+      }
+    }
+  }
+
+  if (totalParsedQuestions === 0) {
+    const qBlocks = htmlContent
+      .split(/(?=<div[^>]*class=["'][^"']*question-pnl[^"']*["']|<table[^>]*class=["'][^"']*(?:questionRowTbl|questionPnlTbl)[^"']*["'])/i)
+      .filter(q => /question-pnl|questionRowTbl|questionPnlTbl|Question\s*ID/i.test(q.slice(0, 400)));
+
+    if (qBlocks.length === 0) {
+      throw new Error("We couldn't find CMAT question data in this page. Try pasting the complete HTML source (Ctrl+U) or enter your section marks manually.");
+    }
+
+    qBlocks.forEach((qBlock, idx) => {
+      const secKey = sectionOrder[Math.min(4, Math.floor(idx / 20))];
+      totalParsedQuestions++;
+      sectionsData[secKey].totalQuestions++;
+      const parsedQ = parseCmatQuestionBlock(qBlock);
+      if (parsedQ.hasAnswerKeyMarker) answerKeysDetected++;
+
+      let outcome = 'unattempted';
+      let marks = 0;
+      if (parsedQ.isAnswered) {
+        answeredCount++;
+        if (parsedQ.isCorrect) {
+          sectionsData[secKey].correct++;
+          outcome = 'correct';
+          marks = 4;
+        } else {
+          sectionsData[secKey].wrong++;
+          outcome = 'incorrect';
+          marks = -1;
+        }
+      } else {
+        sectionsData[secKey].unattempted++;
+      }
+
+      const questionId = extractDigialmField(qBlock, 'Question\\s*ID') || `CMAT-${totalParsedQuestions}`;
+      questions.push({
+        index: totalParsedQuestions,
+        section: secKey.toUpperCase(),
+        questionId,
+        status: parsedQ.status,
+        userAnswer: parsedQ.userAnswer,
+        correctAnswer: parsedQ.correctAnswer,
+        outcome,
+        marks,
+        questionSnippet: extractSnippet(qBlock)
+      });
+    });
+  }
+
+  for (const key of sectionOrder) {
+    const s = sectionsData[key];
+    s.rawScore = (4 * s.correct) - s.wrong;
+  }
+
+  const headText = stripCmatHtml(htmlContent.slice(0, 20000));
+  const timeMatch = headText.match(/(?:Test|Exam)\s*Time\s*:\s*([0-9:]+\s*(?:AM|PM)?)/i);
+  const shiftSearchStr = timeMatch ? timeMatch[1] : headText;
+  let detectedShift = 'overall';
+  if (/\b0?9:00\b|\b0?9:30\b|\bshift[\s-]*1\b/i.test(shiftSearchStr)) {
+    detectedShift = 'shift1';
+  } else if (/\b(?:0?3:00|15:00|0?2:30|14:30)\b|\bshift[\s-]*2\b/i.test(shiftSearchStr)) {
+    detectedShift = 'shift2';
+  }
+
+  return {
+    candidateName,
+    rollNumber,
+    testDate,
+    detectedShift,
+    totalParsedQuestions,
+    answeredCount,
+    hasAnswerKey: answerKeysDetected > 0,
+    sections: sectionsData,
+    qt: sectionsData.qt,
+    lr: sectionsData.lr,
+    lc: sectionsData.lc,
+    ga: sectionsData.ga,
+    ie: sectionsData.ie,
+    questions
+  };
+}
+
+export function getCmatPercentileTier(rawScore, shift = 'overall') {
+  let effectiveScore = Number(rawScore || 0);
+  if (shift === 'shift1') effectiveScore = 1.015 * effectiveScore;
+  else if (shift === 'shift2') effectiveScore = 0.99 * effectiveScore;
+
+  if (effectiveScore >= 340) {
+    return {
+      effectiveScore,
+      range: '99.9 – 100 %ile',
+      tierLabel: 'Top 0.1% Elite Bracket (Admission 2027)',
+      colleges: 'JBIMS Mumbai (MMS/MSc Finance), SIMSREE Mumbai, PUMBA Pune'
+    };
+  }
+  if (effectiveScore >= 305) {
+    return {
+      effectiveScore,
+      range: '99.5 – 99.8 %ile',
+      tierLabel: 'Tier 1 Merit Bracket (Admission 2027)',
+      colleges: 'SIMSREE Mumbai, GIM Goa, K J Somaiya Mumbai, Great Lakes Chennai'
+    };
+  }
+  if (effectiveScore >= 275) {
+    return {
+      effectiveScore,
+      range: '99.0 – 99.4 %ile',
+      tierLabel: 'Premier B-School Calls (Admission 2027)',
+      colleges: 'GIM Goa, K J Somaiya, Great Lakes, Welingkar Mumbai, NIBM Pune'
+    };
+  }
+  if (effectiveScore >= 245) {
+    return {
+      effectiveScore,
+      range: '95.0 – 98.9 %ile',
+      tierLabel: 'Strong PGDM Shortlist Bracket',
+      colleges: 'Great Lakes Gurgaon, Welingkar Bangalore, BIMTECH, XIME, NL Dalmia, NIA Pune'
+    };
+  }
+  if (effectiveScore >= 210) {
+    return {
+      effectiveScore,
+      range: '90.0 – 94.9 %ile',
+      tierLabel: 'Competitive Tier-2 B-School Bracket',
+      colleges: 'BIMTECH Noida, Jaipuria Noida/Lucknow, Balaji (BIMM) Pune, SIESCOMS, XISS Ranchi'
+    };
+  }
+  if (effectiveScore >= 170) {
+    return {
+      effectiveScore,
+      range: '80.0 – 89.9 %ile',
+      tierLabel: 'High-ROI PGDM Admission Bracket',
+      colleges: 'Jaipuria Institute, NDIM Delhi, JIMS Rohini, ITM Navi Mumbai, IPE Hyderabad'
+    };
+  }
+  if (effectiveScore >= 135) {
+    return {
+      effectiveScore,
+      range: '70.0 – 79.9 %ile',
+      tierLabel: 'Metro Private PGDM Options',
+      colleges: 'NDIM New Delhi, SOIL Gurgaon, Alliance Bangalore, IBA Bangalore, PIBM Pune'
+    };
+  }
+  if (effectiveScore >= 95) {
+    return {
+      effectiveScore,
+      range: '50.0 – 69.9 %ile',
+      tierLabel: 'AICTE PGDM & Regional Universities',
+      colleges: 'Regional Private Universities & Profile-Based PGDM Programs (2027 Intake)'
+    };
+  }
+  if (effectiveScore > 0) {
+    return {
+      effectiveScore,
+      range: '20.0 – 49.9 %ile',
+      tierLabel: 'Profile & Merit Backup Options',
+      colleges: 'Consider Direct PGDM / MAT / ATMA / State CET Backup Routes for 2027'
+    };
+  }
+  return {
+    effectiveScore,
+    range: 'Below 20 %ile',
+    tierLabel: 'Alternative Exam / Profile Admission Recommended',
+    colleges: 'Explore MAT, ATMA, or Profile-Based MBA/PGDM Admissions 2027'
+  };
+}
+
+// CMAT 2027 Calculator (100 Qs, 5 Sections × 20 Qs, +4 / -1, Shift 1 & Shift 2 Normalization)
+export function calculateCMATScore({
+  qt = {},
+  quant = {},
+  lr = {},
+  lc = {},
+  lang = {},
+  ga = {},
+  gk = {},
+  ie = {},
+  innov = {},
+  shift = 'overall',
+  questions = null
+} = {}) {
+  const inputMap = {
+    qt: (qt.correct !== undefined || qt.wrong !== undefined) ? qt : quant,
+    lr,
+    lc: (lc.correct !== undefined || lc.wrong !== undefined) ? lc : lang,
+    ga: (ga.correct !== undefined || ga.wrong !== undefined) ? ga : gk,
+    ie: (ie.correct !== undefined || ie.wrong !== undefined) ? ie : innov
+  };
+
+  if (Array.isArray(questions) && questions.length > 0) {
+    const agg = {
+      qt: { correct: 0, wrong: 0 },
+      lr: { correct: 0, wrong: 0 },
+      lc: { correct: 0, wrong: 0 },
+      ga: { correct: 0, wrong: 0 },
+      ie: { correct: 0, wrong: 0 }
+    };
+    for (const q of questions) {
+      const k = String(q.section || 'QT').toLowerCase();
+      const target = agg[k] || agg.qt;
+      if (q.outcome === 'correct') target.correct++;
+      else if (q.outcome === 'incorrect') target.wrong++;
+    }
+    Object.assign(inputMap, agg);
+  }
+
+  const breakdown = CMAT_SECTIONS_CONFIG.map(sec => {
+    const rawSec = inputMap[sec.key] || {};
+    const correct = Math.min(sec.totalQuestions, Math.max(0, Math.round(Number(rawSec.correct || 0))));
+    const wrong = Math.min(sec.totalQuestions - correct, Math.max(0, Math.round(Number(rawSec.wrong || 0))));
+    const unattempted = Math.max(0, sec.totalQuestions - correct - wrong);
+    const attempted = correct + wrong;
+    const rawScore = (4 * correct) - wrong;
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    return {
+      ...sec,
+      correct,
+      wrong,
+      unattempted,
+      attempted,
+      rawScore,
+      positiveMarks: 4 * correct,
+      negativeMarks: wrong,
+      accuracy
+    };
+  });
+
+  const totalRaw = breakdown.reduce((sum, s) => sum + s.rawScore, 0);
+  const totalCorrect = breakdown.reduce((sum, s) => sum + s.correct, 0);
+  const totalWrong = breakdown.reduce((sum, s) => sum + s.wrong, 0);
+  const totalUnattempted = breakdown.reduce((sum, s) => sum + s.unattempted, 0);
+  const totalAttempted = totalCorrect + totalWrong;
+  const overallAccuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+  const maxMarks = 400;
+
+  const normShift = ['overall', 'shift1', 'shift2'].includes(shift) ? shift : 'overall';
+  const tierInfo = getCmatPercentileTier(totalRaw, normShift);
+  const estimatedPercentile = interpolatePercentile(tierInfo.effectiveScore, CMAT_OVERALL_ANCHORS);
+
+  const collegeCalls = [];
+  if (estimatedPercentile >= 99.90 || tierInfo.effectiveScore >= 340) {
+    collegeCalls.push({ name: 'JBIMS Mumbai (MMS / MSc Finance All-India)', status: 'Prime Contender', cutoff: '99.9+ %ile', badge: 'Tier 1 • Ultra ROI' });
+  }
+  if (estimatedPercentile >= 99.60 || tierInfo.effectiveScore >= 305) {
+    collegeCalls.push({ name: 'SIMSREE Mumbai (MMS) & PUMBA Pune', status: 'High Probability', cutoff: '99.5 – 99.7 %ile', badge: 'Tier 1 • Ultra ROI' });
+  }
+  if (estimatedPercentile >= 98.00 || tierInfo.effectiveScore >= 275) {
+    collegeCalls.push({ name: 'Goa Institute of Management (GIM Goa)', status: 'High Probability', cutoff: '98.0 – 99.0 %ile', badge: 'Tier 1.5' });
+  }
+  if (estimatedPercentile >= 95.00 || tierInfo.effectiveScore >= 245) {
+    collegeCalls.push({ name: 'K J Somaiya Mumbai & Great Lakes (Chennai / Gurgaon)', status: 'High Probability', cutoff: '95.0 – 97.0 %ile', badge: 'Tier 1.5' });
+    collegeCalls.push({ name: 'NIBM Pune & NIA Pune (BFSI / Insurance)', status: 'Strong Shortlist', cutoff: '94.0+ %ile', badge: 'Tier 1.5' });
+  }
+  if (estimatedPercentile >= 90.00 || tierInfo.effectiveScore >= 210) {
+    collegeCalls.push({ name: 'Welingkar (Mumbai & Bengaluru) / BIMTECH Greater Noida', status: 'Strong Call Chance', cutoff: '85.0 – 92.0 %ile', badge: 'Tier 2' });
+    collegeCalls.push({ name: 'NL Dalmia Mumbai / SIESCOMS / XISS Ranchi / BIMM Pune', status: 'Strong Call Chance', cutoff: '85.0 – 90.0 %ile', badge: 'Tier 2' });
+  }
+  if (estimatedPercentile >= 80.00 || tierInfo.effectiveScore >= 170) {
+    collegeCalls.push({ name: 'Jaipuria (Noida / Lucknow / Jaipur) / XIME Bengaluru', status: 'Confirmed Shortlist', cutoff: '75.0 – 85.0 %ile', badge: 'Tier 2.5' });
+  }
+  if (estimatedPercentile >= 70.00 || tierInfo.effectiveScore >= 135) {
+    collegeCalls.push({ name: 'NDIM New Delhi / JIMS Rohini / SOIL Gurgaon / ITM Navi Mumbai', status: 'Confirmed Shortlist', cutoff: '70.0 – 80.0 %ile', badge: 'Tier 3' });
+  }
+  if (collegeCalls.length === 0) {
+    collegeCalls.push({ name: 'Regional AICTE PGDM & Profile-Based Institutes', status: 'Profile Review', cutoff: '50.0+ %ile / Merit', badge: 'Backup Options' });
+  }
+
+  const byKey = Object.fromEntries(breakdown.map(s => [s.key, s]));
+
+  return {
+    quantScore: byKey.qt.rawScore,
+    qtScore: byKey.qt.rawScore,
+    lrScore: byKey.lr.rawScore,
+    langScore: byKey.lc.rawScore,
+    lcScore: byKey.lc.rawScore,
+    gkScore: byKey.ga.rawScore,
+    gaScore: byKey.ga.rawScore,
+    innovScore: byKey.ie.rawScore,
+    ieScore: byKey.ie.rawScore,
+    breakdown,
     totalRaw,
+    effectiveScore: Number(tierInfo.effectiveScore.toFixed(2)),
+    shift: normShift,
     maxMarks,
+    totalQuestions: 100,
+    totalCorrect,
+    totalWrong,
+    totalUnattempted,
+    totalAttempted,
+    overallAccuracy,
+    accuracy: overallAccuracy,
+    negativePenalty: totalWrong,
     estimatedPercentile: Number(estimatedPercentile).toFixed(2),
-    collegeCalls
+    percentileRange: tierInfo.range,
+    tierLabel: tierInfo.tierLabel,
+    eligibleColleges: tierInfo.colleges,
+    collegeCalls,
+    questions: Array.isArray(questions) ? questions : null
   };
 }
 

@@ -849,10 +849,10 @@ const coreRoutes = [
   },
   {
     path: '/tools/cmat-percentile-calculator',
-    title: 'CMAT Score Calculator & JBIMS Cutoff Predictor | FMBS',
-    description: 'Calculate your CMAT 400-mark score across 5 sections. Predict JBIMS MMS, SIMSREE, and GIM Goa percentile cutoffs.',
-    h1: 'CMAT Score Calculator & Percentile Predictor 2026',
-    lead: 'Calculate your total CMAT score out of 400 marks and evaluate your admission chances at JBIMS, SIMSREE, K J Somaiya, and GIM.',
+    title: 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor | FMBS',
+    description: 'Calculate your CMAT 2027 score out of 400 from your NTA response sheet URL, HTML source, or manual counts (+4/-1). Instant percentile prediction & JBIMS, SIMSREE, GIM cutoffs.',
+    h1: 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor',
+    lead: 'Calculate your total CMAT 2027 score out of 400 marks across all 5 sections (+4/-1) with Shift 1 & Shift 2 normalization and evaluate your admission chances at JBIMS, SIMSREE, K J Somaiya, and GIM.',
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -864,13 +864,13 @@ const coreRoutes = [
           'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
             { '@type': 'ListItem', 'position': 2, 'name': 'Tools', 'item': `${BASE_URL}/tools` },
-            { '@type': 'ListItem', 'position': 3, 'name': 'CMAT Calculator', 'item': `${BASE_URL}/tools/cmat-percentile-calculator` }
+            { '@type': 'ListItem', 'position': 3, 'name': 'CMAT 2027 Calculator', 'item': `${BASE_URL}/tools/cmat-percentile-calculator` }
           ]
         },
         {
           '@type': 'WebApplication',
           '@id': `${BASE_URL}/tools/cmat-percentile-calculator#app`,
-          'name': 'CMAT Score Calculator & JBIMS Cutoff Predictor',
+          'name': 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor',
           'url': `${BASE_URL}/tools/cmat-percentile-calculator`,
           'applicationCategory': 'EducationalApplication',
           'operatingSystem': 'All',

@@ -2806,48 +2806,58 @@ export function generateCmatCalculatorBodyHtml() {
       </nav>
 
       <header style="margin-bottom: 28px;">
-        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(107, 44, 245, 0.08); color: #6B2CF5; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
-          <span>⚡ NTA CMAT 400-Mark Evaluator • Updated December 2026</span>
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(37, 99, 235, 0.08); color: #1D4ED8; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
+          <span>⚡ CMAT 2027 · NTA 400-Mark Response Sheet &amp; Percentile Engine</span>
         </div>
         <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
-          CMAT Score Calculator &amp; JBIMS / SIMSREE Cutoff Predictor 2027
+          CMAT 2027 Score Calculator: Response Sheet &amp; Percentile Predictor
         </h1>
         <p style="color: #475569; font-size: 1.12rem; line-height: 1.65; max-width: 960px;">
-          Compute your Common Management Admission Test (CMAT) raw score out of 400 marks using NTA's official +4 / −1 marking scheme across all 5 sections (100 questions, 180 minutes). Check your estimated All-India NTA percentile and shortlist eligibility for JBIMS Mumbai, SIMSREE, PUMBA, GIM Goa, Great Lakes, and K J Somaiya.
+          Paste your NTA CMAT 2027 response sheet URL (exams.nta.ac.in / cmat.nta.nic.in / digialm.com), HTML source, or enter marks across all 5 sections (+4 / −1 out of 400) with Shift 1 &amp; Shift 2 normalization and check JBIMS, SIMSREE, PUMBA, GIM Goa, Great Lakes, and K J Somaiya cutoffs.
         </p>
       </header>
 
       <section style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
-        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">Expected CMAT Marks vs Percentile &amp; Top B-School Cutoffs</h2>
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">CMAT 2027 Marks vs Percentile Benchmark (Out of 400)</h2>
         <div style="overflow-x: auto;">
           <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; background: #FFFFFF; border-radius: 8px; overflow: hidden;">
-            <thead style="background: #EEF2FF; color: #1E3A8A;">
+            <thead style="background: #EFF6FF; color: #1E3A8A;">
               <tr>
-                <th style="padding: 12px 16px;">Raw Score (Out of 400)</th>
-                <th style="padding: 12px 16px;">Expected CMAT Percentile</th>
-                <th style="padding: 12px 16px;">Target B-Schools (All-India / CAP)</th>
+                <th style="padding: 12px 16px;">CMAT %ile Bracket</th>
+                <th style="padding: 12px 16px;">Expected Raw Score (400M)</th>
+                <th style="padding: 12px 16px;">Admission 2027 Target Colleges</th>
               </tr>
             </thead>
             <tbody>
               <tr style="border-bottom: 1px solid #E2E8F0;">
-                <td style="padding: 12px 16px; font-weight: 700;">340 – 360+ Marks</td>
-                <td style="padding: 12px 16px; font-weight: 700; color: #6B2CF5;">99.90+ %ile</td>
-                <td style="padding: 12px 16px;"><a href="/colleges/jbims-mumbai" style="color: #6B2CF5;">JBIMS Mumbai (MMS)</a>, <a href="/colleges/simsree-mumbai" style="color: #6B2CF5;">SIMSREE Mumbai</a></td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #1D4ED8;">99.9+ %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">335 – 365+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/jbims-mumbai" style="color: #1D4ED8;">JBIMS Mumbai (MMS / MSc Finance)</a>, <a href="/colleges/simsree-mumbai" style="color: #1D4ED8;">SIMSREE Mumbai</a></td>
               </tr>
               <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
-                <td style="padding: 12px 16px; font-weight: 700;">300 – 339 Marks</td>
-                <td style="padding: 12px 16px; font-weight: 700; color: #6B2CF5;">98.5 – 99.8 %ile</td>
-                <td style="padding: 12px 16px;"><a href="/colleges/pumba-pune" style="color: #6B2CF5;">PUMBA Pune</a>, <a href="/colleges/gim-goa" style="color: #6B2CF5;">GIM Goa</a>, <a href="/colleges/great-lakes-chennai" style="color: #6B2CF5;">Great Lakes Chennai</a></td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #1D4ED8;">99.5 – 99.8 %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">305 – 334 Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/simsree-mumbai" style="color: #1D4ED8;">SIMSREE Mumbai</a>, <a href="/colleges/pumba-pune" style="color: #1D4ED8;">PUMBA Pune</a>, <a href="/colleges/gim-goa" style="color: #1D4ED8;">GIM Goa</a>, <a href="/colleges/kj-somaiya-mumbai" style="color: #1D4ED8;">K J Somaiya</a></td>
               </tr>
               <tr style="border-bottom: 1px solid #E2E8F0;">
-                <td style="padding: 12px 16px; font-weight: 700;">255 – 299 Marks</td>
-                <td style="padding: 12px 16px; font-weight: 700; color: #10B981;">90.0 – 98.4 %ile</td>
-                <td style="padding: 12px 16px;"><a href="/colleges/kj-somaiya-mumbai" style="color: #6B2CF5;">K J Somaiya Mumbai</a>, <a href="/colleges/welingkar-mumbai" style="color: #6B2CF5;">WeSchool Mumbai</a>, <a href="/colleges/nibm-pune" style="color: #6B2CF5;">NIBM Pune</a></td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #1D4ED8;">99.0 – 99.4 %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">275 – 304 Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/gim-goa" style="color: #1D4ED8;">GIM Goa</a>, <a href="/colleges/kj-somaiya-mumbai" style="color: #1D4ED8;">K J Somaiya</a>, <a href="/colleges/great-lakes-chennai" style="color: #1D4ED8;">Great Lakes Chennai</a>, <a href="/colleges/welingkar-mumbai" style="color: #1D4ED8;">Welingkar Mumbai</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+                <td style="padding: 12px 16px; font-weight: 700; color: #10B981;">95.0 – 98.9 %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">245 – 274 Marks</td>
+                <td style="padding: 12px 16px;">Great Lakes Gurgaon, <a href="/colleges/nibm-pune" style="color: #1D4ED8;">NIBM Pune</a>, NIA Pune, Welingkar Bengaluru</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;">
+                <td style="padding: 12px 16px; font-weight: 700; color: #10B981;">90.0 – 94.9 %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">210 – 244 Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/bimtech-noida" style="color: #1D4ED8;">BIMTECH Noida</a>, NL Dalmia, SIESCOMS, BIMM Pune, XISS Ranchi</td>
               </tr>
               <tr>
-                <td style="padding: 12px 16px; font-weight: 700;">190 – 254 Marks</td>
-                <td style="padding: 12px 16px; font-weight: 700; color: #D97706;">75.0 – 89.9 %ile</td>
-                <td style="padding: 12px 16px;"><a href="/colleges/bimtech-noida" style="color: #6B2CF5;">BIMTECH Noida</a>, <a href="/colleges/jaipuria-institute-of-management" style="color: #6B2CF5;">Jaipuria Noida</a>, <a href="/colleges/xime-xavier-entrepreneurship-bengaluru" style="color: #6B2CF5;">XIME Bengaluru</a></td>
+                <td style="padding: 12px 16px; font-weight: 700; color: #D97706;">70.0 – 89.9 %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">135 – 209 Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/jaipuria-institute-of-management" style="color: #1D4ED8;">Jaipuria Noida/Lucknow</a>, <a href="/colleges/new-delhi-institute-of-management" style="color: #1D4ED8;">NDIM Delhi</a>, <a href="/colleges/xime-xavier-entrepreneurship-bengaluru" style="color: #1D4ED8;">XIME Bengaluru</a>, JIMS Rohini</td>
               </tr>
             </tbody>
           </table>

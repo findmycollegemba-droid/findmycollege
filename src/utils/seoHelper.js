@@ -197,14 +197,14 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
           { name: 'XAT Calculator', url: meta.canonical }
         ];
       } else if (toolSub === 'cmat') {
-        meta.title = 'CMAT Score Calculator & Cutoff Predictor 2026 | FMBS';
-        meta.description = 'Calculate your CMAT 400-mark score across 5 sections. Predict JBIMS MMS, SIMSREE, and GIM Goa percentile cutoffs with instant sectional breakdown.';
+        meta.title = 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor | FMBS';
+        meta.description = 'Calculate your CMAT 2027 score out of 400 from your NTA response sheet URL, HTML source, or manual counts (+4/-1). Instant percentile prediction & JBIMS, SIMSREE, GIM, K J Somaiya cutoffs.';
         meta.canonical = `${BASE_URL}/tools/cmat-percentile-calculator`;
         meta.toolSub = 'cmat';
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
           { name: 'Calculators & Tools', url: `${BASE_URL}/tools/cat-college-predictor` },
-          { name: 'CMAT Calculator', url: meta.canonical }
+          { name: 'CMAT 2027 Calculator', url: meta.canonical }
         ];
       } else if (toolSub === 'snap') {
         meta.title = 'SNAP 2026 Score Calculator & SIBM Percentile Predictor | FMBS';
@@ -1035,11 +1035,11 @@ function updateSchemaLD(meta) {
     graph.push({
       '@type': 'WebApplication',
       '@id': `${BASE_URL}/tools/cmat-percentile-calculator#app`,
-      'name': 'CMAT Score Calculator & JBIMS Cutoff Predictor 2026',
+      'name': 'CMAT 2027 Score Calculator: Response Sheet & Percentile Predictor',
       'url': `${BASE_URL}/tools/cmat-percentile-calculator`,
       'applicationCategory': 'EducationalApplication',
       'operatingSystem': 'All',
-      'description': 'Calculate CMAT 400-mark score across 5 sections and predict JBIMS MMS, SIMSREE, and GIM Goa percentile cutoffs.',
+      'description': 'Calculate CMAT 2027 400-mark score across 5 sections from NTA response sheet URL, HTML source, or manual entry with Shift 1 & Shift 2 normalization and JBIMS, SIMSREE, GIM Goa cutoffs.',
       'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' }
     });
     graph.push({
@@ -1048,10 +1048,18 @@ function updateSchemaLD(meta) {
       'mainEntity': [
         {
           '@type': 'Question',
-          'name': 'What score in CMAT is required for 99.9+ percentile for JBIMS Mumbai?',
+          'name': 'How is the CMAT 2027 raw score calculated for MBA Admission 2027?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'To secure 99.9+ percentile in CMAT for All-India seats at JBIMS Mumbai (MMS), candidates generally need a raw score of 330 to 350+ marks out of 400.'
+            'text': 'CMAT 2027 consists of 100 multiple-choice questions across 5 sections (20 questions each) for a maximum of 400 marks. Each correct answer awards +4 marks, each wrong answer deducts -1 mark, and unattempted questions carry 0 marks.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What CMAT 2027 score is needed for 99+ percentile and JBIMS/SIMSREE?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'A raw score of 275-295+ out of 400 typically yields a 99.0+ percentile (GIM Goa, K J Somaiya, Great Lakes). For JBIMS Mumbai (99.9+ percentile), candidates usually need 335-355+ marks, while SIMSREE Mumbai (99.7+ percentile) requires 310-325+ marks.'
           }
         }
       ]

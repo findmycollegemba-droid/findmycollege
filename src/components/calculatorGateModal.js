@@ -226,13 +226,15 @@ function buildCrmLeadPayload({
   const accuracyStr = calculatedResult?.accuracy !== undefined && calculatedResult?.accuracy !== ''
     ? `${String(calculatedResult.accuracy).replace(/%$/, '')}%`
     : '';
-  const slot = calculatedResult?.slot || '1';
+  const slot = calculatedResult?.shift || calculatedResult?.slot || '1';
   const category = calculatedResult?.category || 'GEN';
-  const maxMarks = calculatedResult?.totalQuestions ? calculatedResult.totalQuestions * 3 : 204;
+  const maxMarks = calculatedResult?.maxMarks || (calculatedResult?.totalQuestions ? calculatedResult.totalQuestions * 3 : 204);
 
   const sectionalSummary = (calculatedResult?.varcScore !== undefined)
     ? ` (VARC: ${calculatedResult.varcScore}, DILR: ${calculatedResult.dilrScore}, QA: ${calculatedResult.qaScore})`
-    : '';
+    : (calculatedResult?.qtScore !== undefined
+      ? ` (QT: ${calculatedResult.qtScore}, LR: ${calculatedResult.lrScore}, LC: ${calculatedResult.lcScore}, GA: ${calculatedResult.gaScore}, I&E: ${calculatedResult.ieScore})`
+      : '');
 
   return {
     name: student.name,
@@ -266,6 +268,12 @@ function buildCrmLeadPayload({
       varcScore: calculatedResult?.varcScore ?? '',
       dilrScore: calculatedResult?.dilrScore ?? '',
       qaScore: calculatedResult?.qaScore ?? '',
+      qtScore: calculatedResult?.qtScore ?? '',
+      lrScore: calculatedResult?.lrScore ?? '',
+      lcScore: calculatedResult?.lcScore ?? '',
+      gaScore: calculatedResult?.gaScore ?? '',
+      ieScore: calculatedResult?.ieScore ?? '',
+      percentileRange: calculatedResult?.percentileRange ?? '',
       varcScaled: calculatedResult?.varcScaled ?? '',
       dilrScaled: calculatedResult?.dilrScaled ?? '',
       qaScaled: calculatedResult?.qaScaled ?? '',
@@ -283,7 +291,7 @@ function buildCrmLeadPayload({
       rollNumberFromSheet: calculatedResult?.rollNumberFromSheet || '',
       topCalls: topCallsSummary,
     },
-    message: `[CAPTCHA VERIFIED] ${exam} Scorecard Result: Raw Score: ${totalScore}${exam === 'CAT' ? `/${maxMarks}` : ''}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile${sectionalSummary}${accuracyStr ? `, Accuracy: ${accuracyStr}` : ''}, Category: ${category}, Slot: ${slot}, Location: ${student.location}. Eligible Calls: ${topCallsSummary}`,
+    message: `[CAPTCHA VERIFIED] ${exam} Scorecard Result: Raw Score: ${totalScore}${(exam === 'CAT' || exam === 'CMAT') ? `/${maxMarks}` : ''}, Scaled: ${scaledScore}, Percentile: ${percentile}%ile${sectionalSummary}${accuracyStr ? `, Accuracy: ${accuracyStr}` : ''}, Category: ${category}, Slot: ${slot}, Location: ${student.location}. Eligible Calls: ${topCallsSummary}`,
   };
 }
 
@@ -541,7 +549,8 @@ export function openCalculatorGate(exam = 'CAT', options = {}) {
   const subtitle = document.getElementById('calcGateSubtitle');
 
   if (badgeText) {
-    badgeText.innerText = `⚡ ${exam} 2026 Normalization & Score Engine`;
+    const examYear = (exam === 'XAT' || exam === 'CMAT') ? '2027' : '2026';
+    badgeText.innerText = `⚡ ${exam} ${examYear} Normalization & Score Engine`;
   }
   if (title) {
     title.innerHTML = `Unlock Your <span class="highlight-gradient">${exam} Scorecard</span> & B-School Calls`;
