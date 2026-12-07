@@ -1,5 +1,6 @@
 import { FEATURED_COLLEGES, TOTAL_COLLEGES_COUNT, getFeaturedColleges } from '../data/featuredCollegesData.js';
 import { CITY_INFOGRAPHICS_DATA } from '../data/cityInfographicsData.js';
+import { normalizeCitySlug } from '../utils/collegeQuality.js';
 
 // Render Featured College Cards (compact, sleek light theme)
 export function renderFeaturedCollegesCards(category = 'nirf') {
@@ -148,7 +149,7 @@ export function renderCityInfographicCards(filterCity = 'all') {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
           <span>View Full Infographic</span>
         </button>
-        <a href="/colleges/city/${encodeURIComponent((city.cityName.toLowerCase().trim() === 'bangalore' ? 'bengaluru' : city.cityName.toLowerCase().trim()).replace(/\s+/g, '-'))}" class="btn-city-explore" data-route="colleges" data-city-direct="${city.cityName}">
+        <a href="/colleges/city/${normalizeCitySlug(city.cityName)}" class="btn-city-explore" data-route="colleges" data-city-direct="${city.cityName}">
           <span>Explore ${city.collegesCount} Colleges</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -295,7 +296,7 @@ export function renderCityInfographicModalContent(cityId) {
         </div>
         <div class="footer-right-actions">
           <button class="btn-modal-cancel" id="closeCityModalCancelBtn">Close</button>
-          <a href="/colleges/city/${encodeURIComponent(city.cityName.toLowerCase())}" class="btn-modal-primary-explore" id="modalExploreCityCollegesBtn">
+          <a href="/colleges/city/${normalizeCitySlug(city.cityName)}" class="btn-modal-primary-explore" id="modalExploreCityCollegesBtn">
             <span>Explore All ${city.collegesCount} ${city.cityName} Colleges</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
           </a>

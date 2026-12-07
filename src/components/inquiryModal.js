@@ -325,7 +325,7 @@ export function renderInquiryModal() {
                     <span class="city-chip-inner"><span>🌊</span> Mumbai</span>
                   </label>
                   <label class="city-chip-card">
-                    <input type="radio" name="inqCity" value="hydrabad" />
+                    <input type="radio" name="inqCity" value="hyderabad" />
                     <span class="city-chip-inner"><span>💎</span> Hyderabad</span>
                   </label>
                   <label class="city-chip-card">
@@ -714,38 +714,66 @@ export function initInquiryModal() {
         });
       }
 
-      // 4. Location (Optional with default)
-      const location = document.getElementById('inqLocation')?.value.trim() || 'Pan-India / Not Specified';
+      // 4. Location
+      const location = document.getElementById('inqLocation')?.value.trim() || '';
+      if (!location || location.length < 2) {
+        errors.push({ field: 'boxLocation', errId: 'errLocation', msg: 'Please enter your current city or state' });
+      }
 
       // 5. Education Status
-      const eduStatus = document.querySelector('input[name="inqEducationStatus"]:checked')?.value || 'Not Specified';
+      const eduStatus = document.querySelector('input[name="inqEducationStatus"]:checked')?.value || '';
+      if (!eduStatus) {
+        errors.push({ field: 'boxEducationStatus', errId: 'errEducationStatus', msg: 'Please select your education status' });
+      }
 
       // 6. Course Planning
-      const course = document.querySelector('input[name="inqCoursePlanning"]:checked')?.value || 'MBA / PGDM';
+      const course = document.querySelector('input[name="inqCoursePlanning"]:checked')?.value || '';
+      if (!course) {
+        errors.push({ field: 'boxCoursePlanning', errId: 'errCoursePlanning', msg: 'Please select the course you are planning' });
+      }
 
       // 7. Budget
-      const budget = document.querySelector('input[name="inqBudget"]:checked')?.value || 'Flexible / Not Specified';
+      const budget = document.querySelector('input[name="inqBudget"]:checked')?.value || '';
+      if (!budget) {
+        errors.push({ field: 'boxBudget', errId: 'errBudget', msg: 'Please select your total budget range' });
+      }
 
       // 8. Preferred City
-      let city = document.querySelector('input[name="inqCity"]:checked')?.value || 'Open to All Cities';
-      if (city === 'other city') {
-        const otherCity = otherCityInput?.value.trim();
-        city = otherCity || 'Other City';
+      const rawCity = document.querySelector('input[name="inqCity"]:checked')?.value || '';
+      let city = rawCity;
+      if (!rawCity) {
+        errors.push({ field: 'boxCity', errId: 'errCity', msg: 'Please select your preferred study city' });
+      } else if (rawCity === 'other city') {
+        const otherCity = otherCityInput?.value.trim() || '';
+        if (!otherCity) {
+          errors.push({ field: 'conditionalOtherCityBox', errId: 'errOtherCityInput', msg: 'Please type your preferred city name' });
+        } else {
+          city = `${otherCity} (Other)`;
+        }
       }
 
       // 9. Specialization
-      const spec = specInput?.value.trim() || 'General / Undecided';
+      const spec = specInput?.value.trim() || '';
+      if (!spec) {
+        errors.push({ field: 'boxSpecialization', errId: 'errSpecialization', msg: 'Please type or select at least one specialization' });
+      }
 
       // 10. Education Loan
-      const loan = document.querySelector('input[name="inqLoan"]:checked')?.value || 'Not Specified';
+      const loan = document.querySelector('input[name="inqLoan"]:checked')?.value || '';
+      if (!loan) {
+        errors.push({ field: 'boxLoan', errId: 'errLoan', msg: 'Please choose Yes or No' });
+      }
 
       // 11. Scholarship
-      const scholarship = document.querySelector('input[name="inqScholarship"]:checked')?.value || 'Not Specified';
+      const scholarship = document.querySelector('input[name="inqScholarship"]:checked')?.value || '';
+      if (!scholarship) {
+        errors.push({ field: 'boxScholarship', errId: 'errScholarship', msg: 'Please choose Yes or No' });
+      }
 
-      // If contact validation errors exist, halt and show feedback
+      // If validation errors exist, halt and show feedback
       if (errors.length > 0) {
         errorBanner.style.display = 'flex';
-        errorText.textContent = `Please provide a valid Name and 10-digit Indian Mobile number.`;
+        errorText.textContent = `Please fill in all mandatory fields (${errors.length} remaining).`;
 
         // Highlight fields
         errors.forEach(err => {
@@ -786,7 +814,7 @@ export function initInquiryModal() {
 
       // Choice 1 + Choice 3: Enforce Firebase Mobile OTP Verification after Turnstile CAPTCHA
       const submitBtn = document.getElementById('inquirySubmitBtn');
-      const finalPreferredCity = city === 'other city' ? `${otherCityInput.value.trim()} (Other)` : city;
+      const finalPreferredCity = city;
       const turnstileToken = security.turnstileToken;
 
       promptOtpVerification({

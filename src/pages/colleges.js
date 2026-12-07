@@ -1,4 +1,5 @@
 import { COLLEGES_DATA } from '../data/collegesData.js';
+import { normalizeCitySlug } from '../utils/collegeQuality.js';
 
 // College Search Portal Page
 export function renderCollegesPage() {
@@ -1418,7 +1419,7 @@ export function renderCollegeFullPage(col) {
             <span class="bc-sep">/</span>
             <a href="/colleges" data-route="colleges">MBA Colleges</a>
             <span class="bc-sep">/</span>
-            <a href="/colleges/city/${encodeURIComponent(col.city.toLowerCase())}">${col.city}</a>
+            <a href="/colleges/city/${normalizeCitySlug(col.city)}">${col.city}</a>
             <span class="bc-sep">/</span>
             <span class="bc-current">${col.shortName}</span>
           </nav>

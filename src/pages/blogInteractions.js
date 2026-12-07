@@ -1,9 +1,14 @@
 import { BLOGS_DATA } from '../data/blogsData.js';
 import { renderArticlesGrid, getSavedArticleIds } from './blog.js';
-import { openInquiryModal } from '../components/inquiryModal.js';
-import { navigateTo } from '../main.js';
+import { sendLeadToCRM } from '../utils/crm.js';
+
+let blogListenersAbort = null;
 
 export function initBlogInteractions(currentSub) {
+  if (blogListenersAbort) blogListenersAbort.abort();
+  blogListenersAbort = new AbortController();
+  const { signal } = blogListenersAbort;
+
   const article = currentSub ? BLOGS_DATA.find(b => b.id === currentSub || b.legacyId === currentSub) : null;
   if (article) {
     // ----------------------------------------------------
@@ -19,7 +24,7 @@ export function initBlogInteractions(currentSub) {
       const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       progressBar.style.width = `${progress}%`;
     };
-    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('scroll', updateProgress, { passive: true, signal });
     updateProgress();
 
     // 2. Table of Contents: Smooth scroll + Active link observer
@@ -58,7 +63,7 @@ export function initBlogInteractions(currentSub) {
         });
       }
     };
-    window.addEventListener('scroll', highlightTocOnScroll, { passive: true });
+    window.addEventListener('scroll', highlightTocOnScroll, { passive: true, signal });
 
     // 3. Bookmarking Toggle (Top and Bottom buttons)
     const toggleBookmark = (articleId) => {
@@ -349,7 +354,7 @@ export function initBlogInteractions(currentSub) {
     if (e.target && e.target.id === 'emptyResetBtn') {
       resetAllFilters();
     }
-  });
+  }, { signal });
 
   // Sidebar trending tags click
   const sidebarTopicTags = document.querySelectorAll('#sidebarTagsCloud .topic-tag-pill');
@@ -393,7 +398,8 @@ export function initBlogInteractions(currentSub) {
         if (newsletterFeedback) {
           newsletterFeedback.style.display = 'block';
           newsletterFeedback.className = 'newsletter-feedback success';
-          newsletterFeedback.innerHTML = `🎉 <strong>Success!</strong> ${email} has been subscribed to the Tuesday Strategy Digest.`;
+          const safeEmail = email.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          newsletterFeedback.innerHTML = `🎉 <strong>Success!</strong> ${safeEmail} has been subscribed to the Tuesday Strategy Digest.`;
         }
         if (newsletterEmail) newsletterEmail.value = '';
         if (newsletterSubmitBtn) {
@@ -401,32 +407,6 @@ export function initBlogInteractions(currentSub) {
           newsletterSubmitBtn.classList.add('subscribed');
         }
       }, 500);
-    });
-  }
-
-  // Footer newsletter submission
-  const footerNewsletterForm = document.getElementById('newsletterForm');
-  if (footerNewsletterForm) {
-    footerNewsletterForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = footerNewsletterForm.querySelector('input[type="email"]');
-      const email = input?.value.trim();
-      if (!email) return;
-
-      sendLeadToCRM({
-        email,
-        name: email.split('@')[0],
-        message: 'Subscribed to MBA Admission Alerts & Cutoff Digest (Footer Form)',
-        form_name: 'Footer Newsletter Subscription',
-        source: 'Footer Form',
-      }).catch(() => {});
-
-      const btn = footerNewsletterForm.querySelector('button');
-      if (btn) {
-        btn.textContent = 'Subscribed! ✓';
-        btn.disabled = true;
-      }
-      if (input) input.value = '';
     });
   }
 

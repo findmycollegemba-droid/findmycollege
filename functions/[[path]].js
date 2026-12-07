@@ -41,6 +41,7 @@ const EXACT_REDIRECTS = {
   '/colleges/sjmsom-iit-bombay': '/colleges/iit-bombay-sjmsom',
   '/colleges/k-j-somaiya-mumbai': '/colleges/kj-somaiya-mumbai',
   '/colleges/city': '/colleges',
+  '/colleges/exam': '/exams',
   '/colleges/city/delhi': '/colleges/city/delhi-ncr',
   '/colleges/city/new-delhi': '/colleges/city/delhi-ncr',
   '/colleges/city/bangalore': '/colleges/city/bengaluru',
@@ -55,6 +56,7 @@ const EXACT_REDIRECTS = {
 
   // Calculator & tools redirects
   '/tools': '/tools/cat-college-predictor',
+  '/tools/cat': '/tools/cat-college-predictor',
   '/cat-score-calculator': '/tools/cat-college-predictor',
   '/tools/cat-score-calculator': '/tools/cat-college-predictor',
   '/cat-percentile-calculator': '/tools/cat-college-predictor',
@@ -62,11 +64,16 @@ const EXACT_REDIRECTS = {
   '/cat-response-sheet-calculator': '/tools/cat-college-predictor',
   '/cat-calculator': '/tools/cat-college-predictor',
   '/tools/xat': '/tools/xat-percentile-calculator',
+  '/tools/xat-score-calculator': '/tools/xat-percentile-calculator',
   '/tools/cmat': '/tools/cmat-percentile-calculator',
+  '/tools/cmat-score-calculator': '/tools/cmat-percentile-calculator',
   '/tools/snap': '/tools/snap-score-calculator',
+  '/tools/snap-percentile-calculator': '/tools/snap-score-calculator',
   '/tools/nmat': '/tools/nmat-score-predictor',
+  '/tools/nmat-score-calculator': '/tools/nmat-score-predictor',
 
   // Core aliases & legacy paths
+  '/programs/all': '/programs',
   '/scholarship': '/scholarships',
   '/free-mock-test': '/mock-test',
   '/free-mock-test/mat': '/mock-test/dec-mat-mock-test-free',
@@ -78,8 +85,17 @@ const EXACT_REDIRECTS = {
   '/privacy-policy': '/privacy',
   '/aiu-approved-colleges': '/aiu-approved-campuses',
   '/aiu-approved-campus': '/aiu-approved-campuses',
+  '/aiu-approved-campuses/all': '/aiu-approved-campuses',
+  '/aiu-approved-campuses/pan-india': '/aiu-approved-campuses',
   '/aiu-approved-colleges/delhi': '/aiu-approved-campuses/delhi-ncr',
   '/aiu-approved-campuses/delhi': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-colleges/new-delhi': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-campuses/new-delhi': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-colleges/gurgaon': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-campuses/gurgaon': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-colleges/noida': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-campuses/noida': '/aiu-approved-campuses/delhi-ncr',
+  '/aiu-approved-colleges/bengaluru': '/aiu-approved-campuses/bangalore',
   '/aiu-approved-campuses/bengaluru': '/aiu-approved-campuses/bangalore',
   '/aiu-approved-colleges/bangalore': '/aiu-approved-campuses/bangalore',
   '/search': '/colleges'
@@ -105,17 +121,20 @@ export async function onRequest(context) {
 
   let redirectNeeded = false;
 
-  // 1. Force HTTPS (inspect cf-visitor, x-forwarded-proto, and url.protocol)
-  let isHttp = false;
+  // 1. Force HTTPS (prefer authoritative cf-visitor scheme to avoid proxy self-redirect loops)
+  let cfScheme = null;
   const cfVisitor = context.request.headers.get('cf-visitor');
   if (cfVisitor) {
     try {
       const parsed = JSON.parse(cfVisitor);
-      if (parsed.scheme === 'http') isHttp = true;
+      if (parsed && typeof parsed.scheme === 'string') {
+        cfScheme = parsed.scheme.toLowerCase();
+      }
     } catch (_) {}
   }
-  const proto = context.request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '');
-  if (isHttp || proto === 'http') {
+  const xForwardedProto = (context.request.headers.get('x-forwarded-proto') || '').split(',')[0].trim().toLowerCase();
+  const isHttp = cfScheme ? cfScheme === 'http' : (url.protocol === 'http:' || xForwardedProto === 'http');
+  if (isHttp) {
     url.protocol = 'https:';
     redirectNeeded = true;
   }
@@ -144,8 +163,11 @@ export async function onRequest(context) {
     redirectNeeded = true;
   }
 
-  // 4b. Direct .html extension normalization to clean canonical URL (e.g. /colleges.html -> /colleges)
-  if (url.pathname.endsWith('.html') && url.pathname !== '/404.html') {
+  // 4b. Direct .html extension normalization to clean canonical URL (e.g. /colleges.html -> /colleges, /colleges/index.html -> /colleges)
+  if (url.pathname.endsWith('/index.html')) {
+    url.pathname = url.pathname.slice(0, -'/index.html'.length) || '/';
+    redirectNeeded = true;
+  } else if (url.pathname.endsWith('.html') && url.pathname !== '/404.html') {
     url.pathname = url.pathname.replace(/\.html$/, '');
     if (url.pathname === '/index') url.pathname = '/';
     redirectNeeded = true;
@@ -153,7 +175,9 @@ export async function onRequest(context) {
 
   // 4c. Direct space & percent-encoded normalization to clean kebab-case (e.g. /colleges/city/cooch%20behar -> /colleges/city/cooch-behar)
   if (url.pathname.includes('%20') || url.pathname.includes(' ')) {
-    url.pathname = url.pathname.replace(/%20/g, '-').replace(/\s+/g, '-');
+    url.pathname = url.pathname
+      .replace(/(?:%20|\s)+(?=\/|$)/g, '')
+      .replace(/(?:%20|\s)+/g, '-') || '/';
     redirectNeeded = true;
   }
 
@@ -167,13 +191,17 @@ export async function onRequest(context) {
     const city = url.searchParams.get('city');
     const type = url.searchParams.get('type');
 
-    const toSlug = (val) => encodeURIComponent(String(val).trim().toLowerCase().replace(/\s+/g, '-'));
+    const toSlug = (val) => encodeURIComponent(String(val).trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-'));
 
-    if (page === 'colleges') {
+    if (page === 'home' || page === 'index' || page === '') {
+      url.pathname = '/';
+    } else if (page === 'colleges') {
       if (id) {
         url.pathname = `/colleges/${toSlug(id)}`;
       } else if (city) {
         url.pathname = `/colleges/city/${toSlug(city)}`;
+      } else if (exam) {
+        url.pathname = `/colleges/exam/${toSlug(exam)}`;
       } else if (type && (type.toLowerCase() === 'mba' || type.toLowerCase() === 'pgdm')) {
         url.pathname = `/colleges/${type.toLowerCase()}`;
       } else {
@@ -206,7 +234,7 @@ export async function onRequest(context) {
       }
     } else if (page === 'mock-test' || page === 'free-mock-test') {
       if (id) {
-        const cleanId = id.trim().toLowerCase().replace(/\s+/g, '-');
+        const cleanId = id.trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-');
         if (cleanId === 'mat' || cleanId === 'mat-2026') {
           url.pathname = '/mock-test/dec-mat-mock-test-free';
         } else {
@@ -229,8 +257,9 @@ export async function onRequest(context) {
         url.pathname = '/tools/cat-college-predictor';
       }
     } else if (page === 'aiu-approved-campuses' || page === 'aiu-approved-colleges') {
-      if (city) {
-        url.pathname = `/aiu-approved-campuses/${toSlug(city)}`;
+      const aiuCity = city || sub;
+      if (aiuCity) {
+        url.pathname = `/aiu-approved-campuses/${toSlug(aiuCity)}`;
       } else {
         url.pathname = '/aiu-approved-campuses';
       }
@@ -260,14 +289,14 @@ export async function onRequest(context) {
   } else if (url.pathname === '/colleges' && url.searchParams.has('id')) {
     const id = url.searchParams.get('id');
     if (id) {
-      url.pathname = `/colleges/${encodeURIComponent(id.trim().toLowerCase().replace(/\s+/g, '-'))}`;
+      url.pathname = `/colleges/${encodeURIComponent(id.trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('id');
       redirectNeeded = true;
     }
   } else if (url.pathname === '/colleges' && url.searchParams.has('city')) {
     const city = url.searchParams.get('city');
     if (city) {
-      url.pathname = `/colleges/city/${encodeURIComponent(city.trim().toLowerCase().replace(/\s+/g, '-'))}`;
+      url.pathname = `/colleges/city/${encodeURIComponent(city.trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('city');
       redirectNeeded = true;
     }
@@ -281,7 +310,7 @@ export async function onRequest(context) {
   } else if (url.pathname === '/exams' && (url.searchParams.has('exam') || url.searchParams.has('id'))) {
     const ex = url.searchParams.get('exam') || url.searchParams.get('id');
     if (ex) {
-      url.pathname = `/exams/${encodeURIComponent(ex.trim().toLowerCase().replace(/\s+/g, '-'))}`;
+      url.pathname = `/exams/${encodeURIComponent(ex.trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('exam');
       url.searchParams.delete('id');
       redirectNeeded = true;
@@ -289,7 +318,7 @@ export async function onRequest(context) {
   } else if (url.pathname === '/blog' && url.searchParams.has('id')) {
     const bId = url.searchParams.get('id');
     if (bId) {
-      url.pathname = `/blog/${encodeURIComponent(bId.trim().toLowerCase().replace(/\s+/g, '-'))}`;
+      url.pathname = `/blog/${encodeURIComponent(bId.trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-'))}`;
       url.searchParams.delete('id');
       redirectNeeded = true;
     }
@@ -326,10 +355,29 @@ export async function onRequest(context) {
     if (!changed) break;
   }
 
-  // Perform single consolidated 301 Permanent Redirect if any normalization was needed
-  if (redirectNeeded) {
+  // Perform single consolidated 301 Permanent Redirect if any normalization was needed (guard against self-redirects)
+  if (redirectNeeded && url.toString() !== context.request.url) {
     return Response.redirect(url.toString(), 301);
   }
+
+  // Enforce HTTP 404 + noindex on direct requests to /404 or /404.html
+  if ((url.pathname === '/404' || url.pathname === '/404.html') && context.env && context.env.ASSETS) {
+    try {
+      const notFoundRes = await context.env.ASSETS.fetch(new Request(new URL('/404.html', url.origin), {
+        method: context.request.method === 'HEAD' ? 'HEAD' : 'GET',
+        headers: context.request.headers
+      }));
+      const headers = new Headers(notFoundRes.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(notFoundRes.body, {
+        status: 404,
+        statusText: 'Not Found',
+        headers
+      });
+    } catch (_) {}
+  }
+
+  const isSearchQuery = (url.pathname === '/colleges' || url.pathname === '/') && (url.searchParams.has('search') || url.searchParams.has('q'));
 
   // 7. Direct flat .html asset resolution for clean routes:
   // Fetches /cleanPath.html directly from ASSETS to return 200 OK directly
@@ -343,7 +391,7 @@ export async function onRequest(context) {
       });
       const assetRes = await context.env.ASSETS.fetch(assetReq);
       if (assetRes && assetRes.status === 200) {
-        if (url.pathname === '/ai-chat') {
+        if (url.pathname === '/ai-chat' || isSearchQuery) {
           const newHeaders = new Headers(assetRes.headers);
           newHeaders.set('X-Robots-Tag', 'noindex, follow');
           return new Response(assetRes.body, {

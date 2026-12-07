@@ -50,6 +50,15 @@ export function renderQuickSearchModal() {
   `;
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function handleSearchQuery(query) {
   const q = (query || '').trim().toLowerCase();
   const listEl = document.getElementById('searchResultsList');
@@ -166,10 +175,12 @@ export async function handleSearchQuery(query) {
     });
   }
 
+  const safeQuery = escapeHtml(query);
+
   if (results.length === 0) {
     listEl.innerHTML = `
       <div class="search-empty-state">
-        <p>No matches found for "<strong>${query}</strong>". Try searching for "CAT", "XLRI", "FMS", or "Score Calculator".</p>
+        <p>No matches found for "<strong>${safeQuery}</strong>". Try searching for "CAT", "XLRI", "FMS", or "Score Calculator".</p>
       </div>
     `;
     return;
@@ -180,8 +191,8 @@ export async function handleSearchQuery(query) {
     <a href="/colleges?search=${encodeURIComponent(query)}" class="search-result-item search-result-highlight" data-route="colleges" data-search="${encodeURIComponent(query)}">
       <span class="search-item-badge all">🔍 Search Directory</span>
       <div class="search-item-info">
-        <div class="search-item-title">Search entire directory for "${query}"</div>
-        <div class="search-item-sub">View all colleges, filters, cutoffs & fee ranges matching "${query}"</div>
+        <div class="search-item-title">Search entire directory for "${safeQuery}"</div>
+        <div class="search-item-sub">View all colleges, filters, cutoffs & fee ranges matching "${safeQuery}"</div>
       </div>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
     </a>

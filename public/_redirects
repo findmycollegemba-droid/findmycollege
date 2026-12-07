@@ -12,7 +12,9 @@
 /free-mock-test/*        /mock-test/:splat                      301
 
 # Core Aliases & Legacy Paths
+/programs/all            /programs                              301
 /tools                   /tools/cat-college-predictor           301
+/tools/cat               /tools/cat-college-predictor           301
 /scholarship             /scholarships                          301
 /terms-and-conditions    /terms                                 301
 /terms-and-conditions/*  /terms                                 301
@@ -20,8 +22,16 @@
 /privacy-policy/*        /privacy                               301
 
 # AIU Approved Campuses Redirects (Fixing 404s & Chains)
+/aiu-approved-campuses/all       /aiu-approved-campuses           301
+/aiu-approved-campuses/pan-india /aiu-approved-campuses           301
 /aiu-approved-colleges/delhi     /aiu-approved-campuses/delhi-ncr 301
 /aiu-approved-campuses/delhi     /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-colleges/new-delhi /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-campuses/new-delhi /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-colleges/gurgaon   /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-campuses/gurgaon   /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-colleges/noida     /aiu-approved-campuses/delhi-ncr 301
+/aiu-approved-campuses/noida     /aiu-approved-campuses/delhi-ncr 301
 /aiu-approved-colleges/bengaluru /aiu-approved-campuses/bangalore 301
 /aiu-approved-campuses/bengaluru /aiu-approved-campuses/bangalore 301
 /aiu-approved-colleges/bangalore /aiu-approved-campuses/bangalore 301
@@ -31,6 +41,7 @@
 
 # College Slug & City Hub Normalization
 /colleges/city           /colleges                              301
+/colleges/exam           /exams                                 301
 /colleges/city/delhi     /colleges/city/delhi-ncr               301
 /colleges/city/new-delhi /colleges/city/delhi-ncr               301
 /colleges/city/bangalore /colleges/city/bengaluru               301
@@ -61,9 +72,13 @@
 /cat-response-sheet-calculator     /tools/cat-college-predictor           301
 /cat-calculator                    /tools/cat-college-predictor           301
 /tools/xat                         /tools/xat-percentile-calculator       301
+/tools/xat-score-calculator        /tools/xat-percentile-calculator       301
 /tools/cmat                        /tools/cmat-percentile-calculator      301
+/tools/cmat-score-calculator       /tools/cmat-percentile-calculator      301
 /tools/snap                        /tools/snap-score-calculator           301
+/tools/snap-percentile-calculator  /tools/snap-score-calculator           301
 /tools/nmat                        /tools/nmat-score-predictor            301
+/tools/nmat-score-calculator       /tools/nmat-score-predictor            301
 
 # Internal Search Redirect
 /search                  /colleges                              301

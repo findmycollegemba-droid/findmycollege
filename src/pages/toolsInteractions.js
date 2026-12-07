@@ -2666,7 +2666,7 @@ export function initToolsInteractions() {
   // SNAP CALCULATOR
   // ============================================================
   const btnCalcSnap = document.getElementById('btnCalculateSNAP');
-  const runSnapCalc = () => {
+  const runSnapCalc = (skipConfetti = false) => {
     const english = { correct: document.getElementById('snapEngCorrect')?.value, wrong: document.getElementById('snapEngWrong')?.value };
     const lr = { correct: document.getElementById('snapLrCorrect')?.value, wrong: document.getElementById('snapLrWrong')?.value };
     const qa = { correct: document.getElementById('snapQaCorrect')?.value, wrong: document.getElementById('snapQaWrong')?.value };
@@ -2698,13 +2698,13 @@ export function initToolsInteractions() {
     return res;
   };
 
-  if (btnCalcSnap) btnCalcSnap.addEventListener('click', runSnapCalc);
+  if (btnCalcSnap) btnCalcSnap.addEventListener('click', () => runSnapCalc(false));
 
   // ============================================================
   // NMAT CALCULATOR
   // ============================================================
   const btnCalcNmat = document.getElementById('btnCalculateNMAT');
-  const runNmatCalc = () => {
+  const runNmatCalc = (skipConfetti = false) => {
     const language = document.getElementById('nmatLangScore')?.value;
     const quant = document.getElementById('nmatQuantScore')?.value;
     const logic = document.getElementById('nmatLrScore')?.value;
@@ -2736,7 +2736,7 @@ export function initToolsInteractions() {
     return res;
   };
 
-  if (btnCalcNmat) btnCalcNmat.addEventListener('click', runNmatCalc);
+  if (btnCalcNmat) btnCalcNmat.addEventListener('click', () => runNmatCalc(false));
 
   // ============================================================
   // INITIAL LOAD STATE (Locks scorecards if lead not yet provided)

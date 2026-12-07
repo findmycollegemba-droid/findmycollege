@@ -113,6 +113,12 @@ export function initAiChatInteractions() {
       }
     });
   }
+
+  // Handle ?query=... deep-link parameter
+  const initialQuery = new URLSearchParams(window.location.search).get('query');
+  if (initialQuery && initialQuery.trim()) {
+    handleSendMessage(initialQuery.trim());
+  }
 }
 
 // Helpers

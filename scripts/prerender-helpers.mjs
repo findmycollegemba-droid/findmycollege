@@ -3,6 +3,17 @@
  * FindMyBSchool.com
  */
 
+import { CITY_INFOGRAPHICS_DATA } from '../src/data/cityInfographicsData.js';
+import {
+  isVerifiedCollege,
+  normalizeCitySlug,
+  getVerifiedCityCounts,
+  isHighValueCitySlug
+} from '../src/utils/collegeQuality.js';
+
+const AIU_CITY_SET = new Set(['delhi-ncr', 'pune', 'mumbai', 'bengaluru', 'jaipur', 'kolkata', 'dehradun', 'lucknow', 'indore']);
+const FEATURED_CITY_SET = new Set(CITY_INFOGRAPHICS_DATA.map(c => normalizeCitySlug(c.cityName)));
+
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -398,13 +409,15 @@ export function generateExamBodyHtml(exam) {
  * 2. University MBA Colleges Hub Generator (/colleges/mba)
  */
 export function generateMbaCollegesBodyHtml(colleges = []) {
-  const universityColleges = colleges.filter(c => 
-    (c.degreesOffered && c.degreesOffered.includes('MBA')) ||
-    c.name.includes('University') ||
-    c.name.includes('Faculty of Management') ||
-    c.name.includes('IIT') ||
-    c.id.includes('fms') ||
-    c.id.includes('jbims')
+  const universityColleges = colleges.filter(c =>
+    isVerifiedCollege(c) && (
+      (c.degreesOffered && c.degreesOffered.includes('MBA')) ||
+      c.name.includes('University') ||
+      c.name.includes('Faculty of Management') ||
+      c.name.includes('IIT') ||
+      c.id.includes('fms') ||
+      c.id.includes('jbims')
+    )
   ).slice(0, 20);
 
   return `
@@ -534,16 +547,18 @@ export function generateMbaCollegesBodyHtml(colleges = []) {
  * 3. Autonomous PGDM Colleges Hub Generator (/colleges/pgdm)
  */
 export function generatePgdmCollegesBodyHtml(colleges = []) {
-  const pgdmColleges = colleges.filter(c => 
-    (c.degreesOffered && c.degreesOffered.includes('PGDM')) ||
-    c.id.includes('xlri') ||
-    c.id.includes('spjimr') ||
-    c.id.includes('mdi') ||
-    c.id.includes('imt') ||
-    c.id.includes('gim') ||
-    c.id.includes('tapmi') ||
-    c.id.includes('fore') ||
-    c.id.includes('great-lakes')
+  const pgdmColleges = colleges.filter(c =>
+    isVerifiedCollege(c) && (
+      (c.degreesOffered && c.degreesOffered.includes('PGDM')) ||
+      c.id.includes('xlri') ||
+      c.id.includes('spjimr') ||
+      c.id.includes('mdi') ||
+      c.id.includes('imt') ||
+      c.id.includes('gim') ||
+      c.id.includes('tapmi') ||
+      c.id.includes('fore') ||
+      c.id.includes('great-lakes')
+    )
   ).slice(0, 20);
 
   return `
@@ -1287,8 +1302,20 @@ export function generateNmatPredictorBodyHtml() {
  * Links to top 50 colleges, all 153 city hubs, and all 682 colleges to eliminate orphan islands
  */
 export function generateCollegesDirectoryBodyHtml(colleges = [], allCities = []) {
-  const sortedColleges = [...colleges].sort((a, b) => (a.nirfRank || 9999) - (b.nirfRank || 9999));
+  const verifiedColleges = colleges.filter(isVerifiedCollege);
+  const sortedColleges = [...verifiedColleges].sort((a, b) => (a.nirfRank || 9999) - (b.nirfRank || 9999));
   const top50 = sortedColleges.slice(0, 50);
+  const verifiedCityCounts = getVerifiedCityCounts(colleges);
+  const indexableCities = [];
+  const seenCitySlugs = new Set();
+  for (const city of allCities) {
+    const slug = normalizeCitySlug(city);
+    if (seenCitySlugs.has(slug)) continue;
+    if (isHighValueCitySlug(slug, verifiedCityCounts, FEATURED_CITY_SET, AIU_CITY_SET)) {
+      seenCitySlugs.add(slug);
+      indexableCities.push({ label: slug === 'bengaluru' ? 'Bengaluru' : city, slug });
+    }
+  }
 
   return `
     ${COMMON_HEADER}
@@ -1370,9 +1397,13 @@ export function generateCollegesDirectoryBodyHtml(colleges = [], allCities = [])
                     <div style="font-size: 0.8rem; color: #64748B;">${escapeHtml(col.shortName || '')} • ${escapeHtml(col.ownership || '')}</div>
                   </td>
                   <td style="padding: 12px 16px; color: #475569;">
-                    <a href="/colleges/city/${((col.city || '').toLowerCase().trim() === 'bangalore' ? 'bengaluru' : (col.city || '').toLowerCase().trim()).replace(/\s+/g, '-')}" style="color: #64748B; text-decoration: none;">
-                      ${escapeHtml(col.city || 'India')}
-                    </a>
+                    ${(() => {
+                      const citySlug = normalizeCitySlug(col.city || '');
+                      const cityLabel = escapeHtml(col.city || 'India');
+                      return citySlug && isHighValueCitySlug(citySlug, verifiedCityCounts, FEATURED_CITY_SET, AIU_CITY_SET)
+                        ? `<a href="/colleges/city/${citySlug}" style="color: #64748B; text-decoration: none;">${cityLabel}</a>`
+                        : `<span>${cityLabel}</span>`;
+                    })()}
                   </td>
                   <td style="padding: 12px 16px; font-weight: 700; color: #0F172A;">${escapeHtml(col.fees)}</td>
                   <td style="padding: 12px 16px; font-weight: 700; color: #10B981;">${escapeHtml(col.avgSalary)}</td>
@@ -1391,23 +1422,20 @@ export function generateCollegesDirectoryBodyHtml(colleges = [], allCities = [])
         </div>
       </section>
 
-      <!-- Section 2: Browse Colleges by 153 City Hubs -->
+      <!-- Section 2: Browse Colleges by Indexable City Hubs -->
       <section style="margin-bottom: 44px; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 24px;">
         <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">
-          Explore MBA Colleges by City Hub (150+ Locations Across India)
+          Explore MBA Colleges by City Hub (Major Hubs Across India)
         </h2>
         <p style="color: #64748B; font-size: 0.95rem; margin: 0 0 18px;">
           Select your preferred study destination to view local cutoff percentiles, regional placement recruiters, and audited tuition costs.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          ${allCities.map(city => {
-            const rawCity = city.toLowerCase().trim();
-            const normCity = rawCity === 'bangalore' ? 'bengaluru' : rawCity;
-            const citySlug = normCity.replace(/\s+/g, '-');
-            const count = colleges.filter(c => (c.city && c.city.toLowerCase().trim() === normCity) || (c.location && c.location.toLowerCase().includes(normCity))).length;
+          ${indexableCities.map(({ label, slug }) => {
+            const count = verifiedColleges.filter(c => (c.city && normalizeCitySlug(c.city) === slug) || (c.location && c.location.toLowerCase().includes(slug.replace(/-/g, ' ')))).length;
             return `
-              <a href="/colleges/city/${citySlug}" style="padding: 6px 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #1E293B; text-decoration: none; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-                <span>${escapeHtml(city)}</span>
+              <a href="/colleges/city/${slug}" style="padding: 6px 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; color: #1E293B; text-decoration: none; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                <span>${escapeHtml(label)}</span>
                 <span style="background: #EEF2FF; color: #4338CA; font-size: 0.75rem; padding: 2px 6px; border-radius: 10px;">${count}</span>
               </a>
             `;
@@ -1415,16 +1443,16 @@ export function generateCollegesDirectoryBodyHtml(colleges = [], allCities = [])
         </div>
       </section>
 
-      <!-- Section 3: All 680+ Verified Business Schools Directory (Eliminates Orphan Islands) -->
+      <!-- Section 3: Complete Directory of Verified Business Schools (Eliminates Orphan Islands) -->
       <section style="margin-bottom: 44px;">
         <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">
-          Complete Directory of 680+ Business Schools in India (A to Z)
+          Complete Directory of Verified Business Schools in India (${verifiedColleges.length} Campuses)
         </h2>
         <p style="color: #64748B; font-size: 0.95rem; margin: 0 0 20px;">
-          Direct links to individual b-school dossiers including verified fees, batch sizes, faculty profiles, and placement brochures.
+          Direct links to individual verified b-school dossiers including audited fees, batch sizes, faculty profiles, and placement brochures.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px;">
-          ${colleges.map(col => `
+          ${verifiedColleges.map(col => `
             <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <div style="min-width: 0; flex: 1;">
                 <a href="/colleges/${col.id}" style="color: #6B2CF5; font-weight: 700; text-decoration: none; font-size: 0.92rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
@@ -2228,7 +2256,7 @@ export function generatePrivacyBodyHtml() {
  * Provides high-priority internal link equity from homepage to all directories, top colleges, and city hubs.
  */
 export function generateHomepageBodyHtml(colleges = [], allCities = []) {
-  const top24Colleges = colleges.slice(0, 24);
+  const top24Colleges = colleges.filter(isVerifiedCollege).slice(0, 24);
   const featuredCities = ['Delhi NCR', 'Mumbai', 'Bangalore', 'Pune', 'Hyderabad', 'Kolkata', 'Chennai', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Dehradun', 'Indore', 'Chandigarh'];
 
   return `
@@ -2401,8 +2429,7 @@ export function generateHomepageBodyHtml(colleges = [], allCities = []) {
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
           ${featuredCities.map(city => {
-            const raw = city.toLowerCase().trim();
-            const norm = (raw === 'bangalore' ? 'bengaluru' : raw).replace(/\s+/g, '-');
+            const norm = normalizeCitySlug(city);
             return `
               <a href="/colleges/city/${norm}" style="padding: 8px 16px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 20px; color: #1E293B; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
                 📍 MBA Colleges in ${escapeHtml(city)}

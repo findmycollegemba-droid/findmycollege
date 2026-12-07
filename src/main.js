@@ -12,6 +12,7 @@ import { renderOtpModal, initOtpModal, promptOtpVerification } from './component
 import { openCollegeDetail, openBrochureModal } from './components/collegeDetailModal.js';
 import { getCollegesData, preloadCollegesData } from './data/collegesLoader.js';
 import { initGA, trackSearch } from './utils/analytics.js';
+import { sendLeadToCRM } from './utils/crm.js';
 
 // Application State
 export const state = {
@@ -406,7 +407,7 @@ async function handleRouteChange() {
 
     case 'static-hub':
       if (INITIAL_PRERENDERED_MAIN_HTML) {
-        mainEl.innerHTML = `<main style="max-width: 1160px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">${INITIAL_PRERENDERED_MAIN_HTML}</main>`;
+        mainEl.innerHTML = `<div class="static-hub-inner" style="max-width: 1160px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">${INITIAL_PRERENDERED_MAIN_HTML}</div>`;
       } else {
         window.location.assign(window.location.pathname + window.location.search);
         return;
@@ -608,6 +609,42 @@ function setupGlobalEvents() {
       toggleSearchModal(false);
     }
   });
+
+  // Global Footer Newsletter Form handler (works across all SPA routes)
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form || form.id !== 'newsletterForm') return;
+    e.preventDefault();
+    const input = form.querySelector('input[type="email"]');
+    const email = input?.value.trim();
+    if (!email) return;
+
+    sendLeadToCRM({
+      email,
+      name: email.split('@')[0],
+      message: 'Subscribed to MBA Admission Alerts & Cutoff Digest (Footer Form)',
+      form_name: 'Footer Newsletter Subscription',
+      source: 'Footer Form',
+    }).catch(() => {});
+
+    const btn = form.querySelector('button');
+    if (btn) {
+      btn.textContent = 'Subscribed! ✓';
+      btn.disabled = true;
+    }
+    if (input) input.value = '';
+  });
+
+  // Close mobile drawer when resizing to desktop (registered once)
+  window.addEventListener('resize', () => {
+    const drawer = document.getElementById('mobileNavDrawer');
+    const drawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+    if (window.innerWidth >= 1024 && drawer?.classList.contains('open')) {
+      drawer.classList.remove('open');
+      drawerBackdrop?.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
 }
 
 function setupNavbarEvents() {
@@ -641,15 +678,9 @@ function setupNavbarEvents() {
   closeDrawerBtn?.addEventListener('click', () => toggleDrawer(false));
   drawerBackdrop?.addEventListener('click', () => toggleDrawer(false));
 
-  // Auto-close drawer on link click or resize to desktop
+  // Auto-close drawer on link click
   drawer?.addEventListener('click', (e) => {
     if (e.target.closest('a')) {
-      toggleDrawer(false);
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1024 && drawer?.classList.contains('open')) {
       toggleDrawer(false);
     }
   });
@@ -658,7 +689,7 @@ function setupNavbarEvents() {
   const navChatbotBtn = document.getElementById('openChatbotNavBtn');
   if (navChatbotBtn) {
     navChatbotBtn.addEventListener('click', () => {
-      openChatBot();
+      window.openChatBot();
     });
   }
 
@@ -666,7 +697,7 @@ function setupNavbarEvents() {
   if (mobileChatbotBtn) {
     mobileChatbotBtn.addEventListener('click', () => {
       toggleDrawer(false);
-      openChatBot();
+      window.openChatBot();
     });
   }
 
@@ -679,7 +710,7 @@ function setupNavbarEvents() {
   document.querySelectorAll('.simple-nav-cta, .btn-launch-counselor-now').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openInquiryModal();
+      window.openInquiryModal();
     });
   });
 }

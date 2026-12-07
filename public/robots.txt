@@ -6,9 +6,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
-Disallow: /*?*
-Disallow: /search
-Disallow: /search/
+Disallow: /api/
 
 # Explicit Generative Engine Optimization (GEO) & AI Answer Crawlers
 User-agent: GPTBot

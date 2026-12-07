@@ -1,10 +1,12 @@
 import { FEATURED_COLLEGES } from '../data/featuredCollegesData.js';
 import { getCollegesData } from '../data/collegesLoader.js';
-import { renderFeaturedCollegesCards, renderCityInfographicModalContent } from './home.js';
+import { renderFeaturedCollegesCards, renderCityInfographicCards, renderCityInfographicModalContent } from './home.js';
 import { openCollegeDetail, openBrochureModal, closeBrochureModal } from '../components/collegeDetailModal.js';
 import { promptCalculatorGate, getSavedCalculatorLead } from '../components/calculatorGateModal.js';
 import { fireConfetti } from '../utils/confettiHelper.js';
 import { navigateTo } from '../main.js';
+
+let homeClickAbortController = null;
 
 export function initHomeInteractions() {
   // 1. Omnibox Live Search & Autocomplete
@@ -110,12 +112,15 @@ export function initHomeInteractions() {
     });
   }
 
-  // Close suggestions if clicked outside
+  // Close suggestions if clicked outside (aborted on re-init)
+  if (homeClickAbortController) homeClickAbortController.abort();
+  homeClickAbortController = new AbortController();
   document.addEventListener('click', (e) => {
-    if (suggestionsBox && !e.target.closest('.hero-omnibox-wrapper')) {
-      suggestionsBox.style.display = 'none';
+    const box = document.getElementById('portalLiveSuggestionsContainer');
+    if (box && !e.target.closest('.hero-omnibox-wrapper')) {
+      box.style.display = 'none';
     }
-  });
+  }, { signal: homeClickAbortController.signal });
 
   // 2. Quick Search Pills in Hero
   const quickPills = document.querySelectorAll('#homeQuickPills .q-pill-btn');
@@ -387,23 +392,31 @@ function updateLiveCountdowns() {
   const catDate = new Date('2026-11-29T10:00:00');
   const xatDate = new Date('2027-01-03T09:30:00');
   const snapDate = new Date('2026-12-06T14:00:00');
-  const cmatDate = new Date('2026-05-15T09:00:00');
+  const cmatDate = new Date('2027-05-15T09:00:00');
 
   const updateClock = (target, prefix) => {
     const now = new Date();
     const diff = target - now;
+    const dEl = document.getElementById(`${prefix}-days`);
+    const hEl = document.getElementById(`${prefix}-hours`);
+    const mEl = document.getElementById(`${prefix}-mins`);
+
     if (diff > 0) {
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / 1000 / 60) % 60);
 
-      const dEl = document.getElementById(`${prefix}-days`);
-      const hEl = document.getElementById(`${prefix}-hours`);
-      const mEl = document.getElementById(`${prefix}-mins`);
-
       if (dEl) dEl.innerText = days;
       if (hEl) hEl.innerText = hours < 10 ? '0' + hours : hours;
       if (mEl) mEl.innerText = mins < 10 ? '0' + mins : mins;
+    } else {
+      if (dEl) dEl.innerText = '0';
+      if (hEl) hEl.innerText = '00';
+      if (mEl) mEl.innerText = '00';
+      const badge = document.querySelector(`.${prefix}-card .card-status-badge`);
+      if (badge) {
+        badge.textContent = 'Held • Score Calc Live';
+      }
     }
   };
 

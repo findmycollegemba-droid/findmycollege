@@ -33,7 +33,9 @@ export async function openCollegeDetail(college, initialTab = 'overview') {
     aiBtn.addEventListener('click', () => {
       const colName = aiBtn.getAttribute('data-ask-ai');
       closeCollegeDetail();
-      window.location.href = `/ai-chat?query=${encodeURIComponent(`Tell me about ${colName} - admissions, cutoffs, and placements`)}`;
+      const targetUrl = `/ai-chat?query=${encodeURIComponent(`Tell me about ${colName} - admissions, cutoffs, and placements`)}`;
+      window.history.pushState(null, '', targetUrl);
+      window.dispatchEvent(new PopStateEvent('popstate'));
     });
   });
 
@@ -94,7 +96,7 @@ export async function openBrochureModal(college) {
         title: `Verify Mobile for ${college.shortName || 'College'} Brochure`,
         subtitle: `We sent a 6-digit OTP to <strong>+91 ${mobile}</strong>. Enter code below to download official brochure.`,
         onSuccess: (verifyRes) => {
-          trackBrochureDownload(college.id, college.name);
+          trackBrochureDownload(college);
 
           sendLeadToCRM({
             name: fullName,

@@ -3,6 +3,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { onRequestPost as scanCatPost, onRequestOptions as scanCatOptions } from './functions/api/scan-cat-response.js';
 import { onRequestPost as scanXatPost, onRequestOptions as scanXatOptions } from './functions/api/scan-xat-response.js';
+import { onRequestPost as scanCmatPost, onRequestOptions as scanCmatOptions } from './functions/api/scan-cmat-response.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -11,11 +12,13 @@ function createApiMiddleware() {
   return async (req, res, next) => {
     const rawUrl = req.url || '';
     const [pathname] = rawUrl.split('?');
-    const isCatScan = pathname === '/api/scan-cat-response' || pathname === '/api/scan-cat-response/';
-    const isXatScan = pathname === '/api/scan-xat-response' || pathname === '/api/scan-xat-response/';
-    if (isCatScan || isXatScan) {
-      const handleOptions = isXatScan ? scanXatOptions : scanCatOptions;
-      const handlePost = isXatScan ? scanXatPost : scanCatPost;
+    const normalizedPath = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const isCatScan = normalizedPath === '/api/scan-cat-response';
+    const isXatScan = normalizedPath === '/api/scan-xat-response';
+    const isCmatScan = normalizedPath === '/api/scan-cmat-response';
+    if (isCatScan || isXatScan || isCmatScan) {
+      const handleOptions = isXatScan ? scanXatOptions : (isCmatScan ? scanCmatOptions : scanCatOptions);
+      const handlePost = isXatScan ? scanXatPost : (isCmatScan ? scanCmatPost : scanCatPost);
       if (req.method === 'OPTIONS') {
         const response = await handleOptions();
         res.statusCode = response.status;
@@ -46,17 +49,9 @@ function createApiMiddleware() {
 export default defineConfig({
   plugins: [
     {
-      name: 'html-clean-urls',
+      name: 'local-api-middleware',
       configureServer(server) {
         server.middlewares.use(createApiMiddleware());
-        server.middlewares.use((req, res, next) => {
-          const rawUrl = req.url || '';
-          const [pathname, search] = rawUrl.split('?');
-          if (pathname === '/tools/cat-college-predictor' || pathname === '/tools/cat-college-predictor/') {
-            req.url = '/tools/cat-college-predictor/index.html' + (search ? '?' + search : '');
-          }
-          next();
-        });
       },
       configurePreviewServer(server) {
         server.middlewares.use(createApiMiddleware());

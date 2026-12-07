@@ -117,9 +117,7 @@ export function initContactInteractions() {
           }
 
           try {
-            if (typeof confetti === 'function') {
-              fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-            }
+            fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
           } catch (e) {}
         }
       });

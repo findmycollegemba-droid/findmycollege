@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-03T18:28:30.722Z",
+  "timestamp": "2026-12-07T18:21:15.571Z",
   "summary": {
     "totalSitemapUrls": 537,
-    "totalRedirectRules": 55,
+    "totalRedirectRules": 70,
     "totalNoindexedUrls": 445,
     "breakdownBySitemap": {
       "sitemap-main.xml": 46,
@@ -79,10 +79,24 @@
       "fullTarget": "https://findmybschool.com/mock-test/:splat"
     },
     {
+      "source": "/programs/all",
+      "target": "/programs",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/programs/all",
+      "fullTarget": "https://findmybschool.com/programs"
+    },
+    {
       "source": "/tools",
       "target": "/tools/cat-college-predictor",
       "code": "301",
       "fullSource": "https://findmybschool.com/tools",
+      "fullTarget": "https://findmybschool.com/tools/cat-college-predictor"
+    },
+    {
+      "source": "/tools/cat",
+      "target": "/tools/cat-college-predictor",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/tools/cat",
       "fullTarget": "https://findmybschool.com/tools/cat-college-predictor"
     },
     {
@@ -121,6 +135,20 @@
       "fullTarget": "https://findmybschool.com/privacy"
     },
     {
+      "source": "/aiu-approved-campuses/all",
+      "target": "/aiu-approved-campuses",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-campuses/all",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses"
+    },
+    {
+      "source": "/aiu-approved-campuses/pan-india",
+      "target": "/aiu-approved-campuses",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-campuses/pan-india",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses"
+    },
+    {
       "source": "/aiu-approved-colleges/delhi",
       "target": "/aiu-approved-campuses/delhi-ncr",
       "code": "301",
@@ -132,6 +160,48 @@
       "target": "/aiu-approved-campuses/delhi-ncr",
       "code": "301",
       "fullSource": "https://findmybschool.com/aiu-approved-campuses/delhi",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
+    },
+    {
+      "source": "/aiu-approved-colleges/new-delhi",
+      "target": "/aiu-approved-campuses/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-colleges/new-delhi",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
+    },
+    {
+      "source": "/aiu-approved-campuses/new-delhi",
+      "target": "/aiu-approved-campuses/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-campuses/new-delhi",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
+    },
+    {
+      "source": "/aiu-approved-colleges/gurgaon",
+      "target": "/aiu-approved-campuses/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-colleges/gurgaon",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
+    },
+    {
+      "source": "/aiu-approved-campuses/gurgaon",
+      "target": "/aiu-approved-campuses/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-campuses/gurgaon",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
+    },
+    {
+      "source": "/aiu-approved-colleges/noida",
+      "target": "/aiu-approved-campuses/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-colleges/noida",
+      "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
+    },
+    {
+      "source": "/aiu-approved-campuses/noida",
+      "target": "/aiu-approved-campuses/delhi-ncr",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/aiu-approved-campuses/noida",
       "fullTarget": "https://findmybschool.com/aiu-approved-campuses/delhi-ncr"
     },
     {
@@ -182,6 +252,13 @@
       "code": "301",
       "fullSource": "https://findmybschool.com/colleges/city",
       "fullTarget": "https://findmybschool.com/colleges"
+    },
+    {
+      "source": "/colleges/exam",
+      "target": "/exams",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/colleges/exam",
+      "fullTarget": "https://findmybschool.com/exams"
     },
     {
       "source": "/colleges/city/delhi",
@@ -366,10 +443,24 @@
       "fullTarget": "https://findmybschool.com/tools/xat-percentile-calculator"
     },
     {
+      "source": "/tools/xat-score-calculator",
+      "target": "/tools/xat-percentile-calculator",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/tools/xat-score-calculator",
+      "fullTarget": "https://findmybschool.com/tools/xat-percentile-calculator"
+    },
+    {
       "source": "/tools/cmat",
       "target": "/tools/cmat-percentile-calculator",
       "code": "301",
       "fullSource": "https://findmybschool.com/tools/cmat",
+      "fullTarget": "https://findmybschool.com/tools/cmat-percentile-calculator"
+    },
+    {
+      "source": "/tools/cmat-score-calculator",
+      "target": "/tools/cmat-percentile-calculator",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/tools/cmat-score-calculator",
       "fullTarget": "https://findmybschool.com/tools/cmat-percentile-calculator"
     },
     {
@@ -380,10 +471,24 @@
       "fullTarget": "https://findmybschool.com/tools/snap-score-calculator"
     },
     {
+      "source": "/tools/snap-percentile-calculator",
+      "target": "/tools/snap-score-calculator",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/tools/snap-percentile-calculator",
+      "fullTarget": "https://findmybschool.com/tools/snap-score-calculator"
+    },
+    {
       "source": "/tools/nmat",
       "target": "/tools/nmat-score-predictor",
       "code": "301",
       "fullSource": "https://findmybschool.com/tools/nmat",
+      "fullTarget": "https://findmybschool.com/tools/nmat-score-predictor"
+    },
+    {
+      "source": "/tools/nmat-score-calculator",
+      "target": "/tools/nmat-score-predictor",
+      "code": "301",
+      "fullSource": "https://findmybschool.com/tools/nmat-score-calculator",
       "fullTarget": "https://findmybschool.com/tools/nmat-score-predictor"
     },
     {

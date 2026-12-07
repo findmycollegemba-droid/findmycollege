@@ -5,7 +5,12 @@ import { fireConfetti } from '../utils/confettiHelper.js';
 import { openInquiryModal } from '../components/inquiryModal.js';
 import { navigateTo } from '../main.js';
 
+let collegesListenersAbort = null;
+
 export function initCollegesInteractions(subId, params) {
+  if (collegesListenersAbort) collegesListenersAbort.abort();
+  collegesListenersAbort = new AbortController();
+  const { signal } = collegesListenersAbort;
   const typeParam = params?.get('type') || (['mba', 'pgdm'].includes(subId?.toLowerCase()) ? subId : null);
   const filterState = {
     searchQuery: params?.get('search') || params?.get('q') || '',
@@ -626,7 +631,7 @@ export function initCollegesInteractions(subId, params) {
         cb.checked = filterState.compareList.includes(colId);
       });
     }
-  });
+  }, { signal });
 
   // Clear compare
   if (clearCompareBtn) {
@@ -775,7 +780,7 @@ export function initCollegesInteractions(subId, params) {
     if (e.target.id === 'portalDetailModalOverlay') closeDetailModal();
     if (e.target.id === 'portalCompareModalOverlay') closeCompareModal();
     if (e.target.id === 'portalBrochureModalOverlay') closeBrochureModal();
-  });
+  }, { signal });
 
   // Global ESC key listener for modals
   window.addEventListener('keydown', (e) => {
@@ -784,7 +789,7 @@ export function initCollegesInteractions(subId, params) {
       closeCompareModal();
       closeBrochureModal();
     }
-  });
+  }, { signal });
 
   // Initial render
   applyFiltersAndRender();

@@ -10,9 +10,9 @@ export const EXAMS_DATA = [
     registrationPeriod: 'Aug 2 – Sep 18, 2026',
     resultDate: 'First week of Jan 2027',
     applicationFee: '₹2,500 (General) / ₹1,250 (Reserved)',
-    totalQuestions: 66,
+    totalQuestions: 68,
     durationMinutes: 120,
-    totalMarks: 198,
+    totalMarks: 204,
     mode: 'Computer Based Test (CBT)',
     negativeMarking: '+3 for Correct, -1 for Incorrect MCQ, 0 for Non-MCQ (TITA)',
     difficulty: 'Very High',
@@ -28,9 +28,9 @@ export const EXAMS_DATA = [
       },
       {
         name: 'DILR (Data Interpretation & Logical Reasoning)',
-        questions: 20,
+        questions: 22,
         timeMinutes: 40,
-        marks: 60,
+        marks: 66,
         topics: ['Caselets & Tabular DI', 'Arrangements (Linear, Matrix)', 'Games & Tournaments', 'Networks & Scheduling', 'Venn Diagrams']
       },
       {
@@ -55,12 +55,12 @@ export const EXAMS_DATA = [
       { name: 'MDI Gurgaon (PGDM)', cutoff: '96.5+ %ile', avgSalary: '₹29.50 LPA', fees: '₹26.55 Lakhs' }
     ],
     scoreVsPercentile: [
-      { percentile: '99.9%ile', score: '95 - 105 / 198' },
-      { percentile: '99.5%ile', score: '82 - 88 / 198' },
-      { percentile: '99.0%ile', score: '74 - 78 / 198' },
-      { percentile: '95.0%ile', score: '55 - 60 / 198' },
-      { percentile: '90.0%ile', score: '45 - 50 / 198' },
-      { percentile: '85.0%ile', score: '38 - 42 / 198' }
+      { percentile: '99.9%ile', score: '110 - 120 / 204' },
+      { percentile: '99.5%ile', score: '95 - 109 / 204' },
+      { percentile: '99.0%ile', score: '86 - 94 / 204' },
+      { percentile: '95.0%ile', score: '64 - 72 / 204' },
+      { percentile: '90.0%ile', score: '51 - 58 / 204' },
+      { percentile: '85.0%ile', score: '43 - 48 / 204' }
     ],
     prepTips: [
       'Master Reading Speed: Read 2-3 editorial articles daily from The Economist, Aeon, and Mint.',
