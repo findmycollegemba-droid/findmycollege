@@ -97,7 +97,7 @@ If your CAT 2026 mock-to-actual score fell below target due to a tough slot or e
 
 | Entrance Exam | Typical Registration Deadline | Exam Window | Top Colleges Unlocked |
 | :--- | :--- | :--- | :--- |
-| **[XAT 2027](/exams/xat)** | Early–Mid Dec 2026 | First Sunday of Jan 2027 | [XLRI Jamshedpur](/colleges/xlri-jamshedpur), XIMB, IMT Ghaziabad, IMI Delhi, GIM, TAPMI, Great Lakes |
+| **[XAT 2027](/exams/xat)** | Early–Mid Dec 2026 | First Sunday of Jan 2027 | [XLRI Jamshedpur](/colleges/xlri-jamshedpur), XIMB, IMT Ghaziabad, IMI Delhi, GIM, TAPMI, Great Lakes ([XAT Percentile Calculator](/tools/xat-percentile-calculator)) |
 | **[CMAT 2027](/exams/cmat)** | Dec 2026 – Jan 2027 | Jan / Feb 2027 | [JBIMS Mumbai](/colleges/jbims-mumbai) (All-India), [SIMSREE](/colleges/simsree-mumbai), GIM, Great Lakes, KJ Somaiya, Welingkar, NDIM |
 | **[MAT (Dec / Feb)](/exams/mat)** | Dec 2026 / Feb 2027 | Dec 2026 – Feb 2027 | [NDIM New Delhi](/colleges/new-delhi-institute-of-management), [BIMTECH](/colleges/bimtech-noida), [FOSTIIMA](/colleges/fostiima-business-school-delhi), [Jaipuria Noida](/colleges/jaipuria-institute-of-management), Christ Bengaluru |
 | **[MAH-MBA CET 2027](/exams/mhcet)** | Jan – Feb 2027 | Mar 2027 | [JBIMS Mumbai](/colleges/jbims-mumbai), SIMSREE, Welingkar, PUMBA, SIES |

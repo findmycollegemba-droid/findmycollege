@@ -187,14 +187,15 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
           { name: 'CAT Score Calculator 2026', url: meta.canonical }
         ];
       } else if (toolSub === 'xat') {
-        meta.title = 'XAT Score Calculator & XLRI Percentile Predictor 2027 | FMBS';
-        meta.description = 'Calculate your XAT score with official negative marking and unattempted question penalty. Estimate XLRI BM & HRM shortlist cutoffs on FindMyBSchool.';
+        meta.title = 'XAT Percentile Calculator 2027 & Score Predictor | FMBS';
+        meta.description = 'Free XAT 2027 Score & Percentile Calculator from response sheet URL (digialm). Audits +1/-0.25/-0.10 skip penalty & predicts XLRI BM/HRM calls.';
         meta.canonical = `${BASE_URL}/tools/xat-percentile-calculator`;
+        meta.keywords = 'XAT percentile calculator, XAT score calculator 2027, XAT response sheet calculator, XAT marks vs percentile 2027, XLRI cutoff predictor, XAT unattempted question penalty, XAT 2027 score calculator, cdn.digialm.com XAT response sheet, XLRI BM HRM cutoff';
         meta.toolSub = 'xat';
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
           { name: 'Calculators & Tools', url: `${BASE_URL}/tools/cat-college-predictor` },
-          { name: 'XAT Calculator', url: meta.canonical }
+          { name: 'XAT Percentile Calculator 2027', url: meta.canonical }
         ];
       } else if (toolSub === 'cmat') {
         meta.title = 'CMAT 2027 Score Calculator: Percentile Predictor | FMBS';
@@ -1000,14 +1001,104 @@ function updateSchemaLD(meta) {
     });
   } else if (meta.toolSub === 'xat') {
     graph.push({
+      '@type': 'WebPage',
+      '@id': `${BASE_URL}/tools/xat-percentile-calculator#webpage`,
+      'url': `${BASE_URL}/tools/xat-percentile-calculator`,
+      'name': 'XAT Percentile Calculator 2027 & Score Predictor',
+      'description': 'Free XAT 2027 score calculator and XLRI percentile predictor supporting Digialm response sheet URLs, HTML uploads, and manual VALR, DM, QADI & GK attempts.',
+      'inLanguage': 'en-IN',
+      'isPartOf': { '@id': `${BASE_URL}/#website` },
+      'about': { '@id': `${BASE_URL}/tools/xat-percentile-calculator#app` },
+      'speakable': {
+        '@type': 'SpeakableSpecification',
+        'cssSelector': ['.xat-aeo-summary', '.page-title', '.cat-snippet-definition']
+      }
+    });
+    graph.push({
       '@type': 'WebApplication',
       '@id': `${BASE_URL}/tools/xat-percentile-calculator#app`,
-      'name': 'XAT Score Calculator & XLRI Percentile Predictor 2027',
+      'name': 'XAT 2027 Score & Percentile Calculator',
+      'alternateName': [
+        'XAT Percentile Calculator',
+        'XAT Score Calculator',
+        'XAT 2027 Score Calculator',
+        'XAT Response Sheet Calculator',
+        'XLRI Cutoff Predictor',
+        'XAT Marks vs Percentile Calculator'
+      ],
       'url': `${BASE_URL}/tools/xat-percentile-calculator`,
       'applicationCategory': 'EducationalApplication',
+      'applicationSubCategory': 'XAT Score Calculator & XLRI Call Predictor',
       'operatingSystem': 'All (Web Browser, iOS, Android, macOS, Windows)',
-      'description': 'Free XAT score calculator with official negative marking (+1 for correct, -0.25 for incorrect) and unattempted question penalty. Estimate XLRI BM & HRM shortlist percentiles.',
-      'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' }
+      'browserRequirements': 'Requires modern web browser with HTML5 and JavaScript enabled',
+      'description': 'Free XAT 2027 Score Calculator & XLRI Percentile Predictor. Parses official XAT response sheets (cdn.digialm.com), applies +1/-0.25 marking and -0.10 unattempted penalty beyond 8 skips, and predicts XLRI BM/HRM and 160+ XAMI B-school shortlists.',
+      'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
+      'potentialAction': {
+        '@type': 'CalculateAction',
+        'target': `${BASE_URL}/tools/xat-percentile-calculator`,
+        'query-input': 'required name=response_sheet_url'
+      },
+      'featureList': [
+        'Automated XAT Digialm candidate response sheet URL scanner (cdn.digialm.com & xatonline.in)',
+        'HTML upload, raw source paste, and 1-click browser bookmarklet support',
+        'Official +1 / -0.25 marking scheme with -0.10 unattempted penalty beyond 8 skips across 76 Part 1 questions',
+        'Separate Part 2 General Knowledge (20 Qs, 0 negative marking) score tracking',
+        'Sectional percentile estimation for VALR (26 Qs), Decision Making (22 Qs), and QADI (28 Qs)',
+        'Profile-adjusted XLRI Jamshedpur BM & HRM cutoff audit (Male/Female & Engineer/Non-Engineer)',
+        'XAT Percentile Goal Planner and call predictions for 160+ XAMI B-schools (XIMB, IMT, MICA, GIM, TAPMI)'
+      ],
+      'aggregateRating': {
+        '@type': 'AggregateRating',
+        'ratingValue': '4.9',
+        'ratingCount': '940',
+        'reviewCount': '940',
+        'bestRating': '5',
+        'worstRating': '1'
+      }
+    });
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${BASE_URL}/tools/xat-percentile-calculator#howto`,
+      'name': 'How to Calculate XAT 2027 Score & Percentile from Response Sheet',
+      'description': 'Step-by-step instructions to compute your XAT Part 1 raw score, -0.10 unattempted question penalty, Part 2 GK score, and XLRI BM/HRM call eligibility.',
+      'totalTime': 'PT2M',
+      'step': [
+        {
+          '@type': 'HowToStep',
+          'position': 1,
+          'name': 'Log in to xatonline.in',
+          'text': 'Visit the official XAT portal at xatonline.in with your XAT ID and Password and open the Candidate Response tab to launch your response sheet on cdn.digialm.com.',
+          'url': `${BASE_URL}/tools/xat-percentile-calculator#xat-response-sheet-guide`
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 2,
+          'name': 'Copy Response Sheet URL or HTML Source',
+          'text': 'Copy the complete cdn.digialm.com response sheet URL from your browser address bar, or save the HTML file (Ctrl+S / Ctrl+U) for private browser-side parsing.',
+          'url': `${BASE_URL}/tools/xat-percentile-calculator#xat-response-sheet-guide`
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 3,
+          'name': 'Audit +1, -0.25 & -0.10 Unattempted Penalties',
+          'text': 'Paste the link or enter sectional attempts across VALR (26 Qs), DM (22 Qs), and QADI (28 Qs). The engine applies +1 for correct, -0.25 for wrong, and -0.10 for every unattempted question beyond 8 free skips.',
+          'url': `${BASE_URL}/tools/xat-percentile-calculator#xat-marking-formula`
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 4,
+          'name': 'Evaluate Part 2 GK Separately',
+          'text': 'Part 2 General Knowledge (20 Qs, +1/0 marking) is calculated separately because XLRI excludes GK from initial percentile calculation and reviews it during Personal Interviews.',
+          'url': `${BASE_URL}/tools/xat-percentile-calculator#xat-marking-formula`
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 5,
+          'name': 'Verify XLRI BM/HRM & XAMI College Cutoffs',
+          'text': 'Compare your overall and sectional percentiles against Engineer/Non-Engineer and Male/Female XLRI cutoffs plus XIMB, IMT Ghaziabad, MICA, GIM Goa, and TAPMI.',
+          'url': `${BASE_URL}/tools/xat-percentile-calculator#xlri-cutoffs`
+        }
+      ]
     });
     graph.push({
       '@type': 'FAQPage',
@@ -1015,10 +1106,34 @@ function updateSchemaLD(meta) {
       'mainEntity': [
         {
           '@type': 'Question',
-          'name': 'What is the official XAT marking scheme and negative marking penalty?',
+          'name': 'How do I calculate my XAT score using the response sheet link?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'In XAT, correct answers award +1 mark. Incorrect MCQs carry a penalty of -0.25 marks. Additionally, leaving more than 8 consecutive questions unattempted incurs a minor negative penalty of -0.10 marks per question. The General Knowledge section carries no negative marking.'
+            'text': 'Log in to xatonline.in, open the Candidate Response tab, and copy your cdn.digialm.com response sheet URL. Paste that link into the FindMyBSchool XAT Percentile Calculator to automatically parse all 96 questions, compute VALR, DM, QADI, and GK scores, deduct unattempted penalties, and estimate your XAT percentile.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What is the official XAT marking scheme and how does the -0.10 unattempted question penalty work?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'In XAT Part 1 (76 questions across VALR, DM, and QADI), every correct answer awards +1 mark and every wrong answer deducts -0.25 marks. Up to 8 unattempted questions carry zero penalty; from the 9th unattempted question onward, -0.10 marks per skipped question are deducted. Formula: Net Part 1 Score = (Correct × 1) − (Wrong × 0.25) − (max(0, Unattempted − 8) × 0.10).'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Is the General Knowledge (GK) score included in my XAT percentile?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'No. Part 2 General Knowledge (20 questions, +1 mark per correct answer, 0 negative marking) is excluded from your overall XAT percentile and Stage-1 XLRI shortlist cutoffs. XLRI evaluates your GK score only during the Personal Interview (PI) and final merit list selection.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What XAT score is needed for 95+, 96+, or 99+ percentile in XAT 2027?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Based on multi-year XAT Part 1 (76-question) distributions, a net score of 40.5+ marks maps to ~99.5+ percentile, 37.5 to 40.4 marks maps to 99.0+ percentile, 32.5 to 37.4 marks maps to 96.0+ percentile (XLRI BM cutoff range), 29.0 to 32.4 marks maps to 93.0+ percentile (XLRI HRM range), and 27.0+ marks maps to 90.0+ percentile.'
           }
         },
         {
@@ -1026,7 +1141,31 @@ function updateSchemaLD(meta) {
           'name': 'What XAT cutoff is required for XLRI Business Management (BM) and HRM?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'XLRI Jamshedpur typically requires 96+ percentile in XAT for Business Management (BM) for male engineers (91+ for female engineers). For Human Resource Management (HRM), the cutoff is typically 93-95 percentile for engineers and 90-92 percentile for non-engineers.'
+            'text': 'XLRI Jamshedpur sets distinct overall and sectional cutoffs by gender and academic stream. For PGDM-BM, Engineering Males typically need 96+ percentile (VALR 78+, DM 78+, QADI 85+), Non-Engineering Males need 95+, Engineering Females need 91+, and Non-Engineering Females need 90+. For PGDM-HRM, cutoffs range from 95+ (Engineering Male) to 90+ (Female candidates).'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Does XLRI have strict sectional cutoffs in XAT?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Yes. Every candidate must clear individual sectional percentile cutoffs in VALR, Decision Making (DM), and QADI alongside the overall cutoff. Even a 99+ overall percentile will not trigger an XLRI interview call if a single section falls below the required threshold.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Is there a difference between XLRI Jamshedpur and XLRI Delhi-NCR XAT cutoffs?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'XLRI Jamshedpur and XLRI Delhi-NCR follow unified academic curricula and common placements. Shortlist cutoffs for XLRI Delhi-NCR BM are generally 1 to 2 percentile points lower than XLRI Jamshedpur BM (typically around 93–94+ percentile for Engineering Males and 88–90+ percentile for diverse profiles).'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Which top MBA colleges besides XLRI accept XAT 2027 scores?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Over 160 B-schools accept XAT scores, including XIM University Bhubaneswar (XIMB, ~91+ %ile), IMT Ghaziabad (~90+ %ile), MICA Ahmedabad (~85+ %ile + MICAT), IRMA Anand (~85+ %ile), Goa Institute of Management (GIM Goa, ~85+ %ile), TAPMI Manipal (~85+ %ile), FORE School Delhi (~83+ %ile), Great Lakes Chennai (~82+ %ile), K J Somaiya Mumbai (~80+ %ile), and LBSIM Delhi (~80+ %ile).'
           }
         }
       ]

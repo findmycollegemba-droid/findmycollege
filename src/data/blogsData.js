@@ -16,6 +16,7 @@ import { IIT_DU_MBA_ADMISSION_2027_BLOG } from './blogs/iitDuMbaAdmission2027Blo
 import { GD_PI_WAT_PREPARATION_2027_BLOG } from './blogs/gdPiWatPreparation2027Blog.js';
 import { CAT_EXAM_2026_SLOT_1_REVIEW_BLOG } from './blogs/catExam2026Slot1ReviewBlog.js';
 import { CAT_SCORE_CALCULATOR_BLOG } from './blogs/catScoreCalculatorBlog.js';
+import { XAT_SCORE_CALCULATOR_BLOG } from './blogs/xatScoreCalculatorBlog.js';
 import { CAT_PERCENTILE_BLOGS } from './blogs/catPercentileBlogs.js';
 import { NON_CAT_BLOGS } from './blogs/nonCatBlogs.js';
 import { ADMISSIONS_STRATEGY_BLOGS } from './blogs/admissionsAndStrategyBlogs.js';
@@ -46,8 +47,9 @@ export const BLOGS_DATA = [
   // Live CAT 2026 Slot 1 Exam Review & In-Depth Paper Analysis
   ...CAT_EXAM_2026_SLOT_1_REVIEW_BLOG,
 
-  // Flagship CAT Score Calculator & Response Sheet Masterclass 2026
+  // Flagship CAT & XAT Score Calculator Masterclasses
   ...CAT_SCORE_CALCULATOR_BLOG,
+  ...XAT_SCORE_CALCULATOR_BLOG,
 
   // Top 20 Flagship MBA College Guides 2027 (IIMs, Elite Non-IIMs & Top B-Schools)
   ...TOP_IIM_COLLEGES_2027_BLOGS,

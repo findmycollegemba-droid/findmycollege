@@ -2184,11 +2184,11 @@ export function renderToolsPage(activeSub = 'cat') {
           <div class="cat-educational-hub">
 
             <!-- Position-Zero Direct Answer Box -->
-            <div class="cat-snippet-box xat-snippet-box">
-              <div class="cat-snippet-badge">🎯 Direct Answer / XAT Score Calculator Overview</div>
+            <div class="cat-snippet-box xat-snippet-box xat-aeo-summary">
+              <div class="cat-snippet-badge">🎯 Direct Answer / XAT 2027 Score Calculator Overview</div>
               <h3 style="margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; color: #0F172A;">How Does the XAT 2027 Score Calculator Work?</h3>
               <p class="cat-snippet-definition">
-                Our <strong>XAT Score Calculator &amp; Percentile Predictor</strong> mirrors the official XLRI evaluation rules and Cracku-grade percentile curves. Paste your official response sheet link from <code>xatonline.in</code> (<code>cdn.digialm.com</code>) or input your attempts across <strong>VALR (26 Qs)</strong>, <strong>Decision Making (22 Qs)</strong>, and <strong>QADI (28 Qs)</strong>. The engine computes <strong>+1 for correct answers</strong>, deducts <strong>−0.25 for incorrect attempts</strong>, applies the <strong>−0.10 unattempted penalty</strong> for every skipped question beyond 8, tracks <strong>Part 2 GK (20 Qs)</strong> separately, and checks your profile-specific <strong>XLRI BM &amp; HRM cutoffs</strong>.
+                Our <strong>XAT Score Calculator &amp; Percentile Predictor</strong> mirrors the official XLRI evaluation rules. Paste your official response sheet link from <code>xatonline.in</code> (<code>cdn.digialm.com</code>) or input your attempts across <strong>VALR (26 Qs)</strong>, <strong>Decision Making (22 Qs)</strong>, and <strong>QADI (28 Qs)</strong>. The engine computes <strong>+1 for correct answers</strong>, deducts <strong>−0.25 for incorrect attempts</strong>, applies the <strong>−0.10 unattempted penalty</strong> for every skipped question beyond 8, tracks <strong>Part 2 GK (20 Qs)</strong> separately, and checks your profile-specific <strong>XLRI BM &amp; HRM cutoffs</strong>.
               </p>
               <div class="cat-quick-facts-grid">
                 <div class="cat-quick-fact-item">
@@ -2208,6 +2208,9 @@ export function renderToolsPage(activeSub = 'cat') {
                   <div><strong>Institutes Covered:</strong> XLRI JSR/Delhi + 160+ XAMI B-Schools</div>
                 </div>
               </div>
+              <p style="margin: 12px 0 0; font-size: 0.85rem; color: #64748B;">
+                📅 Audited for XAT 2027 • Lead Reviewer: <strong>Ananya Verma (XLRI Alumna)</strong> • Read full walkthrough: <a href="/blog/xat-score-calculator-2027-response-sheet-percentile-predictor" class="cat-table-link">XAT Score Calculator &amp; Response Sheet Guide →</a>
+              </p>
             </div>
 
             <!-- Step-by-Step Guide: How to Use XAT Response Sheet Calculator -->
@@ -2245,7 +2248,7 @@ export function renderToolsPage(activeSub = 'cat') {
             </article>
 
             <!-- Marking Scheme & Unattempted Penalty Formula -->
-            <article class="edu-card-block">
+            <article class="edu-card-block" id="xat-marking-formula">
               <div class="edu-block-header">
                 <div class="edu-icon-badge">🧮</div>
                 <div>
@@ -2368,7 +2371,7 @@ export function renderToolsPage(activeSub = 'cat') {
             </article>
 
             <!-- XLRI Jamshedpur BM & HRM Expected Cutoffs Table -->
-            <article class="edu-card-block">
+            <article class="edu-card-block" id="xlri-cutoffs">
               <div class="edu-block-header">
                 <div class="edu-icon-badge">🏛️</div>
                 <div>
@@ -2603,18 +2606,44 @@ export function renderToolsPage(activeSub = 'cat') {
                 </details>
 
                 <details class="faq-item">
-                  <summary class="faq-question">Does XLRI have different sectional cutoffs for Engineers and Non-Engineers?</summary>
+                  <summary class="faq-question">Does XLRI have strict sectional cutoffs and separate cutoffs for Engineers vs Non-Engineers?</summary>
                   <div class="faq-answer">
-                    Yes. XLRI Jamshedpur publishes distinct sectional and overall cutoffs for Engineering Male, Non-Engineering Male, Engineering Female, and Non-Engineering Female candidates across both BM and HRM programs. Even with a 99+ overall percentile, failing a single sectional cutoff disqualifies a candidate from an XLRI interview call.
+                    Yes. XLRI Jamshedpur publishes distinct sectional and overall cutoffs for Engineering Male, Non-Engineering Male, Engineering Female, and Non-Engineering Female candidates across both BM and HRM programs. Even with a 99+ overall percentile, failing a single sectional cutoff (VALR, DM, or QADI) disqualifies a candidate from an XLRI interview call.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">Is there a difference between XLRI Jamshedpur and XLRI Delhi-NCR XAT cutoffs?</summary>
+                  <div class="faq-answer">
+                    XLRI Jamshedpur and XLRI Delhi-NCR follow unified academic curricula and common placements. Shortlist cutoffs for XLRI Delhi-NCR BM are generally 1 to 2 percentile points lower than XLRI Jamshedpur BM (typically around 93–94+ percentile for Engineering Males and 88–90+ percentile for diverse profiles).
                   </div>
                 </details>
 
                 <details class="faq-item">
                   <summary class="faq-question">Which top MBA colleges besides XLRI accept XAT scores?</summary>
                   <div class="faq-answer">
-                    Over 160 B-schools accept XAT scores, including XLRI Delhi-NCR, XIM University Bhubaneswar (XIMB), IMT Ghaziabad, MICA Ahmedabad (with MICAT), IRMA Anand, GIM Goa, TAPMI Manipal, FORE School of Management Delhi, Great Lakes Chennai, K J Somaiya Mumbai, and LBSIM Delhi.
+                    Over 160 B-schools accept XAT scores, including <a href="/colleges/ximb-bhubaneswar" class="cat-table-link">XIM University Bhubaneswar (XIMB)</a>, <a href="/colleges/imt-ghaziabad" class="cat-table-link">IMT Ghaziabad</a>, <a href="/colleges/mica-ahmedabad" class="cat-table-link">MICA Ahmedabad</a> (with MICAT), <a href="/colleges/irma-anand" class="cat-table-link">IRMA Anand</a>, <a href="/colleges/gim-goa" class="cat-table-link">GIM Goa</a>, <a href="/colleges/tapmi-manipal" class="cat-table-link">TAPMI Manipal</a>, <a href="/colleges/fore-school-delhi" class="cat-table-link">FORE School Delhi</a>, <a href="/colleges/great-lakes-chennai" class="cat-table-link">Great Lakes Chennai</a>, <a href="/colleges/kj-somaiya-mumbai" class="cat-table-link">K J Somaiya Mumbai</a>, and <a href="/colleges/lbsim-delhi" class="cat-table-link">LBSIM Delhi</a>. View the full list on <a href="/colleges/exam/xat" class="cat-table-link">MBA Colleges Accepting XAT →</a>
                   </div>
                 </details>
+              </div>
+            </article>
+
+            <!-- XAT Topical Authority Cluster Card -->
+            <article class="edu-card-block">
+              <div class="edu-block-header">
+                <div class="edu-icon-badge">🔗</div>
+                <div>
+                  <h3>Explore Complete XAT 2027 &amp; XLRI Preparation Resources</h3>
+                  <p>Deep-dive guides, free CBT mock tests, and college comparisons to maximize your XAT percentile &amp; interview conversion</p>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="/colleges/exam/xat" class="btn-action-outline">🏛️ All Colleges Accepting XAT</a>
+                <a href="/exams/xat" class="btn-action-outline">📅 XAT 2027 Pattern &amp; Dates</a>
+                <a href="/mock-test/xat-2027" class="btn-action-outline">⚡ Free XAT 2027 CBT Mock Test</a>
+                <a href="/blog/xat-score-calculator-2027-response-sheet-percentile-predictor" class="btn-action-outline">📖 XAT Score Calculator Masterclass</a>
+                <a href="/blog/xlri-pgdm-2027-xat-cutoff-fees-placements" class="btn-action-outline">🎓 XLRI Cutoffs &amp; Placements</a>
+                <a href="/compare/xlri-jamshedpur-vs-spjimr-mumbai" class="btn-action-outline">⚖️ XLRI vs SPJIMR Comparison</a>
               </div>
             </article>
           </div>

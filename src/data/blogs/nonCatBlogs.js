@@ -78,7 +78,7 @@ For the **2027-29 admissions cycle**, candidates can strategically map non-CAT t
 #### 1. The XAT Route ([Xavier Aptitude Test by XLRI](/exams/xat))
 - **Exam Date:** First Sunday of January annually.
 - **Top Acceptors:** [XLRI Jamshedpur](/colleges/xlri-jamshedpur), [XIMB](/colleges/ximb-bhubaneswar), [IMT Ghaziabad](/colleges/imt-ghaziabad), [GIM Goa](/colleges/gim-goa), [TAPMI Manipal](/colleges/tapmi-manipal), [FORE School of Management](/colleges/fore-school-delhi), and [Great Lakes](/colleges/great-lakes-chennai).
-- **Why Take It:** XAT questions test business acumen and ethical decision making (DM section) rather than pure mathematical gymnastics. A 90+ in XAT delivers interview calls comparable to a 95+ in CAT.
+- **Why Take It:** XAT questions test business acumen and ethical decision making (DM section) rather than pure mathematical gymnastics. A 90+ in XAT delivers interview calls comparable to a 95+ in CAT. Estimate your XAT raw score and XLRI cutoffs using our **[XAT Score & Percentile Calculator](/tools/xat-percentile-calculator)** and browse **[All Colleges Accepting XAT](/colleges/exam/xat)**.
 
 #### 2. The CMAT Route ([Common Management Admission Test](/exams/cmat))
 - **Exam Window:** Conducted annually by the National Testing Agency (NTA) in April/May.

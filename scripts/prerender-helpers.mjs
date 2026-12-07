@@ -86,7 +86,8 @@ export const COMMON_FOOTER = `
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px;">
           <li><a href="/tools/cat-college-predictor" style="color: #CBD5E1; text-decoration: none;">CAT Score Calculator &amp; Predictor</a></li>
           <li><a href="/blog/cat-score-calculator-2026-response-sheet-percentile-predictor" style="color: #CBD5E1; text-decoration: none;">CAT Score Calculator Guide</a></li>
-          <li><a href="/tools/xat-percentile-calculator" style="color: #CBD5E1; text-decoration: none;">XAT Score Calculator 2027</a></li>
+          <li><a href="/tools/xat-percentile-calculator" style="color: #CBD5E1; text-decoration: none;">XAT Percentile &amp; Score Calculator 2027</a></li>
+          <li><a href="/blog/xat-score-calculator-2027-response-sheet-percentile-predictor" style="color: #CBD5E1; text-decoration: none;">XAT Score Calculator Guide</a></li>
           <li><a href="/tools/cmat-percentile-calculator" style="color: #CBD5E1; text-decoration: none;">CMAT Percentile Predictor 2026</a></li>
           <li><a href="/tools/snap-score-calculator" style="color: #CBD5E1; text-decoration: none;">SNAP Score Calculator 2026</a></li>
           <li><a href="/tools/nmat-score-predictor" style="color: #CBD5E1; text-decoration: none;">NMAT Score Predictor 2026</a></li>
@@ -900,138 +901,387 @@ export function generateExamsDirectoryBodyHtml(exams = []) {
 export function generateXatCalculatorBodyHtml() {
   return `
     ${COMMON_HEADER}
-    <main style="max-width: 1140px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; color: #1E293B; line-height: 1.65;">
+    <main style="max-width: 1140px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1E293B; line-height: 1.65;">
       
-      <!-- Breadcrumb -->
+      <!-- Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
-        <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
-        <a href="/tools/cat-college-predictor" style="color: #6B2CF5; text-decoration: none;">Calculators &amp; Tools</a> &gt; 
-        <span>XAT 2027 Calculator</span>
+        <ol style="list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0;">
+          <li><a href="/" style="color: #6B2CF5; text-decoration: none; font-weight: 500;">Home</a> &gt;</li>
+          <li><a href="/tools/cat-college-predictor" style="color: #6B2CF5; text-decoration: none; font-weight: 500;">Calculators &amp; Tools</a> &gt;</li>
+          <li aria-current="page" style="color: #0F172A; font-weight: 600;">XAT Percentile Calculator 2027</li>
+        </ol>
       </nav>
 
-      <!-- Hero Header -->
+      <!-- Hero Header (Single H1) -->
       <header style="margin-bottom: 28px;">
         <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(225, 29, 72, 0.08); color: #E11D48; padding: 6px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;">
-          <span>🎯 Official XLRI Negative Marking &amp; Unattempted Penalty Engine</span>
+          <span>🎯 XAT 2027 Response Sheet Scanner, Score Calculator &amp; XLRI Percentile Predictor</span>
         </div>
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
+        <h1 class="page-title" style="font-size: 2.25rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin: 0 0 14px;">
           XAT 2027 Score Calculator &amp; XLRI Percentile Predictor
         </h1>
-        <p style="color: #475569; font-size: 1.15rem; line-height: 1.6; max-width: 960px;">
-          Calculate your raw and scaled XAT score across Verbal Ability &amp; Logical Reasoning (VALR), Decision Making (DM), and Quantitative Ability &amp; Data Interpretation (QADI) with official <strong>+1 for correct</strong>, <strong>-0.25 for incorrect</strong>, and <strong>-0.10 unattempted penalty</strong> (beyond 8 unattempted questions). Predict shortlist calls for XLRI Jamshedpur (BM &amp; HRM), XIMB, IMT Ghaziabad, and GIM Goa.
+        <p style="color: #475569; font-size: 1.12rem; line-height: 1.6; max-width: 960px; margin: 0 0 10px;">
+          Paste your official XAT candidate response sheet URL (<code style="background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.95em;">cdn.digialm.com</code> via <code style="background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.95em;">xatonline.in</code>) or enter sectional attempts across <strong>VALR (26 Qs)</strong>, <strong>Decision Making (22 Qs)</strong>, <strong>QADI (28 Qs)</strong> &amp; <strong>Part 2 GK (20 Qs)</strong>. Instant <strong>+1 / &minus;0.25 / &minus;0.10 unattempted penalty</strong> audit and profile-adjusted <strong>XLRI Jamshedpur BM &amp; HRM</strong> call prediction.
         </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: #64748B; margin-top: 12px; padding-top: 12px; border-top: 1px solid #E2E8F0;">
+          <span>📅 <strong>Last Updated:</strong> December 2026 (Audited for XAT 2027)</span>
+          <span>✍️ <strong>Lead Author:</strong> Ananya Verma, XLRI Alumna &amp; Admissions Strategist</span>
+          <span>🔍 <strong>Reviewed by:</strong> FindMyBSchool Admissions Editorial Board</span>
+        </div>
       </header>
 
-      <!-- Interactive Calculator Card Skeleton -->
-      <section style="background: #FFFFFF; border: 2px solid #E11D48; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.12); margin-bottom: 40px;">
-        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">
-          Input Your Sectional Attempts (XAT Part 1: 76 Questions Total)
-        </h2>
-        <p style="color: #64748B; font-size: 0.9rem; margin: 0 0 20px;">
-          Enter your correct and incorrect responses across each section to calculate raw score, unattempted penalty, and estimated percentile:
+      <!-- Quick AEO / GEO Position-Zero Direct Answer Box -->
+      <section class="xat-aeo-summary" style="background: #FFF1F2; border-left: 4px solid #E11D48; padding: 18px 22px; border-radius: 0 12px 12px 0; margin-bottom: 24px; font-size: 0.96rem; color: #334155; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.06);">
+        <h2 style="margin: 0 0 8px; font-weight: 800; color: #0F172A; font-size: 1.08rem;">🎯 Quick Answer: How to Calculate XAT 2027 Score &amp; Percentile</h2>
+        <p class="cat-snippet-definition" style="margin: 0 0 10px; line-height: 1.65;">
+          Your XAT percentile is calculated strictly on <strong>Part 1 (76 questions across VALR, DM &amp; QADI; 175 minutes)</strong>, while <strong>Part 2 General Knowledge (20 questions; +1/0 marking)</strong> is evaluated separately by XLRI during interviews. Apply the official formula: <code style="background: #FFE4E6; color: #9F1239; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Net Part 1 Score = (Correct &times; 1) &minus; (Wrong &times; 0.25) &minus; (max(0, Unattempted &minus; 8) &times; 0.10)</code>. A net score of <strong>37.5+ marks</strong> typically maps to <strong>99.0+ percentile</strong>, <strong>32.5+ marks</strong> to <strong>96.0+ percentile (XLRI BM cutoff zone)</strong>, and <strong>29.0+ marks</strong> to <strong>93.0+ percentile (XLRI HRM cutoff zone)</strong>.
         </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; font-size: 0.86rem;">
+          <div style="background: #FFFFFF; border: 1px solid #FECDD3; border-radius: 8px; padding: 8px 12px;"><strong>Part 1 Total:</strong> 76 Qs (VALR 26, DM 22, QADI 28)</div>
+          <div style="background: #FFFFFF; border: 1px solid #FECDD3; border-radius: 8px; padding: 8px 12px;"><strong>Marking &amp; Skip Penalty:</strong> +1 / &minus;0.25 / &minus;0.10 (&gt;8 skips)</div>
+          <div style="background: #FFFFFF; border: 1px solid #FECDD3; border-radius: 8px; padding: 8px 12px;"><strong>Part 2 GK:</strong> 20 Qs &bull; 0 Negative Marking</div>
+          <div style="background: #FFFFFF; border: 1px solid #FECDD3; border-radius: 8px; padding: 8px 12px;"><strong>B-Schools Covered:</strong> XLRI JSR/NCR + 160+ XAMI</div>
+        </div>
+      </section>
 
-        <!-- Section Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px;">
-          <div style="border: 1px solid #FECDD3; border-radius: 10px; padding: 16px; background: #FFF1F2;">
-            <div style="font-weight: 800; color: #9F1239; margin-bottom: 10px;">Section 1: VALR (26 Qs • 26M)</div>
-            <div style="font-size: 0.85rem; color: #475569;">Verbal Ability, Reading &amp; Critical Reasoning</div>
+      <!-- Masterclass Editorial Guide Callout -->
+      <div style="background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%); border: 1.5px solid #FDA4AF; border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+        <div style="flex: 1; min-width: 260px;">
+          <span style="font-size: 0.75rem; font-weight: 800; color: #BE123C; text-transform: uppercase; letter-spacing: 0.05em;">📖 XAT 2027 Masterclass Guide</span>
+          <h3 style="margin: 4px 0 0; font-size: 1.05rem; font-weight: 800; color: #881337; line-height: 1.4;">
+            <a href="/blog/xat-score-calculator-2027-response-sheet-percentile-predictor" style="color: #BE123C; text-decoration: none;">XAT Score Calculator 2027: How to Audit Your Response Sheet, Unattempted Penalty &amp; XLRI Cutoffs &rarr;</a>
+          </h3>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: #9F1239;">Includes worked examples, Digialm URL retrieval steps, Decision Making cutoff strategy, and gender/academic diversity thresholds.</p>
+        </div>
+        <a href="/blog/xat-score-calculator-2027-response-sheet-percentile-predictor" style="padding: 10px 18px; background: #E11D48; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.85rem; white-space: nowrap; box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);">Read Guide &rarr;</a>
+      </div>
+
+      <!-- Interactive Calculator Card -->
+      <section id="xat-calculator-tool" style="background: #FFFFFF; border: 2px solid #E11D48; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.12); margin-bottom: 40px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid #E2E8F0; padding-bottom: 14px;">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 4px;">
+              1. Check XAT 2027 Score via Response Sheet URL or Sectional Attempts
+            </h2>
+            <p style="color: #64748B; font-size: 0.9rem; margin: 0;">
+              Supports official <code style="color: #E11D48;">cdn.digialm.com</code> links, saved HTML files, 1-click bookmarklet, and manual VALR / DM / QADI / GK input.
+            </p>
           </div>
-          <div style="border: 1px solid #FED7AA; border-radius: 10px; padding: 16px; background: #FFF7ED;">
-            <div style="font-weight: 800; color: #9A3412; margin-bottom: 10px;">Section 2: Decision Making (22 Qs • 22M)</div>
-            <div style="font-size: 0.85rem; color: #475569;">Managerial &amp; Ethical Business Cases</div>
-          </div>
-          <div style="border: 1px solid #BBF7D0; border-radius: 10px; padding: 16px; background: #F0FDF4;">
-            <div style="font-weight: 800; color: #166534; margin-bottom: 10px;">Section 3: QADI (28 Qs • 28M)</div>
-            <div style="font-size: 0.85rem; color: #475569;">Quantitative Ability &amp; Data Interpretation</div>
+          <div style="display: flex; gap: 8px;">
+            <span style="display: inline-block; padding: 4px 10px; background: #DCFCE7; color: #166534; font-size: 0.8rem; font-weight: 700; border-radius: 6px;">100% Free</span>
+            <span style="display: inline-block; padding: 4px 10px; background: #FFE4E6; color: #9F1239; font-size: 0.8rem; font-weight: 700; border-radius: 6px;">&minus;0.10 Penalty Audit</span>
           </div>
         </div>
 
-        <div style="text-align: center; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px;">
+          <div style="border: 1px solid #FECDD3; border-radius: 10px; padding: 14px; background: #FFF1F2;">
+            <div style="font-weight: 800; color: #9F1239; margin-bottom: 6px;">VALR (26 Qs &bull; 26M)</div>
+            <div style="font-size: 0.85rem; color: #475569;">Verbal Ability, Reading Comprehension &amp; Critical Reasoning (+1 / &minus;0.25)</div>
+          </div>
+          <div style="border: 1px solid #FED7AA; border-radius: 10px; padding: 14px; background: #FFF7ED;">
+            <div style="font-weight: 800; color: #9A3412; margin-bottom: 6px;">Decision Making (22 Qs &bull; 22M)</div>
+            <div style="font-size: 0.85rem; color: #475569;">Ethical &amp; Managerial Business Caselets (+1 / &minus;0.25)</div>
+          </div>
+          <div style="border: 1px solid #BBF7D0; border-radius: 10px; padding: 14px; background: #F0FDF4;">
+            <div style="font-weight: 800; color: #166534; margin-bottom: 6px;">QADI (28 Qs &bull; 28M)</div>
+            <div style="font-size: 0.85rem; color: #475569;">Quantitative Ability &amp; Data Interpretation (+1 / &minus;0.25)</div>
+          </div>
+          <div style="border: 1px solid #DDD6FE; border-radius: 10px; padding: 14px; background: #F5F3FF;">
+            <div style="font-weight: 800; color: #5B21B6; margin-bottom: 6px;">Part 2 GK (20 Qs &bull; 20M)</div>
+            <div style="font-size: 0.85rem; color: #475569;">General Knowledge (+1 / 0 negative; used in XLRI PI stage)</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; padding: 16px; background: #F8FAFC; border-radius: 10px;">
           <a href="/tools/xat-percentile-calculator" style="display: inline-block; padding: 14px 28px; background: #E11D48; color: #FFFFFF; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 1rem; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);">
-            Launch Interactive XAT Score Calculator &rarr;
+            Calculate XAT 2027 Score &amp; XLRI Percentile &rarr;
           </a>
         </div>
       </section>
 
-      <!-- XAT Marks vs Percentile Table -->
+      <!-- Step-by-Step Response Sheet Guide -->
+      <section id="xat-response-sheet-guide" style="margin-bottom: 36px;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin: 0 0 10px;">
+          How to Check Your XAT 2027 Score from Official Response Sheet
+        </h2>
+        <p style="color: #475569; font-size: 1rem; margin: 0 0 16px;">
+          Follow these 4 steps once XLRI publishes candidate response sheets on <a href="https://xatonline.in" target="_blank" rel="noopener noreferrer" style="color: #E11D48; font-weight: 600;">xatonline.in</a>:
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #E11D48; text-transform: uppercase;">Step 1</div>
+            <h3 style="font-size: 1rem; font-weight: 800; margin: 4px 0 6px;">Login at xatonline.in</h3>
+            <p style="font-size: 0.9rem; color: #475569; margin: 0;">Sign in using your registered XAT ID and Password after provisional response sheets go live.</p>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #E11D48; text-transform: uppercase;">Step 2</div>
+            <h3 style="font-size: 1rem; font-weight: 800; margin: 4px 0 6px;">Open Candidate Response</h3>
+            <p style="font-size: 0.9rem; color: #475569; margin: 0;">Click the Candidate Response tab to open your Digialm answer sheet hosted on <code>cdn.digialm.com</code>.</p>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #E11D48; text-transform: uppercase;">Step 3</div>
+            <h3 style="font-size: 1rem; font-weight: 800; margin: 4px 0 6px;">Paste URL or Upload HTML</h3>
+            <p style="font-size: 0.9rem; color: #475569; margin: 0;">Copy the URL from the address bar or save the page (Ctrl+S / Ctrl+U) and upload above.</p>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #E11D48; text-transform: uppercase;">Step 4</div>
+            <h3 style="font-size: 1rem; font-weight: 800; margin: 4px 0 6px;">Audit Penalty &amp; XLRI Calls</h3>
+            <p style="font-size: 0.9rem; color: #475569; margin: 0;">View net Part 1 marks, &minus;0.10 unattempted deduction, Part 2 GK score, and XLRI BM/HRM eligibility.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marking Formula & Worked Example -->
+      <section id="xat-marking-formula" style="margin-bottom: 36px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px;">
+        <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0 0 10px;">
+          XAT 2027 Marking Scheme &amp; Unattempted Penalty Formula
+        </h2>
+        <p style="color: #475569; font-size: 0.98rem; margin: 0 0 14px;">
+          Unlike CAT, XAT penalizes excessive skipping across Part 1 (76 questions). Up to <strong>8 unattempted questions are penalty-free</strong>; every skipped question from the 9th onward deducts <strong>&minus;0.10 marks</strong>.
+        </p>
+        <div style="background: #0F172A; color: #F8FAFC; padding: 16px 20px; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; line-height: 1.65; margin-bottom: 16px;">
+          Net Part 1 Score = (Correct &times; 1) &minus; (Wrong &times; 0.25) &minus; (max(0, Unattempted &minus; 8) &times; 0.10)<br />
+          Worked Example: 41 Correct, 13 Wrong, 22 Unattempted &rarr; 41 &minus; 3.25 &minus; ((22 &minus; 8) &times; 0.10) = 36.35 Marks (~98.55 %ile)
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.9rem;">
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px;"><strong>+1.00 Mark:</strong> Awarded for every right response in VALR, DM, QADI, and GK.</div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px;"><strong>&minus;0.25 Penalty:</strong> Deducted per incorrect answer in Part 1 only (0 negative in GK).</div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px;"><strong>&minus;0.10 Skip Rule:</strong> First 8 skips free across Part 1; &minus;0.10 per extra unattempted question.</div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px;"><strong>Part 2 GK Exclusion:</strong> Not counted in overall percentile; reviewed during XLRI interviews.</div>
+        </div>
+      </section>
+
+      <!-- XAT 2027 Timeline -->
       <section style="margin-bottom: 36px;">
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">
-          XAT 2027 Expected Marks vs Percentile Table (Part 1 Max Marks: ~76M)
+          XAT 2027 Answer Key, Response Sheet &amp; XLRI Shortlist Schedule
         </h2>
-        <div style="overflow-x: auto; border: 1.5px solid #E2E8F0; border-radius: 10px;">
-          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+        <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
             <thead style="background: #F1F5F9; color: #334155;">
               <tr>
-                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Target Percentile</th>
-                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Part 1 Raw Score</th>
-                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">VALR Section</th>
-                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">DM Section</th>
-                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">QADI Section</th>
-                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Eligible Premier B-Schools</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Milestone</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Expected Window</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Candidate Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong>XAT 2027 Examination</strong></td><td style="padding: 12px 16px;">Sunday, January 3, 2027</td><td style="padding: 12px 16px;">Single national slot (185 mins total across Part 1 &amp; Part 2 GK).</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong>Response Sheet &amp; Answer Key</strong></td><td style="padding: 12px 16px;">2nd Week of January 2027</td><td style="padding: 12px 16px;">Download Digialm URL from <code>xatonline.in</code> and audit score above.</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong>Objection Window</strong></td><td style="padding: 12px 16px;">2–3 Days Post Answer Key</td><td style="padding: 12px 16px;">Raise official challenges on VALR, DM, or QADI discrepancies.</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong>XAT 2027 Official Scorecard</strong></td><td style="padding: 12px 16px;">3rd–4th Week of January 2027</td><td style="padding: 12px 16px;">Official overall &amp; sectional percentiles released by XLRI.</td></tr>
+              <tr><td style="padding: 12px 16px;"><strong>XLRI BM &amp; HRM PI Shortlists</strong></td><td style="padding: 12px 16px;">Late January – February 2027</td><td style="padding: 12px 16px;">Profile-wise interview calls for Jamshedpur &amp; Delhi-NCR campuses.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- XAT Marks vs Percentile Table (Synchronized with calculators.js & tools.js) -->
+      <section style="margin-bottom: 36px;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">
+          XAT 2027 Expected Marks vs Percentile Table (Part 1: 76 Marks)
+        </h2>
+        <div style="overflow-x: auto; border: 1.5px solid #E2E8F0; border-radius: 10px;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
+            <thead style="background: #F1F5F9; color: #334155;">
+              <tr>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Expected Percentile</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Net Part 1 Score</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">VALR (26M)</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">DM (22M)</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">QADI (28M)</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Top Eligible B-Schools</th>
               </tr>
             </thead>
             <tbody>
               <tr style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF;">
+                <td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">99.5+ %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">40.5+ Marks</td>
+                <td style="padding: 12px 16px;">13.5+ Marks</td>
+                <td style="padding: 12px 16px;">12.5+ Marks</td>
+                <td style="padding: 12px 16px;">15.0+ Marks</td>
+                <td style="padding: 12px 16px; font-weight: 600;"><a href="/colleges/xlri-jamshedpur" style="color: #6B2CF5; text-decoration: none;">XLRI Jamshedpur (BM &amp; HRM)</a>, XLRI Delhi-NCR</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
                 <td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">99.0+ %ile</td>
-                <td style="padding: 12px 16px; font-weight: 700;">40 – 44+ Marks</td>
-                <td style="padding: 12px 16px;">12+ Marks</td>
-                <td style="padding: 12px 16px;">11+ Marks</td>
-                <td style="padding: 12px 16px;">15+ Marks</td>
-                <td style="padding: 12px 16px; font-weight: 600;">XLRI Jamshedpur (BM / HRM Flagship)</td>
+                <td style="padding: 12px 16px; font-weight: 700;">37.5 &ndash; 40.4 Marks</td>
+                <td style="padding: 12px 16px;">12.0+ Marks</td>
+                <td style="padding: 12px 16px;">11.25+ Marks</td>
+                <td style="padding: 12px 16px;">14.25+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/xlri-jamshedpur" style="color: #6B2CF5; text-decoration: none;">XLRI Jamshedpur (BM &amp; HRM)</a>, <a href="/colleges/ximb-bhubaneswar" style="color: #6B2CF5; text-decoration: none;">XIMB</a></td>
               </tr>
-              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF;">
                 <td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">96.0+ %ile</td>
-                <td style="padding: 12px 16px; font-weight: 700;">36 – 39 Marks</td>
-                <td style="padding: 12px 16px;">10+ Marks</td>
-                <td style="padding: 12px 16px;">9.5+ Marks</td>
-                <td style="padding: 12px 16px;">12+ Marks</td>
-                <td style="padding: 12px 16px;">XLRI Jamshedpur BM Call, XLRI Delhi-NCR</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF;">
-                <td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">93.0+ %ile</td>
-                <td style="padding: 12px 16px; font-weight: 700;">33 – 35 Marks</td>
-                <td style="padding: 12px 16px;">9+ Marks</td>
-                <td style="padding: 12px 16px;">8.5+ Marks</td>
-                <td style="padding: 12px 16px;">10+ Marks</td>
-                <td style="padding: 12px 16px;">XLRI HRM Call (Female / Non-Eng), XIMB</td>
+                <td style="padding: 12px 16px; font-weight: 700;">32.5 &ndash; 37.4 Marks</td>
+                <td style="padding: 12px 16px;">10.5+ Marks</td>
+                <td style="padding: 12px 16px;">9.75+ Marks</td>
+                <td style="padding: 12px 16px;">12.25+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/xlri-jamshedpur" style="color: #6B2CF5; text-decoration: none;">XLRI BM (Engg Male)</a>, XLRI Delhi-NCR</td>
               </tr>
               <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
-                <td style="padding: 12px 16px; font-weight: 700;">90.0+ %ile</td>
-                <td style="padding: 12px 16px;">30 – 32 Marks</td>
-                <td style="padding: 12px 16px;">8+ Marks</td>
-                <td style="padding: 12px 16px;">7.5+ Marks</td>
-                <td style="padding: 12px 16px;">9+ Marks</td>
-                <td style="padding: 12px 16px;">IMT Ghaziabad (PGDM), XIM University</td>
+                <td style="padding: 12px 16px; font-weight: 700;">93.0+ %ile</td>
+                <td style="padding: 12px 16px; font-weight: 700;">29.0 &ndash; 32.4 Marks</td>
+                <td style="padding: 12px 16px;">9.5+ Marks</td>
+                <td style="padding: 12px 16px;">9.0+ Marks</td>
+                <td style="padding: 12px 16px;">10.5+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/xlri-jamshedpur" style="color: #6B2CF5; text-decoration: none;">XLRI HRM / Female BM</a>, <a href="/colleges/ximb-bhubaneswar" style="color: #6B2CF5; text-decoration: none;">XIMB BM</a></td>
               </tr>
               <tr style="border-bottom: 1px solid #E2E8F0; background: #FFFFFF;">
+                <td style="padding: 12px 16px; font-weight: 700;">90.0+ %ile</td>
+                <td style="padding: 12px 16px;">27.0 &ndash; 28.9 Marks</td>
+                <td style="padding: 12px 16px;">8.75+ Marks</td>
+                <td style="padding: 12px 16px;">8.25+ Marks</td>
+                <td style="padding: 12px 16px;">9.75+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/imt-ghaziabad" style="color: #6B2CF5; text-decoration: none;">IMT Ghaziabad</a>, <a href="/colleges/mica-ahmedabad" style="color: #6B2CF5; text-decoration: none;">MICA Ahmedabad</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;">
                 <td style="padding: 12px 16px; font-weight: 700;">85.0+ %ile</td>
-                <td style="padding: 12px 16px;">26 – 29 Marks</td>
-                <td style="padding: 12px 16px;">7+ Marks</td>
-                <td style="padding: 12px 16px;">7+ Marks</td>
+                <td style="padding: 12px 16px;">24.0 &ndash; 26.9 Marks</td>
+                <td style="padding: 12px 16px;">8.0+ Marks</td>
                 <td style="padding: 12px 16px;">7.5+ Marks</td>
-                <td style="padding: 12px 16px;">GIM Goa (PGDM), TAPMI Manipal</td>
+                <td style="padding: 12px 16px;">8.5+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/gim-goa" style="color: #6B2CF5; text-decoration: none;">GIM Goa</a>, <a href="/colleges/irma-anand" style="color: #6B2CF5; text-decoration: none;">IRMA Anand</a>, <a href="/colleges/tapmi-manipal" style="color: #6B2CF5; text-decoration: none;">TAPMI Manipal</a></td>
+              </tr>
+              <tr style="background: #FFFFFF;">
+                <td style="padding: 12px 16px; font-weight: 700;">80.0+ %ile</td>
+                <td style="padding: 12px 16px;">21.5 &ndash; 23.9 Marks</td>
+                <td style="padding: 12px 16px;">7.0+ Marks</td>
+                <td style="padding: 12px 16px;">6.75+ Marks</td>
+                <td style="padding: 12px 16px;">7.5+ Marks</td>
+                <td style="padding: 12px 16px;"><a href="/colleges/fore-school-delhi" style="color: #6B2CF5; text-decoration: none;">FORE Delhi</a>, <a href="/colleges/great-lakes-chennai" style="color: #6B2CF5; text-decoration: none;">Great Lakes</a>, <a href="/colleges/kj-somaiya-mumbai" style="color: #6B2CF5; text-decoration: none;">K J Somaiya</a>, <a href="/colleges/lbsim-delhi" style="color: #6B2CF5; text-decoration: none;">LBSIM</a></td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- FAQs -->
+      <!-- XLRI BM & HRM Cutoffs Table -->
+      <section id="xlri-cutoffs" style="margin-bottom: 36px;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">
+          XLRI Jamshedpur BM &amp; HRM Expected Sectional &amp; Overall Cutoffs
+        </h2>
+        <div style="overflow-x: auto; border: 1.5px solid #E2E8F0; border-radius: 10px;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
+            <thead style="background: #F1F5F9; color: #334155;">
+              <tr>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Candidate Profile</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Program</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">VALR</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">DM</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">QADI</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Overall Cutoff</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong>Engineering Male</strong></td><td style="padding: 12px 16px;">PGDM (BM)</td><td style="padding: 12px 16px;">78+ %ile</td><td style="padding: 12px 16px;">78+ %ile</td><td style="padding: 12px 16px;">85+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">96+ %ile</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong>Non-Engineering Male</strong></td><td style="padding: 12px 16px;">PGDM (BM)</td><td style="padding: 12px 16px;">75+ %ile</td><td style="padding: 12px 16px;">75+ %ile</td><td style="padding: 12px 16px;">80+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">95+ %ile</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong>Engineering Female</strong></td><td style="padding: 12px 16px;">PGDM (BM)</td><td style="padding: 12px 16px;">74+ %ile</td><td style="padding: 12px 16px;">74+ %ile</td><td style="padding: 12px 16px;">78+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">91+ %ile</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong>Non-Engineering Female</strong></td><td style="padding: 12px 16px;">PGDM (BM)</td><td style="padding: 12px 16px;">72+ %ile</td><td style="padding: 12px 16px;">72+ %ile</td><td style="padding: 12px 16px;">75+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #E11D48;">90+ %ile</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong>Engineering Male</strong></td><td style="padding: 12px 16px;">PGDM (HRM)</td><td style="padding: 12px 16px;">85+ %ile</td><td style="padding: 12px 16px;">80+ %ile</td><td style="padding: 12px 16px;">75+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #6B2CF5;">95+ %ile</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong>Non-Engineering Male</strong></td><td style="padding: 12px 16px;">PGDM (HRM)</td><td style="padding: 12px 16px;">82+ %ile</td><td style="padding: 12px 16px;">78+ %ile</td><td style="padding: 12px 16px;">72+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #6B2CF5;">93+ %ile</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong>Engineering Female</strong></td><td style="padding: 12px 16px;">PGDM (HRM)</td><td style="padding: 12px 16px;">80+ %ile</td><td style="padding: 12px 16px;">75+ %ile</td><td style="padding: 12px 16px;">70+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #6B2CF5;">91+ %ile</td></tr>
+              <tr style="background: #F8FAFC;"><td style="padding: 12px 16px;"><strong>Non-Engineering Female</strong></td><td style="padding: 12px 16px;">PGDM (HRM)</td><td style="padding: 12px 16px;">78+ %ile</td><td style="padding: 12px 16px;">74+ %ile</td><td style="padding: 12px 16px;">68+ %ile</td><td style="padding: 12px 16px; font-weight: 800; color: #6B2CF5;">90+ %ile</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Top B-Schools Accepting XAT -->
       <section style="margin-bottom: 36px;">
-        <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0 0 16px;">Frequently Asked Questions on XAT Calculator</h2>
-        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
-          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">How does the unattempted question penalty work in XAT?</summary>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin: 0 0 14px;">
+          Top MBA &amp; PGDM Colleges Accepting XAT 2027 Scores
+        </h2>
+        <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem;">
+            <thead style="background: #F1F5F9; color: #334155;">
+              <tr>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Institute</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Expected XAT Cutoff</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">2-Yr Fees</th>
+                <th style="padding: 12px 16px; border-bottom: 2px solid #E2E8F0;">Average CTC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong><a href="/colleges/xlri-jamshedpur" style="color: #6B2CF5; text-decoration: none;">XLRI Jamshedpur</a></strong></td><td style="padding: 12px 16px;">90 &ndash; 96+ %ile</td><td style="padding: 12px 16px;">₹28.60 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹29.89 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong><a href="/colleges/ximb-bhubaneswar" style="color: #6B2CF5; text-decoration: none;">XIM University (XIMB), Bhubaneswar</a></strong></td><td style="padding: 12px 16px;">91+ %ile</td><td style="padding: 12px 16px;">₹22.10 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹19.53 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong><a href="/colleges/imt-ghaziabad" style="color: #6B2CF5; text-decoration: none;">IMT Ghaziabad</a></strong></td><td style="padding: 12px 16px;">90+ %ile</td><td style="padding: 12px 16px;">₹21.53 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹17.35 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong><a href="/colleges/mica-ahmedabad" style="color: #6B2CF5; text-decoration: none;">MICA Ahmedabad</a></strong></td><td style="padding: 12px 16px;">85+ %ile (+ MICAT)</td><td style="padding: 12px 16px;">₹26.00 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹20.09 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong><a href="/colleges/irma-anand" style="color: #6B2CF5; text-decoration: none;">IRMA Anand</a></strong></td><td style="padding: 12px 16px;">85+ %ile</td><td style="padding: 12px 16px;">₹17.40 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹15.50 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong><a href="/colleges/gim-goa" style="color: #6B2CF5; text-decoration: none;">Goa Institute of Management (GIM Goa)</a></strong></td><td style="padding: 12px 16px;">85+ %ile</td><td style="padding: 12px 16px;">₹19.50 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹15.00 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong><a href="/colleges/tapmi-manipal" style="color: #6B2CF5; text-decoration: none;">TAPMI Manipal</a></strong></td><td style="padding: 12px 16px;">85+ %ile</td><td style="padding: 12px 16px;">₹18.50 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹14.80 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong><a href="/colleges/fore-school-delhi" style="color: #6B2CF5; text-decoration: none;">FORE School of Management, Delhi</a></strong></td><td style="padding: 12px 16px;">83+ %ile</td><td style="padding: 12px 16px;">₹18.98 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹16.01 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 12px 16px;"><strong><a href="/colleges/great-lakes-chennai" style="color: #6B2CF5; text-decoration: none;">Great Lakes Institute, Chennai</a></strong></td><td style="padding: 12px 16px;">82+ %ile</td><td style="padding: 12px 16px;">₹20.75 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹15.10 LPA</td></tr>
+              <tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC;"><td style="padding: 12px 16px;"><strong><a href="/colleges/kj-somaiya-mumbai" style="color: #6B2CF5; text-decoration: none;">K J Somaiya Institute, Mumbai</a></strong></td><td style="padding: 12px 16px;">80+ %ile</td><td style="padding: 12px 16px;">₹20.87 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹12.32 LPA</td></tr>
+              <tr><td style="padding: 12px 16px;"><strong><a href="/colleges/lbsim-delhi" style="color: #6B2CF5; text-decoration: none;">LBSIM New Delhi</a></strong></td><td style="padding: 12px 16px;">80+ %ile</td><td style="padding: 12px 16px;">₹16.50 Lakhs</td><td style="padding: 12px 16px; font-weight: 700; color: #15803D;">₹12.42 LPA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Comprehensive AEO FAQs (Matching FAQPage JSON-LD 1:1) -->
+      <section id="xat-faqs" style="margin-bottom: 36px;">
+        <h2 style="font-size: 1.45rem; font-weight: 800; color: #0F172A; margin: 0 0 16px;">Frequently Asked Questions: XAT Score Calculator &amp; XLRI Cutoffs</h2>
+        <details open style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">How do I calculate my XAT score using the response sheet link?</summary>
           <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
-            Candidates can leave up to 8 questions unattempted with zero penalty. From the 9th unattempted question onwards, a penalty of <strong>-0.10 marks per unattempted question</strong> is deducted from your Part 1 total raw score.
+            Log in to <a href="https://xatonline.in" target="_blank" rel="noopener noreferrer" style="color: #E11D48;">xatonline.in</a>, open the Candidate Response tab, and copy your <code>cdn.digialm.com</code> response sheet URL. Paste that link into the FindMyBSchool XAT Percentile Calculator to automatically parse all 96 questions, compute VALR, DM, QADI, and GK scores, deduct unattempted penalties, and estimate your XAT percentile.
           </div>
         </details>
         <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
-          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">Is GK or Essay counted in the XAT percentile for XLRI interview calls?</summary>
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">What is the official XAT marking scheme and how does the &minus;0.10 unattempted question penalty work?</summary>
           <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
-            No. The XAT percentile and interview shortlists for XLRI BM and HRM are calculated strictly based on Part 1 (VALR, DM, and QADI). General Knowledge and the Analytical Essay are evaluated solely during the final interview and selection stage.
+            In XAT Part 1 (76 questions across VALR, DM, and QADI), every correct answer awards +1 mark and every wrong answer deducts &minus;0.25 marks. Up to 8 unattempted questions carry zero penalty; from the 9th unattempted question onward, <strong>&minus;0.10 marks per skipped question</strong> are deducted. Formula: <code>Net Part 1 Score = (Correct &times; 1) &minus; (Wrong &times; 0.25) &minus; (max(0, Unattempted &minus; 8) &times; 0.10)</code>.
           </div>
         </details>
+        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">Is the General Knowledge (GK) score included in my XAT percentile?</summary>
+          <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+            No. Part 2 General Knowledge (20 questions, +1 mark per correct answer, 0 negative marking) is excluded from your overall XAT percentile and Stage-1 XLRI shortlist cutoffs. XLRI evaluates your GK score only during the Personal Interview (PI) and final merit list selection.
+          </div>
+        </details>
+        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">What XAT score is needed for 95+, 96+, or 99+ percentile in XAT 2027?</summary>
+          <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+            Based on multi-year XAT Part 1 (76-question) distributions, a net score of <strong>40.5+ marks</strong> maps to ~99.5+ percentile, <strong>37.5 to 40.4 marks</strong> maps to 99.0+ percentile, <strong>32.5 to 37.4 marks</strong> maps to 96.0+ percentile (XLRI BM cutoff range), <strong>29.0 to 32.4 marks</strong> maps to 93.0+ percentile (XLRI HRM range), and <strong>27.0+ marks</strong> maps to 90.0+ percentile.
+          </div>
+        </details>
+        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">What XAT cutoff is required for XLRI Business Management (BM) and HRM?</summary>
+          <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+            XLRI Jamshedpur sets distinct overall and sectional cutoffs by gender and academic stream. For PGDM-BM, Engineering Males typically need 96+ percentile (VALR 78+, DM 78+, QADI 85+), Non-Engineering Males need 95+, Engineering Females need 91+, and Non-Engineering Females need 90+. For PGDM-HRM, cutoffs range from 95+ (Engineering Male) to 90+ (Female candidates).
+          </div>
+        </details>
+        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">Does XLRI have strict sectional cutoffs in XAT?</summary>
+          <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+            Yes. Every candidate must clear individual sectional percentile cutoffs in VALR, Decision Making (DM), and QADI alongside the overall cutoff. Even a 99+ overall percentile will not trigger an XLRI interview call if a single section falls below the required threshold.
+          </div>
+        </details>
+        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">Is there a difference between XLRI Jamshedpur and XLRI Delhi-NCR XAT cutoffs?</summary>
+          <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+            XLRI Jamshedpur and XLRI Delhi-NCR follow unified academic curricula and common placements. Shortlist cutoffs for XLRI Delhi-NCR BM are generally 1 to 2 percentile points lower than XLRI Jamshedpur BM (typically around 93&ndash;94+ percentile for Engineering Males and 88&ndash;90+ percentile for diverse profiles).
+          </div>
+        </details>
+        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+          <summary style="font-weight: 700; color: #0F172A; cursor: pointer;">Which top MBA colleges besides XLRI accept XAT 2027 scores?</summary>
+          <div style="margin-top: 10px; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+            Over 160 B-schools accept XAT scores, including XIM University Bhubaneswar (XIMB, ~91+ %ile), IMT Ghaziabad (~90+ %ile), MICA Ahmedabad (~85+ %ile + MICAT), IRMA Anand (~85+ %ile), Goa Institute of Management (GIM Goa, ~85+ %ile), TAPMI Manipal (~85+ %ile), FORE School Delhi (~83+ %ile), Great Lakes Chennai (~82+ %ile), K J Somaiya Mumbai (~80+ %ile), and LBSIM Delhi (~80+ %ile).
+          </div>
+        </details>
+      </section>
+
+      <!-- XAT Topical Authority Cluster Links -->
+      <section style="background: #FAF5FF; border: 1px solid #E9D5FF; border-radius: 14px; padding: 22px; margin-bottom: 24px;">
+        <h2 style="font-size: 1.2rem; font-weight: 800; color: #4C1D95; margin: 0 0 12px;">Explore Complete XAT 2027 &amp; XLRI Preparation Resources</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/colleges/exam/xat" style="padding: 9px 14px; background: #FFFFFF; color: #6B2CF5; border: 1px solid #DDD6FE; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">🏛️ All Colleges Accepting XAT</a>
+          <a href="/exams/xat" style="padding: 9px 14px; background: #FFFFFF; color: #6B2CF5; border: 1px solid #DDD6FE; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">📅 XAT 2027 Dates &amp; Syllabus</a>
+          <a href="/mock-test/xat-2027" style="padding: 9px 14px; background: #FFFFFF; color: #6B2CF5; border: 1px solid #DDD6FE; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">⚡ Free XAT 2027 CBT Mock Test</a>
+          <a href="/blog/xlri-pgdm-2027-xat-cutoff-fees-placements" style="padding: 9px 14px; background: #FFFFFF; color: #6B2CF5; border: 1px solid #DDD6FE; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">🎓 XLRI Cutoffs, Fees &amp; Placements</a>
+          <a href="/blog/xat-2027-exam-date-pattern-xlri-cutoff" style="padding: 9px 14px; background: #FFFFFF; color: #6B2CF5; border: 1px solid #DDD6FE; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">📘 XAT Pattern &amp; DM Strategy</a>
+          <a href="/compare/xlri-jamshedpur-vs-spjimr-mumbai" style="padding: 9px 14px; background: #FFFFFF; color: #6B2CF5; border: 1px solid #DDD6FE; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">⚖️ XLRI vs SPJIMR Comparison</a>
+        </div>
       </section>
 
     </main>

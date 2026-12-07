@@ -609,7 +609,8 @@ export function generateCollegeComparisonBodyHtml(colA, colB, pair, allPairs) {
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
           <a href="/colleges/${colA.id}" style="padding: 9px 16px; background: #6B2CF5; color: #FFFFFF; border-radius: 8px; font-weight: 700; text-decoration: none;">${escapeHtml(colA.shortName)} Full Dossier &rarr;</a>
           <a href="/colleges/${colB.id}" style="padding: 9px 16px; background: #0F172A; color: #FFFFFF; border-radius: 8px; font-weight: 700; text-decoration: none;">${escapeHtml(colB.shortName)} Full Dossier &rarr;</a>
-          <a href="/tools/cat-college-predictor" style="padding: 9px 16px; background: #FFFFFF; color: #4338CA; border-radius: 8px; font-weight: 700; text-decoration: none;">Check Percentile Call Chances</a>
+          <a href="/tools/cat-college-predictor" style="padding: 9px 16px; background: #FFFFFF; color: #4338CA; border-radius: 8px; font-weight: 700; text-decoration: none;">CAT Call Predictor</a>
+          ${((colA.examsAccepted || []).includes('XAT') || (colB.examsAccepted || []).includes('XAT')) ? `<a href="/tools/xat-percentile-calculator" style="padding: 9px 16px; background: #FFFFFF; color: #BE123C; border-radius: 8px; font-weight: 700; text-decoration: none;">XAT Percentile Calculator</a>` : ''}
         </div>
       </section>
 

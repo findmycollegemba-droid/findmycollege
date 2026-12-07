@@ -95,7 +95,7 @@ XLRI evaluates candidates exclusively through the **Xavier Aptitude Test ([XAT 2
 | **Male Non-Engineers** | 75.00 %ile | 75.00 %ile | 72.00 %ile | **93.00 %ile** |
 | **Female Non-Engineers** | 72.00 %ile | 72.00 %ile | 68.00 %ile | **88.00 %ile** |
 
-> **Critical XAT Insight:** The Decision Making (DM) section is unique to XAT and serves as an eliminator. Scoring 99 percentile overall with a 70 percentile in DM will disqualify an applicant from both BM and HRM shortlists.
+> **Critical XAT Insight:** The Decision Making (DM) section is unique to XAT and serves as an eliminator. Scoring 99 percentile overall with a 70 percentile in DM will disqualify an applicant from both BM and HRM shortlists. Check your sectional and overall XLRI eligibility instantly with our **[XAT Percentile Calculator 2027](/tools/xat-percentile-calculator)** or read our **[XAT Score & Response Sheet Guide](/blog/xat-score-calculator-2027-response-sheet-percentile-predictor)**.
 
 ---
 

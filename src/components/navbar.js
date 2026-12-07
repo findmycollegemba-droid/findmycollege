@@ -132,8 +132,8 @@ export function renderNavbar(activePage = 'home', activeSub = null) {
                 <a href="/tools/xat-percentile-calculator" class="dropdown-item" data-route="tools" data-sub="xat">
                   <span class="dropdown-icon">🎯</span>
                   <div>
-                    <div class="dropdown-title">XAT Calculator</div>
-                    <div class="dropdown-desc">Negative marking & XLRI cutoffs</div>
+                    <div class="dropdown-title">XAT Percentile &amp; Score Calculator</div>
+                    <div class="dropdown-desc">Response sheet, −0.10 skip audit &amp; XLRI cutoffs</div>
                   </div>
                 </a>
                 <a href="/tools/cmat-percentile-calculator" class="dropdown-item" data-route="tools" data-sub="cmat">
@@ -287,7 +287,7 @@ export function renderNavbar(activePage = 'home', activeSub = null) {
               <span>📊 CAT Score Calculator &amp; Predictor</span>
             </a>
             <a href="/tools/xat-percentile-calculator" class="mobile-nav-subitem" data-route="tools" data-sub="xat">
-              <span>🎯 XAT Score & Cutoff Predictor</span>
+              <span>🎯 XAT Percentile &amp; Score Calculator</span>
             </a>
             <a href="/mock-test" class="mobile-nav-subitem" data-route="mock-test">
               <span>📝 Free CBT Mock Tests</span>
