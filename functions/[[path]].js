@@ -38,6 +38,7 @@
 const EXACT_REDIRECTS = {
   // Duplicate / alias college slugs
   '/colleges/imi-delhi': '/colleges/imi-new-delhi',
+  '/colleges/iift-new-delhi': '/colleges/iift-delhi',
   '/colleges/sjmsom-iit-bombay': '/colleges/iit-bombay-sjmsom',
   '/colleges/k-j-somaiya-mumbai': '/colleges/kj-somaiya-mumbai',
   '/colleges/city': '/colleges',
