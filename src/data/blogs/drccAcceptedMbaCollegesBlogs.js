@@ -835,5 +835,103 @@ Both Chandigarh University (Mohali) and Chitkara University (Rajpura) are statut
 #### Does LM Thapar School of Management accept DRCC?
 Yes. LM Thapar School of Management is a constituent unit of Thapar Institute of Engineering & Technology (Deemed to be University, NAAC A+, NIRF #44 Management), making it eligible for up to ₹4 Lakhs at 0% interest under BSCCS.
 `
+  },
+
+  // ============================================================
+  // BLOG 9: DRCC ACCEPTED MBA COLLEGES IN AHMEDABAD
+  // ============================================================
+  {
+    id: 'drcc-accepted-mba-colleges-ahmedabad-2027',
+    title: 'DRCC Accepted MBA Colleges in Ahmedabad 2027: Full List, Fees & Loan Rules',
+    primaryKeyword: 'drcc accepted mba colleges in ahmedabad',
+    category: 'B-School Guide',
+    categoryKey: 'guide',
+    readTime: '9 min read',
+    readMinutes: 9,
+    date: 'Dec 23, 2026',
+    timestamp: 1798007400000,
+    author: 'Karan Malhotra',
+    authorRole: 'ROI & Financial Aid Editor • MBA Finance Specialist',
+    authorBio: 'Analyzes education loan frameworks, state student credit card schemes, and 5-year MBA ROI across India.',
+    summary: 'Complete 2027 guide to DRCC accepted MBA colleges in Ahmedabad & Gandhinagar under the ₹4 Lakh 0%-interest Bihar Student Credit Card scheme, covering BK School, IIM-A, Nirma, MICA & PDEU.',
+    featured: false,
+    badge: 'DRCC Bihar Guide • Ahmedabad',
+    views: '9.4k',
+    likes: 342,
+    tags: [
+      'drcc accepted mba colleges in ahmedabad',
+      'bihar student credit card mba ahmedabad',
+      'bsccs mba colleges gujarat ahmedabad',
+      'bk school of business management drcc loan',
+      'nirma university mica pdeu bsccs',
+      'low fees mba ahmedabad bihar students'
+    ],
+    keyTakeaways: [
+      'Under the Bihar Student Credit Card Scheme (BSCCS) via DRCC, Bihar domicile students can avail up to ₹4 Lakhs at 0% interest for approved regular MBA and PGDM programs in Ahmedabad and Gandhinagar.',
+      'B.K. School of Professional and Management Studies (Gujarat University, NAAC A+) offers a full-time MBA around ₹0.75–₹1.20 Lakhs total fee—100% covered inside the ₹4 Lakh DRCC limit.',
+      'NIRF-ranked and NAAC A+/NBA institutions in the Ahmedabad–Gandhinagar belt—including IIM Ahmedabad, Nirma University (IMNU), MICA Ahmedabad, and PDEU Gandhinagar—use the ₹4L DRCC sanction as a zero-interest base layer.',
+      'Always verify whether the institute is listed under Ahmedabad or Gandhinagar district on 7nishchay-yuvaupmission.bihar.gov.in before paying seat-booking fees.'
+    ],
+    content: `
+### Why Bihar MBA Aspirants Target Ahmedabad Through DRCC
+
+Ahmedabad—paired with the adjoining Gandhinagar institutional corridor—is Western India's premier commercial, pharmaceutical, and entrepreneurial education hub. Home to India's #1 management institute (IIM Ahmedabad) alongside strong NAAC A+ and NIRF-ranked universities, the city offers Bihar students from Patna, Gaya, Muzaffarpur, and Bhagalpur a high-growth corporate ecosystem with significantly lower living costs than Mumbai.
+
+Through the **Bihar Student Credit Card Scheme (BSCCS)** administered at your district's **DRCC**, eligible Bihar students can secure up to **₹4,00,000 at 0% interest**, repayable over up to **120 monthly installments (10 years)** after the post-course moratorium. For public university departments in Ahmedabad, ₹4 Lakhs covers the entire two-year tuition and hostel budget; for private and autonomous campuses, it eliminates high-interest borrowing on the first ₹4 Lakhs of fees.
+
+> "Ahmedabad's strength for DRCC students lies in its extremes: B.K. School of Professional and Management Studies gives you a sub-₹1.5 Lakh public MBA fully funded by BSCCS, while Nirma, MICA, and IIM-A let you stack ₹4 Lakhs at 0% interest under your primary education loan."
+
+### How DRCC Approves MBA & PGDM Colleges in Ahmedabad
+
+To qualify on the BSCCS portal (**7nishchay-yuvaupmission.bihar.gov.in**), an out-of-state institution in Gujarat must meet strict statutory criteria:
+
+- **Institutes of National Importance (INIs) & Central/State Public Universities:** IIM Ahmedabad and Gujarat University (B.K. School) qualify automatically through statutory recognition.
+- **NAAC A / A+ / A++ Universities:** Private and state universities in the Ahmedabad–Gandhinagar belt—such as Nirma University, Ahmedabad University, and Pandit Deendayal Energy University (PDEU)—satisfy the NAAC Grade A or above requirement.
+- **NIRF Top-100 & NBA-Accredited PGDM Institutes:** Autonomous AICTE-approved PGDM campuses like MICA Ahmedabad and Shanti Business School rely on NIRF rankings, NBA accreditation, or AIU equivalence.
+- **Full-Time Regular Format Only:** Distance, online, and weekend executive MBAs are ineligible for DRCC funding.
+
+### Tier 1: Ahmedabad MBA Colleges Where ₹4 Lakh DRCC Covers 100% of Tuition
+
+If you want to graduate from Ahmedabad with zero supplementary bank loan, target these accredited public and high-ROI institutions whose two-year tuition sits inside the ₹4 Lakh BSCCS cap:
+
+| College Name | Campus Location | Accreditation / Status | 2-Yr Total Fees | Avg CTC | Accepted Exams & Cutoff |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **B.K. School of Professional & Mgmt Studies** | Navrangpura, Ahmedabad | State Univ (Gujarat Univ), NAAC A+ | **₹0.75 – ₹1.20 Lakhs** | ₹6.50 LPA | CMAT (90+ %ile) |
+| **K.S. School of Business Management** | Navrangpura, Ahmedabad | State Univ (Gujarat Univ), NAAC A+ | **₹1.10 Lakhs** | ₹5.50 LPA | CMAT / ACPC |
+| **L.J. Institute of Management Studies** | Sarkhej, Ahmedabad | State Private Univ (LJ Univ), AICTE | **₹2.60 Lakhs** | ₹5.20 LPA | CMAT (70+ %ile) |
+
+At B.K. School and K.S. School (Gujarat University), your ₹4 Lakh DRCC sanction comfortably absorbs tuition, exam fees, and hostel/mess expenses, making them standout picks on the **[Low-Fees MBA Explorer](/colleges/low-fees-mba)**.
+
+### Tier 2: Top NIRF, NBA & NAAC A+ Ahmedabad–Gandhinagar B-Schools Accepting DRCC
+
+For flagship national brands where total fees exceed ₹4 Lakhs, Bihar students pair the **₹4 Lakh 0%-interest DRCC disbursement** with a **Vidyalakshmi / PSU bank education loan** or merit scholarships:
+
+| B-School Name | Location | NIRF Rank / Accreditation | 2-Yr Total Fees | Net Fee After ₹4L DRCC | Avg CTC |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **[IIM Ahmedabad](/colleges/iim-ahmedabad)** | Vastrapur, Ahmedabad | NIRF #1, INI, EQUIS | ₹26.50 Lakhs | ₹22.50 Lakhs | ₹36.98 LPA |
+| **MICA Ahmedabad** | Shela, Ahmedabad | NIRF #32, AICTE, AIU, NBA | ₹23.00 Lakhs | ₹19.00 Lakhs | ₹20.09 LPA |
+| **Institute of Management, Nirma University (IMNU)** | SG Highway, Ahmedabad | NIRF #55, NAAC A+, NBA | ₹12.50 Lakhs | ₹8.50 Lakhs | ₹12.20 LPA |
+| **Amrut Mody School of Management (Ahmedabad Univ)** | Navrangpura, Ahmedabad | NAAC A, UGC Approved | ₹11.50 Lakhs | ₹7.50 Lakhs | ₹8.50 LPA |
+| **PDEU School of Management** | Raisan, Gandhinagar | NIRF #89, NAAC A++, UGC | ₹10.40 Lakhs | ₹6.40 Lakhs | ₹8.80 LPA |
+| **Adani Institute of Infrastructure Management** | Shantigram, Ahmedabad | AICTE, AIU Approved | ₹9.50 Lakhs | ₹5.50 Lakhs | ₹7.50 LPA |
+
+### Step-by-Step DRCC Strategy for Ahmedabad MBA Aspirants
+
+1. **Check District Listing (Ahmedabad vs. Gandhinagar):** Institutes like **PDEU** sit in **Gandhinagar** district, while **IIM-A, Nirma, MICA, and B.K. School** sit in **Ahmedabad**. Select the exact district on **7nishchay-yuvaupmission.bihar.gov.in** when searching for your college code.
+2. **Target CMAT for Gujarat ACPC Counselling:** Public and state-affiliated seats at B.K. School and Gujarat University colleges are filled via **CMAT** through the Gujarat ACPC portal—keep your CMAT scorecard and domicile documents ready.
+3. **Request Official Fee Structure & Bonafide:** Ensure the institute's admission office issues a signed fee schedule on official letterhead with the institute's bank account details for smooth DRCC verification.
+4. **Compare Western & National Hubs:** Still weighing Ahmedabad against Pune or Mumbai? Read our **[Pune DRCC MBA Guide](/blog/drcc-accepted-mba-colleges-pune-2027)** or **[Mumbai DRCC MBA Guide](/blog/drcc-accepted-mba-colleges-mumbai-2027)**, and explore extra funding on our **[Scholarships Page](/scholarships)**.
+
+### Frequently Asked Questions: DRCC in Ahmedabad
+
+#### Is B.K. School of Professional and Management Studies (Gujarat University) covered under DRCC?
+Yes. Gujarat University is a NAAC A+ state public university, making B.K. School eligible for BSCCS. With two-year fees around ₹0.75–₹1.20 Lakhs, the ₹4 Lakh DRCC limit covers 100% of tuition and living costs.
+
+#### Can I use the Bihar Student Credit Card for Nirma University or MICA Ahmedabad?
+Yes. Nirma University holds NAAC A+ and NIRF Management ranking, and MICA Ahmedabad is an NIRF-ranked, AICTE/NBA-approved institute. Both qualify for the ₹4 Lakh 0%-interest DRCC base layer.
+
+#### What if my Ahmedabad college fee is ₹12 Lakhs?
+DRCC sanctions up to ₹4 Lakhs at 0% interest. For the remaining ₹8 Lakhs, you can take a supplementary education loan from a PSU bank (SBI, Bank of Baroda, PNB) using your admission letter and DRCC sanction as supporting documentation.
+`
   }
 ];
