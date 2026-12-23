@@ -8,7 +8,7 @@
 export const CAT_2026_RESULT_BLOG = [
   {
     id: 'cat-2026-result-date-scorecard-download-iimcat',
-    title: 'CAT 2026 Result: Scorecard Download Link, Release Date, Cutoffs & Next Steps',
+    title: 'CAT 2026 Result Out: Scorecard Download Link at iimcat.ac.in, Cutoffs & Next Steps',
     primaryKeyword: 'cat 2026 result',
     category: 'CAT Strategy',
     categoryKey: 'cat',
@@ -19,9 +19,9 @@ export const CAT_2026_RESULT_BLOG = [
     author: 'Rohit Sharma',
     authorRole: 'Senior MBA Admissions Analyst • 12+ Yrs CAT Analytics',
     authorBio: 'Admissions statistician specializing in CAT slot equating models, IIM composite score algorithms, and GD-PI conversion roadmaps across all 21 IIMs and top PGDM business schools.',
-    summary: 'Everything you need to know about the CAT 2026 result: expected release date, step-by-step scorecard download guide at iimcat.ac.in, normalization rules, expected IIM cutoffs, and post-result admission steps.',
+    summary: 'CAT 2026 result is officially out! Download your CAT 2026 scorecard at iimcat.ac.in, check normalized scores, expected IIM cutoffs, and next steps for GD-PI-WAT.',
     featured: true,
-    badge: 'CAT 2026 Result',
+    badge: 'CAT 2026 Result Out',
     views: '28.4k',
     likes: 1120,
     tags: [
@@ -34,20 +34,17 @@ export const CAT_2026_RESULT_BLOG = [
       'cat 2026 final answer key'
     ],
     keyTakeaways: [
-      'CAT 2026 was conducted by IIM Indore on November 29, 2026, with the final answer key released on December 18, 2026.',
-      'As per the official CAT 2026 information bulletin, results are tentatively scheduled for the first week of January 2027, though past trends indicate a possible late-December release.',
+      'CAT 2026 Result is officially OUT! IIM Indore declared the results on December 23, 2026, following the December 18 final answer key release.',
       'Candidates can download their CAT 2026 scorecard exclusively from iimcat.ac.in using their CAT User ID and Password.',
       'The scorecard displays section-wise scaled scores and percentiles (VARC, DILR, QA) alongside the overall scaled score and percentile.',
       'Shortlisting for IIMs (including CAP IIMs) and top non-IIMs begins immediately after result declaration—start GD-PI-WAT preparation and track open MBA deadlines.'
     ],
     content: `
-### CAT 2026 Result: Latest Status & Expected Release Date
+### CAT 2026 Result Out: Scorecard Link Live at iimcat.ac.in
 
-With **IIM Indore** having released the **CAT 2026 Final Answer Key on December 18, 2026** (following the December 8–10 objection window), all eyes are now on the **CAT 2026 Result** declaration.
+**IIM Indore** has officially declared the **CAT 2026 Result** on **December 23, 2026**! Candidates who appeared for the exam on November 29, 2026 can now log in to **iimcat.ac.in** to download their official **CAT 2026 Scorecard** containing section-wise scaled scores and percentiles.
 
-According to the official CAT 2026 information bulletin, the **CAT 2026 scorecard** is tentatively expected by the **first week of January 2027**. However, looking at previous years' timelines, IIMs frequently declare the result in **late December**, shortly after publishing the final answer key.
-
-> ⚡ **Check Your Expected Calls Now:** While waiting for the official scorecard, use our **[CAT 2026 Score Calculator & College Predictor](/tools/cat-college-predictor)** to estimate your slot-normalized percentile and shortlist target IIMs and Tier-1 B-schools.
+> ⚡ **Check Your IIM & B-School Calls Now:** Got your percentile? Use our **[CAT 2026 College Predictor](/tools/cat-college-predictor)** to shortlist target IIMs, IITs, and Tier-1 PGDM colleges based on your actual CAT 2026 score.
 
 ---
 
@@ -59,13 +56,13 @@ According to the official CAT 2026 information bulletin, the **CAT 2026 scorecar
 | **Response Sheet & Provisional Answer Key** | December 3, 2026 |
 | **Objection Window** | December 8 – December 10, 2026 |
 | **Final Answer Key Release** | December 18, 2026 |
-| **CAT 2026 Result Declaration** | Late December 2026 / First Week of January 2027 (Tentative) |
+| **CAT 2026 Result Declaration** | **December 23, 2026 (Out Now)** |
 
 ---
 
 ### How to Download CAT 2026 Scorecard at iimcat.ac.in
 
-Once IIM Indore activates the result link, follow these steps to download your **CAT 2026 scorecard**:
+The result link is now active. Follow these steps to download your **CAT 2026 scorecard**:
 
 1. Visit the official CAT website: **iimcat.ac.in**.
 2. Click on the **"CAT 2026 Score Card Login"** link on the homepage.
