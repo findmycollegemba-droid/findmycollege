@@ -8,6 +8,7 @@
  * 4. Regional Master Guides (Jaipur & Dehradun City Series)
  */
 
+import { CAT_2026_RESULT_BLOG } from './blogs/cat2026ResultBlog.js';
 import { CAT_2026_SCORE_VS_PERCENTILE_SLOT_WISE_BLOG } from './blogs/cat2026ScoreVsPercentileSlotWiseBlog.js';
 import { CAT_2026_NORMALIZATION_PROCESS_BLOG } from './blogs/cat2026NormalizationProcessBlog.js';
 import { MBA_FORMS_OPEN_AFTER_CAT_2026_BLOG } from './blogs/mbaFormsOpenAfterCat2026Blog.js';
@@ -33,6 +34,7 @@ import { TRENDING_2027_BLOGS } from './blogs/trending2027Blogs.js';
 
 export const BLOGS_DATA = [
   // Live Dec 2026 / 2027 Trending Exam Updates & Cutoffs
+  ...CAT_2026_RESULT_BLOG,
   ...TRENDING_2027_BLOGS,
 
   // Flagship CAT 2026 Score vs Percentile Slot Wise Analysis (Slot 1, 2 & 3)
