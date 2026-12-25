@@ -78,7 +78,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "accepted_exams": [],
     "usp": [
       "Located in Delhi (Delhi NCR) with strong corporate connectivity",
-      "Placement track record with average package of ₹8.73 LPA and highest offers up to ₹17.3 LPA",
+      "Placement track record with average package of ₹11.15 LPA and highest offers up to ₹17.3 LPA",
       "Industry-focused specializations in Marketing, Finance, HR & Digital Marketing",
       "AIU Approved recognized management curriculum"
     ],
@@ -91,7 +91,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Digital Marketing",
-    "why_join": "NDIM in Delhi offers PGDM with ₹14 Lakh total fee and ₹8.73 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "NDIM in Delhi offers PGDM starting at ₹14 Lakh total fee and ₹11.15 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "DSB (Delhi School of Business)",
@@ -127,7 +127,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Operations & Analytics",
-    "why_join": "DSB (Delhi School of Business) in Delhi offers PGDM with ₹12.5 Lakh total fee and ₹9.4 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "DSB (Delhi School of Business) in Delhi offers PGDM starting at ₹12.5 Lakh total fee and ₹9.4 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "FOSTIIMA",
@@ -163,7 +163,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, HR & Analytics (IIM Alumni Mentored)",
-    "why_join": "FOSTIIMA in Delhi offers PGDM with ₹11.95 Lakh total fee and ₹11.2 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "FOSTIIMA in Delhi offers PGDM starting at ₹11.95 Lakh total fee and ₹11.2 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "FIIB",
@@ -199,7 +199,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Operations & Business Analytics",
-    "why_join": "FIIB in Delhi offers PGDM with ₹13.5 Lakh total fee and ₹9 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "FIIB in Delhi offers PGDM starting at ₹13.5 Lakh total fee and ₹9 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "MABS",
@@ -235,7 +235,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Analytics & Consulting",
-    "why_join": "MABS in Delhi offers PGDM with ₹8.9 Lakh total fee and ₹8.05 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "MABS in Delhi offers PGDM starting at ₹8.9 Lakh total fee and ₹8.05 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Apeejay School of Management",
@@ -271,7 +271,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Apeejay School of Management in Delhi offers PGDM with ₹10.5 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Apeejay School of Management in Delhi offers PGDM starting at ₹12.5 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "MERI",
@@ -317,7 +317,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, IT & International Business",
-    "why_join": "MERI in Delhi offers MBA / PGDM with ₹4.95 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "MERI in Delhi offers Normal MBA / MBA + PGPM / PGDM starting at ₹4.11 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IILM Lodhi Road",
@@ -353,7 +353,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Entrepreneurship & Business Analytics",
-    "why_join": "IILM Lodhi Road in Delhi offers PGDM with ₹12.9 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IILM Lodhi Road in Delhi offers PGDM starting at ₹14 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jaipuria School of Business",
@@ -389,7 +389,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
-    "why_join": "Jaipuria School of Business in Ghaziabad offers PGDM with ₹9.2 Lakh total fee and ₹8.61 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jaipuria School of Business in Ghaziabad offers PGDM starting at ₹9.2 Lakh total fee and ₹8.61 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jaipuria School of Management Ghaziabad",
@@ -425,7 +425,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
-    "why_join": "Jaipuria Institute of Management Ghaziabad in Ghaziabad offers MBA with ₹9.2 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jaipuria School of Management Ghaziabad in Ghaziabad offers MBA starting at ₹5.25 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "I.T.S Ghaziabad",
@@ -466,7 +466,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "I.T.S Ghaziabad in Ghaziabad offers MBA / PGDM with ₹3 Lakh total fee and ₹8.3 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "I.T.S Ghaziabad in Ghaziabad offers MBA / PGDM starting at ₹2 Lakh total fee and ₹8.3 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jaipuria Institute of Management Noida",
@@ -502,7 +502,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
-    "why_join": "Jaipuria Institute of Management Noida in Noida offers PGDM with ₹16.5 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jaipuria Institute of Management Noida in Noida offers PGDM starting at ₹16.5 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Asian Business School (ABS) Noida",
@@ -538,7 +538,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "Asian Business School (ABS) Noida in Noida offers PGDM with ₹9.55 Lakh total fee and ₹8.03 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Asian Business School (ABS) Noida in Noida offers PGDM Pro starting at ₹9.9 Lakh total fee and ₹8.03 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Hierank Business School",
@@ -574,7 +574,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "Hierank Business School in Noida offers MBA with ₹3.98 Lakh total fee and ₹4.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Hierank Business School in Noida offers MBA starting at ₹3.98 Lakh total fee and ₹4.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "GL Bajaj",
@@ -610,7 +610,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, IT & Business Analytics",
-    "why_join": "GL Bajaj in Greater Noida offers PGDM with ₹7.95 Lakh total fee and ₹10.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "GL Bajaj in Greater Noida offers PGDM starting at ₹7.95 Lakh total fee and ₹10.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "GNIOT",
@@ -651,7 +651,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "GNIOT in Greater Noida offers MBA / PGDM with ₹4.95 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "GNIOT in Greater Noida offers MBA / PGDM starting at ₹4.95 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Accurate Institute of Management",
@@ -692,7 +692,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "Accurate Institute of Management in Greater Noida offers MBA / PGDM with ₹3 Lakh total fee and ₹7.8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Accurate Institute of Management in Greater Noida offers MBA / PGDM starting at ₹3 Lakh total fee and ₹7.8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IBI Greater Noida",
@@ -728,7 +728,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "IBI Greater Noida in Greater Noida offers PGDM with ₹12.9 Lakh total fee and ₹12 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IBI Greater Noida in Greater Noida offers PGDM starting at ₹10.95 Lakh total fee and ₹12 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "NIET",
@@ -764,7 +764,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "NIET in Greater Noida offers PGDM with ₹7.38 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "NIET in Greater Noida offers PGDM starting at ₹7.38 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Bennett University",
@@ -800,7 +800,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Business Analytics, Finance, Marketing & Media Management",
-    "why_join": "Bennett University in Greater Noida offers MBA with ₹15.7 Lakh total fee and ₹7.57 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Bennett University in Greater Noida offers MBA starting at ₹12 Lakh total fee and ₹7.57 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IILM Greater Noida",
@@ -836,7 +836,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Entrepreneurship & Business Analytics",
-    "why_join": "IILM Greater Noida in Greater Noida offers MBA with ₹12.4 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IILM Greater Noida in Greater Noida offers MBA starting at ₹12.4 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Lloyd Business School",
@@ -877,7 +877,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Supply Chain Management, HR, BFSI & Business Analytics",
-    "why_join": "Lloyd Business School in Greater Noida offers MBA / PGDM with ₹4 Lakh total fee and ₹7.22 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Lloyd Business School in Greater Noida offers MBA / PGDM starting at ₹4 Lakh total fee and ₹7.22 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "SOIL Gurgaon",
@@ -918,7 +918,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Business Design, HR Leadership & Marketing",
-    "why_join": "SOIL Gurgaon in Gurugram offers PGDM / PGPM with ₹17.2 Lakh total fee and ₹11.83 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "SOIL Gurgaon in Gurugram offers PGDM / PGPM starting at ₹17.2 Lakh total fee and ₹11.83 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "BML Munjal University",
@@ -954,7 +954,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "BML Munjal University in Gurugram offers MBA with ₹15.1 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "BML Munjal University in Gurugram offers MBA starting at ₹15.1 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IILM Gurgaon",
@@ -990,7 +990,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Entrepreneurship & Business Analytics",
-    "why_join": "IILM Gurgaon in Gurugram offers MBA with ₹12.9 Lakh total fee and ₹7.46 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IILM Gurgaon in Gurugram offers MBA starting at ₹12.9 Lakh total fee and ₹7.46 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IBMR Gurgaon",
@@ -1031,7 +1031,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "IBMR Gurgaon in Gurugram offers MBA / PGDM with ₹6.6 Lakh total fee and ₹9 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IBMR Gurgaon in Gurugram offers MBA + PGDM / PGDM 4.0 starting at ₹6.6 Lakh total fee and ₹9 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ISBS Gurgaon",
@@ -1067,7 +1067,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "ISBS Gurgaon in Gurugram offers MBA with ₹4.95 Lakh total fee and ₹6.35 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ISBS Gurgaon in Gurugram offers MBA starting at ₹4.95 Lakh total fee and ₹6.35 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "JKBS Gurgaon",
@@ -1103,7 +1103,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Fintech, Business Intelligence, Marketing & Finance",
-    "why_join": "JKBS Gurgaon in Gurugram offers PGDM with ₹9.13 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "JKBS Gurgaon in Gurugram offers PGDM starting at ₹9.13 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Gurgaon",
@@ -1139,7 +1139,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Gurgaon in Gurugram offers MBA with ₹7.5 Lakh total fee and ₹5.8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Gurgaon in Gurugram offers MBA starting at ₹11.64 Lakh total fee and ₹5.8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Manav Rachna",
@@ -1175,7 +1175,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Analytics",
-    "why_join": "Manav Rachna in Faridabad offers MBA with ₹5.5 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Manav Rachna in Faridabad offers MBA starting at ₹5.5 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Doon Business School",
@@ -1211,7 +1211,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Business Analytics, International Business, Finance & Marketing",
-    "why_join": "Doon Business School in Dehradun offers MBA with ₹9.6 Lakh total fee and ₹8.7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Doon Business School in Dehradun offers MBA starting at ₹9.6 Lakh total fee and ₹8.7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "UPES Dehradun",
@@ -1247,7 +1247,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Energy & Power, Logistics & Supply Chain, Finance & Analytics",
-    "why_join": "UPES Dehradun in Dehradun offers MBA with ₹16.5 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "UPES Dehradun in Dehradun offers MBA starting at ₹16.5 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "RIT Roorkee",
@@ -1288,7 +1288,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Operations",
-    "why_join": "RIT Roorkee in Roorkee offers MBA with ₹3.5 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "RIT Roorkee in Roorkee offers MBA ++ / MBA Global starting at ₹3.5 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Quantum University Roorkee",
@@ -1324,7 +1324,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Supply Chain",
-    "why_join": "Quantum University Roorkee in Roorkee offers MBA with ₹4.3 Lakh total fee and ₹6 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Quantum University Roorkee in Roorkee offers MBA starting at ₹4.3 Lakh total fee and ₹6 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Chandigarh University, Mohali",
@@ -1360,7 +1360,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Fintech & AI, Applied Finance, Marketing & Global Business",
-    "why_join": "Chandigarh University in Chandigarh / Punjab offers MBA with ₹5.38 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Chandigarh University, Mohali in Chandigarh / Punjab offers MBA starting at ₹7.2 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Lovely Professional University (LPU)",
@@ -1396,7 +1396,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Business Analytics, Financial Markets, Marketing & HR",
-    "why_join": "Lovely Professional University (LPU) in Chandigarh / Punjab offers MBA with ₹8.8 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Lovely Professional University (LPU) in Chandigarh / Punjab offers MBA starting at ₹8.8 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Mohali",
@@ -1432,7 +1432,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Mohali in Chandigarh / Punjab offers MBA with ₹9.02 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Mohali in Chandigarh / Punjab offers MBA starting at ₹9.02 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Poornima GCEC",
@@ -1468,7 +1468,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Entrepreneurship, Marketing, Finance & Business Analytics",
-    "why_join": "Poornima GCEC in Jaipur offers MBA with ₹6.2 Lakh total fee and ₹10 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Poornima GCEC in Jaipur offers MBA starting at ₹6.2 Lakh total fee and ₹10 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "JECRC University",
@@ -1504,7 +1504,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Data Analytics",
-    "why_join": "JECRC University in Jaipur offers MBA with ₹4.5 Lakh total fee and ₹6.45 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "JECRC University in Jaipur offers MBA starting at ₹4.5 Lakh total fee and ₹6.45 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Poddar Group of Institutions",
@@ -1550,7 +1550,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Operations",
-    "why_join": "Poddar Group of Institutions in Jaipur offers MBA / PGDM with ₹2.85 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Poddar Group of Institutions in Jaipur offers MBA / PGDM / PGDM Global starting at ₹3.4 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jagannath University Jaipur",
@@ -1586,7 +1586,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Banking",
-    "why_join": "Jagannath University Jaipur in Jaipur offers MBA with ₹3.98 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jagannath University Jaipur in Jaipur offers MBA starting at ₹3.98 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "FMS-IRM Jaipur",
@@ -1622,7 +1622,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Rural Management, Marketing, Finance & Agri-Business",
-    "why_join": "FMS-IRM Jaipur in Jaipur offers PGDM with ₹8.5 Lakh total fee and ₹7.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "FMS-IRM Jaipur in Jaipur offers PGDM starting at ₹8.5 Lakh total fee and ₹7.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IILM Jaipur",
@@ -1658,7 +1658,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Entrepreneurship & Business Analytics",
-    "why_join": "IILM Jaipur in Jaipur offers PGDM with ₹6.6 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IILM Jaipur in Jaipur offers PGDM starting at ₹6.6 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Jaipur",
@@ -1694,7 +1694,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Jaipur in Jaipur offers MBA with ₹7.7 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Jaipur in Jaipur offers MBA starting at ₹8.92 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jaipuria Institute of Management Jaipur",
@@ -1730,7 +1730,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
-    "why_join": "Jaipuria Institute of Management Jaipur in Jaipur offers PGDM with ₹14.75 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jaipuria Institute of Management Jaipur in Jaipur offers PGDM starting at ₹14.75 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IIBS Bengaluru",
@@ -1771,7 +1771,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Business Analytics, Finance, Marketing & Entrepreneurship",
-    "why_join": "IIBS Bengaluru in Bengaluru offers MBA / PGDM with ₹9.5 Lakh total fee and ₹11.2 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IIBS Bengaluru in Bengaluru offers MBA / PGDM starting at ₹9.5 Lakh total fee and ₹11.2 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "RCM Bengaluru",
@@ -1807,7 +1807,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Global Immersion",
-    "why_join": "RCM Bengaluru in Bengaluru offers PGDM with ₹8.8 Lakh total fee and ₹8.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "RCM Bengaluru in Bengaluru offers PGDM starting at ₹8.8 Lakh total fee and ₹8.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "GIBS Business School",
@@ -1858,7 +1858,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Innovation & Entrepreneurship, Marketing, Finance & Analytics",
-    "why_join": "GIBS Business School in Bengaluru offers MBA / PGDM with ₹11.6 Lakh total fee and ₹8.4 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "GIBS Business School in Bengaluru offers PGDM with International Study Tour (AICTE Approved) + PGPIRE + CPMP / PGDM (AICTE Approved) + PGPIRE + CPMP / MBA (Bangalore University Approved) + PGPIRE + CPMP / MBA with International Study Tour (Bangalore University Approved) + PGPIRE + CPMP starting at ₹11.6 Lakh total fee and ₹8.4 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ISME Bengaluru",
@@ -1894,7 +1894,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & HR",
-    "why_join": "ISME Bengaluru in Bengaluru offers PGDM with ₹11.25 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ISME Bengaluru in Bengaluru offers PGDM starting at ₹11.25 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Alliance University",
@@ -1930,7 +1930,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Operations",
-    "why_join": "Alliance University in Bengaluru offers MBA with ₹15 Lakh total fee and ₹7.8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Alliance University in Bengaluru offers MBA starting at ₹16 Lakh total fee and ₹7.8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Bengaluru",
@@ -1966,7 +1966,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Bengaluru in Bengaluru offers MBA with ₹11 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Bengaluru in Bengaluru offers MBA starting at ₹11.52 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "UBS Mumbai",
@@ -2002,7 +2002,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "AI-Integrated Management, Finance, Marketing & Global Business",
-    "why_join": "UBS Mumbai in Mumbai offers MBA with ₹11.08 Lakh total fee and ₹9 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "UBS Mumbai in Mumbai offers MBA starting at ₹11.08 Lakh total fee and ₹9 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ITM Business School",
@@ -2038,7 +2038,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & FinTech",
-    "why_join": "ITM Business School in Mumbai offers MBA with ₹11.95 Lakh total fee and ₹8.65 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ITM Business School in Mumbai offers MBA starting at ₹11.95 Lakh total fee and ₹8.65 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ATLAS SkillTech University",
@@ -2074,7 +2074,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Entrepreneurship, Design Thinking, Marketing & Finance",
-    "why_join": "ATLAS SkillTech University in Mumbai offers MBA with ₹12 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ATLAS SkillTech University in Mumbai offers MBA starting at ₹12 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "JS Kothari",
@@ -2110,7 +2110,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, HR & Operations",
-    "why_join": "JS Kothari in Mumbai offers PGDM with ₹7 Lakh total fee and ₹6.15 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "JS Kothari in Mumbai offers PGDM starting at ₹7 Lakh total fee and ₹6.15 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Mumbai",
@@ -2146,7 +2146,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Mumbai in Mumbai offers MBA with ₹16 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Mumbai in Mumbai offers MBA starting at ₹16 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ISMS Pune",
@@ -2198,7 +2198,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "International Business, Marketing, Finance & AI Analytics",
-    "why_join": "ISMS Pune in Pune offers MBA / PGDM / Global MBA with ₹7 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ISMS Pune in Pune offers MBA PGP / PGDM with International Tour / PGDM with UK Immersion Program / Global MBA starting at ₹7.5 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "RIIM Pune",
@@ -2265,7 +2265,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & International Exposure",
-    "why_join": "RIIM Pune in Pune offers MBA / PGDM / Global MBA with ₹7.2 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "RIIM Pune in Pune offers PGDM – IBEP (Dubai) / PGDM + SAP (The RIIM-CXO Programme) / PGDM + Wealth Management (The RIIM-CXO Programme) / PGDM + Agri-Business Management (ABM) / PGDM + Pharmaceutical Management (Pharma) / Global MBA – Dubai (UAE) / Global MBA – University of South Wales (UK) starting at ₹7.43 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Lexicon MILE",
@@ -2306,7 +2306,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Global MBA",
-    "why_join": "Lexicon MILE in Pune offers PGDM / Global MBA with ₹6.95 Lakh total fee and ₹8.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Lexicon MILE in Pune offers PGDM / Global MBA starting at ₹6.95 Lakh total fee and ₹8.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Dr. D. Y. Patil B-School",
@@ -2342,7 +2342,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Healthcare/Pharma Management",
-    "why_join": "DY Patil Pune in Pune offers PGDM / MBA with ₹6.9 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Dr. D. Y. Patil B-School in Pune offers PGDM starting at ₹8.7 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IIEBM Pune",
@@ -2378,7 +2378,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Supply Chain & Business Analytics",
-    "why_join": "IIEBM Pune in Pune offers PGDM with ₹9 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IIEBM Pune in Pune offers PGDM starting at ₹11.9 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ASM IBMR Pune",
@@ -2419,7 +2419,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Digital Marketing & Business Analytics",
-    "why_join": "ASM IBMR Pune in Pune offers MBA / PGDM with ₹5.1 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ASM IBMR Pune in Pune offers MBA / PGDM starting at ₹4 Lakh total fee and ₹7.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "AKEMI Pune",
@@ -2460,7 +2460,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Business Leadership",
-    "why_join": "AKEMI Pune in Pune offers MBA with ₹3 Lakh total fee and ₹4.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "AKEMI Pune in Pune offers MBA Plus / MBA C2C starting at ₹4.11 Lakh total fee and ₹4.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "ASM IIBR Pune",
@@ -2501,7 +2501,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Digital Marketing & Business Analytics",
-    "why_join": "ASM IIBR Pune in Pune offers MBA / PGDM with ₹4.8 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "ASM IIBR Pune in Pune offers MBA / PGDM starting at ₹4.5 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Sai Balaji Group (IIMS & SBIIMS)",
@@ -2557,7 +2557,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Operations",
-    "why_join": "Sai Balaji Group (IIMS & SBIIMS) in Pune offers MBA / PGDM with ₹5.55 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Sai Balaji Group (IIMS & SBIIMS) in Pune offers PGDM (AIU MBA Equivalence) / PGDM (AICTE Approved) / PGDM – Agri-Business Management (ABM) / MBA – SBIIMS / MBA – HRD (SBIIMS) starting at ₹4.5 Lakh total fee and ₹6.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Mulshi Institute of Business Management (MIBM)",
@@ -2593,7 +2593,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & Operations",
-    "why_join": "Mulshi Institute of Business Management (MIBM) in Pune offers PGDM with ₹10.6 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Mulshi Institute of Business Management (MIBM) in Pune offers PGDM (Dual Specialization) - Flagship Full-Time Program (120 Seats) starting at ₹10.6 Lakh total fee and ₹8.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Dnyaan Prasad Global University (DPGU)",
@@ -2629,7 +2629,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Fintech, Agribusiness, Pharma & General Management",
-    "why_join": "Dnyaan Prasad Global University (DPGU) in Pune offers MBA with ₹6.9 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Dnyaan Prasad Global University (DPGU) in Pune offers MBA starting at ₹6.9 Lakh total fee and ₹8 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Gwalior",
@@ -2665,7 +2665,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Gwalior in Gwalior offers MBA with ₹7.5 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Gwalior in Gwalior offers MBA starting at ₹7.5 Lakh total fee and ₹5.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Lucknow",
@@ -2701,7 +2701,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Lucknow in Lucknow offers MBA with ₹10.92 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Lucknow in Lucknow offers MBA starting at ₹10.92 Lakh total fee and ₹7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "IILM Lucknow",
@@ -2737,7 +2737,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Finance, Marketing, Entrepreneurship & Business Analytics",
-    "why_join": "IILM Lucknow in Lucknow offers PGDM with ₹6.6 Lakh total fee and ₹6.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "IILM Lucknow in Lucknow offers PGDM starting at ₹6.6 Lakh total fee and ₹6.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jaipuria Institute of Management Lucknow",
@@ -2773,7 +2773,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
-    "why_join": "Jaipuria Institute of Management Lucknow in Lucknow offers PGDM with ₹15.25 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jaipuria Institute of Management Lucknow in Lucknow offers PGDM starting at ₹15.25 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Amity University Raipur",
@@ -2809,7 +2809,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, HR & International Business",
-    "why_join": "Amity University Raipur in Raipur offers MBA with ₹5.32 Lakh total fee and ₹4.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Amity University Raipur in Raipur offers MBA starting at ₹6.12 Lakh total fee and ₹4.5 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Jaipuria Institute of Management Indore",
@@ -2845,7 +2845,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
-    "why_join": "Jaipuria Institute of Management Indore in Indore offers PGDM with ₹13.5 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Jaipuria Institute of Management Indore in Indore offers PGDM starting at ₹13.5 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
     "name": "Chandigarh University, Unnao",
@@ -2868,7 +2868,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "accepted_exams": [],
     "usp": [
       "Located in Unnao (Uttar Pradesh) with modern university campus",
-      "Industry-aligned MBA curriculum with corporate mentorship",
+      "Placement track record with average package of strong corporate placements and highest offers top corporate offers",
       "Specializations in Fintech & AI, Applied Finance, Marketing & Global Business"
     ],
     "approvals": "",
@@ -2880,6 +2880,6 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "logo": "",
     "image": "",
     "famous_for": "Fintech & AI, Applied Finance, Marketing & Global Business",
-    "why_join": "Chandigarh University, Unnao in Unnao offers MBA with ₹6.26 Lakh total fee, backed by industry-aligned curriculum and corporate mentorship."
+    "why_join": "Chandigarh University, Unnao in Unnao offers MBA starting at ₹6.26 Lakh total fee and strong corporate placements average placement, backed by industry-aligned curriculum and corporate mentorship."
   }
 ];
