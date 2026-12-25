@@ -48,6 +48,7 @@ export function renderFooter() {
           <h4 class="footer-heading">Top Colleges & Hubs</h4>
           <ul class="footer-links-list">
             <li><a href="/colleges" data-route="colleges">All Verified Colleges (680+)</a></li>
+            <li><a href="/direct-mba-admission-2027" data-route="direct-mba-admission-2027">Direct Admission 2027</a></li>
             <li><a href="/colleges/mba" data-route="colleges" data-sub="type=mba">Top MBA Degree Colleges</a></li>
             <li><a href="/colleges/pgdm" data-route="colleges" data-sub="type=pgdm">Top PGDM Autonomous Colleges</a></li>
             <li><a href="/aiu-approved-campuses" data-route="aiu-approved-campuses">AIU Approved Campuses (9 Hubs)</a></li>

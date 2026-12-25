@@ -345,6 +345,8 @@ async function handleRouteChange() {
     page = 'terms';
   } else if (pathname === '/privacy' || pathname === '/privacy-policy') {
     page = 'privacy';
+  } else if (pathname === '/direct-mba-admission-2027') {
+    page = 'direct-mba-admission-2027';
   } else if (pathname === '/scholarships' || pathname === '/scholarship') {
     page = 'scholarships';
     sub = null;
@@ -509,6 +511,20 @@ async function handleRouteChange() {
       break;
     }
 
+    case 'direct-mba-admission-2027': {
+      const [{ renderDirectAdmission2027Page }, { initDirectAdmission2027Interactions }] = await Promise.all([
+        import('./pages/directAdmission2027.js'),
+        import('./pages/directAdmission2027Interactions.js')
+      ]);
+      mainEl.innerHTML = renderDirectAdmission2027Page();
+      initDirectAdmission2027Interactions();
+      updatePageSEO({
+        title: 'Direct MBA / PGDM Admission 2027 | Fees, Eligibility, Placements & Coupons',
+        description: 'Explore Direct MBA and PGDM Admission 2027 across Delhi NCR, Pune, Bengaluru, Jaipur & more. Filter by fee, accepted exams, and apply online with counselling.',
+        canonical: 'https://findmybschool.com/direct-mba-admission-2027'
+      });
+      break;
+    }
     case 'scholarships': {
       const scholarshipsMod = await import('./pages/scholarships.js');
       mainEl.innerHTML = scholarshipsMod.renderScholarshipsPage(sub);

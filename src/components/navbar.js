@@ -39,6 +39,13 @@ export function renderNavbar(activePage = 'home', activeSub = null) {
                     <div class="dropdown-desc">Verified fees, placements & cutoffs</div>
                   </div>
                 </a>
+                <a href="/direct-mba-admission-2027" class="dropdown-item" data-route="direct-mba-admission-2027">
+                  <span class="dropdown-icon">⚡</span>
+                  <div>
+                    <div class="dropdown-title">Direct Admission 2027</div>
+                    <div class="dropdown-desc">Apply directly with fee &amp; ROI filters</div>
+                  </div>
+                </a>
                 <a href="/colleges/mba" class="dropdown-item" data-route="colleges" data-sub="type=mba">
                   <span class="dropdown-icon">🎓</span>
                   <div>

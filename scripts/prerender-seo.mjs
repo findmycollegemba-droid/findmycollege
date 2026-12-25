@@ -3388,6 +3388,56 @@ for (const col of COLLEGES_DATA) {
 // ==========================================
 const collegesById = new Map(COLLEGES_DATA.map(c => [c.id, c]));
 
+// Hub: /direct-mba-admission-2027
+{
+  const { DIRECT_ADMISSION_COLLEGES, DIRECT_ADMISSION_FAQS } = await import('../src/data/directAdmission2027Data.js');
+  const da27BodyHtml = `
+    <main class="main-content" style="max-width:1200px;margin:0 auto;padding:32px 20px;">
+      <h1>Direct MBA / PGDM Admission 2027</h1>
+      <p>Compare verified MBA &amp; PGDM colleges by city, total course fee, accepted exams, and placement records for the 2027 intake.</p>
+      <section>
+        <h2>Participating Colleges</h2>
+        <ul>
+          ${DIRECT_ADMISSION_COLLEGES.map(c => `<li><strong>${c.name}</strong> — ${c.city} | Fee: ${c.total_fee ? `₹${c.total_fee} Lakh` : 'Contact counsellor'} | Avg Package: ${c.average_package ? `₹${c.average_package} LPA` : 'Contact counsellor'}</li>`).join('')}
+        </ul>
+      </section>
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        ${DIRECT_ADMISSION_FAQS.map(f => `<div><h3>${f.question}</h3><p>${f.answer}</p></div>`).join('')}
+      </section>
+    </main>
+  `;
+  writeStaticRoute('/direct-mba-admission-2027', generatePageHtml({
+    title: 'Direct MBA / PGDM Admission 2027 | Fees, Eligibility, Placements & Coupons',
+    description: 'Explore Direct MBA and PGDM Admission 2027 across Delhi NCR, Pune, Bengaluru, Jaipur & more. Filter by fee, accepted exams, and apply online with counselling.',
+    canonical: `${BASE_URL}/direct-mba-admission-2027`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        baseWebSiteSchema,
+        baseOrgSchema,
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${BASE_URL}/direct-mba-admission-2027#breadcrumb`,
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Direct MBA / PGDM Admission 2027', 'item': `${BASE_URL}/direct-mba-admission-2027` }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          'mainEntity': DIRECT_ADMISSION_FAQS.map(f => ({
+            '@type': 'Question',
+            'name': f.question,
+            'acceptedAnswer': { '@type': 'Answer', 'text': f.answer }
+          }))
+        }
+      ]
+    }
+  }, da27BodyHtml));
+  count++;
+}
+
 // Hub: /admissions-2027
 writeStaticRoute('/admissions-2027', generatePageHtml({
   title: 'MBA Admissions 2027-29: Dates, Cutoffs & Colleges',

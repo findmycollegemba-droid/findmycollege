@@ -87,6 +87,7 @@ addMain(`${BASE_URL}/programs/specializations`, 'weekly', '0.85', TODAY);
 addMain(`${BASE_URL}/programs/roi`, 'weekly', '0.85', TODAY);
 addMain(`${BASE_URL}/programs/online-executive-mba`, 'weekly', '0.85', TODAY);
 addMain(`${BASE_URL}/admissions-2027`, 'daily', '0.95', TODAY);
+addMain(`${BASE_URL}/direct-mba-admission-2027`, 'daily', '0.95', TODAY);
 addMain(`${BASE_URL}/cat-percentile-vs-colleges`, 'daily', '0.95', TODAY);
 addMain(`${BASE_URL}/colleges/low-fees-mba`, 'weekly', '0.9', TODAY);
 addMain(`${BASE_URL}/colleges/low-percentile`, 'weekly', '0.9', TODAY);
