@@ -347,7 +347,7 @@ export function initDirectAdmission2027Interactions() {
 
     const programText =
       Array.isArray(c.programs) && c.programs.length > 0
-        ? c.programs.map((p) => `${p.name} (${formatFee(p.total_fee)})`).join(' • ')
+        ? c.programs.map((p) => `${p.name} (${p.fee_display || formatFee(p.total_fee)})`).join(' • ')
         : 'Contact counsellor';
 
     const minFee = getMinFee(c);
@@ -510,7 +510,7 @@ export function initDirectAdmission2027Interactions() {
           <thead><tr><th>Program</th><th>Total Fee</th></tr></thead>
           <tbody>
             ${college.programs
-              .map((p) => `<tr><td>${p.name}</td><td><strong>${formatFee(p.total_fee)}</strong></td></tr>`)
+              .map((p) => `<tr><td>${p.name}</td><td><strong>${p.fee_display || formatFee(p.total_fee)}</strong></td></tr>`)
               .join('')}
           </tbody>
         </table>

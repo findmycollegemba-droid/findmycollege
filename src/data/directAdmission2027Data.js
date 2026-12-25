@@ -71,7 +71,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     ],
     "total_fee": 14,
     "application_fee": 1000,
-    "average_package": 8.73,
+    "average_package": 11.15,
     "highest_package": 17.3,
     "placement_year": "2025-26",
     "eligibility": "",
@@ -246,10 +246,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 10.5
+        "total_fee": 12.5
       }
     ],
-    "total_fee": 10.5,
+    "total_fee": 12.5,
     "application_fee": null,
     "average_package": 8.5,
     "highest_package": 20.14,
@@ -280,17 +280,22 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Delhi",
     "programs": [
       {
-        "name": "MBA",
+        "name": "Normal MBA",
         "type": "MBA",
-        "total_fee": 4.95
+        "total_fee": 4.11
+      },
+      {
+        "name": "MBA + PGPM",
+        "type": "MBA",
+        "total_fee": 5.95
       },
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 4.95
+        "total_fee": 8.1
       }
     ],
-    "total_fee": 4.95,
+    "total_fee": 4.11,
     "application_fee": null,
     "average_package": 7.5,
     "highest_package": 14.56,
@@ -323,10 +328,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 12.9
+        "total_fee": 14
       }
     ],
-    "total_fee": 12.9,
+    "total_fee": 14,
     "application_fee": 1100,
     "average_package": 8.5,
     "highest_package": 20,
@@ -387,7 +392,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "why_join": "Jaipuria School of Business in Ghaziabad offers PGDM with ₹9.2 Lakh total fee and ₹8.61 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
-    "name": "Jaipuria Institute of Management Ghaziabad",
+    "name": "Jaipuria School of Management Ghaziabad",
     "slug": "jaipuria-ghz",
     "region": "Delhi NCR",
     "city": "Ghaziabad",
@@ -395,10 +400,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 9.2
+        "total_fee": 5.25
       }
     ],
-    "total_fee": 9.2,
+    "total_fee": 5.25,
     "application_fee": null,
     "average_package": 6.5,
     "highest_package": 17.5,
@@ -431,15 +436,15 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 3
+        "total_fee": 2
       },
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 3
+        "total_fee": 6.9
       }
     ],
-    "total_fee": 3,
+    "total_fee": 2,
     "application_fee": null,
     "average_package": 8.3,
     "highest_package": 30.86,
@@ -506,12 +511,12 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Noida",
     "programs": [
       {
-        "name": "PGDM",
+        "name": "PGDM Pro",
         "type": "PGDM",
-        "total_fee": 9.55
+        "total_fee": 9.9
       }
     ],
-    "total_fee": 9.55,
+    "total_fee": 9.9,
     "application_fee": null,
     "average_package": 8.03,
     "highest_package": 36.64,
@@ -621,7 +626,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 4.95
+        "total_fee": 8.55
       }
     ],
     "total_fee": 4.95,
@@ -662,7 +667,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 3
+        "total_fee": 6.95
       }
     ],
     "total_fee": 3,
@@ -698,10 +703,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 12.9
+        "total_fee": 10.95
       }
     ],
-    "total_fee": 12.9,
+    "total_fee": 10.95,
     "application_fee": 1200,
     "average_package": 12,
     "highest_package": 19,
@@ -770,10 +775,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 15.7
+        "total_fee": 12
       }
     ],
-    "total_fee": 15.7,
+    "total_fee": 12,
     "application_fee": null,
     "average_package": 7.57,
     "highest_package": 25,
@@ -847,7 +852,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 4
+        "total_fee": 8.5
       }
     ],
     "total_fee": 4,
@@ -994,14 +999,14 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Gurugram",
     "programs": [
       {
-        "name": "MBA",
+        "name": "MBA + PGDM",
         "type": "MBA",
         "total_fee": 6.6
       },
       {
-        "name": "PGDM",
+        "name": "PGDM 4.0",
         "type": "PGDM",
-        "total_fee": 6.6
+        "total_fee": 8.4
       }
     ],
     "total_fee": 6.6,
@@ -1109,10 +1114,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 7.5
+        "total_fee": 11.64
       }
     ],
-    "total_fee": 7.5,
+    "total_fee": 11.64,
     "application_fee": null,
     "average_package": 5.8,
     "highest_package": 22.4,
@@ -1209,42 +1214,6 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "why_join": "Doon Business School in Dehradun offers MBA with ₹9.6 Lakh total fee and ₹8.7 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
-    "name": "Graphic Era University",
-    "slug": "graphic-era-university",
-    "region": "Dehradun",
-    "city": "Dehradun",
-    "programs": [
-      {
-        "name": "MBA",
-        "type": "MBA",
-        "total_fee": 4.5
-      }
-    ],
-    "total_fee": 4.5,
-    "application_fee": null,
-    "average_package": 7.25,
-    "highest_package": 15.4,
-    "placement_year": "2025-26",
-    "eligibility": "",
-    "accepted_exams": [],
-    "usp": [
-      "Located in Dehradun with strong corporate connectivity",
-      "Placement track record with average package of ₹7.25 LPA and highest offers up to ₹15.4 LPA",
-      "Industry-focused specializations in AI & Data Science, Marketing, Finance & HR",
-      "Practical case-study pedagogy with live projects & internships"
-    ],
-    "approvals": "",
-    "apply_url": "",
-    "coupon_code": "",
-    "coupon_benefit": "",
-    "coupon_expiry": "",
-    "last_date": "",
-    "logo": "",
-    "image": "",
-    "famous_for": "AI & Data Science, Marketing, Finance & HR",
-    "why_join": "Graphic Era University in Dehradun offers MBA with ₹4.5 Lakh total fee and ₹7.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
-  },
-  {
     "name": "UPES Dehradun",
     "slug": "upes-dehradun",
     "region": "Dehradun",
@@ -1287,9 +1256,14 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Roorkee",
     "programs": [
       {
-        "name": "MBA",
+        "name": "MBA ++",
         "type": "MBA",
         "total_fee": 3.5
+      },
+      {
+        "name": "MBA Global",
+        "type": "MBA",
+        "total_fee": 5.2
       }
     ],
     "total_fee": 3.5,
@@ -1353,7 +1327,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "why_join": "Quantum University Roorkee in Roorkee offers MBA with ₹4.3 Lakh total fee and ₹6 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
-    "name": "Chandigarh University",
+    "name": "Chandigarh University, Mohali",
     "slug": "chandigarh-university",
     "region": "Chandigarh & Punjab",
     "city": "Chandigarh / Punjab",
@@ -1361,10 +1335,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 5.38
+        "total_fee": 7.2
       }
     ],
-    "total_fee": 5.38,
+    "total_fee": 7.2,
     "application_fee": null,
     "average_package": 6.5,
     "highest_package": 28,
@@ -1541,15 +1515,20 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 2.85
+        "total_fee": 3.4
       },
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 2.85
+        "total_fee": 5.7
+      },
+      {
+        "name": "PGDM Global",
+        "type": "PGDM",
+        "total_fee": 7.55
       }
     ],
-    "total_fee": 2.85,
+    "total_fee": 3.4,
     "application_fee": null,
     "average_package": 8.5,
     "highest_package": 24,
@@ -1690,10 +1669,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 7.7
+        "total_fee": 8.92
       }
     ],
-    "total_fee": 7.7,
+    "total_fee": 8.92,
     "application_fee": null,
     "average_package": 5.5,
     "highest_package": 12,
@@ -1837,14 +1816,24 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Bengaluru",
     "programs": [
       {
-        "name": "MBA",
+        "name": "PGDM with International Study Tour (AICTE Approved) + PGPIRE + CPMP",
+        "type": "PGDM",
+        "total_fee": 12.6
+      },
+      {
+        "name": "PGDM (AICTE Approved) + PGPIRE + CPMP",
+        "type": "PGDM",
+        "total_fee": 11.6
+      },
+      {
+        "name": "MBA (Bangalore University Approved) + PGPIRE + CPMP",
         "type": "MBA",
         "total_fee": 11.6
       },
       {
-        "name": "PGDM",
-        "type": "PGDM",
-        "total_fee": 11.6
+        "name": "MBA with International Study Tour (Bangalore University Approved) + PGPIRE + CPMP",
+        "type": "MBA",
+        "total_fee": 12.6
       }
     ],
     "total_fee": 11.6,
@@ -1916,10 +1905,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 15
+        "total_fee": 16
       }
     ],
-    "total_fee": 15,
+    "total_fee": 16,
     "application_fee": null,
     "average_package": 7.8,
     "highest_package": 36,
@@ -1952,10 +1941,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 11
+        "total_fee": 11.52
       }
     ],
-    "total_fee": 11,
+    "total_fee": 11.52,
     "application_fee": null,
     "average_package": 7,
     "highest_package": 23,
@@ -2166,22 +2155,28 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Pune",
     "programs": [
       {
-        "name": "MBA",
+        "name": "MBA PGP",
         "type": "MBA",
-        "total_fee": 7
+        "total_fee": 7.5
       },
       {
-        "name": "PGDM",
+        "name": "PGDM with International Tour",
         "type": "PGDM",
-        "total_fee": 7
+        "total_fee": 8.4
+      },
+      {
+        "name": "PGDM with UK Immersion Program",
+        "type": "PGDM",
+        "total_fee": 11.5
       },
       {
         "name": "Global MBA",
         "type": "MBA",
-        "total_fee": 7
+        "total_fee": 20,
+        "fee_display": "₹4,60,000 + £14,000"
       }
     ],
-    "total_fee": 7,
+    "total_fee": 7.5,
     "application_fee": null,
     "average_package": 7.5,
     "highest_package": 19,
@@ -2212,22 +2207,43 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Pune",
     "programs": [
       {
-        "name": "MBA",
-        "type": "MBA",
-        "total_fee": 7.2
-      },
-      {
-        "name": "PGDM",
+        "name": "PGDM – IBEP (Dubai)",
         "type": "PGDM",
-        "total_fee": 7.2
+        "total_fee": 8.96
       },
       {
-        "name": "Global MBA",
+        "name": "PGDM + SAP (The RIIM-CXO Programme)",
+        "type": "PGDM",
+        "total_fee": 11.66
+      },
+      {
+        "name": "PGDM + Wealth Management (The RIIM-CXO Programme)",
+        "type": "PGDM",
+        "total_fee": 9.95
+      },
+      {
+        "name": "PGDM + Agri-Business Management (ABM)",
+        "type": "PGDM",
+        "total_fee": 7.43
+      },
+      {
+        "name": "PGDM + Pharmaceutical Management (Pharma)",
+        "type": "PGDM",
+        "total_fee": 7.43
+      },
+      {
+        "name": "Global MBA – Dubai (UAE)",
         "type": "MBA",
-        "total_fee": 7.2
+        "total_fee": 19,
+        "fee_display": "AED 86,500"
+      },
+      {
+        "name": "Global MBA – University of South Wales (UK)",
+        "type": "MBA",
+        "total_fee": 14.5
       }
     ],
-    "total_fee": 7.2,
+    "total_fee": 7.43,
     "application_fee": null,
     "average_package": 7.5,
     "highest_package": 24,
@@ -2293,7 +2309,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "why_join": "Lexicon MILE in Pune offers PGDM / Global MBA with ₹6.95 Lakh total fee and ₹8.25 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
   },
   {
-    "name": "DY Patil Pune",
+    "name": "Dr. D. Y. Patil B-School",
     "slug": "dy-patil-pune",
     "region": "Pune",
     "city": "Pune",
@@ -2301,15 +2317,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 6.9
-      },
-      {
-        "name": "MBA",
-        "type": "MBA",
-        "total_fee": 6.9
+        "total_fee": 8.7
       }
     ],
-    "total_fee": 6.9,
+    "total_fee": 8.7,
     "application_fee": null,
     "average_package": 7.5,
     "highest_package": 21.5,
@@ -2342,10 +2353,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 9
+        "total_fee": 11.9
       }
     ],
-    "total_fee": 9,
+    "total_fee": 11.9,
     "application_fee": null,
     "average_package": 7.5,
     "highest_package": 30,
@@ -2378,15 +2389,15 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 5.1
+        "total_fee": 4
       },
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 5.1
+        "total_fee": 7.2
       }
     ],
-    "total_fee": 5.1,
+    "total_fee": 4,
     "application_fee": null,
     "average_package": 7.5,
     "highest_package": 24,
@@ -2417,12 +2428,17 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Pune",
     "programs": [
       {
-        "name": "MBA",
+        "name": "MBA Plus",
         "type": "MBA",
-        "total_fee": 3
+        "total_fee": 4.11
+      },
+      {
+        "name": "MBA C2C",
+        "type": "MBA",
+        "total_fee": 5.73
       }
     ],
-    "total_fee": 3,
+    "total_fee": 4.11,
     "application_fee": null,
     "average_package": 4.5,
     "highest_package": 18,
@@ -2455,15 +2471,15 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 4.8
+        "total_fee": 4.5
       },
       {
         "name": "PGDM",
         "type": "PGDM",
-        "total_fee": 4.8
+        "total_fee": 6.9
       }
     ],
-    "total_fee": 4.8,
+    "total_fee": 4.5,
     "application_fee": null,
     "average_package": 7,
     "highest_package": 24,
@@ -2494,17 +2510,32 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Pune",
     "programs": [
       {
-        "name": "MBA",
-        "type": "MBA",
-        "total_fee": 5.55
+        "name": "PGDM (AIU MBA Equivalence)",
+        "type": "PGDM",
+        "total_fee": 9
       },
       {
-        "name": "PGDM",
+        "name": "PGDM (AICTE Approved)",
         "type": "PGDM",
-        "total_fee": 5.55
+        "total_fee": 8.55
+      },
+      {
+        "name": "PGDM – Agri-Business Management (ABM)",
+        "type": "PGDM",
+        "total_fee": 7.56
+      },
+      {
+        "name": "MBA – SBIIMS",
+        "type": "MBA",
+        "total_fee": 6
+      },
+      {
+        "name": "MBA – HRD (SBIIMS)",
+        "type": "MBA",
+        "total_fee": 4.5
       }
     ],
-    "total_fee": 5.55,
+    "total_fee": 4.5,
     "application_fee": null,
     "average_package": 6.5,
     "highest_package": 26.1,
@@ -2535,7 +2566,7 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "city": "Pune",
     "programs": [
       {
-        "name": "PGDM",
+        "name": "PGDM (Dual Specialization) - Flagship Full-Time Program (120 Seats)",
         "type": "PGDM",
         "total_fee": 10.6
       }
@@ -2753,10 +2784,10 @@ export const DIRECT_ADMISSION_COLLEGES = [
       {
         "name": "MBA",
         "type": "MBA",
-        "total_fee": 5.32
+        "total_fee": 6.12
       }
     ],
-    "total_fee": 5.32,
+    "total_fee": 6.12,
     "application_fee": null,
     "average_package": 4.5,
     "highest_package": 12,
@@ -2815,5 +2846,40 @@ export const DIRECT_ADMISSION_COLLEGES = [
     "image": "",
     "famous_for": "Marketing, Finance, Business Analytics & Operations",
     "why_join": "Jaipuria Institute of Management Indore in Indore offers PGDM with ₹13.5 Lakh total fee and ₹11.08 LPA average placement, backed by industry-aligned curriculum and corporate mentorship."
+  },
+  {
+    "name": "Chandigarh University, Unnao",
+    "slug": "chandigarh-university-unnao",
+    "region": "Other",
+    "city": "Unnao",
+    "programs": [
+      {
+        "name": "MBA",
+        "type": "MBA",
+        "total_fee": 6.26
+      }
+    ],
+    "total_fee": 6.26,
+    "application_fee": null,
+    "average_package": null,
+    "highest_package": null,
+    "placement_year": "",
+    "eligibility": "",
+    "accepted_exams": [],
+    "usp": [
+      "Located in Unnao (Uttar Pradesh) with modern university campus",
+      "Industry-aligned MBA curriculum with corporate mentorship",
+      "Specializations in Fintech & AI, Applied Finance, Marketing & Global Business"
+    ],
+    "approvals": "",
+    "apply_url": "",
+    "coupon_code": "",
+    "coupon_benefit": "",
+    "coupon_expiry": "",
+    "last_date": "",
+    "logo": "",
+    "image": "",
+    "famous_for": "Fintech & AI, Applied Finance, Marketing & Global Business",
+    "why_join": "Chandigarh University, Unnao in Unnao offers MBA with ₹6.26 Lakh total fee, backed by industry-aligned curriculum and corporate mentorship."
   }
 ];
