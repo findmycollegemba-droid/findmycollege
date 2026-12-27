@@ -322,14 +322,11 @@ async function handleRouteChange() {
     sub = null;
   } else if (pathname === '/contact') {
     page = 'contact';
-  } else if (pathname === '/mock-test/mat' || pathname === '/mock-test/mat-2026' || pathname === '/free-mock-test/mat' || pathname === '/free-mock-test/mat-2026') {
-    window.history.replaceState(null, '', '/mock-test/dec-mat-mock-test-free');
-    pathname = '/mock-test/dec-mat-mock-test-free';
+  } else if (pathname === '/mock-test/dec-mat-mock-test-free' || pathname === '/mock-test/mat' || pathname === '/mock-test/mat-2026' || pathname === '/free-mock-test/mat' || pathname === '/free-mock-test/mat-2026' || pathname === '/dec-mat-mock-test-free') {
+    window.history.replaceState(null, '', '/mock-test/feb-mat-mock-test-free');
+    pathname = '/mock-test/feb-mat-mock-test-free';
     page = 'mock-test';
-    sub = 'dec-mat-mock-test-free';
-  } else if (pathname === '/dec-mat-mock-test-free') {
-    page = 'mock-test';
-    sub = 'dec-mat-mock-test-free';
+    sub = 'feb-mat-mock-test-free';
   } else if (pathname.startsWith('/mock-test/')) {
     page = 'mock-test';
     sub = decodeURIComponent(pathname.replace('/mock-test/', '').trim());

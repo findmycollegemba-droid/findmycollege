@@ -368,15 +368,16 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
       }
 
       if (specificTest) {
-        if (specificTest.id === 'dec-mat-mock-test-free' || sub === 'dec-mat-mock-test-free' || sub === 'mat' || sub === 'mat-2026' || sub === 'dec-mat') {
-          meta.title = 'Dec MAT Mock Test Free 2026 (Official Pattern CBT) | FMBS';
-          meta.description = 'Attempt 100% Free Dec MAT 2026 Mock Test with official AIMA 5-section CBT pattern, real timers, 800 composite scaled score & top 600+ B-school cutoff predictor.';
-          meta.canonical = `${BASE_URL}/mock-test/dec-mat-mock-test-free`;
+        if (specificTest.id === 'feb-mat-mock-test-free' || sub === 'feb-mat-mock-test-free' || sub === 'dec-mat-mock-test-free' || sub === 'mat' || sub === 'mat-2026' || sub === 'mat-2027' || sub === 'dec-mat' || sub === 'feb-mat') {
+          meta.title = 'Feb MAT Mock Test 2027 Free | CBT Practice | FMBS';
+          meta.description = 'Take a free Feb MAT 2027 mock test: 150 questions, 5 sections, 120 minutes and a real timer. Practise the CBT pattern before exam day.';
+          meta.canonical = `${BASE_URL}/mock-test/feb-mat-mock-test-free`;
+          meta.robots = 'index, follow, max-image-preview:large';
           meta.mockTestData = specificTest;
           meta.breadcrumbs = [
             { name: 'Home', url: `${BASE_URL}/` },
             { name: 'Free Mock Tests', url: `${BASE_URL}/mock-test` },
-            { name: 'Dec MAT Mock Test Free', url: meta.canonical }
+            { name: 'Feb MAT Mock Test 2027 Free', url: meta.canonical }
           ];
         } else {
           const shortT = specificTest.title.length > 42 ? specificTest.title.replace(/\s*\([^)]*\)/, '') : specificTest.title;
@@ -392,7 +393,7 @@ export async function updatePageSEO(page = 'home', sub = null, params = null) {
         }
       } else {
         meta.title = 'Free MBA Mock Tests 2026-27: CAT, XAT, MAT & SNAP | FMBS';
-        meta.description = 'Attempt 100% Free All-India MBA Mock Tests for CAT, XAT, Dec MAT, SNAP, NMAT & CMAT with TCS iON simulated interface, on-screen calculator, and instant score reports on FMBS.';
+        meta.description = 'Attempt 100% Free All-India MBA Mock Tests for CAT, XAT, Feb MAT, SNAP, NMAT & CMAT with TCS iON simulated interface, on-screen calculator, and instant score reports on FMBS.';
         meta.canonical = `${BASE_URL}/mock-test`;
         meta.breadcrumbs = [
           { name: 'Home', url: `${BASE_URL}/` },
@@ -1359,41 +1360,41 @@ function updateSchemaLD(meta) {
         'educationalLevel': 'Postgraduate Management Admissions'
       });
 
-      if (test.id === 'dec-mat-mock-test-free') {
+      if (test.id === 'feb-mat-mock-test-free') {
         graph.push({
           '@type': 'FAQPage',
           '@id': `${meta.canonical}#faq`,
           'mainEntity': [
             {
               '@type': 'Question',
-              'name': 'Is the Dec MAT Mock Test completely free of cost?',
+              'name': 'Is this mock test free?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Yes, 100% free. FindMyBSchool offers full-length CBT mock tests for Dec MAT with zero hidden fees, instant percentile analysis, scaled composite score out of 800, and verified step-by-step explanations.'
+                'text': 'Yes. FindMyBSchool offers this full-length Feb MAT 2027 CBT mock test completely free of cost.'
               }
             },
             {
               '@type': 'Question',
-              'name': 'What is the latest exam pattern and duration for Dec MAT 2026?',
+              'name': 'How many questions are there?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Under the latest AIMA MAT pattern, the exam consists of 150 questions in 120 minutes across 5 sections (Language, Reasoning, Math, Data Analysis, and Indian & Global Environment).'
+                'text': 'There are 150 questions in 120 minutes across five sections: Language Comprehension, Intelligence & Critical Reasoning, Mathematical Skills, Data Analysis & Sufficiency, and Indian & Global Environment.'
               }
             },
             {
               '@type': 'Question',
-              'name': 'How is the composite score out of 800 calculated in MAT?',
+              'name': 'Is there negative marking?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Raw scores in the first 4 sections are converted to scaled scores between 0 and 100, which are combined into a composite score ranging from 200 to 800. Indian & Global Environment is evaluated separately.'
+                'text': 'Yes, 0.25 marks per wrong answer.'
               }
             },
             {
               '@type': 'Question',
-              'name': 'Which top colleges accept MAT December scores?',
+              'name': 'When is Feb MAT 2027?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Over 600 colleges accept MAT December scores including PUMBA Pune, SIMSREE/JBIMS MMS via CAP All-India seats, BIMTECH Greater Noida, XIME, Christ University, JIMS Rohini, Alliance, and Jaipuria.'
+                'text': 'Tentatively March 2027. Check mat.aima.in for the latest schedule.'
               }
             }
           ]
@@ -1410,7 +1411,7 @@ function updateSchemaLD(meta) {
             'name': 'Which free MBA mock tests are available on FindMyBSchool?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'FindMyBSchool offers 100% free full-length simulated mock tests for CAT 2026 (68 questions), XAT 2027 (95 questions), NMAT by GMAC (108 questions), SNAP (60 questions), CMAT (100 questions), and Dec MAT 2026 (150 questions) with TCS iON interface and instant percentile reports.'
+              'text': 'FindMyBSchool offers 100% free full-length simulated mock tests for CAT 2026 (68 questions), XAT 2027 (95 questions), NMAT by GMAC (108 questions), SNAP (60 questions), CMAT (100 questions), and Feb MAT 2027 (150 questions) with TCS iON interface and instant percentile reports.'
             }
           },
           {

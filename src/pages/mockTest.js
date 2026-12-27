@@ -50,20 +50,23 @@ let currentExamState = {
  * Main render function for Free Mock Test page
  */
 export function renderMockTestPage(subRoute = null) {
-  // If subRoute corresponds to an exam id (e.g. 'cat-2026', 'dec-mat-mock-test-free'), pre-select it
+  // If subRoute corresponds to an exam id (e.g. 'cat-2026', 'feb-mat-mock-test-free'), pre-select it
   const selectedTest = subRoute ? getMockTestById(subRoute) : null;
-  const isDecMat = selectedTest && (
-    selectedTest.id === 'dec-mat-mock-test-free' ||
-    selectedTest.slug === 'dec-mat-mock-test-free' ||
+  const isFebMat = selectedTest && (
+    selectedTest.id === 'feb-mat-mock-test-free' ||
+    selectedTest.slug === 'feb-mat-mock-test-free' ||
     selectedTest.aliases?.includes(subRoute) ||
+    subRoute === 'feb-mat-mock-test-free' ||
     subRoute === 'dec-mat-mock-test-free' ||
     subRoute === 'mat' ||
     subRoute === 'mat-2026' ||
-    subRoute === 'dec-mat'
+    subRoute === 'mat-2027' ||
+    subRoute === 'dec-mat' ||
+    subRoute === 'feb-mat'
   );
 
-  const mainViewHtml = isDecMat 
-    ? renderDecMatLandingPage(selectedTest)
+  const mainViewHtml = isFebMat 
+    ? renderFebMatLandingPage(selectedTest)
     : (selectedTest ? renderMockTestDetailHeader(selectedTest) : renderMockTestHub());
 
   return `
@@ -300,9 +303,9 @@ function renderExamCard(test) {
 }
 
 /**
- * Dedicated, conversion-focused landing page for Dec MAT Mock Test Free
+ * Dedicated, conversion-focused landing page for Feb MAT Mock Test 2027 Free
  */
-function renderDecMatLandingPage(test) {
+function renderFebMatLandingPage(test) {
   return `
     <div class="mock-hub-container mat-landing-container">
       <!-- Breadcrumb -->
@@ -311,14 +314,14 @@ function renderDecMatLandingPage(test) {
         <span class="bc-sep">/</span>
         <a href="/mock-test" class="back-link">Free Mock Tests</a>
         <span class="bc-sep">/</span>
-        <span class="bc-current">Dec MAT Mock Test Free</span>
+        <span class="bc-current">Feb MAT Mock Test 2027 Free</span>
       </nav>
 
       <!-- Hero Section -->
       <section class="mat-landing-hero">
         <div class="card-badge-row mb-2" style="justify-content: flex-start; gap: 10px; flex-wrap: wrap;">
           <span class="exam-badge-pill" style="background: rgba(37, 99, 235, 0.12); color: #2563eb; font-weight: 800;">
-            ⚡ AIMA Dec 2026 Session • Official Pattern
+            ⚡ AIMA Feb 2027 Session • CBT Pattern
           </span>
           <span class="free-badge" style="background: #10b981; font-weight: 900;">
             100% FREE ALL-INDIA CBT
@@ -326,13 +329,13 @@ function renderDecMatLandingPage(test) {
         </div>
 
         <h1 class="mat-hero-title">
-          Dec MAT Mock Test Free
+          Feb MAT Mock Test 2027: Free CBT Practice Test
         </h1>
         <p class="mat-hero-tagline">
-          Official AIMA Pattern CBT Simulation • 150 Questions • 120 Minutes • Scaled Composite Score out of 800
+          AIMA Pattern CBT Simulation • 150 Questions • 120 Minutes • Scaled Composite Score out of 800
         </p>
         <p class="mat-hero-subtitle">
-          Experience the authentic AIMA MAT December 2026 examination environment. Full-length practice covering all 5 sections — Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, Data Analysis &amp; Sufficiency, and Indian &amp; Global Environment. Get instant composite scaled score out of 800, All-India percentile rank, and cutoff predictions for 600+ top MBA/PGDM colleges.
+          Practise for the February 2027 MAT session with this free mock test. It has 150 questions across five sections, a 120-minute timer and negative marking.
         </p>
 
         <!-- Live Trust Metrics Ribbon -->
@@ -381,7 +384,7 @@ function renderDecMatLandingPage(test) {
         <!-- Hero Actions -->
         <div class="mat-hero-actions">
           <button type="button" class="btn-start-mock large" data-exam-id="${test.id}">
-            <span>Start Dec MAT Free Mock Test</span>
+            <span>Start Feb MAT Free Mock Test</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
           </button>
           <a href="#matPattern" class="btn-mat-outline">
@@ -402,8 +405,8 @@ function renderDecMatLandingPage(test) {
       <!-- Exam Key Specs Grid -->
       <section class="mat-specs-section" id="matPattern">
         <div class="section-header-compact">
-          <h2 class="section-title-sm">Dec MAT 2026 Examination Highlights</h2>
-          <span class="section-subtitle-sm">Comprehensive overview of the latest AIMA MAT December examination structure</span>
+          <h2 class="section-title-sm">Start the Free Feb MAT Mock Test</h2>
+          <span class="section-subtitle-sm">Comprehensive overview of the AIMA MAT February 2027 examination structure</span>
         </div>
 
         <div class="mat-specs-grid">
@@ -448,8 +451,8 @@ function renderDecMatLandingPage(test) {
       <!-- Sectional Breakdown -->
       <section class="mat-sections-breakdown" id="matSections">
         <div class="section-header-compact">
-          <h2 class="section-title-sm">Dec MAT 5-Section Official Syllabus &amp; Pattern</h2>
-          <span class="section-subtitle-sm">Detailed structure of each section tested in the December MAT CBT paper</span>
+          <h2 class="section-title-sm">MAT Exam Pattern and Marking Scheme</h2>
+          <span class="section-subtitle-sm">Detailed structure of each section tested in the February 2027 MAT CBT paper</span>
         </div>
 
         <div class="mat-sections-cards">
@@ -555,20 +558,20 @@ function renderDecMatLandingPage(test) {
       <!-- Mid-Page CTA Ribbon -->
       <div class="mat-mid-cta">
         <div class="mid-cta-content">
-          <h3>Ready to test your December MAT preparation under real exam timing?</h3>
+          <h3>Ready to test your February 2027 MAT preparation under real exam timing?</h3>
           <p>Get your estimated scaled score out of 800 and All-India percentile rank in 120 minutes.</p>
         </div>
         <button type="button" class="btn-start-mock" data-exam-id="${test.id}">
-          <span>Take Dec MAT Mock Test Now</span>
+          <span>Take Feb MAT Mock Test Now</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
 
-      <!-- Top Colleges Accepting Dec MAT Scores -->
+      <!-- Top Colleges Accepting MAT Scores -->
       <section class="mat-colleges-section" id="matColleges">
         <div class="section-header-compact">
-          <h2 class="section-title-sm">Top MBA Colleges Accepting Dec MAT 2026 Scores &amp; Cutoffs</h2>
-          <span class="section-subtitle-sm">Explore leading management institutes accepting AIMA MAT December scores for admissions</span>
+          <h2 class="section-title-sm">MBA Colleges Accepting MAT Scores and Expected Cutoffs</h2>
+          <span class="section-subtitle-sm">Explore leading management institutes accepting AIMA MAT scores for admissions</span>
         </div>
 
         <div class="mat-colleges-table-wrapper">
@@ -672,11 +675,11 @@ function renderDecMatLandingPage(test) {
         </div>
       </section>
 
-      <!-- Dec MAT 2026 Key Dates Timeline -->
+      <!-- Feb MAT 2027 Key Dates Timeline -->
       <section class="mat-dates-section">
         <div class="section-header-compact">
-          <h2 class="section-title-sm">AIMA MAT December 2026 Important Exam Schedule</h2>
-          <span class="section-subtitle-sm">Key calendar milestones for Paper-Based (PBT) and Computer-Based (CBT) tests</span>
+          <h2 class="section-title-sm">Feb MAT 2027 Exam Dates and Registration</h2>
+          <span class="section-subtitle-sm">Tentative calendar milestones for Paper-Based (PBT) and Computer-Based (CBT) tests — verify at mat.aima.in</span>
         </div>
 
         <div class="mat-dates-grid">
@@ -749,7 +752,7 @@ function renderDecMatLandingPage(test) {
       <!-- Preparation Strategy Pillars -->
       <section class="mat-strategy-section">
         <div class="section-header-compact">
-          <h2 class="section-title-sm">Dec MAT Strategy: How to Score 95+ Percentile (700+ Score)</h2>
+          <h2 class="section-title-sm">How to Analyse Your Mock Score</h2>
           <span class="section-subtitle-sm">Expert time-management techniques and question-selection frameworks</span>
         </div>
 
@@ -780,68 +783,48 @@ function renderDecMatLandingPage(test) {
       <!-- Frequently Asked Questions (FAQ) Section -->
       <section class="mat-faq-section" id="matFaq">
         <div class="section-header-compact">
-          <h2 class="section-title-sm">Frequently Asked Questions: Dec MAT Mock Test Free</h2>
-          <span class="section-subtitle-sm">Answers to common queries about FindMyBSchool's Free Dec MAT CBT Mock Test</span>
+          <h2 class="section-title-sm">Feb MAT Mock Test FAQs</h2>
+          <span class="section-subtitle-sm">Answers to common queries about FindMyBSchool's Free Feb MAT 2027 CBT Mock Test</span>
         </div>
 
         <div class="mat-faq-accordion">
           <details class="mat-faq-item" open>
             <summary class="faq-question">
-              <span>Is this Dec MAT Mock Test completely free of cost?</span>
+              <span>Is this mock test free?</span>
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              <p>Yes, 100% free! FindMyBSchool offers full-length CBT mock tests for Dec MAT with zero hidden fees. You get the complete 150-question simulated test, instant All-India percentile analysis, scaled composite score out of 800, and step-by-step verified explanations.</p>
+              <p>Yes. FindMyBSchool offers this full-length Feb MAT 2027 CBT mock test completely free of cost.</p>
             </div>
           </details>
 
           <details class="mat-faq-item">
             <summary class="faq-question">
-              <span>What is the latest exam pattern and duration for Dec MAT 2026?</span>
+              <span>How many questions are there?</span>
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              <p>Under the latest AIMA MAT pattern, the examination consists of 150 multiple choice questions to be completed in 120 minutes (2 hours). The paper has 5 sections of 30 questions each: Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, Data Analysis &amp; Sufficiency, and Indian &amp; Global Environment.</p>
+              <p>150 questions in 120 minutes across five sections: Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, Data Analysis &amp; Sufficiency, and Indian &amp; Global Environment.</p>
             </div>
           </details>
 
           <details class="mat-faq-item">
             <summary class="faq-question">
-              <span>How is the composite score out of 800 calculated in MAT?</span>
+              <span>Is there negative marking?</span>
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              <p>AIMA converts your raw scores in the first 4 sections (Language, Reasoning, Math, and Data Analysis) into scaled scores between 0 and 100. These 4 scaled scores are combined into a composite score ranging from 199 to 801 (typically referred to as 200 to 800). Section 5 (Indian &amp; Global Environment) is scored separately and does not count towards the composite score.</p>
+              <p>Yes, 0.25 marks per wrong answer.</p>
             </div>
           </details>
 
           <details class="mat-faq-item">
             <summary class="faq-question">
-              <span>Which top colleges accept MAT December scores for admissions?</span>
+              <span>When is Feb MAT 2027?</span>
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              <p>Over 600 B-schools across India accept MAT December scores, including PUMBA Pune (95+ %ile), SIMSREE / JBIMS MMS (via MAH CET CAP All-India quota, 99.9+ %ile), BIMTECH Greater Noida (80-85+ %ile), XIME Bangalore (75-80+ %ile), Christ University Bangalore (70-75+ %ile), Alliance School of Business (70+ %ile), JIMS Rohini (75-80+ %ile), and Jaipuria Institute of Management (70-75+ %ile).</p>
-            </div>
-          </details>
-
-          <details class="mat-faq-item">
-            <summary class="faq-question">
-              <span>Can I choose between Full Length (120 Mins) and Quick Practice (30 Mins) modes?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              <p>Yes! When launching the mock test, you can select between <strong>Full Exam Mode</strong> (authentic 120-minute timed simulation) and <strong>Quick Practice Mode</strong> (curated 30-minute high-yield practice set) depending on your current preparation stage.</p>
-            </div>
-          </details>
-
-          <details class="mat-faq-item">
-            <summary class="faq-question">
-              <span>Will I get detailed solutions and explanations after submitting the test?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              <p>Immediately after submitting your test and verifying your candidate roll, you unlock full question-by-question solutions, alternative shortcut methods, verbal rationale, and comprehensive performance metrics broken down by accuracy, speed, and topic.</p>
+              <p>Tentatively March 2027. Check <a href="https://mat.aima.in" target="_blank" rel="noopener noreferrer">mat.aima.in</a> for the latest schedule.</p>
             </div>
           </details>
         </div>
@@ -850,8 +833,8 @@ function renderDecMatLandingPage(test) {
       <!-- Bottom High-Impact CTA Banner -->
       <section class="mat-bottom-cta-banner">
         <div class="cta-inner-box">
-          <div class="cta-badge">🎯 All-India Mock Series 2026</div>
-          <h2 class="cta-title">Begin Your Dec MAT Mock Test Free Now</h2>
+          <div class="cta-badge">🎯 All-India Mock Series 2027</div>
+          <h2 class="cta-title">Begin Your Feb MAT Mock Test Free Now</h2>
           <p class="cta-subtitle">
             Join thousands of MBA aspirants testing their speed, accuracy, and All-India percentile benchmark on FindMyBSchool.
           </p>
@@ -1198,7 +1181,7 @@ function openPreTestModal(test) {
           console.warn('CRM send lead notice:', crmErr);
         }
 
-        if (leadSaved && test.id === 'dec-mat-mock-test-free' && typeof window.gtag === 'function') {
+        if (leadSaved && (test.id === 'feb-mat-mock-test-free' || test.id === 'dec-mat-mock-test-free') && typeof window.gtag === 'function') {
           window.gtag('event', 'conversion', {
             'send_to': 'AW-18599616638/a9L5COWBysMdEP7A_qRF',
             'value': 1.0,
@@ -2261,7 +2244,7 @@ function renderScorecardAndSolutions(scoreData) {
   const test = scoreData.test;
   const cand = currentExamState.candidate;
 
-  const isMatExam = test.id === 'dec-mat-mock-test-free' || test.slug === 'dec-mat-mock-test-free' || test.id === 'mat';
+  const isMatExam = test.id === 'feb-mat-mock-test-free' || test.slug === 'feb-mat-mock-test-free' || test.id === 'dec-mat-mock-test-free' || test.id === 'mat';
   const matCompositeScore = isMatExam ? Math.min(800, Math.max(200, Math.round(200 + (Math.max(0, scoreData.rawScore) / Math.max(1, scoreData.maxScore)) * 600))) : null;
 
   appEl.innerHTML = `

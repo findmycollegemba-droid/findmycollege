@@ -110,12 +110,12 @@ export const MOCK_TESTS = [
     sections: CMAT_100_QUESTIONS_SECTIONS
   },
   {
-    id: 'dec-mat-mock-test-free',
-    slug: 'dec-mat-mock-test-free',
-    aliases: ['mat', 'mat-2026', 'dec-mat', 'dec-mat-2026', 'dec-mat-mock-test'],
-    title: 'Dec MAT Mock Test Free (Official MAT 2026 Pattern)',
-    shortTitle: 'Dec MAT Mock Test Free',
-    badge: 'AIMA Dec Session • Official Pattern',
+    id: 'feb-mat-mock-test-free',
+    slug: 'feb-mat-mock-test-free',
+    aliases: ['mat', 'mat-2026', 'mat-2027', 'dec-mat', 'dec-mat-2026', 'dec-mat-mock-test', 'dec-mat-mock-test-free', 'feb-mat', 'feb-mat-2027'],
+    title: 'Feb MAT Mock Test 2027 Free (MAT CBT Pattern)',
+    shortTitle: 'Feb MAT Mock Test Free',
+    badge: 'AIMA Feb 2027 Session • CBT Pattern',
     tagline: 'Authentic 5-Section CBT Practice: Language, Reasoning, Math, DI & GK with Instant 800 Scaled Score & Percentile',
     fullDurationMinutes: 120,
     quickDurationMinutes: 30,
@@ -185,7 +185,7 @@ export function estimatePercentile(examId, score, maxScore) {
     return Math.max(50, (50 + percentage * 1.0)).toFixed(2);
   }
 
-  if (examId === 'dec-mat-mock-test-free' || examId === 'mat' || examId === 'mat-2026') {
+  if (examId === 'feb-mat-mock-test-free' || examId === 'dec-mat-mock-test-free' || examId === 'mat' || examId === 'mat-2026') {
     if (percentage >= 75) return (98.5 + (percentage - 75) * 0.05).toFixed(2);
     if (percentage >= 60) return (92.0 + (percentage - 60) * 0.43).toFixed(2);
     if (percentage >= 45) return (82.0 + (percentage - 45) * 0.66).toFixed(2);

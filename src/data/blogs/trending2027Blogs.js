@@ -189,7 +189,7 @@ If you missed your target score in CAT 2026 or want high-ROI Maharashtra CAP sea
 
 ### Free Practice & Score Tools
 
-* Take the [Free Dec MAT CBT Mock Test](/mock-test/dec-mat-mock-test-free) (150 Qs, 200–800 composite score)
+* Take the [Free Feb MAT CBT Mock Test](/mock-test/feb-mat-mock-test-free) (150 Qs, 200–800 composite score)
 * Evaluate 400-mark targets with the [CMAT Percentile Calculator](/tools/cmat-percentile-calculator)
 * Explore [Low-Fee High-ROI MBA Colleges](/colleges/low-fees-mba) and [MBA Colleges Accepting 50–75 Percentile](/colleges/low-percentile)
 `
