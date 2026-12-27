@@ -2571,13 +2571,24 @@ for (const sch of SCHOLARSHIPS_DATA) {
 // ==========================================
 for (const test of MOCK_TESTS) {
   const canonicalUrl = `${BASE_URL}/mock-test/${encodeURIComponent(test.id)}`;
-  const isDecMat = test.id === 'dec-mat-mock-test-free';
+  const isFebMat = test.id === 'feb-mat-mock-test-free';
   
   const testSchema = {
     '@context': 'https://schema.org',
     '@graph': [
       baseWebSiteSchema,
       baseOrgSchema,
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        'url': canonicalUrl,
+        'name': isFebMat ? 'Feb MAT Mock Test 2027 Free | CBT Practice | FMBS' : test.title,
+        'description': isFebMat
+          ? 'Take a free Feb MAT 2027 mock test: 150 questions, 5 sections, 120 minutes and a real timer. Practise the CBT pattern before exam day.'
+          : `${test.tagline}. Full duration: ${test.fullDurationMinutes} mins, ${test.totalQuestions} questions. Real CBT exam simulation.`,
+        'isPartOf': { '@id': `${BASE_URL}/#website` },
+        'breadcrumb': { '@id': `${canonicalUrl}#breadcrumb` }
+      },
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
@@ -2598,49 +2609,49 @@ for (const test of MOCK_TESTS) {
     ]
   };
 
-  if (isDecMat) {
+  if (isFebMat) {
     testSchema['@graph'].push({
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,
       'mainEntity': [
         {
           '@type': 'Question',
-          'name': 'Is the Dec MAT Mock Test completely free of cost?',
+          'name': 'Is this mock test free?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'Yes, 100% free. FindMyBSchool offers full-length CBT mock tests for Dec MAT with zero hidden fees, instant percentile analysis, scaled composite score out of 800, and verified step-by-step explanations.'
+            'text': 'Yes. FindMyBSchool offers this full-length Feb MAT 2027 CBT mock test completely free of cost.'
           }
         },
         {
           '@type': 'Question',
-          'name': 'What is the latest exam pattern and duration for Dec MAT 2026?',
+          'name': 'How many questions are there?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'Under the latest AIMA MAT pattern, the examination consists of 150 multiple choice questions to be completed in 120 minutes (2 hours). The paper has 5 sections of 30 questions each.'
+            'text': 'There are 150 questions in 120 minutes across five sections: Language Comprehension, Intelligence & Critical Reasoning, Mathematical Skills, Data Analysis & Sufficiency, and Indian & Global Environment.'
           }
         },
         {
           '@type': 'Question',
-          'name': 'How is the composite score out of 800 calculated in MAT?',
+          'name': 'Is there negative marking?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'AIMA converts your raw scores in the first 4 sections into scaled scores between 0 and 100, which are combined into a composite score ranging from 200 to 800. Indian & Global Environment is evaluated separately.'
+            'text': 'Yes, 0.25 marks per wrong answer.'
           }
         },
         {
           '@type': 'Question',
-          'name': 'Which top colleges accept MAT December scores for admissions?',
+          'name': 'When is Feb MAT 2027?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'Over 600 B-schools across India accept MAT December scores, including PUMBA Pune, SIMSREE/JBIMS MMS via CAP All-India quota, BIMTECH Greater Noida, XIME, Christ University, JIMS Rohini, Alliance, and Jaipuria.'
+            'text': 'Tentatively March 2027. Check mat.aima.in for the latest schedule.'
           }
         }
       ]
     });
   }
 
-  let testTitle = isDecMat 
-    ? 'Dec MAT Mock Test Free 2026 (Official Pattern CBT) | FMBS'
+  let testTitle = isFebMat 
+    ? 'Feb MAT Mock Test 2027 Free | CBT Practice | FMBS'
     : (() => {
         const shortT = test.title.length > 36 ? test.title.replace(/\s*\([^)]*\)/, '').trim() : test.title;
         let t = `${shortT} Free CBT Mock Test | FMBS`;
@@ -2649,8 +2660,8 @@ for (const test of MOCK_TESTS) {
         return t;
       })();
 
-  let testDesc = isDecMat
-    ? 'Attempt 100% Free Dec MAT 2026 Mock Test with official AIMA 5-section CBT pattern, real timers, 800 composite scaled score & top 600+ B-school cutoff predictor.'
+  let testDesc = isFebMat
+    ? 'Take a free Feb MAT 2027 mock test: 150 questions, 5 sections, 120 minutes and a real timer. Practise the CBT pattern before exam day.'
     : (() => {
         const shortT = test.title.length > 36 ? test.title.replace(/\s*\([^)]*\)/, '').trim() : test.title;
         let d = `Take free ${shortT} (${test.totalQuestions} Qs, ${test.fullDurationMinutes} mins) with real TCS iON CBT interface & instant score percentiles on FMBS.`;
@@ -2683,24 +2694,24 @@ for (const test of MOCK_TESTS) {
   const testSections = Array.isArray(test.sections) ? test.sections : [];
   const otherTests = MOCK_TESTS.filter(t => t.id !== test.id).slice(0, 4);
 
-  const bodyHtml = isDecMat ? `
+  const bodyHtml = isFebMat ? `
     ${COMMON_HEADER}
     <main style="max-width: 1100px; margin: 32px auto; padding: 0 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #1E293B;">
       <nav aria-label="Breadcrumb" style="font-size: 0.9rem; color: #64748B; margin-bottom: 16px;">
         <a href="/" style="color: #6B2CF5; text-decoration: none;">Home</a> &gt; 
         <a href="/mock-test" style="color: #6B2CF5; text-decoration: none;">Mock Tests</a> &gt; 
-        <span>Dec MAT Mock Test Free</span>
+        <span>Feb MAT Mock Test 2027 Free</span>
       </nav>
       <div style="display: inline-block; background: rgba(37, 99, 235, 0.1); color: #2563EB; font-weight: 800; font-size: 0.82rem; padding: 4px 12px; border-radius: 9999px; margin-bottom: 12px;">
-        ⚡ AIMA Dec 2026 Session • Official Pattern CBT
+        ⚡ AIMA Feb 2027 Session • CBT Pattern
       </div>
       <h1 style="font-size: 2.3rem; font-weight: 800; color: #0F172A; line-height: 1.25; margin-bottom: 10px;">
-        Dec MAT Mock Test Free (Official MAT 2026 CBT Simulation)
+        Feb MAT Mock Test 2027: Free CBT Practice Test
       </h1>
       <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; max-width: 900px; margin-bottom: 14px;">
-        Experience the authentic AIMA MAT December 2026 CBT examination environment. Practice 150 questions across all 5 sections — Language Comprehension, Intelligence &amp; Critical Reasoning, Mathematical Skills, Data Analysis &amp; Sufficiency, and Indian &amp; Global Environment. Get instant composite scaled score out of 800 and verified cutoff predictions for top MAT B-schools.
+        Practise for the February 2027 MAT session with this free mock test. It has 150 questions across five sections, a 120-minute timer and negative marking.
       </p>
-      <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 22px;">📅 Last Updated: December 3, 2026 • Source: AIMA MAT CBT Pattern</p>
+      <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 22px;">📅 Last Updated: December 28, 2026 • Source: AIMA MAT CBT Pattern</p>
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px;">
         <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; text-align: center;">

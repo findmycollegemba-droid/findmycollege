@@ -82,11 +82,12 @@ const EXACT_REDIRECTS = {
   '/programs/all': '/programs',
   '/scholarship': '/scholarships',
   '/free-mock-test': '/mock-test',
-  '/free-mock-test/mat': '/mock-test/dec-mat-mock-test-free',
-  '/free-mock-test/mat-2026': '/mock-test/dec-mat-mock-test-free',
-  '/mock-test/mat': '/mock-test/dec-mat-mock-test-free',
-  '/mock-test/mat-2026': '/mock-test/dec-mat-mock-test-free',
-  '/dec-mat-mock-test-free': '/mock-test/dec-mat-mock-test-free',
+  '/mock-test/dec-mat-mock-test-free': '/mock-test/feb-mat-mock-test-free',
+  '/free-mock-test/mat': '/mock-test/feb-mat-mock-test-free',
+  '/free-mock-test/mat-2026': '/mock-test/feb-mat-mock-test-free',
+  '/mock-test/mat': '/mock-test/feb-mat-mock-test-free',
+  '/mock-test/mat-2026': '/mock-test/feb-mat-mock-test-free',
+  '/dec-mat-mock-test-free': '/mock-test/feb-mat-mock-test-free',
   '/terms-and-conditions': '/terms',
   '/privacy-policy': '/privacy',
   '/aiu-approved-colleges': '/aiu-approved-campuses',
@@ -241,8 +242,8 @@ export async function onRequest(context) {
     } else if (page === 'mock-test' || page === 'free-mock-test') {
       if (id) {
         const cleanId = id.trim().replace(/^\/+|\/+$/g, '').toLowerCase().replace(/\s+/g, '-');
-        if (cleanId === 'mat' || cleanId === 'mat-2026') {
-          url.pathname = '/mock-test/dec-mat-mock-test-free';
+        if (cleanId === 'mat' || cleanId === 'mat-2026' || cleanId === 'dec-mat-mock-test-free') {
+          url.pathname = '/mock-test/feb-mat-mock-test-free';
         } else {
           url.pathname = `/mock-test/${encodeURIComponent(cleanId)}`;
         }

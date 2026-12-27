@@ -3,11 +3,12 @@
 /admin/* https://crm-admin.findmycollege-mba.workers.dev/admin/:splat 302
 
 # Direct Single-Hop 301 Redirects for Mock Tests (Collapsing Chains)
-/free-mock-test/mat      /mock-test/dec-mat-mock-test-free      301
-/free-mock-test/mat-2026 /mock-test/dec-mat-mock-test-free      301
-/mock-test/mat           /mock-test/dec-mat-mock-test-free      301
-/mock-test/mat-2026      /mock-test/dec-mat-mock-test-free      301
-/dec-mat-mock-test-free  /mock-test/dec-mat-mock-test-free      301
+/mock-test/dec-mat-mock-test-free /mock-test/feb-mat-mock-test-free 301
+/free-mock-test/mat      /mock-test/feb-mat-mock-test-free      301
+/free-mock-test/mat-2026 /mock-test/feb-mat-mock-test-free      301
+/mock-test/mat           /mock-test/feb-mat-mock-test-free      301
+/mock-test/mat-2026      /mock-test/feb-mat-mock-test-free      301
+/dec-mat-mock-test-free  /mock-test/feb-mat-mock-test-free      301
 /free-mock-test          /mock-test                             301
 /free-mock-test/*        /mock-test/:splat                      301
 
