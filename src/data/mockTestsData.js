@@ -94,7 +94,7 @@ export const MOCK_TESTS = [
     id: 'cmat',
     slug: 'cmat',
     title: 'CMAT Official Pattern Mock Test (100 Questions)',
-    shortTitle: 'CMAT 2026',
+    shortTitle: 'CMAT 2027',
     badge: 'JBIMS, SIMSREE & GIM Goa',
     tagline: 'Common Management Admission Test: Quant (20), Logic (20), Language (20), GK (20), Innovation (20) — 400 Marks',
     fullDurationMinutes: 180,
